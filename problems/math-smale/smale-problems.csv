@@ -7,7 +7,7 @@ smale,Smale's problems,1998,5,Diophantine decision in exponential time,open,,,,W
 smale,Smale's problems,1998,6,Finiteness of n-body central configurations,open,,,Partial results for almost-all five-body systems,Wikipedia Smale's problems
 smale,Smale's problems,1998,7,Point distributions minimizing a log-energy on S^2,open,,,,Wikipedia Smale's problems
 smale,Smale's problems,1998,8,General equilibrium with price adjustments,contested,,,Results exist; no consensus the problem is settled,Wikipedia Smale's problems
-smale,Smale's problems,1998,9,Strongly polynomial LP,open,,,,Wikipedia Smale's problems
+smale,Smale's problems,1998,9,Strongly polynomial LP,claimed,2026,unnamed internal OpenAI model; Lean-checked; preprint dated 2026-11-24,"preprint claims real coefficients; the Lean comparator statements cover rational LP feasibility and optimization by fixed rational RAM programs; not refereed",OpenAI math repository
 smale,Smale's problems,1998,10,Pugh closing lemma (higher smoothness),open,,,,Wikipedia Smale's problems
 smale,Smale's problems,1998,11a,One-dimensional complex dynamics / hyperbolicity,open,,,,Wikipedia Smale's problems
 smale,Smale's problems,1998,11b,Smooth interval maps approximated by hyperbolic,resolved,2007,Kozlovski–Shen–van Strien,One of two subquestions of Smale 11,Wikipedia Smale's problems

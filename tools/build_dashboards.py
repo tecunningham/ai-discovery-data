@@ -432,6 +432,14 @@ table.compact thead tr + tr th:first-child { min-width: 0; text-align: right; }
 table.compact thead th[colspan] { text-align: center; }
 table.compact thead tr:first-child th:first-child { text-align: left; }
 table.compact tbody tr:last-child td { border-top: 2px solid var(--muted); }
+/* A phone is narrower than the longest control label and than most source
+   URLs, linked or quoted in a caveat; let them wrap instead of widening the page. */
+@media (max-width: 640px) {
+  .control { flex-wrap: wrap; }
+  .control label { white-space: normal; }
+  .control input[type=range] { width: 140px; }
+  body { overflow-wrap: anywhere; }
+}
 """
 
 VEGA_CDN = (

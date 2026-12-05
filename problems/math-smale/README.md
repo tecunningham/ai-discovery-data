@@ -3,9 +3,9 @@
 - **Domain:** mathematics
 - **Role:** prestige ledger
 - **Metric:** dated resolutions per year across 19 scored rows
-- **Coverage:** list posed 1998; dated resolutions 2002–2026; statuses read 2026-08-14
+- **Coverage:** list posed 1998; dated resolutions 2002–2026; one claim, 2026; statuses read 2026-08-14, the claim read 2026-11-28
 - **Data:** [`smale-problems.csv`](smale-problems.csv)
-- **Upstream:** <https://en.wikipedia.org/wiki/Smale%27s_problems>, with the 2026 row resting on the independent verifications at <https://zenodo.org/records/21514514> and <https://isa-afp.org/entries/Jacobian_Counterexample.html>
+- **Upstream:** <https://en.wikipedia.org/wiki/Smale%27s_problems>, with the 2026 row resting on the independent verifications at <https://zenodo.org/records/21514514> and <https://isa-afp.org/entries/Jacobian_Counterexample.html>, and the claimed row 9 on <https://github.com/openai/math>
 - **Verdict:** inconclusive — 1 resolution in 2026 against 4 over 2002–2016; a series of 5 events sets no rate
 
 ![Dated resolutions per year.](discovery-math-smale.png)
@@ -16,7 +16,11 @@ Steve Smale published a list of eighteen problems in 1998. This ledger
 scores nineteen rows rather than eighteen problems, because Smale 11 splits
 into two subquestions (11a, 11b) that stand separately, and two rows are
 recorded as `contested` rather than resolved or open: general equilibrium
-with price adjustments (8) and the limits of intelligence (18).
+with price adjustments (8) and the limits of intelligence (18). One row,
+strongly polynomial LP (9), is `claimed`: a resolution its authors have
+announced that no journal has refereed and the consensus ledger does not
+yet record; it carries the announcement year and contributes nothing to the
+series.
 
 A "discovery" in this series is a row moving to `resolved`, dated by the
 year of the resolving work. Rows 2, 11b, 14 and 17 are scored from the
@@ -28,11 +32,12 @@ than the consensus ledger.
 
 ## Facts
 
-- **rows:** 19 scored; 5 resolved with a dated year; 12 open; 2 contested
+- **rows:** 19 scored; 5 resolved with a dated year; 1 claimed; 11 open; 2 contested
 - **span:** dated resolutions 2002–2026
 - **by-year:** 2002: 1 · 2003: 1 · 2007: 1 · 2016: 1 · 2026: 1
 - **ai-attributed:** 1 of 5 dated resolutions
-- **open rows:** 1, 3, 4, 5, 6, 7, 9, 10, 11a, 12, 13, 15
+- **claimed rows:** 9 (2026)
+- **open rows:** 1, 3, 4, 5, 6, 7, 10, 11a, 12, 13, 15
 
 The collection-wide [cumulative index](../../CUMULATIVE.md) redraws the
 ledger as rows remaining:
@@ -52,6 +57,21 @@ ledger as rows remaining:
 - **resolved:**
 - **resolver:**
 - **notes:** Results exist; no consensus the problem is settled
+
+### 9 — Strongly polynomial LP
+- **status:** claimed
+- **resolved:** 2026
+- **resolver:** unnamed internal OpenAI model; Lean-checked; preprint dated 2026-11-24
+- **notes:** preprint claims real coefficients; the Lean comparator
+  statements cover rational LP feasibility and optimization by fixed
+  rational RAM programs; not refereed
+
+> "We give a deterministic strongly polynomial algorithm for linear
+> programming, answering Smale’s ninth problem."
+> — OpenAI, math repository, manuscript map, family 380 abstract, read 2026-11-28 [@openai2026lp]
+
+> "Rational linear programming is solvable in strongly polynomial time."
+> — OpenAI, math repository, Lean scope page for family 380, read 2026-11-28 [@openai2026lp]
 
 ### 11b — Smooth interval maps approximated by hyperbolic
 - **status:** resolved
@@ -119,8 +139,11 @@ both read 2026-08-14:
 
 The rows are hand-scored: the four pre-2026 resolved rows, the contested
 rows and the open rows from the Wikipedia table named in their `source`
-column, and row 16 from the two independent formal verifications named in
-the header. There is no `fetch.py`; a correction means editing the CSV.
+column, row 16 from the two independent formal verifications named in the
+header, and the claimed row 9 from the repository OpenAI published the
+manuscript and Lean statements in. The claimed row's `resolved_year` is the
+announcement year, 2026; the status moves to `resolved` or `contested` when
+the consensus ledger's does. There is no `fetch.py`; a correction means editing the CSV.
 
 [`figure.py`](figure.py) calls the shared `problem_list_chart()` in
 [`../../lib/families.py`](../../lib/families.py) with `ai_problem="16"`,
@@ -155,6 +178,9 @@ register entries from the CSV.
   Hilbert's 16th, so this ledger is correlated with
   [Hilbert](../math-hilbert/README.md) and
   [Millennium](../math-millennium/README.md).
+- **claim status.** Row 9 rests on its authors' manuscript and Lean
+  statements, not on refereeing; the Lean scope covers rational data, while
+  the manuscript claims arbitrary real coefficients.
 - **effort.** Resolution landmarks are not effort-adjusted discovery rates.
 
 ## AI attribution
@@ -176,6 +202,12 @@ The Lean verification states its own standing:
 > discovery claim"
 > — Zenodo record 21514514, description, published 2026-07-23 [@zenodo2026jacobian]
 
+The claimed row 9 names an AI system: its `resolver` column reads
+"unnamed internal OpenAI model; Lean-checked; preprint dated 2026-11-24",
+and the repository describes its contents as "produced by an unnamed
+internal OpenAI model" [@openai2026lp]. The claim is not a dated resolution
+in this series and the **ai-attributed** fact line does not count it.
+
 No other row's status, `resolver` or `notes` carries an AI credit in the
 ledger or on the Wikipedia table as of the 2026-08-14 read. Among the
 problem-list ledgers in this collection, the
@@ -191,6 +223,9 @@ AI-attributed resolution (problem 90, 2026).
 - [@afp2026jacobian] — the independent Isabelle verification of the same
   counterexample, Archive of Formal Proofs entry dated 2026-07-20, quoted
   for the announcement date, the credit wording and the dimension-2 scope.
+- [@openai2026lp] — OpenAI's repository of manuscripts and Lean statements;
+  family 380 (strongly polynomial linear programming, preprint dated
+  2026-11-24) is the source of the claimed row 9 and its register quotes.
 - [@deepmind2026nexus] — formal proof search over open problems, reporting 9
   of 353 open Erdős problems resolved; a corpus-scale record of
   machine-checkable output in mathematics.

@@ -48,9 +48,9 @@ footer { margin-top: 3em; color: #57606a; font-size: 0.85em;
 <li><strong>Domain:</strong> mathematics</li>
 <li><strong>Role:</strong> prestige ledger</li>
 <li><strong>Metric:</strong> dated resolutions per year across 19 scored rows</li>
-<li><strong>Coverage:</strong> list posed 1998; dated resolutions 2002–2026; statuses read 2026-08-14</li>
+<li><strong>Coverage:</strong> list posed 1998; dated resolutions 2002–2026; one claim, 2026; statuses read 2026-08-14, the claim read 2026-11-28</li>
 <li><strong>Data:</strong> <a href="https://github.com/tecunningham/ai-discovery-data/blob/main/problems/math-smale/smale-problems.csv"><code>smale-problems.csv</code></a></li>
-<li><strong>Upstream:</strong> <a href="https://en.wikipedia.org/wiki/Smale%27s_problems">https://en.wikipedia.org/wiki/Smale%27s_problems</a>, with the 2026 row resting on the independent verifications at <a href="https://zenodo.org/records/21514514">https://zenodo.org/records/21514514</a> and <a href="https://isa-afp.org/entries/Jacobian_Counterexample.html">https://isa-afp.org/entries/Jacobian_Counterexample.html</a></li>
+<li><strong>Upstream:</strong> <a href="https://en.wikipedia.org/wiki/Smale%27s_problems">https://en.wikipedia.org/wiki/Smale%27s_problems</a>, with the 2026 row resting on the independent verifications at <a href="https://zenodo.org/records/21514514">https://zenodo.org/records/21514514</a> and <a href="https://isa-afp.org/entries/Jacobian_Counterexample.html">https://isa-afp.org/entries/Jacobian_Counterexample.html</a>, and the claimed row 9 on <a href="https://github.com/openai/math">https://github.com/openai/math</a></li>
 <li><strong>Verdict:</strong> inconclusive — 1 resolution in 2026 against 4 over 2002–2016; a series of 5 events sets no rate</li>
 </ul>
 <h3>Per-problem resolution timeline</h3>
@@ -61,7 +61,11 @@ footer { margin-top: 3em; color: #57606a; font-size: 0.85em;
 scores nineteen rows rather than eighteen problems, because Smale 11 splits
 into two subquestions (11a, 11b) that stand separately, and two rows are
 recorded as <code>contested</code> rather than resolved or open: general equilibrium
-with price adjustments (8) and the limits of intelligence (18).</p>
+with price adjustments (8) and the limits of intelligence (18). One row,
+strongly polynomial LP (9), is <code>claimed</code>: a resolution its authors have
+announced that no journal has refereed and the consensus ledger does not
+yet record; it carries the announcement year and contributes nothing to the
+series.</p>
 <p>A "discovery" in this series is a row moving to <code>resolved</code>, dated by the
 year of the resolving work. Rows 2, 11b, 14 and 17 are scored from the
 secondary consensus account named in their <code>source</code> column. Row 16 is scored
@@ -71,11 +75,12 @@ peer review pending; its <code>source</code> column names those verifications ra
 than the consensus ledger.</p>
 <h2 id="facts">Facts</h2>
 <ul>
-<li><strong>rows:</strong> 19 scored; 5 resolved with a dated year; 12 open; 2 contested</li>
+<li><strong>rows:</strong> 19 scored; 5 resolved with a dated year; 1 claimed; 11 open; 2 contested</li>
 <li><strong>span:</strong> dated resolutions 2002–2026</li>
 <li><strong>by-year:</strong> 2002: 1 · 2003: 1 · 2007: 1 · 2016: 1 · 2026: 1</li>
 <li><strong>ai-attributed:</strong> 1 of 5 dated resolutions</li>
-<li><strong>open rows:</strong> 1, 3, 4, 5, 6, 7, 9, 10, 11a, 12, 13, 15</li>
+<li><strong>claimed rows:</strong> 9 (2026)</li>
+<li><strong>open rows:</strong> 1, 3, 4, 5, 6, 7, 10, 11a, 12, 13, 15</li>
 </ul>
 <p>The collection-wide <a href="cumulative.html">cumulative index</a> redraws the
 ledger as rows remaining:</p>
@@ -97,6 +102,22 @@ ledger as rows remaining:</p>
 <li><strong>resolver:</strong></li>
 <li><strong>notes:</strong> Results exist; no consensus the problem is settled</li>
 </ul>
+<h3 id="9-strongly-polynomial-lp">9 — Strongly polynomial LP</h3>
+<ul>
+<li><strong>status:</strong> claimed</li>
+<li><strong>resolved:</strong> 2026</li>
+<li><strong>resolver:</strong> unnamed internal OpenAI model; Lean-checked; preprint dated 2026-11-24</li>
+<li><strong>notes:</strong> preprint claims real coefficients; the Lean comparator
+  statements cover rational LP feasibility and optimization by fixed
+  rational RAM programs; not refereed</li>
+</ul>
+<blockquote>
+<p>"We give a deterministic strongly polynomial algorithm for linear
+programming, answering Smale’s ninth problem."
+— OpenAI, math repository, manuscript map, family 380 abstract, read 2026-11-28 [@openai2026lp]</p>
+<p>"Rational linear programming is solvable in strongly polynomial time."
+— OpenAI, math repository, Lean scope page for family 380, read 2026-11-28 [@openai2026lp]</p>
+</blockquote>
 <h3 id="11b-smooth-interval-maps-approximated-by-hyperbolic">11b — Smooth interval maps approximated by hyperbolic</h3>
 <ul>
 <li><strong>status:</strong> resolved</li>
@@ -171,8 +192,11 @@ which runs in average polynomial time."
 <h2 id="method">Method</h2>
 <p>The rows are hand-scored: the four pre-2026 resolved rows, the contested
 rows and the open rows from the Wikipedia table named in their <code>source</code>
-column, and row 16 from the two independent formal verifications named in
-the header. There is no <code>fetch.py</code>; a correction means editing the CSV.</p>
+column, row 16 from the two independent formal verifications named in the
+header, and the claimed row 9 from the repository OpenAI published the
+manuscript and Lean statements in. The claimed row's <code>resolved_year</code> is the
+announcement year, 2026; the status moves to <code>resolved</code> or <code>contested</code> when
+the consensus ledger's does. There is no <code>fetch.py</code>; a correction means editing the CSV.</p>
 <p><a href="https://github.com/tecunningham/ai-discovery-data/blob/main/problems/math-smale/figure.py"><code>figure.py</code></a> calls the shared <code>problem_list_chart()</code> in
 <a href="https://github.com/tecunningham/ai-discovery-data/blob/main/lib/families.py"><code>../../lib/families.py</code></a> with <code>ai_problem="16"</code>,
 which keeps the rows whose <code>status</code> is <code>resolved</code> with a non-empty
@@ -205,6 +229,9 @@ register entries from the CSV.</p>
   Hilbert's 16th, so this ledger is correlated with
   <a href="math-hilbert.html">Hilbert</a> and
   <a href="math-millennium.html">Millennium</a>.</li>
+<li><strong>claim status.</strong> Row 9 rests on its authors' manuscript and Lean
+  statements, not on refereeing; the Lean scope covers rational data, while
+  the manuscript claims arbitrary real coefficients.</li>
 <li><strong>effort.</strong> Resolution landmarks are not effort-adjusted discovery rates.</li>
 </ul>
 <h2 id="ai-attribution">AI attribution</h2>
@@ -225,6 +252,11 @@ independent verification repositories appeared the same day."
 discovery claim"
 — Zenodo record 21514514, description, published 2026-07-23 [@zenodo2026jacobian]</p>
 </blockquote>
+<p>The claimed row 9 names an AI system: its <code>resolver</code> column reads
+"unnamed internal OpenAI model; Lean-checked; preprint dated 2026-11-24",
+and the repository describes its contents as "produced by an unnamed
+internal OpenAI model" [@openai2026lp]. The claim is not a dated resolution
+in this series and the <strong>ai-attributed</strong> fact line does not count it.</p>
 <p>No other row's status, <code>resolver</code> or <code>notes</code> carries an AI credit in the
 ledger or on the Wikipedia table as of the 2026-08-14 read. Among the
 problem-list ledgers in this collection, the
@@ -239,6 +271,9 @@ AI-attributed resolution (problem 90, 2026).</p>
 <li>[@afp2026jacobian] — the independent Isabelle verification of the same
   counterexample, Archive of Formal Proofs entry dated 2026-07-20, quoted
   for the announcement date, the credit wording and the dimension-2 scope.</li>
+<li>[@openai2026lp] — OpenAI's repository of manuscripts and Lean statements;
+  family 380 (strongly polynomial linear programming, preprint dated
+  2026-11-24) is the source of the claimed row 9 and its register quotes.</li>
 <li>[@deepmind2026nexus] — formal proof search over open problems, reporting 9
   of 353 open Erdős problems resolved; a corpus-scale record of
   machine-checkable output in mathematics.</li>
@@ -259,7 +294,7 @@ chart inline; the PNGs committed in the repository remain the archival
 record, drawn from the same CSVs. Rebuilt by
 <code>tools/build_docs.py</code>.</footer>
 <script>
-vegaEmbed('#chart0', {"$schema":"https://vega.github.io/schema/vega-lite/v5.json","config":{"axis":{"gridColor":"#e3e3e3","labelFontSize":12,"titleFontSize":12},"legend":{"labelFontSize":12,"titleFontSize":12},"view":{"stroke":null}},"data":{"values":[{"notes":"","problem":"Riemann hypothesis","resolver":"\u2014","status":"open","year":2026},{"notes":"","problem":"Poincar\u00e9 conjecture","resolver":"Perelman","status":"resolved","year":2003},{"notes":"","problem":"P versus NP","resolver":"\u2014","status":"open","year":2026},{"notes":"","problem":"Shub\u2013Smale tau-conjecture","resolver":"\u2014","status":"open","year":2026},{"notes":"","problem":"Diophantine decision in exponential time","resolver":"\u2014","status":"open","year":2026},{"notes":"Partial results for almost-all five-body systems","problem":"Finiteness of n-body central configurations","resolver":"\u2014","status":"open","year":2026},{"notes":"","problem":"Point distributions minimizing a log-energy on S^2","resolver":"\u2014","status":"open","year":2026},{"notes":"Results exist; no consensus the problem is settled","problem":"General equilibrium with price adjustments","resolver":"\u2014","status":"contested","year":2026},{"notes":"","problem":"Strongly polynomial LP","resolver":"\u2014","status":"open","year":2026},{"notes":"","problem":"Pugh closing lemma (higher smoothness)","resolver":"\u2014","status":"open","year":2026},{"notes":"","problem":"One-dimensional complex dynamics / hyperbolicity","resolver":"\u2014","status":"open","year":2026},{"notes":"One of two subquestions of Smale 11","problem":"Smooth interval maps approximated by hyperbolic","resolver":"Kozlovski\u2013Shen\u2013van Strien","status":"resolved","year":2007},{"notes":"Settled in C^1; open for r>1","problem":"Trivial centralizers dense in Diff^r","resolver":"\u2014","status":"open","year":2026},{"notes":"","problem":"Hilbert's 16th problem","resolver":"\u2014","status":"open","year":2026},{"notes":"Computer-assisted proof","problem":"Lorenz attractor is strange","resolver":"Tucker","status":"resolved","year":2002},{"notes":"","problem":"Navier\u2013Stokes regularity","resolver":"\u2014","status":"open","year":2026},{"notes":"Negative resolution in dimension 3, hence all dimensions at least 3; independently kernel-checked in Lean and Isabelle; dimension 2 remains open","problem":"Jacobian conjecture","resolver":"Levent Alp\u00f6ge; Claude Fable 5","status":"resolved","year":2026},{"notes":"Probabilistic algorithms from 2008; deterministic average-poly-time by Lairez 2016","problem":"Solving polynomial equations in average polynomial time","resolver":"Beltr\u00e1n\u2013Pardo; Lairez","status":"resolved","year":2016},{"notes":"No consensus whether resolved","problem":"Limits of intelligence","resolver":"\u2014","status":"contested","year":2026}]},"encoding":{"color":{"field":"status","legend":{"orient":"top"},"scale":{"domain":["contested","open","resolved"],"range":["#37474f","#aaaaaa","#2f6cc1"]},"title":null,"type":"nominal"},"tooltip":[{"field":"problem","title":"problem","type":"nominal"},{"field":"status","title":"status","type":"nominal"},{"field":"year","title":"year","type":"quantitative"},{"field":"resolver","title":"resolver","type":"nominal"},{"field":"notes","title":"notes","type":"nominal"}],"x":{"axis":{"format":"d"},"field":"year","scale":{"domain":[1996,2028]},"title":"Resolution year (open problems drawn at 2026; list posed 1998)","type":"quantitative"},"y":{"field":"problem","sort":["Riemann hypothesis","Poincar\u00e9 conjecture","P versus NP","Shub\u2013Smale tau-conjecture","Diophantine decision in exponential time","Finiteness of n-body central configurations","Point distributions minimizing a log-energy on S^2","General equilibrium with price adjustments","Strongly polynomial LP","Pugh closing lemma (higher smoothness)","One-dimensional complex dynamics / hyperbolicity","Smooth interval maps approximated by hyperbolic","Trivial centralizers dense in Diff^r","Hilbert's 16th problem","Lorenz attractor is strange","Navier\u2013Stokes regularity","Jacobian conjecture","Solving polynomial equations in average polynomial time","Limits of intelligence"],"title":null,"type":"nominal"}},"height":380,"mark":{"cursor":"default","filled":true,"opacity":0.85,"size":72,"type":"point"},"width":"container"}, {actions: {export: true, source: false, compiled: false, editor: false}});
+vegaEmbed('#chart0', {"$schema":"https://vega.github.io/schema/vega-lite/v5.json","config":{"axis":{"gridColor":"#e3e3e3","labelFontSize":12,"titleFontSize":12},"legend":{"labelFontSize":12,"titleFontSize":12},"view":{"stroke":null}},"data":{"values":[{"notes":"","problem":"Riemann hypothesis","resolver":"\u2014","status":"open","year":2026},{"notes":"","problem":"Poincar\u00e9 conjecture","resolver":"Perelman","status":"resolved","year":2003},{"notes":"","problem":"P versus NP","resolver":"\u2014","status":"open","year":2026},{"notes":"","problem":"Shub\u2013Smale tau-conjecture","resolver":"\u2014","status":"open","year":2026},{"notes":"","problem":"Diophantine decision in exponential time","resolver":"\u2014","status":"open","year":2026},{"notes":"Partial results for almost-all five-body systems","problem":"Finiteness of n-body central configurations","resolver":"\u2014","status":"open","year":2026},{"notes":"","problem":"Point distributions minimizing a log-energy on S^2","resolver":"\u2014","status":"open","year":2026},{"notes":"Results exist; no consensus the problem is settled","problem":"General equilibrium with price adjustments","resolver":"\u2014","status":"contested","year":2026},{"notes":"preprint claims real coefficients; the Lean comparator statements cover rational LP feasibility and optimization by fixed rational RAM programs; not refereed","problem":"Strongly polynomial LP","resolver":"unnamed internal OpenAI model; Lean-checked; preprint dated 2026-11-24","status":"claimed","year":2026},{"notes":"","problem":"Pugh closing lemma (higher smoothness)","resolver":"\u2014","status":"open","year":2026},{"notes":"","problem":"One-dimensional complex dynamics / hyperbolicity","resolver":"\u2014","status":"open","year":2026},{"notes":"One of two subquestions of Smale 11","problem":"Smooth interval maps approximated by hyperbolic","resolver":"Kozlovski\u2013Shen\u2013van Strien","status":"resolved","year":2007},{"notes":"Settled in C^1; open for r>1","problem":"Trivial centralizers dense in Diff^r","resolver":"\u2014","status":"open","year":2026},{"notes":"","problem":"Hilbert's 16th problem","resolver":"\u2014","status":"open","year":2026},{"notes":"Computer-assisted proof","problem":"Lorenz attractor is strange","resolver":"Tucker","status":"resolved","year":2002},{"notes":"","problem":"Navier\u2013Stokes regularity","resolver":"\u2014","status":"open","year":2026},{"notes":"Negative resolution in dimension 3, hence all dimensions at least 3; independently kernel-checked in Lean and Isabelle; dimension 2 remains open","problem":"Jacobian conjecture","resolver":"Levent Alp\u00f6ge; Claude Fable 5","status":"resolved","year":2026},{"notes":"Probabilistic algorithms from 2008; deterministic average-poly-time by Lairez 2016","problem":"Solving polynomial equations in average polynomial time","resolver":"Beltr\u00e1n\u2013Pardo; Lairez","status":"resolved","year":2016},{"notes":"No consensus whether resolved","problem":"Limits of intelligence","resolver":"\u2014","status":"contested","year":2026}]},"encoding":{"color":{"field":"status","legend":{"orient":"top"},"scale":{"domain":["claimed","contested","open","resolved"],"range":["#37474f","#37474f","#aaaaaa","#2f6cc1"]},"title":null,"type":"nominal"},"tooltip":[{"field":"problem","title":"problem","type":"nominal"},{"field":"status","title":"status","type":"nominal"},{"field":"year","title":"year","type":"quantitative"},{"field":"resolver","title":"resolver","type":"nominal"},{"field":"notes","title":"notes","type":"nominal"}],"x":{"axis":{"format":"d"},"field":"year","scale":{"domain":[1996,2028]},"title":"Resolution year (open problems drawn at 2026; list posed 1998)","type":"quantitative"},"y":{"field":"problem","sort":["Riemann hypothesis","Poincar\u00e9 conjecture","P versus NP","Shub\u2013Smale tau-conjecture","Diophantine decision in exponential time","Finiteness of n-body central configurations","Point distributions minimizing a log-energy on S^2","General equilibrium with price adjustments","Strongly polynomial LP","Pugh closing lemma (higher smoothness)","One-dimensional complex dynamics / hyperbolicity","Smooth interval maps approximated by hyperbolic","Trivial centralizers dense in Diff^r","Hilbert's 16th problem","Lorenz attractor is strange","Navier\u2013Stokes regularity","Jacobian conjecture","Solving polynomial equations in average polynomial time","Limits of intelligence"],"title":null,"type":"nominal"}},"height":380,"mark":{"cursor":"default","filled":true,"opacity":0.85,"size":72,"type":"point"},"width":"container"}, {actions: {export: true, source: false, compiled: false, editor: false}});
 </script>
 </body>
 </html>

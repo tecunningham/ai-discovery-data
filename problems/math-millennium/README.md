@@ -3,7 +3,7 @@
 - **Domain:** mathematics
 - **Role:** prestige ledger
 - **Metric:** dated resolutions per year across 7 scored rows
-- **Coverage:** list posed 2000; one dated resolution, 2003; one claim, 2026; Clay statuses read 2026-08-14, the claim read 2026-09-13
+- **Coverage:** list posed 2000; one dated resolution, 2003; two claims, 2026; Clay statuses read 2026-08-14, the claims read 2026-09-13 and 2026-11-28
 - **Data:** [`millennium-problems.csv`](millennium-problems.csv)
 - **Upstream:** <https://www.claymath.org/millennium-problems/>
 - **Verdict:** no acceleration — 0 resolutions in 2026; 1 dated resolution (2003) over 2000–2025
@@ -16,7 +16,7 @@ The Clay Mathematics Institute named seven problems in 2000 and attached a
 US$1 million prize to each [@clay2000millennium]. A "discovery" in this
 series is a row moving to `resolved`, dated by the year of the resolving
 work. The list needs no subproblem splitting: seven problems, one resolved,
-one claimed, five open. A `claimed` row is a resolution its authors have
+two claimed, four open. A `claimed` row is a resolution its authors have
 announced that the Institute has not accepted and no journal has refereed;
 it carries the announcement year and contributes nothing to the series.
 
@@ -27,11 +27,11 @@ in 2010.
 
 ## Facts
 
-- **rows:** 7 scored; 1 resolved with a dated year; 1 claimed; 5 open
+- **rows:** 7 scored; 1 resolved with a dated year; 2 claimed; 4 open
 - **by-year:** 2003: 1
 - **ai-attributed:** 0 of 1 dated resolutions
-- **claimed rows:** navier_stokes (2026)
-- **open rows:** bsd, hodge, p_vs_np, yang_mills, riemann
+- **claimed rows:** navier_stokes (2026), riemann (2026)
+- **open rows:** bsd, hodge, p_vs_np, yang_mills
 
 The collection-wide [cumulative index](../../CUMULATIVE.md) redraws the
 ledger as rows remaining:
@@ -70,18 +70,37 @@ ledger as rows remaining:
 > existence and smoothness Millennium Prize Problem."
 > — OpenAI, NavierStokesAndEuler repository README, read 2026-09-13 [@openai2026navierstokes]
 
+### riemann — Riemann hypothesis
+- **status:** claimed
+- **resolved:** 2026
+- **resolver:** Levent Alpöge working with Claude; Lean-checked; announced 2026-11-20
+- **notes:** also GRH for Dirichlet L-functions; Lean proof released
+  2026-11-20, community cleanup repository checks it against Mathlib's
+  RiemannHypothesis statement; not refereed; Clay page unchanged
+
+> "I believe I have, working with Claude, discovered a proof of the Riemann
+> Hypothesis. In fact, the method easily extends much further, resolving the
+> so-called Generalized Riemann Hypothesis"
+> — Levent Alpöge, remark announcing the proof, 2026-11-20, read 2026-11-28 [@alpoge2026riemann]
+
+> "A community-led effort to clean up and maintain a Lean formalization of
+> the 2026 proofs of the Riemann Hypothesis and of GRH for Dirichlet
+> L-functions."
+> — Lean community, riemann-hypothesis repository README, read 2026-11-28 [@leancommunity2026riemann]
+
 ## Method
 
 The seven rows are hand-scored; the `source` column names the page each
 row's status rests on, the Clay Mathematics Institute's own pages for six of
-them and, for the claimed row, the repository OpenAI published its proof
-certificates in; there is no `fetch.py`. The Institute's site lists the
+them and, for the claimed rows, the repository OpenAI published its proof certificates
+in and the Lean community repository maintaining the Riemann hypothesis
+formalization; there is no `fetch.py`. The Institute's site lists the
 Poincaré conjecture under solved problems and the other six as open. Of the
 three candidate dates for the one resolution — preprints 2002–2003, prize
 announced 2010 — the `resolved_year` takes 2003, the end of the preprint
-span. The claimed row's `resolved_year` is the announcement year, 2026; the
-status moves to `resolved` or `contested` when the Institute's own listing
-does, and the row is re-read each time the ledger is.
+span. Each claimed row's `resolved_year` is the announcement year, 2026;
+the status moves to `resolved` or `contested` when the Institute's own
+listing does, and the row is re-read each time the ledger is.
 
 [`figure.py`](figure.py) calls the shared `problem_list_chart()` in
 [`../../lib/families.py`](../../lib/families.py), which keeps the rows whose
@@ -89,8 +108,8 @@ does, and the row is re-read each time the ledger is.
 resolution events by year from the 2000 `list_year` to the present. No
 `ai_problem` argument is passed, because no dated resolution carries an AI
 credit. The cumulative view is the shared `ledger_remaining_chart()`, whose
-drawn line ignores the claimed row; the data file it writes beside the PNG
-also carries a tentative line that steps down at 2026 as if the claim held,
+drawn line ignores the claimed rows; the data file it writes beside the PNG
+also carries a tentative line that steps down at 2026 as if the claims held,
 which the collection's comparison page shows on request.
 [`check.py`](check.py) recomputes the fact lines and the register entries
 from the CSV.
@@ -108,19 +127,25 @@ from the CSV.
 - **claim status.** The Navier–Stokes row rests on its authors' announcement
   and machine-checked certificates, not on refereeing or on the Institute's
   acceptance; the Institute's page for the problem was not re-read after
-  2026-08-14 for this entry.
+  2026-08-14 for this entry. The Riemann hypothesis row rests on its
+  author's announcement and a kernel-checked Lean proof, also not refereed;
+  the Institute's page for it still listed the problem as active when read
+  2026-11-28.
 - **overlap.** riemann is Hilbert row 8a and Smale row 1; p_vs_np is Smale
   row 3. The prestige ledgers are not independent samples.
 - **effort.** Resolution landmarks are not effort-adjusted discovery rates.
 
 ## AI attribution
 
-The one dated resolution is Perelman's, dated 2003, with no AI credit. The
-claimed row names an AI system: its `resolver` column reads "OpenAI internal
-multi-agent system; Lean-checked; announced 2026-09-08", and the register
-entry above quotes the result as the repository's README states it
-[@openai2026navierstokes]. The claim is not a dated resolution in this
-series and the **ai-attributed** fact line counts 0 of 1. No AI credit
+The one dated resolution is Perelman's, dated 2003, with no AI credit. Both
+claimed rows name an AI system. The Navier–Stokes `resolver` column reads
+"OpenAI internal multi-agent system; Lean-checked; announced 2026-09-08",
+and the register entry above quotes the result as the repository's README
+states it [@openai2026navierstokes]. The Riemann hypothesis `resolver`
+column reads "Levent Alpöge working with Claude; Lean-checked; announced
+2026-11-20", following the announcement's own wording
+[@alpoge2026riemann]. Neither claim is a dated resolution in this series
+and the **ai-attributed** fact line counts 0 of 1. No AI credit
 appears on the Clay Mathematics Institute's problem pages as of the
 2026-08-14 read.
 
@@ -130,7 +155,13 @@ appears on the Clay Mathematics Institute's problem pages as of the
   ledger source for six rows and the Poincaré register quote.
 - [@openai2026navierstokes] — OpenAI's repository of Lean certificates for
   its Navier–Stokes and Euler results, first committed 2026-09-08; the
-  source of the claimed row and its register quotes.
+  source of the navier_stokes claimed row and its register quotes.
+- [@alpoge2026riemann] — Levent Alpöge's 2026-11-20 remark announcing the
+  Riemann hypothesis proof and its Lean formalization; quoted for the
+  claim and the credit wording.
+- [@leancommunity2026riemann] — the Lean community repository maintaining
+  that formalization, created 2026-11-20; the source column of the riemann
+  claimed row.
 - [@arxiv2026horizonmath] — a 2026 benchmark of over 100 predominantly
   unsolved problems chosen so that "verification is computationally
   efficient and simple"; frontier models score near 0% on it.

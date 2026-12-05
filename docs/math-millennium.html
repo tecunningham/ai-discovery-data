@@ -48,7 +48,7 @@ footer { margin-top: 3em; color: #57606a; font-size: 0.85em;
 <li><strong>Domain:</strong> mathematics</li>
 <li><strong>Role:</strong> prestige ledger</li>
 <li><strong>Metric:</strong> dated resolutions per year across 7 scored rows</li>
-<li><strong>Coverage:</strong> list posed 2000; one dated resolution, 2003; one claim, 2026; Clay statuses read 2026-08-14, the claim read 2026-09-13</li>
+<li><strong>Coverage:</strong> list posed 2000; one dated resolution, 2003; two claims, 2026; Clay statuses read 2026-08-14, the claims read 2026-09-13 and 2026-11-28</li>
 <li><strong>Data:</strong> <a href="https://github.com/tecunningham/ai-discovery-data/blob/main/problems/math-millennium/millennium-problems.csv"><code>millennium-problems.csv</code></a></li>
 <li><strong>Upstream:</strong> <a href="https://www.claymath.org/millennium-problems/">https://www.claymath.org/millennium-problems/</a></li>
 <li><strong>Verdict:</strong> no acceleration — 0 resolutions in 2026; 1 dated resolution (2003) over 2000–2025</li>
@@ -61,7 +61,7 @@ footer { margin-top: 3em; color: #57606a; font-size: 0.85em;
 US$1 million prize to each [@clay2000millennium]. A "discovery" in this
 series is a row moving to <code>resolved</code>, dated by the year of the resolving
 work. The list needs no subproblem splitting: seven problems, one resolved,
-one claimed, five open. A <code>claimed</code> row is a resolution its authors have
+two claimed, four open. A <code>claimed</code> row is a resolution its authors have
 announced that the Institute has not accepted and no journal has refereed;
 it carries the announcement year and contributes nothing to the series.</p>
 <p>The one resolved row is the Poincaré conjecture. The ledger dates it 2003,
@@ -70,11 +70,11 @@ records that the preprints ran 2002 to 2003 and that the prize was announced
 in 2010.</p>
 <h2 id="facts">Facts</h2>
 <ul>
-<li><strong>rows:</strong> 7 scored; 1 resolved with a dated year; 1 claimed; 5 open</li>
+<li><strong>rows:</strong> 7 scored; 1 resolved with a dated year; 2 claimed; 4 open</li>
 <li><strong>by-year:</strong> 2003: 1</li>
 <li><strong>ai-attributed:</strong> 0 of 1 dated resolutions</li>
-<li><strong>claimed rows:</strong> navier_stokes (2026)</li>
-<li><strong>open rows:</strong> bsd, hodge, p_vs_np, yang_mills, riemann</li>
+<li><strong>claimed rows:</strong> navier_stokes (2026), riemann (2026)</li>
+<li><strong>open rows:</strong> bsd, hodge, p_vs_np, yang_mills</li>
 </ul>
 <p>The collection-wide <a href="cumulative.html">cumulative index</a> redraws the
 ledger as rows remaining:</p>
@@ -114,25 +114,45 @@ Mathematics Institute's official problem description of the Navier–Stokes
 existence and smoothness Millennium Prize Problem."
 — OpenAI, NavierStokesAndEuler repository README, read 2026-09-13 [@openai2026navierstokes]</p>
 </blockquote>
+<h3 id="riemann-riemann-hypothesis">riemann — Riemann hypothesis</h3>
+<ul>
+<li><strong>status:</strong> claimed</li>
+<li><strong>resolved:</strong> 2026</li>
+<li><strong>resolver:</strong> Levent Alpöge working with Claude; Lean-checked; announced 2026-11-20</li>
+<li><strong>notes:</strong> also GRH for Dirichlet L-functions; Lean proof released
+  2026-11-20, community cleanup repository checks it against Mathlib's
+  RiemannHypothesis statement; not refereed; Clay page unchanged</li>
+</ul>
+<blockquote>
+<p>"I believe I have, working with Claude, discovered a proof of the Riemann
+Hypothesis. In fact, the method easily extends much further, resolving the
+so-called Generalized Riemann Hypothesis"
+— Levent Alpöge, remark announcing the proof, 2026-11-20, read 2026-11-28 [@alpoge2026riemann]</p>
+<p>"A community-led effort to clean up and maintain a Lean formalization of
+the 2026 proofs of the Riemann Hypothesis and of GRH for Dirichlet
+L-functions."
+— Lean community, riemann-hypothesis repository README, read 2026-11-28 [@leancommunity2026riemann]</p>
+</blockquote>
 <h2 id="method">Method</h2>
 <p>The seven rows are hand-scored; the <code>source</code> column names the page each
 row's status rests on, the Clay Mathematics Institute's own pages for six of
-them and, for the claimed row, the repository OpenAI published its proof
-certificates in; there is no <code>fetch.py</code>. The Institute's site lists the
+them and, for the claimed rows, the repository OpenAI published its proof certificates
+in and the Lean community repository maintaining the Riemann hypothesis
+formalization; there is no <code>fetch.py</code>. The Institute's site lists the
 Poincaré conjecture under solved problems and the other six as open. Of the
 three candidate dates for the one resolution — preprints 2002–2003, prize
 announced 2010 — the <code>resolved_year</code> takes 2003, the end of the preprint
-span. The claimed row's <code>resolved_year</code> is the announcement year, 2026; the
-status moves to <code>resolved</code> or <code>contested</code> when the Institute's own listing
-does, and the row is re-read each time the ledger is.</p>
+span. Each claimed row's <code>resolved_year</code> is the announcement year, 2026;
+the status moves to <code>resolved</code> or <code>contested</code> when the Institute's own
+listing does, and the row is re-read each time the ledger is.</p>
 <p><a href="https://github.com/tecunningham/ai-discovery-data/blob/main/problems/math-millennium/figure.py"><code>figure.py</code></a> calls the shared <code>problem_list_chart()</code> in
 <a href="https://github.com/tecunningham/ai-discovery-data/blob/main/lib/families.py"><code>../../lib/families.py</code></a>, which keeps the rows whose
 <code>status</code> is <code>resolved</code> with a non-empty <code>resolved_year</code> and counts
 resolution events by year from the 2000 <code>list_year</code> to the present. No
 <code>ai_problem</code> argument is passed, because no dated resolution carries an AI
 credit. The cumulative view is the shared <code>ledger_remaining_chart()</code>, whose
-drawn line ignores the claimed row; the data file it writes beside the PNG
-also carries a tentative line that steps down at 2026 as if the claim held,
+drawn line ignores the claimed rows; the data file it writes beside the PNG
+also carries a tentative line that steps down at 2026 as if the claims held,
 which the collection's comparison page shows on request.
 <a href="https://github.com/tecunningham/ai-discovery-data/blob/main/problems/math-millennium/check.py"><code>check.py</code></a> recomputes the fact lines and the register entries
 from the CSV.</p>
@@ -149,18 +169,24 @@ from the CSV.</p>
 <li><strong>claim status.</strong> The Navier–Stokes row rests on its authors' announcement
   and machine-checked certificates, not on refereeing or on the Institute's
   acceptance; the Institute's page for the problem was not re-read after
-  2026-08-14 for this entry.</li>
+  2026-08-14 for this entry. The Riemann hypothesis row rests on its
+  author's announcement and a kernel-checked Lean proof, also not refereed;
+  the Institute's page for it still listed the problem as active when read
+  2026-11-28.</li>
 <li><strong>overlap.</strong> riemann is Hilbert row 8a and Smale row 1; p_vs_np is Smale
   row 3. The prestige ledgers are not independent samples.</li>
 <li><strong>effort.</strong> Resolution landmarks are not effort-adjusted discovery rates.</li>
 </ul>
 <h2 id="ai-attribution">AI attribution</h2>
-<p>The one dated resolution is Perelman's, dated 2003, with no AI credit. The
-claimed row names an AI system: its <code>resolver</code> column reads "OpenAI internal
-multi-agent system; Lean-checked; announced 2026-09-08", and the register
-entry above quotes the result as the repository's README states it
-[@openai2026navierstokes]. The claim is not a dated resolution in this
-series and the <strong>ai-attributed</strong> fact line counts 0 of 1. No AI credit
+<p>The one dated resolution is Perelman's, dated 2003, with no AI credit. Both
+claimed rows name an AI system. The Navier–Stokes <code>resolver</code> column reads
+"OpenAI internal multi-agent system; Lean-checked; announced 2026-09-08",
+and the register entry above quotes the result as the repository's README
+states it [@openai2026navierstokes]. The Riemann hypothesis <code>resolver</code>
+column reads "Levent Alpöge working with Claude; Lean-checked; announced
+2026-11-20", following the announcement's own wording
+[@alpoge2026riemann]. Neither claim is a dated resolution in this series
+and the <strong>ai-attributed</strong> fact line counts 0 of 1. No AI credit
 appears on the Clay Mathematics Institute's problem pages as of the
 2026-08-14 read.</p>
 <h2 id="sources">Sources</h2>
@@ -169,7 +195,13 @@ appears on the Clay Mathematics Institute's problem pages as of the
   ledger source for six rows and the Poincaré register quote.</li>
 <li>[@openai2026navierstokes] — OpenAI's repository of Lean certificates for
   its Navier–Stokes and Euler results, first committed 2026-09-08; the
-  source of the claimed row and its register quotes.</li>
+  source of the navier_stokes claimed row and its register quotes.</li>
+<li>[@alpoge2026riemann] — Levent Alpöge's 2026-11-20 remark announcing the
+  Riemann hypothesis proof and its Lean formalization; quoted for the
+  claim and the credit wording.</li>
+<li>[@leancommunity2026riemann] — the Lean community repository maintaining
+  that formalization, created 2026-11-20; the source column of the riemann
+  claimed row.</li>
 <li>[@arxiv2026horizonmath] — a 2026 benchmark of over 100 predominantly
   unsolved problems chosen so that "verification is computationally
   efficient and simple"; frontier models score near 0% on it.</li>
@@ -189,7 +221,7 @@ chart inline; the PNGs committed in the repository remain the archival
 record, drawn from the same CSVs. Rebuilt by
 <code>tools/build_docs.py</code>.</footer>
 <script>
-vegaEmbed('#chart0', {"$schema":"https://vega.github.io/schema/vega-lite/v5.json","config":{"axis":{"gridColor":"#e3e3e3","labelFontSize":12,"titleFontSize":12},"legend":{"labelFontSize":12,"titleFontSize":12},"view":{"stroke":null}},"data":{"values":[{"notes":"","problem":"Birch\u2013Swinnerton-Dyer conjecture","resolver":"\u2014","status":"open","year":2026},{"notes":"","problem":"Hodge conjecture","resolver":"\u2014","status":"open","year":2026},{"notes":"finite-time blow-up with smooth forcing on R^3 and on the torus, Clay alternatives C and D; manuscript and Lean certificates published 2026-09-08; not refereed; Clay page unchanged","problem":"Navier\u2013Stokes existence and smoothness","resolver":"OpenAI internal multi-agent system; Lean-checked; announced 2026-09-08","status":"claimed","year":2026},{"notes":"arXiv 2002\u20132003; Clay prize announced 2010","problem":"Poincar\u00e9 conjecture","resolver":"Perelman","status":"resolved","year":2003},{"notes":"","problem":"P versus NP","resolver":"\u2014","status":"open","year":2026},{"notes":"","problem":"Yang\u2013Mills existence and mass gap","resolver":"\u2014","status":"open","year":2026},{"notes":"","problem":"Riemann hypothesis","resolver":"\u2014","status":"open","year":2026}]},"encoding":{"color":{"field":"status","legend":{"orient":"top"},"scale":{"domain":["claimed","open","resolved"],"range":["#37474f","#aaaaaa","#2f6cc1"]},"title":null,"type":"nominal"},"tooltip":[{"field":"problem","title":"problem","type":"nominal"},{"field":"status","title":"status","type":"nominal"},{"field":"year","title":"year","type":"quantitative"},{"field":"resolver","title":"resolver","type":"nominal"},{"field":"notes","title":"notes","type":"nominal"}],"x":{"axis":{"format":"d"},"field":"year","scale":{"domain":[1998,2028]},"title":"Resolution year (open problems drawn at 2026; list posed 2000)","type":"quantitative"},"y":{"field":"problem","sort":["Birch\u2013Swinnerton-Dyer conjecture","Hodge conjecture","Navier\u2013Stokes existence and smoothness","Poincar\u00e9 conjecture","P versus NP","Yang\u2013Mills existence and mass gap","Riemann hypothesis"],"title":null,"type":"nominal"}},"height":220,"mark":{"cursor":"default","filled":true,"opacity":0.85,"size":72,"type":"point"},"width":"container"}, {actions: {export: true, source: false, compiled: false, editor: false}});
+vegaEmbed('#chart0', {"$schema":"https://vega.github.io/schema/vega-lite/v5.json","config":{"axis":{"gridColor":"#e3e3e3","labelFontSize":12,"titleFontSize":12},"legend":{"labelFontSize":12,"titleFontSize":12},"view":{"stroke":null}},"data":{"values":[{"notes":"","problem":"Birch\u2013Swinnerton-Dyer conjecture","resolver":"\u2014","status":"open","year":2026},{"notes":"","problem":"Hodge conjecture","resolver":"\u2014","status":"open","year":2026},{"notes":"finite-time blow-up with smooth forcing on R^3 and on the torus, Clay alternatives C and D; manuscript and Lean certificates published 2026-09-08; not refereed; Clay page unchanged","problem":"Navier\u2013Stokes existence and smoothness","resolver":"OpenAI internal multi-agent system; Lean-checked; announced 2026-09-08","status":"claimed","year":2026},{"notes":"arXiv 2002\u20132003; Clay prize announced 2010","problem":"Poincar\u00e9 conjecture","resolver":"Perelman","status":"resolved","year":2003},{"notes":"","problem":"P versus NP","resolver":"\u2014","status":"open","year":2026},{"notes":"","problem":"Yang\u2013Mills existence and mass gap","resolver":"\u2014","status":"open","year":2026},{"notes":"also GRH for Dirichlet L-functions; Lean proof released 2026-11-20, community cleanup repository checks it against Mathlib's RiemannHypothesis statement; not refereed; Clay page unchanged","problem":"Riemann hypothesis","resolver":"Levent Alp\u00f6ge working with Claude; Lean-checked; announced 2026-11-20","status":"claimed","year":2026}]},"encoding":{"color":{"field":"status","legend":{"orient":"top"},"scale":{"domain":["claimed","open","resolved"],"range":["#37474f","#aaaaaa","#2f6cc1"]},"title":null,"type":"nominal"},"tooltip":[{"field":"problem","title":"problem","type":"nominal"},{"field":"status","title":"status","type":"nominal"},{"field":"year","title":"year","type":"quantitative"},{"field":"resolver","title":"resolver","type":"nominal"},{"field":"notes","title":"notes","type":"nominal"}],"x":{"axis":{"format":"d"},"field":"year","scale":{"domain":[1998,2028]},"title":"Resolution year (open problems drawn at 2026; list posed 2000)","type":"quantitative"},"y":{"field":"problem","sort":["Birch\u2013Swinnerton-Dyer conjecture","Hodge conjecture","Navier\u2013Stokes existence and smoothness","Poincar\u00e9 conjecture","P versus NP","Yang\u2013Mills existence and mass gap","Riemann hypothesis"],"title":null,"type":"nominal"}},"height":220,"mark":{"cursor":"default","filled":true,"opacity":0.85,"size":72,"type":"point"},"width":"container"}, {actions: {export: true, source: false, compiled: false, editor: false}});
 </script>
 </body>
 </html>

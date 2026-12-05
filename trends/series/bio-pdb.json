@@ -1,0 +1,27 @@
+{
+  "slug": "bio-pdb",
+  "title": "Protein structures released by the PDB each year",
+  "subtitle": "Experimentally determined PDB entries containing at least one protein polymer entity, counted by the year of their initial public release",
+  "unit": "structures released per year",
+  "direction": "higher_better",
+  "scale": "log",
+  "domain": "biology",
+  "kind": "count",
+  "pre_trend": "Log-linear growth from the late 1980s to about 2007, roughly a doubling every 3 years (18 releases in 1986 to about 7000 in 2007); after 2007 growth flattens to a slow linear rise of a few hundred extra structures a year.",
+  "bend": "The visible bend is in 2007-2010, when exponential growth gave way to a slow linear climb; there is no bend at 2020-2021, i.e. AlphaFold2 did not change the rate at which experimental structures are deposited. A modest acceleration in 2025-2026 (17556 and 16926 releases) is the fastest the archive has ever run.",
+  "ai_exposure": "low - this counts experimental depositions, which AlphaFold does not produce; AI enters only indirectly, through model building and map interpretation and through computed models being deposited in the separate AlphaFold DB rather than the PDB.",
+  "upstream": [
+    "https://www.rcsb.org/stats/growth/growth-released-structures",
+    "https://search.rcsb.org/rcsbsearch/v2/query",
+    "https://www.rcsb.org/"
+  ],
+  "caveats": [
+    "This is throughput, not discovery: it counts depositions, most of which are variants, complexes or ligand-bound forms of folds that are already known, not first-of-kind structures.",
+    "2026 is partial - it covers releases up to 2026-12-04 and will rise a little when December closes.",
+    "Values were computed from the RCSB Search API, faceting experimental entries (structure_determination_methodology = experimental) with at least one protein polymer entity by rcsb_accession_info.initial_release_date, year by year. The RCSB growth page cited as source_url plots ALL released structures, which is about 2 percent higher because it also counts nucleic-acid-only entries; the protein-only filter was used because this series is about protein structures.",
+    "Counts reflect the archive as it stands today: entries that were later obsoleted and removed are not counted in the year they were first released, so early years are slightly understated.",
+    "The series starts in 1976 as specified; the PDB itself opened in 1971 with a handful of entries, and those earliest years are not in this file.",
+    "Computed structure models (AlphaFold DB, ModelArchive) are excluded by construction."
+  ],
+  "n_rows": 51
+}

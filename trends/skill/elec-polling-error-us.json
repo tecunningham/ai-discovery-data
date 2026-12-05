@@ -1,0 +1,30 @@
+{
+ "slug": "elec-polling-error-us",
+ "title": "Final-week poll error, US presidential",
+ "subtitle": "Mean absolute error of US national polls fielded 1-7 days before election day, on each major candidate's share of the vote, averaged over the candidates in that election; 16 presidential elections 1952-2016",
+ "unit": "percentage points",
+ "direction": "lower_better",
+ "scale": "linear",
+ "domain": "elections",
+ "group": "polling-error",
+ "lead": "1-7 days",
+ "kind": "level",
+ "pre_trend": "A weak, noisy decline: OLS gives -0.0307 pp per year (-0.31 pp per decade, about -1.1% a year off a mean of 2.90 pp) with r = -0.39 over only 16 elections, which is not distinguishable from flat; the pre-1990 mean is 3.39 pp and the 1990-2016 mean 2.28 pp. A log scale does not help.",
+ "bend": "None visible, and 2016 is the most accurate year in the series (0.65 pp), not the worst - the famous 2016 miss was in the state polls and in forecast interpretation, not in the national vote-share polls. The two largest errors are 1952 (6.25) and 1964 (6.20), both landslides.",
+ "ai_exposure": "none - all polls in the window are conventional human-run surveys",
+ "upstream": [
+  "https://doi.org/10.7910/DVN/8421DX",
+  "https://doi.org/10.1038/s41562-018-0315-6"
+ ],
+ "caveats": [
+  "Computed by us from the authors' replication data using their published do-file logic, not transcribed from a printed table.",
+  "16 observations. Any trend estimate from 16 points with this much year-to-year scatter has very wide uncertainty; treat the slope as indicative only.",
+  "1936, 1940, 1944, 1948 and 1968 are absent because the dataset holds no poll in the 1-7 day window for them. Omitted rather than interpolated.",
+  "Error is on candidate vote shares, not on the two-party margin, so it is roughly half the size of the margin errors in the us-presidential group and the two are not interchangeable.",
+  "Third-party candidates are included in some years (1980, 1992, 1996), which raises the average mechanically because minor-party shares are harder to poll.",
+  "Errors are correlated within an election, so each year is one observation; the several dozen polls behind each year do not multiply the evidence.",
+  "The number of national polls per cycle grew from a handful to hundreds over this window, and the industry moved from in-person to telephone to online panels with response rates collapsing from the 1990s.",
+  "Series ends in 2016; the source data stop there."
+ ],
+ "n_rows": 16
+}

@@ -306,6 +306,10 @@ def _rewrite_root_markdown(text: str) -> str:
     text = re.sub(r"(?<=\])\(problems/([a-z0-9-]+)/\)", r"(\1.html)", text)
     text = re.sub(r"(?<=\])\((problems/[^)#\s]+)\)", rf"({BLOB_BASE}/\1)",
                   text)
+    # The dashboards live in docs/ and are linked from the root README as
+    # docs/bending.html so the link works on GitHub; on the site the page is
+    # already in docs/, so the prefix comes off.
+    text = re.sub(r"(?<=\])\(docs/([a-z0-9-]+\.html)\)", r"(\1)", text)
     text = re.sub(r"(?<=\])\(README\.md\)", "(index.html)", text)
     text = re.sub(r"(?<=\])\(CUMULATIVE\.md\)", "(cumulative.html)", text)
     text = re.sub(r"(?<=\])\(ADDITIONAL-CANDIDATES\.md\)",

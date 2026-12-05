@@ -1,0 +1,33 @@
+{
+  "slug": "iea-solar",
+  "title": "The IEA's solar forecasts vs reality",
+  "subtitle": "Global solar PV electricity generation, TWh per year, as projected by each World Energy Outlook edition under its central policy scenario, against what was realised",
+  "unit": "TWh",
+  "scale": "log",
+  "error_metric": "ratio",
+  "domain": "energy",
+  "kind": "forecast",
+  "n_vintages": 22,
+  "vintage_span": "2002-2025",
+  "direction_of_bias": "Every one of the 17 vintages with a realised target ran low: at roughly a ten-year horizon the median central-scenario projection under-predicted actual solar generation by a factor of about 4 (3.7x taking each vintage's target nearest to vintage+10, 4.3x restricting to horizons of 8-12 years), with the bias worst for the 2006-2010 vintages (6-9x) and narrowing steadily since to about 1.6-1.9x for the 2018-2020 vintages.",
+  "upstream": [
+    "https://static.propublica.org/projects/graphics/2026-ccs-explainer/01_data/20260603_solar_projections_filtered.csv",
+    "https://projects.propublica.org/why-carbon-capture-cant-solve-climate-change/",
+    "https://iea.blob.core.windows.net/assets/140a0470-5b90-4922-a0e9-838b3ac6918c/WorldEnergyOutlook2024.pdf",
+    "https://ourworldindata.org/grapher/solar-energy-consumption",
+    "https://github.com/datasets/carbon-capture-cant-solve-climate-change"
+  ],
+  "caveats": [
+    "The series is solar ELECTRICITY GENERATION in TWh, not installed capacity in GW. Generation was chosen because it is the quantity the WEO Annex A tables report consistently from 2002 onward; capacity tables only start in WEO-2009.",
+    "The central scenario changes name across the series: Reference Scenario (WEO-2002 to WEO-2009), New Policies Scenario (WEO-2010 to WEO-2018), Stated Policies Scenario / STEPS (WEO-2019 onward, when the IEA renamed the New Policies Scenario). These are the IEA's own successive names for its main policy case and are treated here as one lineage. The Current Policies / 450 / Sustainable Development / Announced Pledges / Net Zero scenarios are deliberately excluded.",
+    "WEO-2025 reinstated a Current Policies Scenario and prints it first in Annex A (Table A.3a), ahead of STEPS (Table A.3b). STEPS is used here for continuity with 2020-2024, but a reader who thinks CPS is now the central case would read 9068 TWh for 2035 instead of 10113.",
+    "The WEO-2002 to WEO-2009 rows come from a table the IEA labelled 'solar', which also contains concentrating solar power; from WEO-2010 the tables report a separate 'Solar PV' row. Those six vintages are therefore flagged confidence low and are, if anything, biased UPWARD relative to the later definition - which makes the under-prediction a lower bound.",
+    "The 2002-2020 forecast values are secondary: the original WEO reports for those years are paywalled, and the numbers are transcribed from ProPublica's 2026 compilation, which cites the exact WEO annex page for each figure. Four independent checks against WEO PDFs I did read (the historical solar PV rows for 2020, 2021, 2022 and 2023, plus the WEO-2020 2030 value of 2764 TWh, which a separate compiler also read from the report) all matched, so the compilation looks accurate, but the rows are marked confidence medium.",
+    "The 2021-2025 forecast values were read by me from the full WEO report PDFs. Only WEO-2024 came from an official IEA URL; the 2021, 2022, 2023 and 2025 PDFs are third-party mirrors of the IEA file (DevelopmentAid, Sprott, US DOE, Argentine UNDEF respectively), named in each row's note.",
+    "WEO-2026 was published in November 2026 but its Annex A was not obtainable: iea.org blocks automated fetches and no full-report mirror was found. The series therefore stops at the WEO-2025 vintage.",
+    "Actuals are Our World in Data's world solar generation series (Ember Yearly Electricity Data plus the Energy Institute Statistical Review), which covers all solar including CSP. That is about 1-2% above the solar-PV-only definition the WEO uses from 2010 - negligible next to error ratios of 2-9x, but it is a definitional mismatch and has not been adjusted for.",
+    "The 2025 actual (2779 TWh) is Ember's latest full-year figure and may be revised.",
+    "Horizons are uneven: early editions report 2010/2015/2020/2030, later ones 2025/2030/2035/2040/2050, and WEO-2025 omits 2030 entirely. Any ten-year-horizon statistic has to use the nearest available target year.",
+    "The WEO-2019 2040 value of 4705 TWh was independently confirmed in contemporary trade-press coverage of that edition, which is a useful check that the secondary compilation is reading the central-scenario column."
+  ]
+}

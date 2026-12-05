@@ -1,0 +1,29 @@
+{
+  "slug": "act-le-onsuk-male-10y",
+  "title": "UK life-expectancy projection error, 10 years ahead (males)",
+  "subtitle": "Absolute error, in years, of the ONS principal national population projection of period life expectancy at birth for UK males 10 years after the projection base year, scored against the ONS single-year life-table estimate for the target year; plotted against the projection base year.",
+  "unit": "years of life expectancy",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "actuarial",
+  "group": "life-expectancy",
+  "lead": "10 y",
+  "kind": "level",
+  "pre_trend": "Absolute error falls about 5.3% a year over base years 1973-2004, from 2.05 years (1973-based) to 0.23 years (2004-based).",
+  "bend": "Yes, a sign flip rather than a slowdown: base years 1971-2004 all under-projected male life expectancy, the 2006-based projection is the first to over-project, and absolute error then climbs back to 2.48-2.51 years for the 2010- and 2012-based projections as the post-2011 stall in mortality improvement and then COVID-19 left outturns far below projection.",
+  "ai_exposure": "none, these are deterministic actuarial projections by ONS with no machine-learning component",
+  "upstream": [
+    "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonoflifeexpectancyestimateswithprojectionsukandconstituentcountries",
+    "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/methodologies/comparingnationalpopulationprojectionstoestimatesreport"
+  ],
+  "caveats": [
+    "22 realised observations only; base years are biennial, so the series is not annual.",
+    "Scored against the 'actual' as it stands in the ONS dataset published 28 January 2025 and updated 2 March 2026: single-year life tables for 2012-2020 for England, Wales and Northern Ireland were revised after the 2021 Census, so the realised value is itself a post-2021-Census vintage.",
+    "ONS states single-year life tables are not National Statistics and are more volatile than the 3-year national life tables; 2020 and 2021 in particular reflect pandemic mortality.",
+    "Projections run mid-year to mid-year while the life-table estimates are calendar-year; ONS notes this introduces a small discrepancy.",
+    "There are no 1971-based projections for England or Wales separately, and no 2021-based projection for Scotland; this series uses UK only.",
+    "Target years 2020-2022 fall in the COVID-19 mortality disruption.",
+    "Error is projection minus estimate; the CSV carries the absolute value and the note carries the sign."
+  ],
+  "n_rows": 22
+}

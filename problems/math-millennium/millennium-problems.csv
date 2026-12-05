@@ -5,4 +5,4 @@ millennium,Millennium Prize Problems,2000,navier_stokes,Navier–Stokes existenc
 millennium,Millennium Prize Problems,2000,poincare,Poincaré conjecture,resolved,2003,Perelman,arXiv 2002–2003; Clay prize announced 2010,Clay Mathematics Institute
 millennium,Millennium Prize Problems,2000,p_vs_np,P versus NP,open,,,,Clay Mathematics Institute
 millennium,Millennium Prize Problems,2000,yang_mills,Yang–Mills existence and mass gap,open,,,,Clay Mathematics Institute
-millennium,Millennium Prize Problems,2000,riemann,Riemann hypothesis,open,,,,Clay Mathematics Institute
+millennium,Millennium Prize Problems,2000,riemann,Riemann hypothesis,claimed,2026,Levent Alpöge working with Claude; Lean-checked; announced 2026-11-20,"also GRH for Dirichlet L-functions; Lean proof released 2026-11-20, community cleanup repository checks it against Mathlib's RiemannHypothesis statement; not refereed; Clay page unchanged",Lean community riemann-hypothesis repository

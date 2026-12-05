@@ -1,0 +1,30 @@
+{
+  "slug": "wx-nhc-intensity-72h",
+  "title": "NHC Atlantic intensity forecast error, 72 h",
+  "subtitle": "Annual mean absolute error of the National Hurricane Center official (OFCL) maximum-sustained-wind forecast at 72 h lead, all Atlantic basin tropical cyclones including depressions, verified against the NHC best track.",
+  "unit": "knots",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "weather",
+  "group": "nhc-intensity",
+  "lead": "72 h",
+  "kind": "level",
+  "pre_trend": "About -0.4% a year 1990-2010 (flat), then about -1.1% a year 2010-2025; -1.8% a year over the full span, which overstates the recent rate because the early 1990s were unusually bad.",
+  "bend": "Yes, same pattern as the shorter leads - flat 1990-2010 (18.8 kt in the 1990s, 18.3 kt in the 2000s), falling after (13.8 kt in the 2010s, 11.4 kt in 2020-25) - but the last three seasons (2023-2025) rose again from 10.4 to 15.8 kt.",
+  "ai_exposure": "low - the series measures the human-issued official forecast. ECMWF notes its AI model has LARGER tropical-cyclone intensity errors than the physics model, so AI is less of a near-term threat to this series than to track.",
+  "upstream": [
+    "https://www.nhc.noaa.gov/verification/verify5.shtml",
+    "https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf",
+    "https://www.nhc.noaa.gov/verification/",
+    "https://www.nhc.noaa.gov/verification/pdfs/Verification_2025.pdf"
+  ],
+  "caveats": [
+    "Verification population is all Atlantic basin tropical cyclones including tropical depressions, so it is NOT the same population as the 1970-2025 track table (which excludes depressions). Track and intensity series in this dashboard are therefore comparable in shape but not case-for-case.",
+    "The sample is homogeneous with the best-track 5-day Decay-SHIFOR model and includes subtropical cyclones.",
+    "Errors are recomputed each year against the current best-track database (as of 18 May 2026 for this edition), so historical values shift slightly between editions.",
+    "Best-track intensity itself is an estimate, largely from satellite (Dvorak) and aircraft reconnaissance; improvements in the verifying analysis over 35 years are not separable from improvements in the forecast.",
+    "96- and 120-h forecasts began in 2001; the 120-h sample is small (N=64 in 2025) and very noisy.",
+    "2025 is the first season in which NHC used AI-based model guidance operationally; the official intensity forecast remains a human product."
+  ],
+  "n_rows": 36
+}

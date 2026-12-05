@@ -1,0 +1,29 @@
+{
+  "slug": "epi-flusight-relwis-h1to4",
+  "title": "CDC FluSight ensemble: relative WIS, 1-4 week horizons (old convention)",
+  "subtitle": "Relative weighted interval score of the FluSight ensemble forecast of weekly laboratory-confirmed influenza hospital admissions, relative to the FluSight baseline model (baseline = 1.00), pooled over horizons 1-4 weeks ahead and over US states and territories excluding the national level. Lower is better; below 1 means better than the baseline.",
+  "unit": "relative WIS (FluSight-baseline = 1.00)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "epidemiology",
+  "group": "epi-forecast",
+  "lead": "1-4 weeks ahead (pooled)",
+  "kind": "level",
+  "pre_trend": "Two points only (0.82 then 0.77). No trend can be estimated.",
+  "bend": "Not assessable with two rows.",
+  "ai_exposure": "medium; some contributing teams describe their models as machine learning, and the 2025-26 season's best model was Google_SAI-FluEns, but the ensemble value here is not credited to any machine-learning method.",
+  "upstream": [
+    "https://www.nature.com/articles/s41467-024-50601-9",
+    "https://github.com/cdcepi/FluSight-manuscripts",
+    "https://github.com/cdcepi/FluSight-forecast-hub"
+  ],
+  "caveats": [
+    "This series STOPS at 2022-23 because the hub changed its horizon convention in 2023-24 (from horizons 1-4 to horizons 0-3, where 0 is the reference week). The later seasons are carried in epi-flusight-relwis-h0to3 instead.",
+    "Relative WIS here is scoringutils' scaled pairwise relative skill with FluSight-baseline as the reference, so the value depends on WHICH OTHER MODELS submitted that season. A season with stronger competitors moves the ensemble's number even if the ensemble is unchanged. This is the single biggest reason the seasons are not strictly comparable.",
+    "The FluSight-baseline is re-estimated each season from that season's data, so the denominator is not a fixed yardstick.",
+    "Every value excludes the US national level (the analysis scripts all apply filter(location != 'US')) and pools horizons, so this is a states-only, horizon-pooled number, not a fixed-horizon national one.",
+    "The evaluation window differs by season (e.g. 2023-24 ends 2024-05-01; 2024-25 runs to 2025-05-31 with the week of 2025-01-25 dropped for a communications pause; 2025-26 runs 2025-11-22 to 2026-05-23).",
+    "There is NO bridge to the pre-2021 FluSight seasons: the target was weighted ILI percentage until 2020-21 and was scored with an exponentiated multibin log score, which is on no common scale with relative WIS."
+  ],
+  "n_rows": 2
+}

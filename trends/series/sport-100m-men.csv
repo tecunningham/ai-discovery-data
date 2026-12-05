@@ -1,0 +1,16 @@
+date,value,label,credit,confidence,source_url,note
+1968-10-14,9.95,Jim Hines,human,high,https://en.wikipedia.org/wiki/Men%27s_100_metres_world_record_progression#Records_since_1977,1968 Mexico City Olympics; altitude-aided (2240 m); first ratified fully automatic 100 m record
+1983-07-03,9.93,Calvin Smith,human,high,https://en.wikipedia.org/wiki/Men%27s_100_metres_world_record_progression#Records_since_1977,Colorado Springs; altitude-aided (1839 m); wind +1.4 m/s
+1988-09-24,9.92,Carl Lewis,human,high,https://en.wikipedia.org/wiki/Men%27s_100_metres_world_record_progression#Records_since_1977,1988 Seoul Olympics; wind +1.1 m/s; promoted after Ben Johnson's 9.79 was annulled for doping
+1991-06-14,9.9,Leroy Burrell,human,high,https://en.wikipedia.org/wiki/Men%27s_100_metres_world_record_progression#Records_since_1977,New York; wind +1.9 m/s
+1991-08-25,9.86,Carl Lewis,human,high,https://en.wikipedia.org/wiki/Men%27s_100_metres_world_record_progression#Records_since_1977,1991 World Championships Tokyo; wind +1.2 m/s
+1994-07-06,9.85,Leroy Burrell,human,high,https://en.wikipedia.org/wiki/Men%27s_100_metres_world_record_progression#Records_since_1977,Lausanne; wind +1.2 m/s; auto time 9.848
+1996-07-27,9.84,Donovan Bailey,human,high,https://en.wikipedia.org/wiki/Men%27s_100_metres_world_record_progression#Records_since_1977,1996 Atlanta Olympics; wind +0.7 m/s; auto time 9.835
+1999-06-16,9.79,Maurice Greene,human,high,https://en.wikipedia.org/wiki/Men%27s_100_metres_world_record_progression#Records_since_1977,Athens; wind +0.1 m/s
+2005-06-14,9.77,Asafa Powell,human,high,https://en.wikipedia.org/wiki/Men%27s_100_metres_world_record_progression#Records_since_1977,Athens; wind +1.6 m/s; auto time 9.768
+2006-06-11,9.77,Asafa Powell,human,high,https://en.wikipedia.org/wiki/Men%27s_100_metres_world_record_progression#Records_since_1977,Gateshead; equalled his own record; wind +1.5 m/s; auto 9.763
+2006-08-18,9.77,Asafa Powell,human,high,https://en.wikipedia.org/wiki/Men%27s_100_metres_world_record_progression#Records_since_1977,Zurich; equalled his own record; wind +1.0 m/s; auto 9.762
+2007-09-09,9.74,Asafa Powell,human,high,https://en.wikipedia.org/wiki/Men%27s_100_metres_world_record_progression#Records_since_1977,Rieti; wind +1.7 m/s; auto time 9.735
+2008-05-31,9.72,Usain Bolt,human,high,https://en.wikipedia.org/wiki/Men%27s_100_metres_world_record_progression#Records_since_1977,New York; wind +1.7 m/s; auto time 9.715
+2008-08-16,9.69,Usain Bolt,human,high,https://en.wikipedia.org/wiki/Men%27s_100_metres_world_record_progression#Records_since_1977,2008 Beijing Olympics; wind 0.0 m/s; auto time 9.683
+2009-08-16,9.58,Usain Bolt,human,high,https://en.wikipedia.org/wiki/Men%27s_100_metres_world_record_progression#Records_since_1977,2009 World Championships Berlin; wind +0.9 m/s; auto time 9.572; still the record as of December 2026

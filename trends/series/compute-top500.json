@@ -1,0 +1,27 @@
+{
+  "slug": "compute-top500",
+  "title": "Fastest supercomputer on the TOP500 list",
+  "subtitle": "Rmax (HPL LINPACK, 64-bit) of the #1 system on each TOP500 list, TFlop/s, June 1993 to November 2026",
+  "unit": "TFlop/s",
+  "direction": "higher_better",
+  "scale": "log",
+  "domain": "computing",
+  "kind": "record",
+  "pre_trend": "Log-linear and very regular from June 1993 to June 2013: #1 Rmax rises from 0.0597 TFlop/s (CM-5/1024) to 33,862.7 TFlop/s (Tianhe-2A), a factor of 10 every 3.56 years (doubling every 1.07 years), OLS R2 = 0.991 on log Rmax across 41 lists.",
+  "bend": "Yes - a clear slowdown starting with the June 2013 list. Over June 2013 to November 2026 the #1 line gains a factor of 10 only every 6.30 years (doubling every 1.90 years, R2 = 0.966), i.e. the growth rate roughly halves. The post-2013 line is also much steppier, with long plateaus while one machine stays #1 (Tianhe-2A unchanged across six lists 2013-2015, Sunway TaihuLight across four 2016-2017, Fugaku, Frontier, El Capitan).",
+  "ai_exposure": "none - Rmax is a dense 64-bit LINPACK result from conventionally engineered HPC systems; no list entry is credited to an AI system. The post-2013 bend is attributed to the end of Dennard scaling, power limits and funding cycles, not to anything AI-related. Included as a reference case for a real bend.",
+  "upstream": [
+    "https://www.top500.org/statistics/perfdevel/",
+    "https://www.top500.org/lists/top500/"
+  ],
+  "caveats": [
+    "Values are taken from TOP500's own Performance Development page (one source for all 68 lists) and converted from GFlop/s to TFlop/s. System names and sites come from each list's own page. The two agree to within 0.2% on 67 of 68 lists; on the November 2018 list page the Rmax column header reads 'GFlop/s' while the numbers are actually TFlop/s (Summit, 143,500), so the Performance Development value was used.",
+    "One row per list, not a strict record staircase: when the same machine stays at #1 its value repeats (Tianhe-2A appears six times at 33,862.7). Over the whole span the #1 value never decreased.",
+    "System names on historical list pages are TOP500's CURRENT name for that system record, not necessarily the name used at the time: the 2013-2015 #1 appears as 'Tianhe-2A' although it was called Tianhe-2 until its 2018 upgrade.",
+    "Rmax is the best measured High Performance Linpack result: dense 64-bit floating-point matrix factorisation. It is an increasingly poor proxy for either real scientific workloads or AI training throughput, and the gap has widened over exactly the period in which the curve bends.",
+    "Participation is voluntary and numbers are self-reported by the operators. Several large systems are believed never to have been submitted - notably Chinese exascale machines after about 2017, and almost all large commercial cloud and AI training clusters - so the post-2017 #1 line probably understates the true frontier of installed capability.",
+    "Dates are the list month (June and November), coded YYYY-MM; the measurements themselves are made in the weeks before each list.",
+    "The November 2026 #1, LineShine at the National Supercomputing Centre in Shenzhen, is a recent entry with limited independent coverage; its Rmax is as published by TOP500."
+  ],
+  "n_rows": 68
+}

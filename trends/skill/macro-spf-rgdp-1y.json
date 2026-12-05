@@ -1,0 +1,32 @@
+{
+  "slug": "macro-spf-rgdp-1y",
+  "title": "SPF forecast error for US real GDP growth, four quarters ahead",
+  "subtitle": "Mean absolute error of the SPF MEDIAN forecast of the annualised quarter-over-quarter growth rate of US real GNP/GDP at a fixed horizon of four quarters ahead (Philadelphia Fed H=5: the forecast for quarter T made in the survey of quarter T-4), averaged over the four quarters of each target year. Scored against the initial (first) release of the actual. Target years 1972-2024.",
+  "unit": "percentage points",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "macroeconomics",
+  "group": "spf",
+  "lead": "4 quarters (H=5)",
+  "kind": "level",
+  "pre_trend": "No trend. OLS of annual MAE on year over 1972-2024 gives -0.007 pp per year (se 0.026, t = -0.25): indistinguishable from flat, and the 95% interval (-0.058 to +0.045) excludes any improvement faster than about 2.6% a year off the 2.25 pp mean. Fifty-three years of professional macro forecasting show no measurable gain in one-year-ahead GDP accuracy.",
+  "bend": "Yes, and it is a level shift rather than a change of slope. Era means: 3.52 pp over 1972-1983, 1.43 pp over the Great Moderation 1984-2007, 1.43 pp over 2008-2019, 10.81 pp in 2020-2021 (2020 alone is 18.69 pp), 1.53 pp over 2022-2024. So the Great Moderation does show as a quiet stretch - error falls by about 60% from the 1970s and its standard deviation falls from 2.14 to 0.57 - but it did not end in 2008 as expected: the 2008-2019 mean is identical to the Great Moderation mean and its median (0.99) is lower, with 2009 (4.31 pp) the only spike. The real break is 2020. Dropping the four crisis years 2008, 2009, 2020 and 2021 turns the trend significantly negative (-0.048 pp per year, t = -3.79), i.e. about 2.6% a year off the 1.82 pp non-crisis mean: outside crises the consensus has been slowly getting better, and the flat headline is entirely the work of a handful of years nobody saw coming.",
+  "ai_exposure": "none - the SPF panel is professional human forecasters at banks, consultancies and research houses; the Philadelphia Fed credits no machine-learning entrant anywhere in these files and its only benchmarks are no-change and autoregressive models. Panelists may use statistical or ML tools privately, but the survey records nothing about method, so an AI contribution would be invisible here rather than absent.",
+  "upstream": [
+    "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
+    "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters",
+    "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/data-files/RGDP/SPF_Error_Statistics_RGDP_3_AICt.txt"
+  ],
+  "caveats": [
+    "Forecast error measures how predictable the world was, not only how skilful the forecasters were. Every large value in this series sits on an unusual year for the economy itself - 1974, 1980-82, 2008-09, 2020-21 - and the quiet 1984-2007 stretch coincides with the Great Moderation, a documented fall in the variance of US output growth. A flat error series is therefore consistent with forecasting methods improving while the thing being forecast got harder, and equally with neither changing. Nothing in these data separates the two.",
+    "Vintage convention: the actual is the INITIAL (first) release, measure (1) of the five real-time measures the Philadelphia Fed publishes alongside each other (initial release; one, five and nine quarters after initial release; latest vintage). The Fed states it 'takes no strong position' on which is right. The choice matters: for real GDP at H=5 over the Fed's own 1985:Q1-2023:Q1 window, MAE is 1.93 against the initial release and 2.15 against the latest vintage, a 11% difference. Initial release was chosen because it is the only measure available on a consistent basis back to 1968 for all four variables, and because it is least contaminated by later benchmark revisions and definitional changes.",
+    "The series is the error at a FIXED four-quarter horizon on quarterly growth rates, not the error on the annual-average growth rate, which is the number usually quoted in press coverage of forecasts. Annual-average errors are smaller because quarterly noise partly cancels.",
+    "Each annual point is the mean of only four quarterly absolute errors, so year-to-year movement is noisy even when nothing structural changes. Read eras, not single years.",
+    "The SPF was run by the American Statistical Association and NBER from 1968:Q4 and taken over by the Federal Reserve Bank of Philadelphia in 1990:Q2. Panel composition and size change throughout (roughly 9 to 50 respondents); the forecast scored here is the cross-sectional MEDIAN, so the series measures consensus accuracy, not any individual's.",
+    "The SPF variable is \"Real GNP/GDP\": panelists forecast real GNP before 1992 and real GDP after the Bureau of Economic Analysis's 1991-92 switch of headline aggregate. The Fed splices them in one series and so does this one.",
+    "1975 is missing because the survey of 1974:Q3 produced no usable four-quarter-ahead projection for 1975:Q3; 1995 is missing because no initial-release actual exists for 1995:Q4, the quarter the federal statistical agencies were closed. No value was imputed for either.",
+    "The Philadelphia Fed paused updates to the SPF Error Statistics files after the 22 August 2025 release, citing the 2025 federal government shutdown, so the underlying file ends with realised data for 2025:Q2 and the annual series stops at target year 2024.",
+    "Verification: recomputing the Fed's own Table 1A from this data file reproduces its published MAE and RMSE to the published two decimal places for every horizon and every one of the five realization measures (e.g. real GDP H=5, initial release, 1985:Q1-2023:Q1: MAE 1.93, RMSE 4.31, N=152)."
+  ],
+  "n_rows": 51
+}

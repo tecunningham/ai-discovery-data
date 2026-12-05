@@ -1,0 +1,69 @@
+date,value,label,credit,confidence,source_url,note
+1993-06,0.0597,CM-5/1024,human,high,https://www.top500.org/lists/top500/1993/06/,Los Alamos National Laboratory (United States); vendor Thinking Machines Corporation
+1993-11,0.124,Numerical Wind Tunnel,human,high,https://www.top500.org/lists/top500/1993/11/,National Aerospace Laboratory of Japan (Japan); vendor Fujitsu
+1994-06,0.1434,XP/S140,human,high,https://www.top500.org/lists/top500/1994/06/,Sandia National Laboratories (United States); vendor Intel
+1994-11,0.17,Numerical Wind Tunnel,human,high,https://www.top500.org/lists/top500/1994/11/,National Aerospace Laboratory of Japan (Japan); vendor Fujitsu
+1995-06,0.17,Numerical Wind Tunnel,human,high,https://www.top500.org/lists/top500/1995/06/,National Aerospace Laboratory of Japan (Japan); vendor Fujitsu
+1995-11,0.17,Numerical Wind Tunnel,human,high,https://www.top500.org/lists/top500/1995/11/,National Aerospace Laboratory of Japan (Japan); vendor Fujitsu
+1996-06,0.2204,SR2201/1024,human,high,https://www.top500.org/lists/top500/1996/06/,University of Tokyo (Japan); vendor Hitachi
+1996-11,0.3682,CP-PACS/2048,human,high,https://www.top500.org/lists/top500/1996/11/,Center for Computational Sciences; University of Tsukuba (Japan); vendor Hitachi/Tsukuba
+1997-06,1.068,ASCI Red,human,high,https://www.top500.org/lists/top500/1997/06/,Sandia National Laboratories (United States); vendor Intel
+1997-11,1.338,ASCI Red,human,high,https://www.top500.org/lists/top500/1997/11/,Sandia National Laboratories (United States); vendor Intel
+1998-06,1.338,ASCI Red,human,high,https://www.top500.org/lists/top500/1998/06/,Sandia National Laboratories (United States); vendor Intel
+1998-11,1.338,ASCI Red,human,high,https://www.top500.org/lists/top500/1998/11/,Sandia National Laboratories (United States); vendor Intel
+1999-06,2.121,ASCI Red,human,high,https://www.top500.org/lists/top500/1999/06/,Sandia National Laboratories (United States); vendor Intel
+1999-11,2.379,ASCI Red,human,high,https://www.top500.org/lists/top500/1999/11/,Sandia National Laboratories (United States); vendor Intel
+2000-06,2.379,ASCI Red,human,high,https://www.top500.org/lists/top500/2000/06/,Sandia National Laboratories (United States); vendor Intel
+2000-11,4.938,ASCI White,human,high,https://www.top500.org/lists/top500/2000/11/,Lawrence Livermore National Laboratory (United States); vendor IBM
+2001-06,7.226,ASCI White,human,high,https://www.top500.org/lists/top500/2001/06/,Lawrence Livermore National Laboratory (United States); vendor IBM
+2001-11,7.226,ASCI White,human,high,https://www.top500.org/lists/top500/2001/11/,Lawrence Livermore National Laboratory (United States); vendor IBM
+2002-06,35.86,Earth-Simulator,human,high,https://www.top500.org/lists/top500/2002/06/,Japan Agency for Marine-Earth Science and Technology (Japan); vendor NEC
+2002-11,35.86,Earth-Simulator,human,high,https://www.top500.org/lists/top500/2002/11/,Japan Agency for Marine-Earth Science and Technology (Japan); vendor NEC
+2003-06,35.86,Earth-Simulator,human,high,https://www.top500.org/lists/top500/2003/06/,Japan Agency for Marine-Earth Science and Technology (Japan); vendor NEC
+2003-11,35.86,Earth-Simulator,human,high,https://www.top500.org/lists/top500/2003/11/,Japan Agency for Marine-Earth Science and Technology (Japan); vendor NEC
+2004-06,35.86,Earth-Simulator,human,high,https://www.top500.org/lists/top500/2004/06/,Japan Agency for Marine-Earth Science and Technology (Japan); vendor NEC
+2004-11,70.72,BlueGene/L beta-System,human,high,https://www.top500.org/lists/top500/2004/11/,IBM/DOE (United States); vendor IBM
+2005-06,136.8,BlueGene/L,human,high,https://www.top500.org/lists/top500/2005/06/,DOE/NNSA/LLNL (United States); vendor IBM
+2005-11,280.6,BlueGene/L,human,high,https://www.top500.org/lists/top500/2005/11/,DOE/NNSA/LLNL (United States); vendor IBM
+2006-06,280.6,BlueGene/L,human,high,https://www.top500.org/lists/top500/2006/06/,DOE/NNSA/LLNL (United States); vendor IBM
+2006-11,280.6,BlueGene/L,human,high,https://www.top500.org/lists/top500/2006/11/,DOE/NNSA/LLNL (United States); vendor IBM
+2007-06,280.6,BlueGene/L,human,high,https://www.top500.org/lists/top500/2007/06/,DOE/NNSA/LLNL (United States); vendor IBM
+2007-11,478.2,BlueGene/L,human,high,https://www.top500.org/lists/top500/2007/11/,DOE/NNSA/LLNL (United States); vendor IBM
+2008-06,1026,Roadrunner,human,high,https://www.top500.org/lists/top500/2008/06/,DOE/NNSA/LANL (United States); vendor IBM
+2008-11,1105,Roadrunner,human,high,https://www.top500.org/lists/top500/2008/11/,DOE/NNSA/LANL (United States); vendor IBM
+2009-06,1105,Roadrunner,human,high,https://www.top500.org/lists/top500/2009/06/,DOE/NNSA/LANL (United States); vendor IBM
+2009-11,1759,Jaguar,human,high,https://www.top500.org/lists/top500/2009/11/,DOE/SC/Oak Ridge National Laboratory (United States); vendor Cray/HPE
+2010-06,1759,Jaguar,human,high,https://www.top500.org/lists/top500/2010/06/,DOE/SC/Oak Ridge National Laboratory (United States); vendor Cray/HPE
+2010-11,2566,Tianhe-1A,human,high,https://www.top500.org/lists/top500/2010/11/,National Supercomputing Center in Tianjin (China); vendor NUDT
+2011-06,8162,K computer,human,high,https://www.top500.org/lists/top500/2011/06/,RIKEN Advanced Institute for Computational Science (AICS) (Japan); vendor Fujitsu
+2011-11,10510,K computer,human,high,https://www.top500.org/lists/top500/2011/11/,RIKEN Advanced Institute for Computational Science (AICS) (Japan); vendor Fujitsu
+2012-06,16324.751,Sequoia,human,high,https://www.top500.org/lists/top500/2012/06/,DOE/NNSA/LLNL (United States); vendor IBM
+2012-11,17590,Titan,human,high,https://www.top500.org/lists/top500/2012/11/,DOE/SC/Oak Ridge National Laboratory (United States); vendor Cray/HPE
+2013-06,33862.7,Tianhe-2A,human,high,https://www.top500.org/lists/top500/2013/06/,National Super Computer Center in Guangzhou (China); vendor NUDT
+2013-11,33862.7,Tianhe-2A,human,high,https://www.top500.org/lists/top500/2013/11/,National Super Computer Center in Guangzhou (China); vendor NUDT
+2014-06,33862.7,Tianhe-2A,human,high,https://www.top500.org/lists/top500/2014/06/,National Super Computer Center in Guangzhou (China); vendor NUDT
+2014-11,33862.7,Tianhe-2A,human,high,https://www.top500.org/lists/top500/2014/11/,National Super Computer Center in Guangzhou (China); vendor NUDT
+2015-06,33862.7,Tianhe-2A,human,high,https://www.top500.org/lists/top500/2015/06/,National Super Computer Center in Guangzhou (China); vendor NUDT
+2015-11,33862.7,Tianhe-2A,human,high,https://www.top500.org/lists/top500/2015/11/,National Super Computer Center in Guangzhou (China); vendor NUDT
+2016-06,93014.59388,Sunway TaihuLight,human,high,https://www.top500.org/lists/top500/2016/06/,National Supercomputing Center in Wuxi (China); vendor NRCPC
+2016-11,93014.59388,Sunway TaihuLight,human,high,https://www.top500.org/lists/top500/2016/11/,National Supercomputing Center in Wuxi (China); vendor NRCPC
+2017-06,93014.59388,Sunway TaihuLight,human,high,https://www.top500.org/lists/top500/2017/06/,National Supercomputing Center in Wuxi (China); vendor NRCPC
+2017-11,93014.59388,Sunway TaihuLight,human,high,https://www.top500.org/lists/top500/2017/11/,National Supercomputing Center in Wuxi (China); vendor NRCPC
+2018-06,122300,Summit,human,high,https://www.top500.org/lists/top500/2018/06/,DOE/SC/Oak Ridge National Laboratory (United States); vendor IBM
+2018-11,143500,Summit,human,high,https://www.top500.org/lists/top500/2018/11/,DOE/SC/Oak Ridge National Laboratory (United States); vendor IBM
+2019-06,148600,Summit,human,high,https://www.top500.org/lists/top500/2019/06/,DOE/SC/Oak Ridge National Laboratory (United States); vendor IBM
+2019-11,148600,Summit,human,high,https://www.top500.org/lists/top500/2019/11/,DOE/SC/Oak Ridge National Laboratory (United States); vendor IBM
+2020-06,415530,Supercomputer Fugaku,human,high,https://www.top500.org/lists/top500/2020/06/,RIKEN Center for Computational Science (Japan); vendor Fujitsu
+2020-11,442010,Supercomputer Fugaku,human,high,https://www.top500.org/lists/top500/2020/11/,RIKEN Center for Computational Science (Japan); vendor Fujitsu
+2021-06,442010,Supercomputer Fugaku,human,high,https://www.top500.org/lists/top500/2021/06/,RIKEN Center for Computational Science (Japan); vendor Fujitsu
+2021-11,442010,Supercomputer Fugaku,human,high,https://www.top500.org/lists/top500/2021/11/,RIKEN Center for Computational Science (Japan); vendor Fujitsu
+2022-06,1102000,Frontier,human,high,https://www.top500.org/lists/top500/2022/06/,DOE/SC/Oak Ridge National Laboratory (United States); vendor HPE
+2022-11,1102000,Frontier,human,high,https://www.top500.org/lists/top500/2022/11/,DOE/SC/Oak Ridge National Laboratory (United States); vendor HPE
+2023-06,1194000,Frontier,human,high,https://www.top500.org/lists/top500/2023/06/,DOE/SC/Oak Ridge National Laboratory (United States); vendor HPE
+2023-11,1194000,Frontier,human,high,https://www.top500.org/lists/top500/2023/11/,DOE/SC/Oak Ridge National Laboratory (United States); vendor HPE
+2024-06,1206000,Frontier,human,high,https://www.top500.org/lists/top500/2024/06/,DOE/SC/Oak Ridge National Laboratory (United States); vendor HPE
+2024-11,1742000,El Capitan,human,high,https://www.top500.org/lists/top500/2024/11/,DOE/NNSA/LLNL (United States); vendor HPE
+2025-06,1742000,El Capitan,human,high,https://www.top500.org/lists/top500/2025/06/,DOE/NNSA/LLNL (United States); vendor HPE
+2025-11,1809000,El Capitan,human,high,https://www.top500.org/lists/top500/2025/11/,DOE/NNSA/LLNL (United States); vendor HPE
+2026-06,2198400,LineShine,human,high,https://www.top500.org/lists/top500/2026/06/,National Supercomputing Centre in Shenzhen (NSCS) (China); vendor Shenzhen Cloud Computing Center Co.; Ltd.
+2026-11,2198400,LineShine,human,high,https://www.top500.org/lists/top500/2026/11/,National Supercomputing Centre in Shenzhen (NSCS) (China); vendor Shenzhen Cloud Computing Center Co.; Ltd.

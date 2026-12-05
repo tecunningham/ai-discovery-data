@@ -1,0 +1,28 @@
+{
+  "slug": "math-goldbach-verification",
+  "title": "Goldbach conjecture verified up to",
+  "subtitle": "The largest bound N such that every even number up to N has been checked to be a sum of two primes, by date of the verification",
+  "unit": "integer bound",
+  "direction": "higher_better",
+  "scale": "log",
+  "domain": "mathematics",
+  "kind": "record",
+  "pre_trend": "Log-linear but lumpy: over 1938-2012 the verified bound doubles about every 1.4 years (x10 every 4.8 years), R2 = 0.91, but the fit is dominated by one project - 18 of the 25 rows are Oliveira e Silva milestones between 2003 and 2012. The 1885-1998 stretch has only 6 points spread over 113 years, so the 'pre-trend' before 2003 is really five data points through a cloud.",
+  "bend": "A hard stop rather than a bend: the bound has not moved since 2012-04-04 (4e18), because Oliveira e Silva's distributed project simply stopped, not because the problem got harder. Fourteen years flat is by far the longest plateau in the series.",
+  "ai_exposure": "low - this is an exhaustive sieve over an interval, bounded by compute and by someone choosing to run it; no AI-credited extension exists.",
+  "upstream": [
+    "http://sweet.ua.pt/tos/goldbach.html",
+    "https://mathworld.wolfram.com/GoldbachConjecture.html",
+    "https://en.wikipedia.org/wiki/Goldbach%27s_conjecture"
+  ],
+  "caveats": [
+    "The series is dominated by one effort. Excluding 2003-2012 leaves 7 well-dated rows, which is at the edge of usefulness; treat the fitted doubling time as a property of the Oliveira e Silva project's compute budget, not of the field.",
+    "The record is latent rather than contested: no one has tried to beat 4e18 with modern hardware, so the 2012-2026 plateau measures abandonment, not difficulty. A GPU rerun would almost certainly move it a long way.",
+    "Two unverified claims beyond 4e18 exist and are deliberately excluded: a 2025 'Gridbach' grid-computing blog post claiming 4e18 + 7e13, and a March 2025 non-peer-reviewed preprint claiming 6e18. Neither is published or independently checked.",
+    "Dates before 2003 are publication years, not computation dates; the 1885 Desboves row is low confidence because one secondary source gives 1855 instead.",
+    "Sources disagree on a few dates by days: MathWorld gives 2005-02-05 and 2005-12-30 where the project's own news log gives 2005-02-01 and 2005-12-26. The project's own page is used where it has the entry.",
+    "Verification up to 4e18 was double-checked only up to 4e17, so the top of the range rests on a single pass.",
+    "Only rows that advanced a contiguous verified bound are included; the project's news log also records intervals checked out of order, which are not records."
+  ],
+  "n_rows": 25
+}

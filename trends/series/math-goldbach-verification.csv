@@ -1,0 +1,26 @@
+date,value,label,credit,confidence,source_url,note
+1885,1e4,Desboves,human,low,https://mathworld.wolfram.com/GoldbachConjecture.html,"Hand verification; one secondary source dates this to 1855 instead, so the year is uncertain"
+1938,1e5,Pipping,human,medium,https://mathworld.wolfram.com/GoldbachConjecture.html,Nils Pipping verified by hand; also cited on the Wikipedia Goldbach page
+1965,1e8,Stein & Stein,human,medium,https://mathworld.wolfram.com/GoldbachConjecture.html,
+1989,2e10,Granville van de Lune & te Riele,human,medium,https://mathworld.wolfram.com/GoldbachConjecture.html,Checking the Goldbach conjecture on a vector computer; also cited by Oliveira e Silva
+1993,4e11,Sinisalo,human,high,http://sweet.ua.pt/tos/goldbach.html,"Matti K. Sinisalo, Checking the Goldbach conjecture up to 4e11, Math. Comp. 1993"
+1998,1e14,Deshouillers te Riele & Saouter,human,medium,https://mathworld.wolfram.com/GoldbachConjecture.html,New experimental results concerning the Goldbach conjecture
+2000,4e14,Richstein,human,medium,http://sweet.ua.pt/tos/goldbach.html,"Joerg Richstein; published in Math. Comp. 2001, MathWorld dates it 1999 and 2001"
+2003-03-24,2e16,Oliveira e Silva,human,medium,https://mathworld.wolfram.com/GoldbachConjecture.html,Start of the distributed Oliveira e Silva project
+2003-10-03,6e16,Oliveira e Silva,human,medium,https://mathworld.wolfram.com/GoldbachConjecture.html,
+2005-02-01,2e17,Oliveira e Silva,human,high,http://sweet.ua.pt/tos/goldbach.html,"Project news log; MathWorld dates this 2005-02-05"
+2005-12-26,3e17,Oliveira e Silva,human,high,http://sweet.ua.pt/tos/goldbach.html,"Project news log; MathWorld dates this 2005-12-30"
+2006-06-05,4e17,Oliveira e Silva,human,high,http://sweet.ua.pt/tos/goldbach.html,Project news log
+2007-02-19,5e17,Oliveira e Silva,human,high,http://sweet.ua.pt/tos/goldbach.html,Project news log
+2007-04-25,1e18,Oliveira e Silva,human,high,http://sweet.ua.pt/tos/goldbach.html,Project news log
+2008-02-16,1.1e18,Oliveira e Silva,human,high,http://sweet.ua.pt/tos/goldbach.html,Project news log records 11e17
+2008-07-14,1.2e18,Oliveira e Silva,human,high,http://sweet.ua.pt/tos/goldbach.html,Project news log records 12e17
+2009-07-24,1.5e18,Oliveira e Silva,human,high,http://sweet.ua.pt/tos/goldbach.html,Project news log records 15e17
+2009-12-23,1.6e18,Oliveira e Silva,human,high,http://sweet.ua.pt/tos/goldbach.html,Project news log records 16e17
+2010-11-06,2e18,Oliveira e Silva,human,high,http://sweet.ua.pt/tos/goldbach.html,Project news log
+2011-05-24,2.2e18,Oliveira e Silva,human,high,http://sweet.ua.pt/tos/goldbach.html,Project news log records 22e17
+2011-07-31,2.5e18,Oliveira e Silva,human,high,http://sweet.ua.pt/tos/goldbach.html,Project news log records 25e17
+2011-09-13,2.6e18,Oliveira e Silva,human,high,http://sweet.ua.pt/tos/goldbach.html,Project news log records 26e17
+2012-02-06,3.4e18,Oliveira e Silva,human,high,http://sweet.ua.pt/tos/goldbach.html,Project news log records 34e17
+2012-02-13,3.5e18,Oliveira e Silva,human,high,http://sweet.ua.pt/tos/goldbach.html,Project news log records 35e17
+2012-04-04,4e18,Oliveira e Silva Herzog & Pardi,human,high,http://sweet.ua.pt/tos/goldbach.html,"Project verification limit; published Math. Comp. 83 (2014) 2033-2060. Still the accepted bound as of 2026-12-04"

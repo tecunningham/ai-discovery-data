@@ -1,0 +1,28 @@
+{
+  "slug": "sport-highjump-men",
+  "title": "Men's high jump world record",
+  "subtitle": "Highest ratified men's outdoor high jump, IAAF/World Athletics progression, 1912-present",
+  "unit": "m",
+  "direction": "higher_better",
+  "scale": "linear",
+  "domain": "human-performance",
+  "kind": "record",
+  "pre_trend": "Regular on a linear axis: 2.00 m (1912) to 2.45 m (1993) is 0.45 m in 81 years, about 5.5 mm/year or 0.25%/year, in near-constant 1-2 cm steps; the straight line is interrupted by a steep 1956-1963 burst (2.15 to 2.28 m, about 18 mm/year) and a 1963-1971 stall.",
+  "bend": "Decelerating, and then stopped: the record rose steadily through the 1980s (2.34 to 2.44 m in the eleven years 1978-1989) and has not moved since Sotomayor's 2.45 m on 27 July 1993 - over 33 years, more than three times the previous longest gap (1941-1953). The series flattens completely from 1993.",
+  "ai_exposure": "none - included as a no-AI control series; jumping records have no plausible AI input.",
+  "upstream": [
+    "https://en.wikipedia.org/wiki/Men%27s_high_jump_world_record_progression#Post-IAAF",
+    "https://worldathletics.org/records/by-category/world-records",
+    "https://en.wikipedia.org/wiki/List_of_world_records_in_athletics"
+  ],
+  "caveats": [
+    "Unit and rounding changed. Fourteen of the sixteen records from 1912 to 1960 were set in the United States and measured in feet and inches, then converted to metric for ratification; the bar could be raised in quarter-inch steps. From 1 January 1963 records are metric and a new record must be at least 1 cm higher, so the minimum step size roughly doubled mid-series.",
+    "Technique changes dominate the trend and are not controlled for: Western Roll (Horine 1912), straddle (to Yashchenko 1978) and the Fosbury Flop, which first set a record with Stones in 1973. Deep foam landing pits replaced sand and sawdust in the 1960s and made the Flop possible.",
+    "Shoe technology: Yuriy Stepanov's 2.16 m in 1957 was set in a thick-soled jumping shoe and led the IAAF to cap shoe sole thickness; World Athletics' 2020 shoe rules set a 20 mm stack-height limit for high jump spikes. Carbon-plated 'super shoe' gains apply to distance running, not to the high jump, so this series is largely untouched by the 2017-onward shoe effect.",
+    "Equalling performances were also ratified and appear as flat steps (2.07 in 1936, 2.17 in 1960, 2.35 in 1980).",
+    "Carlo Thranhardt's indoor 2.42 m (26 February 1988) was ratified as a world record and then rescinded in 1991 over the flexible parquet take-off surface; it is excluded.",
+    "Indoor records are a separate progression and are excluded. Altitude and wind are not factors regulated for this event.",
+    "Several 1980s record holders competed in national systems later shown to have run doping programmes; no mark in the series has been annulled."
+  ],
+  "n_rows": 40
+}

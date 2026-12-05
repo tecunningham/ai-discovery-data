@@ -1,0 +1,30 @@
+{
+  "slug": "compute-transistors",
+  "title": "Transistor count of the largest commercial microprocessor",
+  "subtitle": "Running maximum transistor count of a commercially marketed CPU or CPU-containing SoC, by year of introduction, 1971-2026",
+  "unit": "transistors",
+  "direction": "higher_better",
+  "scale": "log",
+  "domain": "computing",
+  "kind": "record",
+  "pre_trend": "Log-linear across the whole span: OLS on log(transistors) over the 39 record rows gives doubling every 2.03 years, 1971-2026, R2 = 0.992 - Moore's law almost exactly as stated.",
+  "bend": "No sharp bend. The doubling time lengthens slightly and gradually: 2.18 years over 1971-2000 (R2 = 0.990) versus 2.35 years over 2000-2026 (R2 = 0.980), with the sub-period 1985-2015 at 1.86 years. The composition of the record changes far more than the slope does - from single dies up to about 2015 to multi-die chiplet packages thereafter - so the straightness after 2015 depends on counting whole packages.",
+  "ai_exposure": "none - every record holder is a conventionally designed commercial part; AI-assisted place-and-route exists in modern EDA flows but no source credits an AI system with any of these records. Included as a reference case for a trend that does NOT bend.",
+  "upstream": [
+    "https://en.wikipedia.org/wiki/Transistor_count#Microprocessors",
+    "https://www.apple.com/newsroom/2025/03/apple-reveals-m3-ultra-taking-apple-silicon-to-a-new-extreme/"
+  ],
+  "caveats": [
+    "COUNTING RULE (one rule, applied throughout): a part qualifies if it is a commercially marketed microprocessor - a general-purpose CPU or a SoC/APU containing general-purpose CPU cores - and the value is the transistor count of the whole single package, summed over every die in it.",
+    "Multi-chip modules and chiplet packages ARE included and counted in full (AMD Epyc Rome, AMD Epyc Genoa, Apple M1/M2/M3 Ultra, AMD Instinct MI300A, NVIDIA Vera). From 2019 on the record holder is always a multi-die package; on a single-die-only rule the 2021-2026 record line would instead run Apple M1 Max 57B (2021), Apple M3 Max 92B (2023) and stop there.",
+    "Discrete GPUs are EXCLUDED (the compendium tabulates them separately, and on a GPU-inclusive rule NVIDIA Rubin at 336 billion would be the 2026 record instead of Vera at 227 billion). Wafer-scale AI accelerators are excluded too - Cerebras WSE-2 has 2.6 trillion transistors and would dominate from 2020 on. AMD Instinct MI300A is kept because it carries 24 Zen4 x86 cores; drop it and the 2024 record stays Apple M2 Ultra at 134B.",
+    "Also excluded: parts never sold commercially (Garrett AiResearch MP944, TI TMX 1795, the RV32-WUJI research chip); non-CPU companion dies that the compendium lists in the microprocessor table (IBM z13/z14/z15 Storage Controller cache chips); and multi-chip CPU implementations spread over several separately packaged chips rather than one package (IBM POWER1 at 6.9M in 1990 and POWER2 at 23.0M in 1993). Including POWER1/POWER2 would replace the 1990-1998 portion with a flat plateau at 23.0M from 1993 to 1998.",
+    "'Commercially available' is taken as the compendium's year of introduction, which is sometimes the announcement rather than volume shipment. The clearest case is SPARC64 V, dated 2001 here but shipping in volume in 2003. I did not re-date rows against shipment records.",
+    "The 2026 row (NVIDIA Vera, 227 billion) is confidence low: NVIDIA has published no transistor count and the compendium sources the figure to a SemiAnalysis newsletter. Vera was in full production during 2026 with early customer deliveries and broad partner availability in H2 2026.",
+    "The 2025 row (Apple M3 Ultra, 184 billion) is not in the compendium's microprocessor table at all - it appears only in the article's Records section - so it is taken from Apple's own March 2025 press release.",
+    "The 1973 row (Toshiba TLCS-12) is confidence low: the compendium gives '11,000+' rather than a figure, and the part was built for the Ford EEC engine controller rather than sold as a merchant microprocessor. Dropping it moves the 1973-1977 record to TI TMS 1000 (8,000, 1974) and Zilog Z80 (8,500, 1976).",
+    "Transistor counts across six decades are not strictly commensurable: most of a modern part's transistors are SRAM cache and GPU/accelerator blocks, and vendor-published counts are marketing figures that are rarely independently verified.",
+    "The series is a running maximum by year, so a year appears only when it beat every earlier year; gap years are years in which no part exceeded the standing record."
+  ],
+  "n_rows": 39
+}

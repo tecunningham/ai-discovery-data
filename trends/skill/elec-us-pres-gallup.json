@@ -1,0 +1,29 @@
+{
+ "slug": "elec-us-pres-gallup",
+ "title": "Gallup final poll: error on the margin",
+ "subtitle": "Absolute error of Gallup's final pre-election estimate on the Democrat-minus-Republican margin in US presidential elections, 1936-2012 (signed error, positive = overstated the Democrat, is in the note of each row)",
+ "unit": "percentage points",
+ "direction": "lower_better",
+ "scale": "linear",
+ "domain": "elections",
+ "group": "us-presidential",
+ "lead": "final pre-election estimate (days, varies by year)",
+ "kind": "level",
+ "pre_trend": "Over the whole span OLS gives -0.062 pp per year (-0.62 pp per decade, r = -0.46, mean 4.53 pp) - but that entire decline is the pre-1956 era. From 1956 on the slope is +0.025 pp per year, i.e. slightly upward, mean 3.28 pp, r = +0.22. Decade means: 12.9 (1936), 6.6 (1940s), 6.2 (1950s), 2.5 (1960s), 2.0 (1970s), 3.7 (1980s), 4.5 (1990s), 3.1 (2000s), 4.9 (2012). Log scale does not straighten it.",
+ "bend": "One bend, and it is early: the quota-sampling failures of 1936 (12.9), 1948 (9.4) and 1952 (8.7) were fixed by the probability-sampling reforms that followed the 1948 Dewey debacle, and after about 1956 the series is flat with no further improvement in nearly sixty years. Gallup stopped horse-race polling after 2012, so this series cannot speak to 2016-2024.",
+ "ai_exposure": "none - Gallup's final estimates in this window are human-designed sample surveys",
+ "upstream": [
+  "https://www.presidency.ucsb.edu/statistics/data/election-year-presidential-preferences",
+  "https://www.presidency.ucsb.edu/node/323909"
+ ],
+ "caveats": [
+  "A single pollster's final estimate, not an average of the industry; it is a fixed metric across 20 elections precisely because it is one house's one number, but it is one draw, so year-to-year scatter is large.",
+  "Gallup's definition of the 'final estimate' was not constant: in 1944 and 1948 the final figure is from mid-October (Gallup stopped polling early), while from the 1950s it is a final-days allocation of undecideds. The 1948 error is therefore partly a lead-time artefact as well as a sampling failure.",
+  "Most pre-2000 Gallup figures are printed to the whole percentage point, so each margin carries up to about +/-1 pp of rounding; 1936, 1944, 1948 and 1956 are given to 0.5.",
+  "Margin errors here are roughly twice the size of the candidate-share errors in the polling-error group; do not compare the two series' levels.",
+  "Third-party shares (Thurmond 1948, Wallace 1968, Anderson 1980, Perot 1992/1996, Nader 2000) are printed in the source but excluded from the margin, which is the standard two-party-margin convention; the years with large third-party votes are the years where that convention matters most.",
+  "Gallup ceased presidential horse-race polling after 2012, so the series stops there - a change in the source, not in polling accuracy.",
+  "Errors within an election are a single draw from one house's method; this is one observation per election, 20 in total."
+ ],
+ "n_rows": 20
+}

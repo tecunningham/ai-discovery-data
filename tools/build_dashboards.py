@@ -435,6 +435,12 @@ table.compact thead tr + tr th:first-child { min-width: 0; text-align: right; }
 table.compact thead th[colspan] { text-align: center; }
 table.compact thead tr:first-child th:first-child { text-align: left; }
 table.compact tbody tr:last-child td { border-top: 2px solid var(--muted); }
+/* The prediction scoreboard is prose in cells, so it wraps and aligns left. */
+table.scoreboard td { white-space: normal; text-align: left; vertical-align: top; }
+table.scoreboard td.num { text-align: right; white-space: nowrap; }
+table.scoreboard th { text-align: left; }
+table.scoreboard td:nth-child(3) { min-width: 13em; }
+table.scoreboard td:nth-child(5) { min-width: 20em; }
 /* A phone is narrower than the longest control label and than most source
    URLs, linked or quoted in a caveat; let them wrap instead of widening the page. */
 @media (max-width: 640px) {

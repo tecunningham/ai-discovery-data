@@ -11,7 +11,7 @@ bent?".
 
 from __future__ import annotations
 
-from dashboard_question import kicker, opening
+from dashboard_question import kicker, opening, prediction
 
 BODY = r"""
 __KICKER__
@@ -21,12 +21,15 @@ the domains that forecast the same thing repeatedly and publish their own
 scores.</p>
 <p class="toc"><a href="#question">Question</a> · <a href="#measured">How it
 is measured</a> · <a href="#findings">Main findings</a> ·
+<a href="#prediction">The prediction</a> ·
 <a href="#detail">Findings by domain</a> · <a href="#charts">Charts</a> ·
 <a href="#numbers">Numbers</a> · <a href="#method">Method</a> ·
 <a href="#limits">Limits</a> · <a href="#missing">Missing domains</a></p>
 
 __OPENING__
 <div id="by-domain"></div>
+
+__PREDICTION__
 
 <h2 id="detail">Findings by domain</h2>
 <p>The answer is not the same everywhere, and the spread is the finding:
@@ -268,7 +271,8 @@ published accuracy series at all.</li>
 """
 
 BODY = (BODY.replace("__KICKER__", kicker("long-run"))
-            .replace("__OPENING__", opening("long-run")))
+            .replace("__OPENING__", opening("long-run"))
+            .replace("__PREDICTION__", prediction()))
 
 SCRIPT = r"""
 const S = DATA.series;

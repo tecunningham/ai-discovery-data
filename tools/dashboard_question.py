@@ -47,6 +47,13 @@ that curve in 2026?</p>
 as each source goes, and asks how fast error has fallen.
 {_link("2026", current)} takes the series published every month, quarter or
 week, and asks whether this year is off the path the earlier years set.</p>
+<p><strong>The prediction being tested.</strong> As AI systems are put to
+work on forecasting, the next twelve months will bring a decade's progress:
+forecast error will fall ten times as fast as it has historically, for weather,
+health risk calculators (heart attack, cancer), economic forecasts (GDP,
+inflation), corporate earnings, sport and voting. Asset prices are left off
+the list as a harder case. Made in December 2026; what it commits to is set
+out <a href="#prediction">domain by domain</a> below the findings.</p>
 
 <h2 id="measured">How it is measured</h2>
 <ul>
@@ -107,4 +114,80 @@ about how that benchmark is built that matter as much as the number.</li>
 <p class="note">Read on {READ_ON}, in each page's default view. The table
 below is recomputed from the data and follows the settings in the control
 bar.</p>
+"""
+
+
+def prediction() -> str:
+    """What the prediction commits to in each domain it names.
+
+    A dated reading like the findings: the two "decade" columns are computed
+    from the long-run page's series in their default view on READ_ON (the
+    fitted rate compounded over ten years, and a line fitted to 2015-25
+    alone), and the last column is the 2026 page's reading on the same date.
+    """
+    return f"""
+<h2 id="prediction">The prediction, domain by domain</h2>
+<p>The prediction is a decade's progress in the twelve months from December
+2026. Nothing on these pages tests it yet; this is what it commits to in each
+domain it names, and where each stood going in. A decade's progress is ten
+years at the series' long-run rate, or, where the last decade is smooth enough
+to read, the fall over 2015–25 itself. <strong>It has already happened once:
+in 2026 Canada's global weather model gained more than the typical weather
+forecast gains in a decade.</strong></p>
+<table class="compact scoreboard">
+<thead><tr><th>Predicted to plunge</th>
+<th>A decade at the long-run rate</th>
+<th>The last decade itself, 2015–25</th>
+<th>So by December 2027</th>
+<th>Going in: what 2026 showed</th></tr></thead>
+<tbody>
+<tr><td><strong>Weather</strong></td><td class="num">−19%</td>
+<td>−15%. Smooth at ECMWF, whose error fell 18% at five days and 24% at
+three.</td>
+<td>Error down 15–25%</td>
+<td>The median of 42 series is on its earlier trend (−0.4%). Canada's global
+model fell about a quarter in one step, the month after a machine-learned
+hybrid went into operations.</td></tr>
+<tr><td><strong>Health risk calculators</strong></td><td class="num">−6%</td>
+<td>Not smooth: three series run through it, with a median fall of 21% on a
+fit that explains almost nothing.</td>
+<td>Error down about 6%</td>
+<td>No calculator has a dated 2026 score against its predecessor. England's
+monthly hospital-mortality models rank deaths as well as in 2025, to within
+0.002. The best language-model encoder on a shared benchmark of health records
+is behind boosted trees (0.203 against 0.176).</td></tr>
+<tr><td><strong>Economic forecasts</strong></td><td class="num">−5%</td>
+<td>Not smooth: a line through it ends 42% <em>higher</em> than it starts,
+because of 2020–22.</td>
+<td>Error down about 5%</td>
+<td>Professional forecasters' errors for US output, unemployment and inflation
+are inside their usual range on three quarters of data.</td></tr>
+<tr><td><strong>Earnings</strong></td><td class="num">no long series</td>
+<td>The series here begins in 2022.</td>
+<td>Not yet a number</td>
+<td>Analysts' error on S&amp;P&nbsp;500 earnings, as a share of a
+same-as-last-year rule's: 0.48, 0.45 and 0.09 in the first three quarters,
+against a 2022–25 median of 0.40.</td></tr>
+<tr><td><strong>Sport</strong></td><td class="num">+1%</td>
+<td>+2%. Bookmakers' odds made no progress in the decade.</td>
+<td>Nothing to multiply</td>
+<td>Closing odds on European football score 0.972 of a frozen Elo rating's
+error, against 0.967 before.</td></tr>
+<tr><td><strong>Voting</strong></td><td class="num">−12%</td>
+<td>Not smooth: two series run through it, both worse at the end.</td>
+<td>Error down about 12%</td>
+<td>In the November midterms the House generic-ballot polling average missed
+by about 5 points, against a long-run 3.</td></tr>
+<tr><td>Not on the list: general forecasting questions</td>
+<td class="num">no long series</td><td>—</td><td>—</td>
+<td>The best language model went from 1.2 times expert human forecasters'
+error to about 0.93 within the year.</td></tr>
+</tbody></table>
+<p class="note">Each figure is the median over the long-run page's series in
+that domain; negative is improvement. Read on {READ_ON}. Two things to hold in
+mind when the year is up. Ten times a rate near zero is still small: outside
+weather a decade's progress is a fall of 5–12%, and in sport there has been
+none to multiply. And one year is one observation a series, so a fall that
+size will be inside the noise of most single series and has to be read across
+a domain; only a step as large as Canada's shows on its own.</p>
 """

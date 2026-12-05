@@ -82,6 +82,7 @@ with no trend worth claiming.</p>
 a constant percentage improvement is a straight line and the slopes can be
 compared directly whatever the units.</p>
 <div id="indexed" class="wide"></div>
+<p class="note" id="indexed-note"></p>
 
 <h2>Is the improvement itself speeding up or slowing down?</h2>
 <p>Each series split at its midpoint and fitted twice. A domain improving at a
@@ -398,14 +399,34 @@ function rates() {
 
 function indexed() {
   const values = [];
+  // A log axis has no zero. One observation of exactly zero puts zero in the
+  // scale's domain, and the whole chart collapses onto its top edge - which is
+  // what a single SSA row published as "between -0.05 and 0.05 percent" and
+  // recorded as 0.0 did to this panel. Those points are left out of this chart
+  // only, counted, and named in the note under it; the base is the first
+  // observation that can be drawn.
+  const omitted = [];
   for (const {s, pts} of fitted()) {
-    const base = pts[0].y;
-    if (!base) continue;
+    const drawable = pts.filter(p => p.y > 0);
+    if (!drawable.length) continue;
     for (const p of pts) {
+      if (!(p.y > 0)) omitted.push(`${s.title} (${yr(p.t)})`);
+    }
+    const base = drawable[0].y;
+    for (const p of drawable) {
       values.push({series: s.title, slug: s.slug, domain: s.domain,
                    t: p.t, rel: p.y / base, y: p.y, label: p.label,
                    unit: s.unit});
     }
+  }
+  const note = document.getElementById("indexed-note");
+  if (note) {
+    note.textContent = omitted.length
+      ? `Not drawn here, because a log axis has no zero: ${omitted.join("; ")}. `
+        + `${omitted.length === 1 ? "That observation is" : "Those observations are"} `
+        + "an error of zero at the precision the source publishes, and "
+        + `${omitted.length === 1 ? "it appears" : "they appear"} in the series' own card and in the table below.`
+      : "";
   }
   const node = document.getElementById("indexed");
   if (!values.length) { node.innerHTML = '<p class="empty">Nothing selected.</p>'; return; }

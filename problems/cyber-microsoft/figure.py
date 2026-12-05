@@ -75,7 +75,7 @@ def main() -> None:
         source_url=SOURCE_URL,
         built_by=__file__,
         note=f"{latest['cves']} CVEs in partial {latest['year']} "
-             f"through {latest['data_through']}, a complete final month;\n"
+             f"through {latest['data_through']};\n"
              f"{ai_marked} carry any AI marker — "
              f"{100 * ai_marked / int(latest['cves']):.1f}% of the part year",
     )

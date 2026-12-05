@@ -18,6 +18,7 @@ from lib.vega import (  # noqa: E402
     load,
     scatter,
 )
+from lib.palette import HUMAN_AI  # noqa: E402
 
 
 def charts(slug: str):
@@ -58,6 +59,7 @@ def charts(slug: str):
               ("system", "nominal", "system"),
               ("note", "nominal", "note")],
         color=("status", {"solved_ai": AI, "solved_human": HUMAN,
+                          "solved_human_ai": HUMAN_AI,
                           "unsolved": NEUTRAL}),
         href=True,
         height=max(220, 16 * len(values)),

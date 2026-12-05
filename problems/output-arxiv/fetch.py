@@ -27,7 +27,9 @@ def build() -> list[dict]:
     1991–1997 corrections, which is dropped here.
     """
     raw = fetch(URL).decode("utf-8")
-    rows = [{"month": row["month"], "submissions": row["submissions"]}
+    # The download switched from YYYY-MM to YYYY-MM-DD (first of the month)
+    # in late 2026; the CSV keeps YYYY-MM either way.
+    rows = [{"month": row["month"][:7], "submissions": row["submissions"]}
             for row in csv.DictReader(io.StringIO(raw))]
     print(f"arxiv: {len(rows)} months, {rows[0]['month']}–{rows[-1]['month']}; "
           f"{rows[-1]['submissions']} in the last month")

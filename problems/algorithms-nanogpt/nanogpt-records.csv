@@ -93,4 +93,12 @@ record,kind,date,minutes,agent,ai_system,note
 90,record,2026-08-03,1.13,human,,reduced-width QK and packed FP8 attention (PR #344); listed 2026-09-17
 91,record,2026-08-06,1.126,ai_assisted,Claude Opus 5,canonical token masking at validation (PR #350); merge commit carries a Co-authored-by: Claude Opus 5 trailer; listed 2026-09-18
 92,record,2026-08-30,0.665,ai_assisted,Claude Fable 5,"ANVIL2: sampled softmax, 84.6M-row hashed n-gram table, full FP8 (PR #360, merged 2026-09-28); the author reports building it with Claude Fable 5 (personal communication, 2026-10-05)"
-PR367,pending,2026-09-17,0.359,,,open pull request #367: Track 1: Longest exact-match retrieval (40.0s → 21.56s / -46.1%)
+PR367,pending,2026-09-17,0.112,,,open pull request #367: Track 1: Retrieval-augmented n-gram hints (40s->6.702s / −83.4%)
+PR380,claim,2026-10-03,0.161,,,"open pull request #380: 9.65 s?? Building on open PRs + smaller transformer + exact n-gram count, gated chain, and more hints - (-12.10s / -55.6% same hardware) — not vetted: baseline is an open pull request, not a merged record"
+PR391,claim,2026-10-18,0.581,,,"open pull request #391: New record: #379 + #375 on #92, 34.856 s (−5.3 s vs #92 on the same node) — not vetted: no 8xH100 runs; no same-hardware baseline of a merged record"
+PR393,claim,2026-10-23,0.521,,,"open pull request #393: Track 1: MoE and other tricks on top of #379 + #375 + #371 (31.29 s, n=12) — not vetted: no 8xH100 runs; no same-hardware baseline of a merged record"
+PR397,claim,2026-10-31,0.511,,,"open pull request #397: Track 1: #393 + #396 (exact speedups), 30.67 s (n=12; −0.66 s vs #393 on the same node) — not vetted: no 8xH100 runs; no same-hardware baseline of a merged record"
+PR404,claim,2026-11-19,0.504,,,"open pull request #404: Track 1: #397 + exact tail/startup speedups + truncated attention backward, 30.245 s (n=18; −0.514 s vs #397 on the same node) — not vetted: no 8xH100 runs; no same-hardware baseline of a merged record"
+PR407,claim,2026-11-22,0.498,,,"open pull request #407: Track 1: #404 + #406 (exact kernel/optimizer/FP8 speedups), 29.902 s (n=12; −0.145 s vs #404 on the same node) — not vetted: no 8xH100 runs; no same-hardware baseline of a merged record"
+PR414,claim,2026-11-29,0.498,,,"open pull request #414: Track 1: #406 + #413 (Stage-3 Taper sampled lm_head dW + fused #409 SSMax), 29.858 s (n=16; −0.245 s vs #406 on the same node) — not vetted: no 8xH100 runs; no same-hardware baseline of a merged record"
+PR416,claim,2026-12-03,0.491,,,"open pull request #416: Track 1: #414 + Stratified 256-LUT CPLM, Stage-4 LR cooldown, and H100 kernels — 29.463 s (n=21, p=0.00116; −587 ms vs #414) — not vetted: no 8xH100 runs; no same-hardware baseline of a merged record"

@@ -1,0 +1,34 @@
+{
+  "slug": "sport-football-closing-vs-prematch-m",
+  "title": "Football: what the last days of trading add, monthly (closing / pre-match Brier ratio)",
+  "subtitle": "Sum of three-outcome Brier scores of the market-average CLOSING 1X2 odds divided by the sum for the market-average PRE-MATCH odds (AvgC versus Avg columns; pre-match odds are collected Friday afternoon for weekend games, Tuesday afternoon for midweek games), overround removed proportionally from both, over the identical matches played in the calendar month in the five big European leagues (England Premier League, Germany Bundesliga, Italy Serie A, Spain La Liga, France Ligue 1; football-data.co.uk files E0, D1, I1, SP1, F1). Measures how much the information arriving between about 1-3 days out and kick-off (team news, late money) improves the forecast. Computed here, not published; lower is better.",
+  "unit": "ratio of Brier scores (closing / pre-match; below 1 = closing better)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "sport",
+  "group": "sport-football-m",
+  "lead": "kick-off versus about 1-3 days before",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2026-11",
+  "forecaster": "evolving",
+  "forecaster_note": "Both numerator and denominator are operating market prices; the ratio tracks how the market's late price discovery changes, with fixture mix cancelling almost exactly.",
+  "change_2026": "No visible change: pooled over the 2026 months with data (Jan, Feb, Mar, Apr, May, Aug, Sep, Oct, Nov; n=1546) the Brier ratio (closing / pre-match) is 0.9974 (SE 0.0019), against a mean of 0.9974 for the same months of 2020-2025 (year-to-year SD 0.0017; 2020 0.9954 (7 of 9 months); 2021 0.9957; 2022 0.9997; 2023 0.9984; 2024 0.9985; 2025 0.9965), i.e. +0.0 SD from the prior-year mean (prediction t=+0.0 on 5 df; beyond +/-2.6 would be notable). Month by month, 4 of 9 2026 months are below their 2020-2025 same-month mean.",
+  "pre_trend": "Flat. OLS slope of the monthly value +0.0018 per decade (SE 0.0037) over 66 months to end-2025 (2019-2025); the closing line's Brier is 0-0.5% below the pre-match line's in every year.",
+  "bend": "None visible.",
+  "ai_exposure": "low-to-medium, as for the closing line.",
+  "upstream": [
+    "https://www.football-data.co.uk/data.php",
+    "https://www.football-data.co.uk/notes.txt"
+  ],
+  "caveats": [
+    "Both legs are evolving forecasters, so this is not a skill level: a faster-improving pre-match line would push the ratio UP with no loss of closing skill.",
+    "The gap is tiny (a few tenths of a percent) and the monthly SE is about 0.005-0.008; 29% of individual months are above 1.",
+    "Starts August 2019, when the market-average closing columns begin.",
+    "Months with fewer than 30 matches are omitted: June and July have no or almost no matches in every year except 2020 (the Covid restart); April 2020 had none; August 2020 (26 matches) and June 2024 (1) fall below 30.",
+    "Last period is 2026-11. The 2026-27 season file was downloaded on 2026-12-05 and already holds matches to 3 December 2026; December 2026 is a partial month and is not emitted. Results and closing odds for played matches are final, so recent rows are not provisional.",
+    "Seasonality: through the league calendar rather than through skill: June and July have almost no matches and are omitted (except the Covid restart in June-July 2020), August has about half the usual matches and is the start of the season when squads are least known, December 2022 is thin (World Cup break), and May has end-of-season dead rubbers."
+  ],
+  "n_rows": 75
+}

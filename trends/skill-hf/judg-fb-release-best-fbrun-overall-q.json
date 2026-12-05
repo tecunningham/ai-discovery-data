@@ -1,0 +1,38 @@
+{
+  "slug": "judg-fb-release-best-fbrun-overall-q",
+  "title": "ForecastBench: best ForecastBench-run model by release quarter",
+  "subtitle": "Difficulty-adjusted Brier score (overall) of the best model released in each quarter among those run by the ForecastBench team itself (no external scaffolds), from the tournament leaderboard as of early Dec 2026. Published Brier Index converted here to Brier as (1 - BI/100)^2.",
+  "unit": "Brier score (difficulty-adjusted)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "judgmental",
+  "group": "forecastbench-release",
+  "lead": "mixed horizons (dataset questions 7-365 days; market questions to resolution)",
+  "kind": "level",
+  "pre_trend": "From 0.146 (2024Q1) to 0.126 (2025Q4): about 2.1% a quarter over seven quarters.",
+  "bend": "Mild acceleration in 2026: 0.124, 0.114, 0.111 in 2026Q1-Q3 (about 4% a quarter), smaller than for the open field; the house harness gained web search in this period.",
+  "ai_exposure": "high, this is the AI forecaster itself",
+  "upstream": [
+    "https://www.forecastbench.org/assets/data/sota_graph_tournament.csv",
+    "https://www.forecastbench.org/explore/",
+    "https://github.com/forecastingresearch/forecastbench-datasets/tree/main/datasets/parity_dates",
+    "https://www.forecastbench.org/assets/pdfs/forecastbench_technical_report.pdf"
+  ],
+  "caveats": [
+    "Date is the model's release date (for external submissions, the date ForecastBench assigns, in practice the first forecasting round entered), not the date the forecasts were scored. Each value is that model's CURRENT difficulty-adjusted score (leaderboard as downloaded 5 Dec 2026, last updated in late Nov-early Dec 2026) over every question it has forecast.",
+    "Value is the best entry RELEASED IN the quarter, not the running record; a quarter with few or weak releases reads worse (2023Q3 has two open-weight models only). Brier computed here from the published Brier Index as (1 - BI/100)^2; BI is published to one decimal.",
+    "Models released at different times answered different questions; comparability rests on ForecastBench's two-way fixed-effects difficulty adjustment.",
+    "Best-of-quarter is a maximum over a field that grows from 2 entries (2023Q2) to 190 (2026Q3): upward selection bias grows with the field. Typical 95% interval on one entry is +/-1 to 1.5 Brier-Index points.",
+    "Superforecaster median (surveyed July 2024) on the same scale: Brier Index 67.8, Brier 0.1037; public median 62.7, Brier 0.1391.",
+    "Last period 2026Q4 is incomplete: only models first seen up to 11 Oct 2026 are on the board, because entries appear 50 days after their first round.",
+    "ForecastBench-run entries use ForecastBench's own prompts and receive the crowd forecast on market questions. The harness is not constant: 2026 entries include 'high-web-search' variants, so web search was added to the house harness in 2026.",
+    "Only one ForecastBench-run model released in 2026Q4 is on the board (a small model); that quarter is not comparable."
+  ],
+  "n_rows": 15,
+  "frequency": "quarterly",
+  "seasonal": false,
+  "last_period": "2026-11",
+  "change_2026": "Some: 0.126 (2025Q4) to 0.111 (2026Q3), a 12% fall in three quarters against 14% over the previous seven; still above the superforecaster median (0.104). 2026Q4 (0.131) is a single small model and incomplete.",
+  "forecaster": "evolving",
+  "forecaster_note": "Best newly released base model each quarter on ForecastBench's own harness; the model changes, and the harness added web search in 2026."
+}

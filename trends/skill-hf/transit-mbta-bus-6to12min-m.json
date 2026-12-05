@@ -1,0 +1,34 @@
+{
+  "slug": "transit-mbta-bus-6to12min-m",
+  "title": "MBTA bus arrival predictions: share inaccurate, 6-12 min ahead",
+  "subtitle": "Percent of MBTA real-time bus arrival predictions made 6-12 min before arrival that fell outside the accuracy window (2.5 min early to 3.5 min late); computed here as 100*(1 - accurate/total) from the MBTA open-data weekly counts, weeks assigned to the month of the weekly date, all bus routes pooled",
+  "unit": "percent of predictions inaccurate",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "other",
+  "group": "mbta-pred-bus",
+  "lead": "6-12 min",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "pre_trend": "Bus inaccuracy at the short bins fell about 2-3 percentage points from 2021 to 2022 and has been roughly flat since; the 12-30 min bin is flat throughout.",
+  "bend": "One step down 2021-22, none visible since.",
+  "ai_exposure": "low; an operational arrival-prediction engine, no source credits an AI model",
+  "forecaster": "evolving",
+  "forecaster_note": "The MBTA real-time prediction system is an operational engine that the agency retunes and replaces over time; the error also moves with service disruption (slow zones, shutdowns), and no fixed naive benchmark is published.",
+  "upstream": [
+    "https://mbta-massdot.opendata.arcgis.com/datasets/155ab68df00145cabddfb90377201b0e",
+    "https://www.arcgis.com/sharing/rest/content/items/155ab68df00145cabddfb90377201b0e/data",
+    "https://www.mbta.com/performance-metrics/arrival-prediction-accuracy"
+  ],
+  "caveats": [
+    "Last period is 2026-11, which holds only the week dated 2026-11-06 (file last modified 2026-11-10); the first month, 2020-08, is also partial. Partial months are marked confidence medium.",
+    "Binary accuracy within a horizon-specific window, not a continuous error; the window definition is taken from the MBTA performance page as it reads in December 2026 and the file does not document whether it changed.",
+    "The publisher states data are not guaranteed complete for any line or date, with a known Orange Line gap 2022-09-02 to 2022-09-16.",
+    "Bus rows are departure predictions; subway rows are blended arrival/departure predictions.",
+    "Error reflects operating conditions (shutdowns, slow zones, weather) as well as the prediction algorithm; there is no benchmark series to separate the two."
+  ],
+  "change_2026": "Jan-Oct mean inaccuracy: 2026 14.6% vs 2025 14.7%, 2024 15.6%, 2023 14.9%, 2022 14.7%, 2021 16.8%.",
+  "n_rows": 76,
+  "last_period": "2026-11"
+}

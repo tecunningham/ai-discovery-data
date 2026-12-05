@@ -1,0 +1,41 @@
+{
+  "slug": "wx-nhc-intensity-atl-gdmi-120h-m",
+  "title": "Google DeepMind (GDMI) Atlantic intensity error, 120 h (monthly)",
+  "subtitle": "Monthly mean absolute difference between forecast and best-track maximum sustained wind for the Google DeepMind AI ensemble-mean guidance (ATCF aid GDMI) at 120 h lead, Atlantic basin, all tropical and subtropical cyclones including depressions, on forecasts where the NHC official forecast also verifies. Month = month of forecast initial time. Computed here from ATCF a-decks and b-decks (2025 final, 2026 operational best track); pair with the \"official on the GDMI sample\" series for a like-for-like comparison.",
+  "unit": "knots",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "weather",
+  "group": "nhc-intensity-atl-m",
+  "lead": "120 h",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2025-10",
+  "forecaster": "evolving",
+  "forecaster_note": "A machine-learning model that Google DeepMind retrains and updates between (and within) seasons.",
+  "pre_trend": "n/a - series begins in 2025.",
+  "bend": "n/a - two seasons only",
+  "change_2026": "2025: GDMI 22.0 vs official 20.3 kt on the same 58 forecasts (ratio 1.08); 2026: no homogeneous cases. 2026 is preliminary (operational best track). NHC 2026 preview on Hurricane Isaias: track errors \"comparable to those of the best-performing model for the storm, Google DeepMind (GDMI)\"; intensity forecasts \"generally outperforming all available model guidance, including machine-learning-based models\".",
+  "ai_exposure": "high - this IS the AI entrant.",
+  "upstream": [
+    "https://ftp.nhc.noaa.gov/atcf/archive/",
+    "https://ftp.nhc.noaa.gov/atcf/aid_public/",
+    "https://ftp.nhc.noaa.gov/atcf/btk/",
+    "https://www.nhc.noaa.gov/verification/pdfs/Verification_2026.pdf",
+    "https://www.nhc.noaa.gov/verification/pdfs/Verification_2025.pdf",
+    "https://www.weather.gov/news/261102-AI-Hurricane-Forecasting",
+    "https://www.nhc.noaa.gov/modelsummary.shtml"
+  ],
+  "caveats": [
+    "GDMI is the \"early\" (interpolated) version of the Google DeepMind ensemble mean, i.e. the form available to forecasters at forecast time; it is guidance, not a public forecast product.",
+    "Like-for-like sample: only forecasts where both OFCL and GDMI verify. GDMI was not available early in the 2025 season, and is missing for some cycles.",
+    "Only two seasons (2025, 2026) exist; there is no pre-2025 baseline for the AI series. Google DeepMind updated the model between seasons, and NHC's 2026 model summary lists GDMI as a member of the TVCN, IVCN and HCCA consensus aids.",
+    "NHC's own published 2025 comparison (Verification_2025.pdf, Tables 2/4/6/8) uses a sample homogeneous across about 14 models, so its numbers differ slightly from these two-way homogeneous means.",
+    "Series stops at 2025-10: no month of the 2026 season had 5 or more verifying forecasts in this sample at this lead time (the 2026 storms in this basin were too short-lived or too few); NHC has published only a qualitative 2026 preview (2026-12-01), no error table.",
+    "Monthly values exist only for months with at least 5 verifying forecasts; the hurricane season runs roughly June-November, so most calendar months are absent and early- and late-season months rest on few storms.",
+    "Forecasts are issued every 6 h and are serially correlated; NHC treats forecasts less than 18 h apart as not independent, so the effective sample size is roughly one third of n.",
+    "Population: all tropical and subtropical cyclones including depressions."
+  ],
+  "n_rows": 3
+}

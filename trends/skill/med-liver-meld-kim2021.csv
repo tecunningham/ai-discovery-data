@@ -1,0 +1,3 @@
+date,value,label,credit,confidence,source_url,note
+2008,0.1378,MELD-Na,human,high,https://pmc.ncbi.nlm.nih.gov/articles/PMC8608337/,"n=8823; concordance 0.8622 (Harrell); Table 3 of Kim et al. 2021, validation set, 514 deaths within 90 days; date is the year the score was published, assigned here"
+2021,0.1307,MELD 3.0,human,high,https://pmc.ncbi.nlm.nih.gov/articles/PMC8608337/,"n=8823; concordance 0.8693 (Harrell); same table; p<0.01 vs MELD-Na; date is the year the score was published, assigned here"

@@ -1,0 +1,35 @@
+{
+  "direction": "lower_better",
+  "domain": "finance",
+  "kind": "level",
+  "frequency": "quarterly",
+  "seasonal": false,
+  "ai_exposure": "medium; sell-side analyst consensus, where AI tools are in growing use but no source credits a model",
+  "upstream": [
+    "https://insight.factset.com/topic/earnings",
+    "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_MMDDYY.pdf",
+    "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026.pdf"
+  ],
+  "slug": "fin-sp500-eps-surprise-q",
+  "title": "S&P 500 aggregate earnings surprise (FactSet), absolute",
+  "subtitle": "Absolute value of the aggregate S&P 500 earnings surprise: actual earnings versus the mean analyst estimate in place just before each company reported, summed over the index, as published in FactSet Earnings Insight late in each reporting season; percent",
+  "unit": "percent of estimated earnings",
+  "scale": "log",
+  "group": "sp500-eps-surprise",
+  "lead": "0 (consensus on the eve of each report)",
+  "forecaster": "evolving",
+  "forecaster_note": "The consensus of sell-side analysts covering S&P 500 companies; analysts, methods and company guidance practice all change over the span.",
+  "pre_trend": "No decline: median absolute surprise 5.0% in 2016Q4-2019Q4, 15.4% in 2020-21 (pandemic), 6.5% in 2022-25.",
+  "bend": "Pandemic spike 2020Q2-2021Q3, back to 1-8% for 2022-25, then a second spike in 2026Q1-Q2.",
+  "caveats": [
+    "Last period is 2026Q3 (reporting season essentially complete by late November 2026); 2026Q4 reports begin mid-January 2027.",
+    "Starts 2016Q4 because FactSet's public PDF archive is reachable only from December 2016; earlier issues return 404.",
+    "Each quarter is read from the last weekly issue whose text still states the figure, when 93-100% of companies had reported; the share reported is in each row's note, and late reporters can move the final number by a few tenths; rows read with under 95% reported (including 2026Q3, at 93%) are marked confidence medium as provisional.",
+    "S&P 500 membership and sector weights change over time; a handful of mega-cap companies can dominate the aggregate in a given quarter (FactSet attributes much of the 2026Q3 shortfall to three companies).",
+    "Every quarter in the span is a positive surprise (actual above estimate): the statistic mostly measures a persistent conservative bias plus shocks, and the estimates being scored are the final pre-report consensus, already informed by guidance.",
+    "The 4 December 2026 issue (99% reported) no longer states the Q3 figure in text; its chart labels the S&P 500 surprise 3.9%, against 3.5% in the 20 November text used here."
+  ],
+  "change_2026": "2026Q1 16.7% and 2026Q2 26.5% are the largest since 2021 (2022-25 quarters ranged 1.3-8.2%, median 6.5%); 2026Q3 fell back to 3.5%, the lowest since 2022Q4. By quarter since 2025: 2025Q1 8.2; 2025Q2 7.7; 2025Q3 6.6; 2025Q4 6.8; 2026Q1 16.7; 2026Q2 26.5; 2026Q3 3.5.",
+  "n_rows": 40,
+  "last_period": "2026-08"
+}

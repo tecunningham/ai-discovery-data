@@ -1,0 +1,35 @@
+{
+  "slug": "macro-ecbspf-rgdp-1y-rel-q",
+  "title": "ECB SPF error relative to a no-change forecast, euro-area real GDP growth, one year ahead (quarterly)",
+  "subtitle": "Mean absolute error of the ECB SPF mean point forecast of year-on-year real GDP growth in the target quarter at the rolling one-year-ahead horizon, DIVIDED BY the mean absolute error of a no-change forecast on the same targets, over the trailing four quarterly targets ending at each date. Below 1 means the panel beat the naive rule. Computed here from macro-ecbspf-rgdp-1y-q and macro-nochange-ea-rgdp-1y-q.",
+  "unit": "ratio (SPF MAE / no-change MAE)",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "macroeconomics",
+  "group": "ecbspf-relative",
+  "lead": "the quarter four quarters after the latest published quarter (two quarters after the survey quarter)",
+  "kind": "level",
+  "frequency": "quarterly",
+  "seasonal": false,
+  "last_period": "2026-08",
+  "forecaster": "evolving",
+  "forecaster_note": "Ratio of an evolving forecaster (the ECB SPF panel mean) to a fixed no-change rule on identical targets.",
+  "pre_trend": "Pooled SPF/no-change MAE ratio by era: 1999-2007 0.82, 2011-2019 0.65, 2022-2025 0.15.",
+  "bend": "See era ratios; no monotone trend.",
+  "change_2026": "Pooled ratio of SPF to no-change mean absolute error: 2026Q1-Q3 0.30 (SPF 0.13 pp, no-change 0.43 pp, n=3), against 0.65 for 2011-2019 (SPF 0.70, no-change 1.07, n=36) and 0.15 for 2022-2025 (SPF 0.37, no-change 2.47, n=16). Shock years, kept in the data but outside both baselines: 2008-2009 0.72, 2020-2021 0.40. The three 2026 targets overlap heavily, so this is close to a single observation.",
+  "ai_exposure": "none - human panel against an arithmetic rule.",
+  "upstream": [
+    "https://www.ecb.europa.eu/stats/ecb_surveys/survey_of_professional_forecasters/html/index.en.html",
+    "https://data-api.ecb.europa.eu/service/data/SPF/Q.U2.RGDP.POINT.P9M.Q.AVG",
+    "https://data-api.ecb.europa.eu/service/data/MNA/Q.Y.I9.W2.S1.S1.B.B1GQ._Z._Z._Z.EUR.LR.GY",
+    "https://data-api.ecb.europa.eu/service/data/MNA/Q.Y.I10.W2.S1.S1.B.B1GQ._Z._Z._Z.EUR.LR.GY"
+  ],
+  "caveats": [
+    "Each row shares three targets with its neighbour, and the targets themselves overlap by nine months; use the pooled era ratios in change_2026 for comparisons.",
+    "Actual = year-on-year growth of chain-linked euro-area real GDP from the ECB national-accounts dataset as downloaded on 2026-12-05: the LATEST vintage, NOT the initial release. Euro-area GDP is revised materially (Irish multinational effects especially), so this series is not on the same footing as the US ones, and recent quarters will be revised again; all rows are medium confidence for that reason. Targets to 2025Q4 use the euro area of 20 countries (ECB area code I9); 2026 targets use the euro area of 21 (I10, after Bulgaria joined on 1 January 2026), because the 20-country series stops at 2026Q1. On the 121 quarters where both exist the two year-on-year rates differ by 0.04 pp on average (maximum 0.29). I10 is taken to be the 21-country aggregate from the ECB's area-code sequence; the file's title field was not checked.",
+    "Euro-area aggregate only: the ECB SPF asks about the euro area as a whole, so there is no country cross-section to pool over, and one common shock (energy prices in 2021-22 and again in 2026) dominates every forecaster's error in a given quarter.",
+    "Forecast error measures how predictable the world was at least as much as how skilful the forecaster was. A quarter with a large error is usually a quarter in which the economy did something unusual; nothing in a single error series separates 'forecasters got worse' from 'the target got harder'.",
+    "Last period 2026Q3 (target 2026-Q3), the latest target for which the actual is published. Later targets (2026-Q4, 2027-Q1, 2027-Q2) have forecasts on file but no outcome yet."
+  ],
+  "n_rows": 106
+}

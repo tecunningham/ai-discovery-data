@@ -1,0 +1,40 @@
+{
+  "slug": "macro-spf-rgdp-1y-rel-q",
+  "title": "SPF error relative to a no-change forecast, US real GDP growth, four quarters ahead (quarterly)",
+  "subtitle": "Mean absolute error of the SPF median forecast of the annualised quarter-over-quarter growth rate of US real GNP/GDP, four quarters ahead (H=5), DIVIDED BY the mean absolute error of a no-change forecast on the same target quarters, both scored against the initial release, over the trailing four target quarters ending at each date. Below 1 means the panel beat the naive rule. Dividing by a fixed formula on the same quarters removes most of 'how hard was this quarter' and leaves the forecaster. Computed here from macro-spf-rgdp-1y-q and macro-nochange-rgdp-1y-q. Rows where either four-quarter sum is zero are omitted.",
+  "unit": "ratio (SPF MAE / no-change MAE)",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "macroeconomics",
+  "group": "spf-relative",
+  "lead": "4 quarters (H=5)",
+  "kind": "level",
+  "frequency": "quarterly",
+  "seasonal": false,
+  "last_period": "2026-08",
+  "forecaster": "evolving",
+  "forecaster_note": "Ratio of an evolving forecaster (the SPF panel median) to a fixed no-change rule on identical targets; movement in the ratio is movement in the panel relative to a constant yardstick.",
+  "pre_trend": "Pooled SPF/no-change MAE ratio by era: 1968-1983 0.66, 1984-2007 0.67, 2011-2019 0.78, 2022-2025 0.51; OLS trend of the trailing ratio -0.0004 per year (t = -0.22, overlapping windows so the t is overstated).",
+  "bend": "See era ratios in pre_trend; the ratio is far steadier than either error series because both move with the same shocks.",
+  "change_2026": "Pooled ratio of SPF to no-change mean absolute error: 2026Q1-Q3 0.96 (n=3), against 0.78 for 2011-2019 (n=36) and 0.51 for 2022-2025 (n=16). Shock years, kept in the data but outside both baselines: 2008-2009 0.98, 2020-2021 0.56. In 2026 the SPF MAE was 0.78 and the no-change MAE 0.81 (2011-2019: 1.01 and 1.30), so read the ratio with the denominator in mind. Three quarters is too few to call a change in either direction; the trailing-4-quarter value at 2026Q3 is 0.76.",
+  "ai_exposure": "none - human panel against an arithmetic rule.",
+  "upstream": [
+    "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/median-forecasts",
+    "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
+    "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/real-time-data-set-for-macroeconomists",
+    "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/spf-release-dates.txt",
+    "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/data-files/files/Median_RGDP_Level.xlsx",
+    "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/ROUTPUTMvQd.xlsx",
+    "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/ROUTPUTQvQd.xlsx"
+  ],
+  "caveats": [
+    "Forecast error measures how predictable the world was at least as much as how skilful the forecaster was. A quarter with a large error is usually a quarter in which the economy did something unusual; nothing in a single error series separates 'forecasters got worse' from 'the target got harder'.",
+    "The trailing four-quarter window means each row shares three quarters with its neighbour (n=4 per row, about n/4 independent rows). For a like-for-like 2026 comparison use the pooled era ratios in change_2026, not single rows.",
+    "A no-change forecast of a growth rate (real GDP, CPI) is a weak benchmark because quarterly growth is noisy, so ratios well below 1 are expected there; for the unemployment rate, a persistent level, no-change is a strong benchmark at short horizons. Compare the ratio with its own history, not across variables.",
+    "2025 shutdown (1 Oct - 12 Nov 2025) effects, quarter by quarter. Real GDP: the 2025Q3 advance estimate due 30 Oct 2025 was cancelled and replaced by an initial estimate on 23 Dec 2025 (first real-time vintage 2026M1); the 2025Q4 advance slipped to 20 Feb 2026 (first vintage 2026M3; the usual mid-quarter vintage is empty for both, and the Philadelphia Fed's own quarterly-vintage rule would drop them). Unemployment: September 2025 was published late (20 Nov 2025) and October 2025 was never collected, so 2025Q3 is taken from a later vintage and 2025Q4 is a two-month average. CPI: October 2025 was never published, so 2025Q4 and 2026Q1 quarterly growth rates rest on the Philadelphia Fed's own history values. Surveys: the 2025Q4 survey (deadline 11 Nov 2025) had no 2025Q3 jump-off values except CPI and interest rates - panelists supplied their own; the 2026Q1 survey was delayed to a 2 Mar 2026 deadline (normally about 10 Feb), so its nowcast had about three more weeks of data than usual.",
+    "The Philadelphia Fed's own Error Statistics files were last released 22 Aug 2025 and end with realised data for 2025Q2; every row after 2025Q2 is computed here from the Median Forecast files and the Real-Time Data Set, by code that reproduces the Fed's forecast, initial-release and no-change columns exactly (max difference 0.000000) on every overlapping quarter.",
+    "The SPF was run by the ASA/NBER from 1968Q4 and by the Philadelphia Fed from 1990Q2; panel size and membership change throughout. The forecast scored is the cross-sectional MEDIAN, so this is consensus accuracy, not any individual's.",
+    "Last period 2026Q3: the 2026Q3 first releases came out in October-November 2026; 2026Q4 cannot be scored until its first releases in January-February 2027."
+  ],
+  "n_rows": 215
+}

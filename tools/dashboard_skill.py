@@ -15,9 +15,9 @@ BODY = r"""
 <h1>Has forecast error fallen?</h1>
 <p class="lede">Realised forecast error, year by year, in the domains that
 forecast the same thing repeatedly and publish their own scores. Weather,
-elections, macroeconomics, actuarial and demographic projection, sport and
-epidemics — fitted the same way as the record series on the other two pages, so
-the rates are comparable.</p>
+elections, macroeconomics, actuarial and demographic projection, clinical risk
+prediction, sport and epidemics — fitted the same way as the record series on
+the other two pages, so the rates are comparable.</p>
 
 <p>This is a different question from the one the <a href="bending.html"
 target="_self">curve-bending page</a> asks, and from the one on the
@@ -90,6 +90,41 @@ by default. They are worth keeping for the opposite purpose: where a fixed
 formula and a real forecaster are scored on the same events, the gap between
 them is the forecaster's contribution with the target's predictability taken
 out.</p>
+
+<p>Mortality projection is the clearest case of that gap doing work. A
+national life-expectancy projection is one noisy number, so the actuarial
+panels now also score projections group by group and beside a fixed rule that
+simply extends each group's own ten-year trend. The United Nations' projection
+of life expectancy ten years ahead, across 154 to 200 countries, went from an
+error 91% of the trend rule's in the 1992 revision to 60–69% in the 2004–2012
+revisions, a decline of about 1.5% a year that survives dropping the pandemic
+years; at five years the ratio is flat. The UK's projection of death rates by
+age and sex shows nothing of the kind: across six vintages its error is 90% to
+117% of the trend rule's, because the official projection and the rule made the
+same mistake, extending the fast improvement of the 2000s. One caution on the
+UN result — the outcome it is scored against is the UN's own later estimate,
+which for countries with poor registration shares a model with the projections
+being scored.</p>
+
+<p>Clinical risk prediction is the other domain where an algorithm, not a
+person, makes the forecast, and its record is one step and then a plateau. On
+a fixed test set of 3,236 intensive-care stays, the severity scores published
+between 1984 and 2013 rank who will die with an error (one minus the area
+under the ROC curve) of 0.22 to 0.28; the first models trained on the
+benchmark's own data, in 2017, cut that to about 0.14, and three more years of
+published methods stayed between 0.127 and 0.156. Where successive
+generations of a bedside score are compared on one cohort, the newer one is
+often no better: the 2023 American heart-risk equations discriminate exactly
+as well as the 2013 ones they replaced (0.259 both, on 559,241 Californian
+adults), the 1991 APACHE III
+out-ranks its 2006 successor on one American hospital's patients (0.132
+against 0.139),
+and the 2016 quick sepsis criterion is far worse than the 1996 one it was
+meant to simplify (0.393 against 0.247 in Australian and New Zealand
+intensive care). Where calibration is reported it improves more than ranking
+does. Language models have not changed this so far: on the EHRSHOT benchmark's
+operational outcomes the best language-model encoder published by August 2026
+scores 0.203, against 0.176 for boosted trees on counts.</p>
 
 <div class="controls" id="controls"></div>
 <p class="note" id="controls-note"></p>
@@ -350,7 +385,6 @@ function controls() {
   const nShort = S.filter(s => s.trendQuality === "short").length;
   const fixedSeries = S.filter(s => s.forecaster === "fixed");
   const nFixed = fixedSeries.length;
-  const fixedNames = fixedSeries.map(s => s.short || s.title).join(", ");
   el.innerHTML = `<div class="control"><label>Domains</label>
       <div class="chips">${domains.map(d =>
         `<button class="chip" data-domain="${esc(d)}" aria-pressed="true"
@@ -365,8 +399,9 @@ function controls() {
     <div class="control"${nFixed ? "" : " hidden"}>
       <label><input type="checkbox" id="fixed"> include fixed-formula controls</label>
       <span class="note">${nFixed} series score one unchanging formula over
-        history (${esc(fixedNames)}). Their error tracks how predictable the
-        target was, not whether forecasting improved.</span>
+        history — an Elo rating, or a rule that extends each group's own past
+        trend. Their error tracks how predictable the target was, not whether
+        forecasting improved.</span>
     </div>`;
   el.addEventListener("click", ev => {
     const chip = ev.target.closest(".chip");
@@ -494,8 +529,9 @@ function indexed() {
   }
   const cw = host.clientWidth || 1000;
   const cols = Math.max(2, Math.min(6, Math.floor(cw / 190)));
-  const cellW = Math.max(110, Math.floor((cw - 46) / cols) - 12);
+  const cellW = Math.max(110, Math.floor((cw - 86) / cols) - 12);
   const omitted = [], clamped = [];
+  let held = 0;
 
   const domains = Array.from(new Set(list.map(x => x.s.domain))).sort((a, b) => {
     const ia = DOMAIN_ORDER.indexOf(a), ib = DOMAIN_ORDER.indexOf(b);
@@ -522,14 +558,28 @@ function indexed() {
         + `|${rate > 0 ? "+" : rate < 0 ? "−" : ""}${Math.abs(rate).toFixed(1)}% a year`
         + `${se === null ? "" : ` ± ${se.toFixed(1)}`}`;
       let out = 0;
+      // Several results on one date (every published method on a benchmark)
+      // are a scatter, not a path: joining them would draw a zigzag.
+      const scatter = new Set(drawable.map(p => p.t)).size < drawable.length;
       for (const p of drawable) {
         const rel = p.y / base;
         if (rel < Y_LO || rel > Y_HI) out++;
-        values.push({panel, ord, kind: "obs", t: p.t, rel, y: p.y,
+        values.push({panel, ord, kind: "obs", join: scatter ? "no" : "yes",
+                     t: p.t, rel, y: p.y,
                      label: p.label, unit: s.unit, series: s.title});
         tMin = Math.min(tMin, p.t); tMax = Math.max(tMax, p.t);
       }
       if (out) clamped.push(`${s.short || s.title} (${out})`);
+      // Points the curation keeps out of the fit (a spliced or provisional
+      // row) are still drawn, hollow, so the reader sees what was left out.
+      for (const p of s.points) {
+        if (p.fitted || !(p.y > 0)) continue;
+        values.push({panel, ord, kind: "held", t: p.t, rel: p.y / base, y: p.y,
+                     label: p.label + " (not in the fit)", unit: s.unit,
+                     series: s.title});
+        tMin = Math.min(tMin, p.t); tMax = Math.max(tMax, p.t);
+        held++;
+      }
       for (let i = 0; i <= 40; i++) {
         const t = fit.tFirst + (fit.tLast - fit.tFirst) * i / 40;
         const y = fromZ(s, fit.intercept + fit.slope * t);
@@ -562,7 +612,7 @@ function indexed() {
               sort: {field: "ord", op: "min"},
               header: {labelExpr: "split(datum.value, '|')", labelFontSize: 11,
                        labelAnchor: "start", labelPadding: 4,
-                       labelLimit: cellW + 30}},
+                       labelLimit: cellW + 6}},
       columns: cols,
       spacing: {row: 16, column: 12},
       spec: {
@@ -571,10 +621,13 @@ function indexed() {
           {mark: {type: "rule", color: "#b9bfc7", strokeDash: [3, 3]},
            encoding: {y: {datum: 1, type: "quantitative",
                           scale: {type: "log", domain: [Y_LO, Y_HI]}}}},
-          {transform: [{filter: "datum.kind === 'obs'"}],
+          {transform: [{filter: "datum.kind === 'obs' && datum.join === 'yes'"}],
            mark: {type: "line", strokeWidth: 1, opacity: 0.8, clip: true,
-                  color: C[d] || "#777",
-                  point: {size: 10, filled: true, color: C[d] || "#777"}},
+                  color: C[d] || "#777"},
+           encoding: {x, y}},
+          {transform: [{filter: "datum.kind === 'obs'"}],
+           mark: {type: "point", size: 10, filled: true, opacity: 0.9,
+                  clip: true, color: C[d] || "#777"},
            encoding: {
              x, y,
              tooltip: [
@@ -584,6 +637,17 @@ function indexed() {
                {field: "unit", type: "nominal", title: "unit"},
                {field: "rel", type: "quantitative", format: ".2f",
                 title: "× its own median"},
+             ]}},
+          {transform: [{filter: "datum.kind === 'held'"}],
+           mark: {type: "point", size: 26, filled: false, strokeWidth: 1.4,
+                  clip: true, color: C[d] || "#777"},
+           encoding: {
+             x, y,
+             tooltip: [
+               {field: "series", type: "nominal", title: "series"},
+               {field: "label", type: "nominal", title: "period"},
+               {field: "y", type: "quantitative", format: ".4~g", title: "error"},
+               {field: "unit", type: "nominal", title: "unit"},
              ]}},
           {transform: [{filter: "datum.kind === 'fit'"}],
            mark: {type: "line", strokeWidth: 2, color: "#1f2328", clip: true},
@@ -610,6 +674,11 @@ function indexed() {
       parts.push("Not drawn, because a log axis has no zero: "
         + `${omitted.join("; ")} - an error of zero at the precision the source `
         + "publishes, shown in the series' own card and in the table below.");
+    }
+    if (held) {
+      parts.push(`Hollow points (${held}) are observations kept out of the `
+        + "fitted line - a provisional or spliced row, with the reason in "
+        + "trends/curation.json.");
     }
     note.textContent = parts.join(" ");
   }

@@ -1,0 +1,28 @@
+{
+  "slug": "med-sepsis-seymour-icu",
+  "title": "Sepsis criteria and in-hospital death, patients in the ICU: SIRS, SOFA, LODS, qSOFA",
+  "subtitle": "1 - AUROC for in-hospital mortality among 7,932 encounters with suspected infection in the ICU (UPMC validation cohort), for four sepsis criteria added to a baseline risk model; each plotted at the year it was published.",
+  "unit": "1 - AUROC",
+  "group": "sepsis-mortality",
+  "lead": "in-hospital death, from the time infection is suspected",
+  "pre_trend": "0.36 (SIRS, 1992), 0.26 (SOFA, 1996), 0.25 (LODS, 1996), 0.34 (qSOFA, 2016).",
+  "bend": "The 2016 criterion is worse than both 1996 scores and close to the 1992 one.",
+  "ai_exposure": "none, all versions are regression-derived point scores or equations built by clinical epidemiologists",
+  "upstream": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5433435/"
+  ],
+  "caveats": [
+    "Seymour et al., JAMA 2016 (Sepsis-3 criteria paper, doi 10.1001/jama.2016.0288), validation half (74,454 encounters) of the UPMC primary cohort; values from the Results text (also in the abstract).",
+    "AUROCs are for a baseline-risk model plus the score; the baseline model alone gives 0.58 in ICU and 0.69 outside ICU, so levels are not raw-score AUROCs.",
+    "qSOFA (2016) was derived in the other half of this same UPMC cohort, so its row is a split-sample validation, not an external one; SIRS, SOFA and LODS were developed elsewhere.",
+    "These are bedside criteria of very different complexity (qSOFA: three items, no laboratory tests), not successive refits of one model."
+  ],
+  "series_kind": "B: successive generations of a score, head-to-head on one cohort",
+  "forecaster": "evolving",
+  "forecaster_note": "Each row is a different, later-published version of the scoring formula applied to the same patients; the patients are fixed and the algorithm changes.",
+  "domain": "medicine",
+  "direction": "lower_better",
+  "scale": "linear",
+  "kind": "level",
+  "n_rows": 4
+}

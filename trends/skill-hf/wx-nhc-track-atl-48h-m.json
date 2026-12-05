@@ -1,0 +1,38 @@
+{
+  "slug": "wx-nhc-track-atl-48h-m",
+  "title": "NHC Atlantic track forecast error, 48 h (monthly)",
+  "subtitle": "Monthly mean great-circle distance between forecast and best-track position for the National Hurricane Center official (OFCL) forecast at 48 h lead, Atlantic basin, tropical storms and hurricanes only (tropical depressions excluded: best-track wind >= 34 kt at both the initial and the verifying time). Each forecast is assigned to the calendar month (UTC) of its initial time. Through 2025 the monthly means are computed here from NHC's published per-forecast official error database; 2026 is computed here from the public ATCF a-decks and operational b-decks with the same rules (which reproduce the database for 2010-2025 to within 0.1-0.3 n mi per forecast) and is preliminary.",
+  "unit": "nautical miles",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "weather",
+  "group": "nhc-track-atl-m",
+  "lead": "48 h",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2026-09",
+  "forecaster": "evolving",
+  "forecaster_note": "The NHC official forecast is made by operational forecasters whose guidance models, observations and practice change every season.",
+  "pre_trend": "Season means fall about 4.0% a year over 1990-2025 (log-linear fit to forecast-weighted season means).",
+  "bend": "Season means change by -4.8% a year over 1990-2009 and -3.1% a year over 2010-2025; month-to-month scatter is far larger than any within-year change.",
+  "change_2026": "2026 season mean (preliminary) 39.1 n mi (n=13) against 53.2 in 2025 (n=142) and 53.5 pooled over 2021-25 (n=875); that is below the 2016-25 range of season means (43.5 in 2021 to 76.1 in 2019). Same-month comparison, 2026 vs 2016-25 pooled: Sep 27.4 (n=5) vs 55.4 (n=910). The 2026 sample is small (and serially correlated), so this is weak evidence. NHC's 2026 Verification Report Preview (posted 2026-12-01, no table of errors) says of the Atlantic: \"The track forecast errors were 16-32% lower than the preceding 5-yr means\"; the all-cyclone values recomputed here are 16-32% below the 2021-25 means at 12-96 h, matching it.",
+  "ai_exposure": "medium - a human-issued forecast, but AI guidance (Google DeepMind ensemble mean, GDMI) has been in NHC operations since 2025 and in 2026 is a member of the TVCN/IVCN/HCCA consensus aids the forecasters lean on.",
+  "upstream": [
+    "https://www.nhc.noaa.gov/verification/errors/1970-present_OFCL_v_BCD5_ind_ATL_TI_errors_noTDs.txt",
+    "https://www.nhc.noaa.gov/verification/pdfs/Verification_2026.pdf",
+    "https://www.nhc.noaa.gov/verification/verify7.shtml",
+    "https://www.nhc.noaa.gov/verification/pdfs/Error_Tabulation_File_Format.pdf",
+    "https://ftp.nhc.noaa.gov/atcf/aid_public/",
+    "https://ftp.nhc.noaa.gov/atcf/btk/"
+  ],
+  "caveats": [
+    "Last period is the last month of 2026 with at least 5 verifying forecasts in this population. NHC's own error database and annual tables stop at the 2025 season (files last modified 2026-07-08). The only official 2026 statement as of 2026-12-05 is the 7-page 2026 Verification Report Preview (posted 2026-12-01), which gives percentages against 5-year means but no error table; the full report is due in spring 2027 and the 2026 rows here will shift when final best tracks are issued.",
+    "Monthly values exist only for months with at least 5 verifying forecasts; the hurricane season runs roughly June-November, so most calendar months are absent and early- and late-season months rest on few storms.",
+    "Forecasts are issued every 6 h and are serially correlated; NHC treats forecasts less than 18 h apart as not independent, so the effective sample size is roughly one third of n.",
+    "Population: tropical storms and hurricanes only (tropical depressions excluded: best-track wind >= 34 kt at both the initial and the verifying time); subtropical stages included, extratropical/remnant-low stages excluded; verification requires the system to be a tropical or subtropical cyclone at both the initial and the verifying time.",
+    "A month's difficulty depends on which storms happened to occur; compare with the CLIPER5/Decay-SHIFOR5 control series and the ratio series in the companion group to separate forecaster skill from predictability.",
+    "Rows through 2025 use NHC's database as of its 2026-07-08 edition (final best tracks). Season means of these monthly rows reproduce NHC's annual tables."
+  ],
+  "n_rows": 199
+}

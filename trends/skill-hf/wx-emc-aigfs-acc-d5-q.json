@@ -1,0 +1,38 @@
+{
+  "slug": "wx-emc-aigfs-acc-d5-q",
+  "title": "NCEP AIGFS (machine-learned): 500 hPa height forecast error, day 5 (90-day means, NOAA EMC)",
+  "subtitle": "90-day mean anomaly correlation of NOAA's operational machine-learned AIGFS (GraphCast-based; v1.0 from 17 Dec 2025, v1.1 from 27 Jul 2026), 500 hPa geopotential height at day 5 (T+120 h, 00 UTC), Northern Hemisphere 20N-80N on NCEP grid G004, verified against the model's own analysis by NOAA EMC's Evaluation and Verification System (EVS); CONVERTED TO AN ERROR as 1 - ACC. Each row is one rolling 90-day window as printed in the legend of EMC's AIGFS verification plot; the date is the window's middle month.",
+  "unit": "1 - anomaly correlation (dimensionless; 0 = perfect)",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "weather",
+  "group": "emc-acc-q",
+  "lead": "5 days",
+  "kind": "level",
+  "pre_trend": "Not measurable: two overlapping-season 90-day windows in 2026 only.",
+  "bend": "Not measurable (two points).",
+  "ai_exposure": "high - this IS the AI model.",
+  "upstream": [
+    "https://www.emc.ncep.noaa.gov/users/verification/global/aigfs/prod/",
+    "https://www.emc.ncep.noaa.gov/users/verification/global/aigfs/prod/atmos/grid2grid/images/evs.global_det.acc.hgt_p500.last90days.timeseries_valid00z_f120.g004_nhem.png",
+    "https://web.archive.org/web/20260712082102/https://www.emc.ncep.noaa.gov/users/verification/global/aigfs/prod/atmos/grid2grid/images/evs.global_det.acc.hgt_p500.last90days.timeseries_valid00z_f120.g004_nhem.png",
+    "https://www.nco.ncep.noaa.gov/pmb/changes/",
+    "https://www.weather.gov/media/notification/pdf_2026/scn26-68_AIGFS_v1.1.pdf"
+  ],
+  "caveats": [
+    "ONLY TWO ROWS, AND NOT CALENDAR QUARTERS. EMC publishes this comparison only as a rolling last-90-days picture with no archive; the 90-day means are printed in the plot legend. One earlier state of the image survives in the Internet Archive (captured 2026-07-12, window 12 Apr-10 Jul 2026); the other is the live image on 2026-12-05 (window 5 Sep-3 Dec 2026). Frequency is labelled quarterly for want of a better word.",
+    "NO PRE-2026 BASELINE. AIGFS became operational on 17 Dec 2025 (NCEP implementation log), so no like-for-like history before 2026 exists in this source; EMC's long-term monthly GFS/ECMWF plots (https://www.emc.ncep.noaa.gov/users/verification/global/gfs/prod/atmos/long_term/monthly_yearly_stats/) are pictures only and do not include AIGFS.",
+    "LIKE-FOR-LIKE WITHIN A WINDOW. All three models are scored by the same system on the same days: window 1 ACC GFS 0.879 / AIGFS 0.904 / ECMWF 0.921; window 2 GFS 0.892 / AIGFS 0.911 / ECMWF 0.933. As errors (1 - ACC) the AI model is 21% below the GFS in window 1 and 18% below in window 2, and ECMWF's physics model is 18% and 25% below the AI model.",
+    "The two windows are different seasons (spring-summer vs autumn), so the change between rows is mostly seasonal, not improvement. AIGFS was upgraded to v1.1 on 27 Jul 2026 (NWS SCN 26-68), between the windows.",
+    "Each model is verified against its own analysis ('Validation: Model's Own Anl.' on the plot); region is 20N-80N, not the WMO 20-90N, so levels differ slightly from the WMO Lead Centre series (wx-ncep-acc-d5-m).",
+    "LAST PERIOD: window ending 2026-12-03, the latest on the EMC page on 2026-12-05.",
+    "NOAA's raw EVS statistics files (nomads.ncep.noaa.gov/pub/data/nccf/com/evs/) returned HTTP 403 to an unauthenticated request and were not pursued."
+  ],
+  "n_rows": 2,
+  "frequency": "quarterly",
+  "seasonal": true,
+  "last_period": "2026-10",
+  "change_2026": "No prior-year baseline exists. Within 2026: AIGFS error (1 - ACC) is -21% relative to the GFS in the Apr-Jul window and -18% in the Sep-Dec window; ECMWF's IFS is -35% and -38% relative to the GFS in the same windows. The AI-over-physics gap at NOAA did not widen between the two windows.",
+  "forecaster": "evolving",
+  "forecaster_note": "NOAA's operational AI model; upgraded from v1.0 to v1.1 on 27 Jul 2026, between the two windows."
+}

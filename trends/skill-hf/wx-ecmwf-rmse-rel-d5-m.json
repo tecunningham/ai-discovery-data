@@ -1,0 +1,38 @@
+{
+  "slug": "wx-ecmwf-rmse-rel-d5-m",
+  "title": "ECMWF 500 hPa height RMSE relative to climatology amplitude, day 5 (monthly)",
+  "subtitle": "COMPUTED HERE, not published: the monthly-mean RMSE of ECMWF's operational forecast of 500 hPa height at day 5 (T+120 h, 00 UTC, N. extratropics 20-90N, vs own analysis) divided by the same month's RMS anomaly of ECMWF's T+24 h forecast (a close proxy for the RMSE a climatology forecast would have scored), both from the WMO Lead Centre for Deterministic NWP Verification. Dimensionless; 0 is perfect and about 1 is no better than forecasting climatology. Script: skill-hf-work/nwp/scripts/build_lcdnv.py.",
+  "unit": "RMSE / RMS anomaly (dimensionless)",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "weather",
+  "group": "ecmwf-rmse-rel-m",
+  "lead": "5 days",
+  "kind": "level",
+  "pre_trend": "Day-5 relative RMSE falls about 1.4% a year over 2011-08 to 2026-10 (log-linear fit with month-of-year dummies, 183 months).",
+  "bend": "The fitted rate is -2.1% a year up to 2018 and -0.8% a year over 2019-2025 (-1.0% with 2026 included).",
+  "ai_exposure": "high - see wx-ecmwf-acc-d5-m; this is the physics IFS only.",
+  "upstream": [
+    "https://wmolcdnv.ecmwf.int/",
+    "https://wmolcdnv.ecmwf.int/api/plot-data/?field=z500&score=rmsef&domain=n.hem&reference=an&plotType=timeseries&steps=120&runningMean=1",
+    "https://wmolcdnv.ecmwf.int/api/plot-data/?field=z500&score=rmsaf&domain=n.hem&reference=an&plotType=timeseries&steps=24&runningMean=1"
+  ],
+  "caveats": [
+    "WHAT THE DENOMINATOR IS. The Lead Centre publishes the RMS anomaly of the FORECAST field, not of the analysis. At T+24 h the two agree closely (ACC is 99.8-99.9%), so the T+24 forecast RMS anomaly is used as the size of the anomalies to be forecast. It measures the atmosphere and the fixed climatology, not forecast skill.",
+    "RELATION TO 1 - ACC. For a forecast whose anomalies have about the right amplitude, 1 - ACC is approximately half the square of this ratio, so wx-ecmwf-acc-d5-m is already a climatology-normalised error; this series is the same information from the RMSE side and is not independent evidence.",
+    "Ratio of monthly means, not a monthly mean of daily ratios.",
+    "SOURCE AND MONTH DEFINITION. Values are the monthly means published by the WMO Lead Centre for Deterministic NWP Verification (LC-DNV, hosted by ECMWF), which collects scores each centre computes for itself to the WMO standard (WMO-No. 485: 1.5-degree grid, extratropics 20-90N, verification against the centre's OWN analysis). The plot page does not say how a month is defined, but an independent recomputation from ECMWF open data (wx-ifs-rmse-d5-m in this batch) reproduces the Lead Centre's ECMWF day-5 RMSE to within 0.3% in every one of 31 common months (mean ratio 1.0004) when forecasts are assigned to the month of their VERIFICATION date and pooled as the square root of the mean daily squared error, so that is the convention.",
+    "SAMPLE SIZE IS NOMINAL. The leading 'n=' in each note is the number of calendar days in the month (one forecast per day from the stated run), because the Lead Centre does not publish the count of forecasts averaged. Daily scores are strongly autocorrelated (a blocking episode lasts a week or more), so the effective sample is several times smaller than n.",
+    "OWN-ANALYSIS VERIFICATION. Each centre is scored against its own analysis, so centres are not strictly comparable in level, and an analysis that changes at an upgrade changes the truth as well as the forecast.",
+    "PREDICTABILITY CONFOUND. Month-to-month and year-to-year swings in how predictable the flow was move every centre together; compare the centres in this group with each other (the other centres' day-5 series are in the same group) before reading a single month as a model change. NCEP's GFS had no model upgrade between v16.3 (29 Nov 2022) and the end of this record (https://www.nco.ncep.noaa.gov/pmb/changes/), so it is the nearest thing to a frozen-model control in the group.",
+    "MODEL CYCLES (a step at one of these dates is what to look for). IFS cycle implementation dates as listed at https://confluence.ecmwf.int/display/FCST/Changes+to+the+forecasting+system : 41r2 8 Mar 2016 (horizontal resolution increase); 43r1 22 Nov 2016; 43r3 11 Jul 2017; 45r1 5 Jun 2018; 46r1 11 Jun 2019; 47r1 30 Jun 2020; 47r2 11 May 2021; 47r3 12 Oct 2021; 48r1 27 Jun 2023; 49r1 12 Nov 2024; 50r1 12 May 2026. (The four or five cycle changes of 2011-2015 are on ECMWF's 'IFS cycle upgrades pre 2023' page and were not transcribed.) The AI system is separate: AIFS Single v1 became operational 25 Feb 2025, AIFS ENS v1 1 Jul 2025, and AIFS Single v2 / AIFS ENS v2 went live with IFS 50r1 on 12 May 2026 (https://www.ecmwf.int/en/about/media-centre/news/2026/ifs-cycle-50r1-aifsv2-live). With 50r1 ECMWF also 'removed the duplication between the old HRES single forecast and the Ensemble control'.",
+    "LAST PERIOD 2026-10. Collected 2026-12-05; the Lead Centre's record for ECMWF ended at 2026-10 on that date (centres submit monthly, typically one to two months in arrears). The source does not mark recent months provisional."
+  ],
+  "n_rows": 183,
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2026-10",
+  "change_2026": "Jan-Oct 2026 mean 0.3594 against 0.3788 for the same months of 2021-2025 (-5.1%); the single-year values for those months in 2021-2025 range 0.3731-0.3906. 4 of 10 months are below every one of the prior five years and 1 above every one. Jan-Apr 2026 0.3323 vs 0.3420-0.3598 in 2021-2025; Jun-Oct 2026 (after IFS 50r1) 0.3726 vs 0.3891-0.4094.",
+  "forecaster": "evolving",
+  "forecaster_note": "An evolving operational model's error divided by a fixed climatology reference on the same months, which removes most of the month-to-month change in how large the anomalies were."
+}

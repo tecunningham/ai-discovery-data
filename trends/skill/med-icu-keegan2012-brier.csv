@@ -1,0 +1,5 @@
+date,value,label,credit,confidence,source_url,note
+1991,0.0771,APACHE III,human,high,https://pmc.ncbi.nlm.nih.gov/articles/PMC3465106/,"n=2596; Brier score 0.0771; abstract of Keegan et al. 2012; date is the year the score was published, assigned here"
+2005,0.089,SAPS 3,human,high,https://pmc.ncbi.nlm.nih.gov/articles/PMC3465106/,"n=2596; Brier score 0.0890; same abstract; date is the year the score was published, assigned here"
+2006,0.0749,APACHE IV,human,high,https://pmc.ncbi.nlm.nih.gov/articles/PMC3465106/,"n=2596; Brier score 0.0749; same abstract; date is the year the score was published, assigned here"
+2007,0.0932,MPM0-III,human,high,https://pmc.ncbi.nlm.nih.gov/articles/PMC3465106/,"n=2596; Brier score 0.0932; same abstract; date is the year the score was published, assigned here"

@@ -1,0 +1,34 @@
+{
+  "slug": "sport-nba-closing-vs-elo-m",
+  "title": "NBA closing moneyline relative to a fixed Elo, monthly (Brier ratio)",
+  "subtitle": "Relative-skill series for the NBA. Sum of two-outcome Brier scores of the market's no-vig closing home win probability (the per-game no-vig closing probability published in the Bet Better open dataset on Mendeley Data (DOI 10.17632/5mygfmbjsj.1, CC BY 4.0): closing moneylines from The Odds API, each sportsbook's prices converted to probabilities and scaled to sum to 1, then averaged over the 3 or more books quoting the game) divided by the sum of Brier scores of a FIXED Elo computed here from the same file's scores with FiveThirtyEight's published NBA constants (K=20, home court 100 points, margin multiplier (margin+3)^0.8/(7.5+0.006*winner rating gap), 25% reversion to 1505 between seasons, every team at 1500 in October 2021; nothing fitted), over the identical games, over every regular-season game in the file played in the calendar month (date = UTC date of the game), October 2022 to March 2026. Equals 1 minus the market's Brier skill score against the fixed Elo. Computed here, not published; lower is better.",
+  "unit": "ratio of Brier scores (market / fixed Elo; below 1 = market better)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "sport",
+  "group": "sport-nba-m",
+  "lead": "at tip-off (closing line)",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2026-03",
+  "forecaster": "evolving",
+  "forecaster_note": "The numerator is an operating betting market, the denominator a frozen formula on the same games.",
+  "change_2026": "Only January to 13 March 2026 is covered (the file stops there). No visible change: pooled over the 2026 months with data (Jan, Feb, Mar; n=500) the Brier ratio (closing / fixed Elo) is 0.902 (SE 0.023), against a mean of 0.920 for the same months of 2023-2025 (year-to-year SD 0.012; 2023 0.928; 2024 0.906; 2025 0.926), i.e. -1.5 SD from the prior-year mean (prediction t=-1.3 on 2 df; beyond +/-4.3 would be notable). Month by month, 1 of 3 2026 months are below their 2023-2025 same-month mean.",
+  "pre_trend": "Too short for a trend: season ratios are 0.944, 0.908, 0.916 and 0.931 for 2022-23 to 2025-26.",
+  "bend": "None visible.",
+  "ai_exposure": "low-to-medium, as for the closing line.",
+  "upstream": [
+    "https://data.mendeley.com/datasets/5mygfmbjsj/1",
+    "https://doi.org/10.17632/5mygfmbjsj.1",
+    "https://betbetter.world/studies/"
+  ],
+  "caveats": [
+    "Last period is 2026-03 and it is PARTIAL: the file (published 1 November 2026) stops at 2026-03-13, with 994 of the 2025-26 season's roughly 1,230 games and nothing from 2026-27, although the dataset's own description advertises NBA 2021-2026. There is therefore no NBA reading for April-November 2026.",
+    "Third-party derived data: the probabilities are the publisher's (a betting-analysis site), not raw odds, so the de-margining and book-averaging cannot be re-done here; all rows are confidence medium. An independent check on the same publisher's NFL file against nflverse moneylines gave a correlation of 0.999.",
+    "Monthly SE of the ratio is about 0.03-0.06 (se= in each row's note).",
+    "The Elo baseline has only one season of burn-in, so the ratio in 2022-23 is biased slightly low (the baseline is handicapped); comparisons across 2023-24 to 2025-26 are cleaner.",
+    "Seasonality: the file covers regular seasons only, so rows exist for October-April and never for May-September. October and April are part-months (about 55-115 games against 160-235 in a full month); late-season months contain tanking and rested starters."
+  ],
+  "n_rows": 27
+}

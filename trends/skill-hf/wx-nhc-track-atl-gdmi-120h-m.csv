@@ -1,0 +1,4 @@
+date,value,label,credit,confidence,source_url,note
+2025-08,152.2,Aug 2025 forecasts,ai,high,https://ftp.nhc.noaa.gov/atcf/archive/,"n=23; homogeneous with OFCL (both verify); computed here from archived ATCF a-decks and final b-decks. NWS/NHC Q&A (weather.gov/news/261102-AI-Hurricane-Forecasting): ""NHC has partnered directly with Google DeepMind to develop a new AI hurricane forecast model that was used experimentally during the 2025 season.""."
+2025-09,270.3,Sep 2025 forecasts,ai,high,https://ftp.nhc.noaa.gov/atcf/archive/,n=16; homogeneous with OFCL (both verify); computed here from archived ATCF a-decks and final b-decks.
+2025-10,113.8,Oct 2025 forecasts,ai,high,https://ftp.nhc.noaa.gov/atcf/archive/,n=19; homogeneous with OFCL (both verify); computed here from archived ATCF a-decks and final b-decks.

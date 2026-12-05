@@ -1,0 +1,35 @@
+{
+  "direction": "lower_better",
+  "domain": "finance",
+  "kind": "level",
+  "frequency": "quarterly",
+  "seasonal": false,
+  "ai_exposure": "medium; sell-side analyst consensus, where AI tools are in growing use but no source credits a model",
+  "upstream": [
+    "https://insight.factset.com/topic/earnings",
+    "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_MMDDYY.pdf",
+    "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026.pdf"
+  ],
+  "slug": "fin-sp500-eps-beatmiss-q",
+  "title": "S&P 500 earnings: share beating minus share missing (FactSet)",
+  "subtitle": "Percentage of S&P 500 companies reporting EPS above the mean analyst estimate minus the percentage reporting below it, from FactSet Earnings Insight late in each reporting season; an unbiased consensus would give about zero; difference computed here from the two published shares",
+  "unit": "percentage points",
+  "scale": "linear",
+  "group": "sp500-eps-beat",
+  "lead": "0 (consensus on the eve of each report)",
+  "forecaster": "evolving",
+  "forecaster_note": "The consensus of sell-side analysts covering S&P 500 companies; a bias measure pooled over about 500 companies each quarter.",
+  "pre_trend": "No decline: the gap averaged 56 points in 2016Q4-2019Q4 and 58 points in 2022-25.",
+  "bend": "Rises to 62-77 points in 2020Q2-2021Q3, returns to 42-69 in 2022-25, and is 73-76 in all three 2026 quarters.",
+  "caveats": [
+    "Last period is 2026Q3 (reporting season essentially complete by late November 2026); 2026Q4 reports begin mid-January 2027.",
+    "Starts 2016Q4 because FactSet's public PDF archive is reachable only from December 2016; earlier issues return 404.",
+    "Each quarter is read from the last weekly issue whose text still states the figure, when 93-100% of companies had reported; the share reported is in each row's note, and late reporters can move the final number by a few tenths; rows read with under 95% reported (including 2026Q3, at 93%) are marked confidence medium as provisional.",
+    "S&P 500 membership and sector weights change over time; a handful of mega-cap companies can dominate the aggregate in a given quarter (FactSet attributes much of the 2026Q3 shortfall to three companies).",
+    "A one-sided bias measure, not an error magnitude: companies guide conservatively and analysts shade to beatable numbers, so the gap is structurally positive.",
+    "n in each note is approximate (share reported times 500 constituents)."
+  ],
+  "change_2026": "Beat-minus-miss gap by quarter since 2025 (points): 2025Q1 60; 2025Q2 67; 2025Q3 69; 2025Q4 52; 2026Q1 74; 2026Q2 76; 2026Q3 73; 2022-25 mean 58.",
+  "n_rows": 40,
+  "last_period": "2026-08"
+}

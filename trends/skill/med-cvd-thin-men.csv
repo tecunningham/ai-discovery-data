@@ -1,0 +1,4 @@
+date,value,label,credit,confidence,source_url,note
+1991,0.25,NICE-adjusted Framingham (Anderson 1991),human,high,https://pmc.ncbi.nlm.nih.gov/articles/PMC2869403/,"n=785733; AUROC 0.750, men; Table 3 of Collins & Altman 2010 (THIN cohort); date is the year the score was published, assigned here"
+2007,0.229,QRISK1,human,high,https://pmc.ncbi.nlm.nih.gov/articles/PMC2869403/,"n=785733; AUROC 0.771, men; Table 3 of Collins & Altman 2010; date is the year the score was published, assigned here"
+2008,0.227,QRISK2,human,high,https://pmc.ncbi.nlm.nih.gov/articles/PMC2869403/,"n=785733; AUROC 0.773, men; Table 3 of Collins & Altman 2010; date is the year the score was published, assigned here"

@@ -1,0 +1,42 @@
+{
+  "slug": "wx-aifs-ifs-ratio-d7-m",
+  "title": "AIFS (AI) error relative to IFS (physics), 500 hPa height, day 7 (monthly)",
+  "subtitle": "Ratio of the machine-learned AIFS's monthly RMSE to the physics-based IFS's monthly RMSE on identical forecasts: 500 hPa height, day 7 (T+168 h, 00 UTC), Northern Hemisphere extratropics (20-90N), both verified against the IFS operational analysis. Below 1 the AI model has the smaller error. COMPUTED HERE from ECMWF's open-data archive (not a published statistic).",
+  "unit": "AIFS RMSE / IFS RMSE (dimensionless; below 1 = AI model better)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "weather",
+  "group": "aifs-ifs-ratio-m",
+  "lead": "7 days",
+  "kind": "level",
+  "pre_trend": "Too short for a fitted trend (33 months from 2024-03). Same-month year-on-year change in the AIFS/IFS ratio: 2025 vs 2024 +0.4% (10 months), 2026 vs 2025 -0.2% (11 months). AIFS/IFS RMSE ratio at day 7: 0.901 in Mar-Dec 2024, 0.915 in 2025, 0.906 in Jan-Apr 2026 and 0.926 in Jun-Nov 2026 (Jun-Nov 2024: 0.905; Jun-Nov 2025: 0.886); the AIFS has the lower monthly RMSE in 31 of 33 months.",
+  "bend": "The AI advantage narrows a little after the May 2026 upgrade (ratio 0.926 in Jun-Nov 2026 against 0.886 and 0.905 in Jun-Nov 2025 and 2024): persistence-relative error changed +0.5% for the AIFS and -4.0% for the IFS year on year. In Jan-Feb 2025, the last two months of the experimental AIFS v0.2.1 (and the first winter after IFS 49r1), the ratio was 1.016 and 0.919; it was 1.001 in March 2025, the first full month of the operational AIFS Single v1.",
+  "ai_exposure": "high - a direct, dated AI-versus-physics comparison on identical targets from one centre.",
+  "upstream": [
+    "https://www.ecmwf.int/en/forecasts/datasets/open-data",
+    "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/",
+    "https://wmolcdnv.ecmwf.int/",
+    "https://confluence.ecmwf.int/display/FCST/Implementation+of+AIFS+Single+v1",
+    "https://confluence.ecmwf.int/display/FCST/Implementation+of+AIFS+Single+v2",
+    "https://confluence.ecmwf.int/display/FCST/Changes+to+the+forecasting+system"
+  ],
+  "caveats": [
+    "Both numerator and denominator are evolving systems, so a falling ratio means the AI model improved FASTER than the physics model, not that either stood still.",
+    "COMPUTED HERE, NOT PUBLISHED. Daily 00 UTC forecasts and analyses of 500 hPa geopotential (height) were read from ECMWF's open-data archive on AWS (s3://ecmwf-forecasts, CC-BY-4.0) by byte-range request, decoded with a GRIB2/CCSDS reader written for this job (no GRIB library was available), sampled on the WMO 1.5-degree verification grid (nodes 21N-90N, cosine-latitude weights), and scored against the IFS operational analysis (step 0 of the 00 UTC IFS run). Monthly value = square root of the mean daily squared error over forecasts VERIFYING in the month. Scripts: skill-hf-work/nwp/scripts/{fetch_ecmwf_opendata,grib2_ccsds,decode_ecmwf_opendata,score_ecmwf_opendata,build_opendata}.py.",
+    "VALIDATION. The IFS series built this way reproduces the WMO Lead Centre's published ECMWF day-7 RMSE (wx-ecmwf-rmse-d7-m) in all 31 common full months: mean ratio 1.0001, largest single-month difference 0.22%. The AIFS and persistence series come out of the identical code path.",
+    "SAME TARGETS FOR ALL THREE. IFS, AIFS and persistence are scored on exactly the same verification days and against the same analysis; a day enters only if all three forecasts exist (the AIFS run of 2025-02-25 00 UTC is absent from the archive).",
+    "TRUTH IS THE IFS ANALYSIS. The AIFS is initialised from the IFS analysis and has no analysis of its own, so both models are verified against it. This is ECMWF's own practice, but it is the physics system's analysis; from 12 May 2026 it is the cycle 50r1 analysis.",
+    "RMSE REWARDS SMOOTHNESS. Machine-learned models trained on squared error blur small scales at long leads, which lowers RMSE without being a better forecast in every sense. ECMWF on the May 2026 upgrade: 'AIFS v2 forecasts are less smooth than AIFS v1.1 forecasts. This increased forecast activity leads to small \"skill\" degradations at longer lead times for some variables' (https://confluence.ecmwf.int/display/FCST/Implementation+of+AIFS+Single+v2 ). No anomaly correlation could be computed here because that needs a climatology file.",
+    "VERSIONS (a step at one of these dates is what to look for). AIFS: experimental v0.2 / v0.2.1 in the open-data 'aifs' stream until 24 Feb 2025; AIFS Single v1 operational from the 06 UTC run of 25 Feb 2025; v1.1 on 31 Jul 2025, reverted 1 Aug, re-implemented 27 Aug 2025 (https://confluence.ecmwf.int/display/FCST/Implementation+of+AIFS+Single+v1 ); AIFS Single v2 from the 06 UTC run of 12 May 2026, fine-tuned on two more years of data with no change of architecture (https://confluence.ecmwf.int/display/FCST/Implementation+of+AIFS+Single+v2 ). IFS: cycle 48r1 until 11 Nov 2024, 49r1 from 12 Nov 2024, 50r1 from 12 May 2026 (https://confluence.ecmwf.int/display/FCST/Changes+to+the+forecasting+system ). ECMWF states that AIFS v1.1 degrades when started from 50r1 analyses, which is why both were upgraded the same day.",
+    "SHORT HISTORY. The open-data archive has the AIFS only from March 2024, so the baseline for 2026 is 2024-2025, not 2021-2025. 2024-03 is a partial month (n=24: the first forecasts verify 7 days after 2024-03-01). Before 2024-03-14 the AIFS fields are on the N320 reduced Gaussian grid and were bilinearly interpolated to the verification grid; later fields are on the 0.25-degree grid and sampled exactly.",
+    "LAST PERIOD 2026-11: the last complete verification month on 2026-12-05 (the archive is updated daily; December 2026 had four verifiable days and is omitted).",
+    "Only the 00 UTC runs and only the deterministic AIFS (AIFS Single) are scored; the AIFS ENS and ECMWF's formerly-run third-party models (GraphCast, Pangu-Weather, FourCastNet, Aurora - stopped on 12 May 2026) are not in the open-data archive in a comparable form."
+  ],
+  "n_rows": 33,
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2026-11",
+  "change_2026": "Jan-Nov 2026 mean 0.9164 against 0.9144 for the same months of 2024-2025 (+0.2%; only two prior years exist, and Jan-Feb have 2025 alone). Split at the 12 May 2026 upgrades: Jan-Apr 2026 0.9064 vs 0.9426 in 2024-2025; Jun-Nov 2026 0.9261 vs 0.8955 in Jun-Nov 2024-2025. The AI advantage narrows a little after the May 2026 upgrade (ratio 0.926 in Jun-Nov 2026 against 0.886 and 0.905 in Jun-Nov 2025 and 2024): persistence-relative error changed +0.5% for the AIFS and -4.0% for the IFS year on year.",
+  "forecaster": "evolving",
+  "forecaster_note": "Ratio of two evolving operational systems (ML AIFS over physics IFS) on the same days; atmospheric predictability cancels to first order."
+}

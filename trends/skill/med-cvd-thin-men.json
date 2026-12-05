@@ -1,0 +1,28 @@
+{
+  "slug": "med-cvd-thin-men",
+  "title": "10-year cardiovascular risk, UK men: Framingham, QRISK1, QRISK2 on one cohort",
+  "subtitle": "1 - AUROC for predicting a first cardiovascular event within 10 years in UK men aged 35-74 (THIN primary-care cohort), for three successive risk equations evaluated on the same patients; each plotted at the year the equation was published.",
+  "unit": "1 - AUROC",
+  "group": "cvd-10y",
+  "lead": "10 y",
+  "pre_trend": "Error falls from 0.250 (Framingham, 1991) to 0.229 (QRISK1, 2007) and 0.227 (QRISK2, 2008): 9% lower over 17 years, 0.6% a year.",
+  "bend": "Nearly all of the gain is Framingham to QRISK1; QRISK1 to QRISK2 adds 0.002.",
+  "ai_exposure": "none, all versions are regression-derived point scores or equations built by clinical epidemiologists",
+  "upstream": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2869403/"
+  ],
+  "caveats": [
+    "One external cohort (THIN, UK general practice, 1.58 million patients aged 35-74, 71,465 events); AUROC from Table 3 of Collins & Altman, BMJ 2010;340:c2442.",
+    "'NICE Framingham' is the Anderson 1991 Framingham equation with the adjustments NICE recommended, dated 1991 here; it was derived on 5,573 US participants (as stated in the paper's discussion), the QRISK scores on UK primary-care data, so part of the gain is a change of derivation population, not of method.",
+    "Brier scores in the same table barely move (women 0.054, 0.052, 0.052; men 0.082, 0.076, 0.076 for Framingham, QRISK1, QRISK2).",
+    "Missing risk-factor data were multiply imputed (cholesterol ratio missing for about 75%)."
+  ],
+  "series_kind": "B: successive generations of a score, head-to-head on one cohort",
+  "forecaster": "evolving",
+  "forecaster_note": "Each row is a different, later-published version of the scoring formula applied to the same patients; the patients are fixed and the algorithm changes.",
+  "domain": "medicine",
+  "direction": "lower_better",
+  "scale": "linear",
+  "kind": "level",
+  "n_rows": 3
+}

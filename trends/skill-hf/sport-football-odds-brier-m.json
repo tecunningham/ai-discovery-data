@@ -1,0 +1,34 @@
+{
+  "slug": "sport-football-odds-brier-m",
+  "title": "Football pre-match odds, monthly: Brier score of Bet365 1X2 odds",
+  "subtitle": "Three-outcome Brier score, sum_k (p_k - o_k)^2 averaged over matches (range 0-2), of Bet365's PRE-MATCH (pre-closing) 1X2 decimal odds (B365H/B365D/B365A, collected by football-data.co.uk on Friday afternoon for weekend games and Tuesday afternoon for midweek games) with the overround removed proportionally, over every match played in the calendar month in the five big European leagues (England Premier League, Germany Bundesliga, Italy Serie A, Spain La Liga, France Ligue 1; football-data.co.uk files E0, D1, I1, SP1, F1). Monthly version of the annual sport-football-odds-brier. Computed here, not published; lower is better.",
+  "unit": "Brier score (three-outcome, 0-2)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "sport",
+  "group": "sport-football-m",
+  "lead": "pre-match (odds collected about 1-3 days before kick-off)",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2026-11",
+  "forecaster": "evolving",
+  "forecaster_note": "A bookmaker's posted price, set by in-house models and trading that are revised continuously over the 24 years.",
+  "change_2026": "No visible change: pooled over the 2026 months with data (Jan, Feb, Mar, Apr, May, Aug, Sep, Oct, Nov; n=1546) the Brier score is 0.5834 (SE 0.0081), against a mean of 0.5776 for the same months of 2019-2025 (year-to-year SD 0.0087; 2019 0.5798; 2020 0.5950 (7 of 9 months); 2021 0.5727; 2022 0.5735; 2023 0.5804; 2024 0.5694; 2025 0.5721), i.e. +0.7 SD from the prior-year mean (prediction t=+0.6 on 6 df; beyond +/-2.5 would be notable). Month by month, 4 of 9 2026 months are below their 2019-2025 same-month mean.",
+  "pre_trend": "A slow fall, all of it before 2012: OLS slope of the monthly value -0.0129 per decade (SE 0.0024) over 236 months to end-2025 (2002-2025, about 2% a decade), but +0.0015 per decade (SE 0.0054) over 136 months to end-2025 from 2012.",
+  "bend": "The small improvement stops around 2012; nothing since, at monthly or annual resolution.",
+  "ai_exposure": "low; no source credits a machine-learning system for the odds.",
+  "upstream": [
+    "https://www.football-data.co.uk/data.php",
+    "https://www.football-data.co.uk/notes.txt"
+  ],
+  "caveats": [
+    "Same definition, bookmaker and leagues as the annual sport-football-odds-brier; aggregated by season this script reproduces every annual value to 0.00001.",
+    "These are pre-closing odds collected one to three days ahead, not true opening odds; football-data.co.uk does not publish opening lines.",
+    "A month's raw Brier depends on fixture mix and luck (SE about 0.02-0.03 a month). Use sport-football-odds-vs-elo-m for a fixture-adjusted reading.",
+    "Months with fewer than 30 matches are omitted: June and July have no or almost no matches in every year except 2020 (the Covid restart); April 2020 had none; August 2020 (26 matches) and June 2024 (1) fall below 30. In the longer series June 2003, July 2005, June 2007 and June 2013 are likewise below 30 and omitted.",
+    "Last period is 2026-11. The 2026-27 season file was downloaded on 2026-12-05 and already holds matches to 3 December 2026; December 2026 is a partial month and is not emitted. Results and closing odds for played matches are final, so recent rows are not provisional.",
+    "Seasonality: through the league calendar rather than through skill: June and July have almost no matches and are omitted (except the Covid restart in June-July 2020), August has about half the usual matches and is the start of the season when squads are least known, December 2022 is thin (World Cup break), and May has end-of-season dead rubbers."
+  ],
+  "n_rows": 245
+}

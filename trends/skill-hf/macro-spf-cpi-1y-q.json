@@ -1,0 +1,39 @@
+{
+  "slug": "macro-spf-cpi-1y-q",
+  "title": "SPF forecast error for US CPI inflation, four quarters ahead (quarterly)",
+  "subtitle": "Absolute error of the Survey of Professional Forecasters MEDIAN forecast of annualised quarter-over-quarter headline CPI inflation (quarterly average of the monthly index), four quarters ahead (Philadelphia Fed H=5: the forecast for quarter T made in the survey conducted in the middle month of quarter T-4), scored against the initial release. One row per target quarter, 1994Q2-2026Q3; date is the middle month of the target quarter. Computed here, not published: forecasts from the Philadelphia Fed Median Forecast file, actuals from its Real-Time Data Set; identical to the Fed's Error Statistics file through 2025Q2 and extended past it on the same convention. Quarterly version of the annual series macro-spf-cpi-1y.",
+  "unit": "percentage points",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "macroeconomics",
+  "group": "spf-cpi-1y",
+  "lead": "4 quarters (H=5)",
+  "kind": "level",
+  "frequency": "quarterly",
+  "seasonal": false,
+  "last_period": "2026-08",
+  "forecaster": "evolving",
+  "forecaster_note": "A survey panel of professional forecasters whose membership, models and information sets change continuously; the median is whatever current practice produces.",
+  "pre_trend": "Quarterly OLS trend +0.0322 pp per year (t = +2.01) over 1994Q2-2026Q3 off a 1.56 pp mean (n=130); excluding 2008, 2009, 2020 and 2021, +0.0196 pp per year (t = +1.54, mean 1.28).",
+  "bend": "Era means of the quarterly absolute error: 1984-2007 1.19 (n=55); 2008-2019 1.55 (n=48); 2020-2021 3.53 (n=8); 2022-2025 1.84 (n=16); 2026 1.77 (n=3). The shape is the annual series' shape: errors spike in 2008-09 and 2020-21 and are otherwise flat.",
+  "change_2026": "2026 so far (2026Q1 1.09, 2026Q2 3.45, 2026Q3 0.77) averages 1.77 pp over n=3, against 1.15 (median 0.87, n=36) for 2011-2019 and 1.84 (median 1.00, n=16) for 2022-2025; 2 of 3 2026 quarters are above the 2011-2019 median and 1 above its 75th percentile (1.32). The shock years stay in the data but are left out of both baselines: 2008-2009 mean 3.59, 2020-2021 mean 3.53. Caution on 2026Q1: with no October 2025 CPI the quarter's actual is ambiguous - 3.7 on the SPF's own history value (used here, error 1.09) or 3.19 averaging only the published months (error 0.58); the 2026 mean would be 1.60 on the latter.",
+  "ai_exposure": "none - human panel; the survey records no method information and credits no machine-learning entrant.",
+  "upstream": [
+    "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/median-forecasts",
+    "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
+    "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/real-time-data-set-for-macroeconomists",
+    "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/spf-release-dates.txt",
+    "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/data-files/files/Median_CPI_Level.xlsx",
+    "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/CPIQvMd.xlsx"
+  ],
+  "caveats": [
+    "Forecast error measures how predictable the world was at least as much as how skilful the forecaster was. A quarter with a large error is usually a quarter in which the economy did something unusual; nothing in a single error series separates 'forecasters got worse' from 'the target got harder'. Compare with the fixed-formula control in the same group, or use the relative series.",
+    "2025 shutdown (1 Oct - 12 Nov 2025) effects, quarter by quarter. Real GDP: the 2025Q3 advance estimate due 30 Oct 2025 was cancelled and replaced by an initial estimate on 23 Dec 2025 (first real-time vintage 2026M1); the 2025Q4 advance slipped to 20 Feb 2026 (first vintage 2026M3; the usual mid-quarter vintage is empty for both, and the Philadelphia Fed's own quarterly-vintage rule would drop them). Unemployment: September 2025 was published late (20 Nov 2025) and October 2025 was never collected, so 2025Q3 is taken from a later vintage and 2025Q4 is a two-month average. CPI: October 2025 was never published, so 2025Q4 and 2026Q1 quarterly growth rates rest on the Philadelphia Fed's own history values. Surveys: the 2025Q4 survey (deadline 11 Nov 2025) had no 2025Q3 jump-off values except CPI and interest rates - panelists supplied their own; the 2026Q1 survey was delayed to a 2 Mar 2026 deadline (normally about 10 Feb), so its nowcast had about three more weeks of data than usual.",
+    "The Philadelphia Fed's own Error Statistics files were last released 22 Aug 2025 and end with realised data for 2025Q2; every row after 2025Q2 is computed here from the Median Forecast files and the Real-Time Data Set, by code that reproduces the Fed's forecast, initial-release and no-change columns exactly (max difference 0.000000) on every overlapping quarter.",
+    "The SPF was run by the ASA/NBER from 1968Q4 and by the Philadelphia Fed from 1990Q2; panel size and membership change throughout. The forecast scored is the cross-sectional MEDIAN, so this is consensus accuracy, not any individual's.",
+    "Starts at target quarter 1994Q2: the real-time CPI file has vintages only from 1994Q3, so no initial release exists for earlier quarters. Headline CPI is dominated by energy prices at the quarterly frequency, so large errors track oil-price moves.",
+    "One observation per quarter (n=1). A single quarter's absolute error is very noisy; a common shock moves every forecaster the same way. Compare era means or medians, not single quarters. Quarterly data are seasonally adjusted, so no within-year cycle is expected and none is assumed.",
+    "Last period 2026Q3: the 2026Q3 first releases came out in October-November 2026; 2026Q4 cannot be scored until its first releases in January-February 2027."
+  ],
+  "n_rows": 130
+}

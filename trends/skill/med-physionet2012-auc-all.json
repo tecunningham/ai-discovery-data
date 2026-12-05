@@ -1,0 +1,30 @@
+{
+  "slug": "med-physionet2012-auc-all",
+  "title": "PhysioNet 2012 ICU mortality: every dated leaderboard result (mirror)",
+  "subtitle": "1 - AUROC for in-hospital mortality from the first 48 hours of ICU data, PhysioNet/CinC Challenge 2012 dataset, one row per leaderboard entry dated by its paper; read from an archived mirror of the Papers with Code leaderboard.",
+  "unit": "1 - AUROC",
+  "group": "physionet2012",
+  "lead": "in-hospital death, predicted at 48 h of ICU stay",
+  "series_kind": "A: best algorithm on a fixed benchmark (all dated results)",
+  "pre_trend": "Fourteen results from June 2016 to July 2021 lie between 0.130 and 0.201; the best moves from 0.158 (2016) to 0.130 (2019), about 6% a year over those three years, and nothing listed in 2021 beats 2019.",
+  "bend": "Flat after September 2019 on this leaderboard; the best 2019 entry is a rerun of the 2016 method, so most of the apparent gain is tuning and split choice.",
+  "ai_exposure": "high, all entries are neural networks; none is an LLM or foundation model",
+  "upstream": [
+    "https://huggingface.co/datasets/pwc-archive/evaluation-tables",
+    "https://physionet.org/content/challenge-2012/1.0.0/"
+  ],
+  "caveats": [
+    "Source is a MIRROR: paperswithcode.com was shut down in 2025; rows come from the pwc-archive/evaluation-tables dataset on Hugging Face (last public snapshot, 28 July 2025), not from the original site.",
+    "Not one fixed test split: the PhysioNet/CinC 2012 data (ICU stays, in-hospital mortality from the first 48 hours) is fixed, but papers use different subsets (4,000-stay set A versus all 12,000) and different train/test splits or cross-validation, so rows are comparable only loosely.",
+    "Leaderboard entries were crowd-entered and can differ from a paper's final version: the final version of Horn et al. reports GRU-D at 86.3 on P12 where the leaderboard has 86.99 from an earlier version.",
+    "Entries listed only with AUPRC, the undated 'RNN delta-t' row, and four AUROC rows that restate other papers' numbers inside a 2021 paper are excluded.",
+    "The leaderboard has no entry after July 2021; it stopped being updated long before the site closed. The official 2012 Challenge scored min(sensitivity, PPV) and a calibration statistic, not AUROC, so the Challenge's own results are not in this series."
+  ],
+  "forecaster": "evolving",
+  "forecaster_note": "Same dataset, different published methods over time; splits are not identical across papers, which weakens the comparison.",
+  "domain": "medicine",
+  "direction": "lower_better",
+  "scale": "linear",
+  "kind": "level",
+  "n_rows": 14
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "med-cvd-kpsc-pce-prevent",
+  "title": "10-year ASCVD risk, US adults: pooled cohort equations versus PREVENT",
+  "subtitle": "1 - Harrell's C for 10-year atherosclerotic cardiovascular disease in 559,241 Kaiser Permanente Southern California adults aged 40-75 followed 2009-2019, for the 2013 pooled cohort equations and the 2023 PREVENT equations on the same patients.",
+  "unit": "1 - AUROC",
+  "group": "cvd-10y",
+  "lead": "10 y",
+  "pre_trend": "0.259 (PCE, 2013), 0.259 (PREVENT Base, 2023), 0.257 (PREVENT Full, 2023): no change in discrimination in ten years.",
+  "bend": "None in discrimination. Calibration is where the generations differ: predicted/observed was 1.80-2.18 for the PCEs against 0.85-1.36 for PREVENT across subgroups.",
+  "ai_exposure": "none, all versions are regression-derived point scores or equations built by clinical epidemiologists",
+  "upstream": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12074788/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12159927/"
+  ],
+  "caveats": [
+    "Read from the abstract of Zhou et al., J Am Heart Assoc 2025 (doi 10.1161/JAHA.124.039454), via Europe PMC; the full tables were not read.",
+    "A second head-to-head, UK Biobank (n=368,125; Ambrosio et al. 2025), agrees: C statistic 0.729 PCE vs 0.728 PREVENT in women, 0.688 vs 0.687 in men.",
+    "Calibration figures are ranges across sex and race/ethnicity groups, so no single calibration series is emitted."
+  ],
+  "series_kind": "B: successive generations of a score, head-to-head on one cohort",
+  "forecaster": "evolving",
+  "forecaster_note": "Each row is a different, later-published version of the scoring formula applied to the same patients; the patients are fixed and the algorithm changes.",
+  "domain": "medicine",
+  "direction": "lower_better",
+  "scale": "linear",
+  "kind": "level",
+  "n_rows": 3
+}

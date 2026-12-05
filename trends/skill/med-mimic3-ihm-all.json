@@ -1,0 +1,33 @@
+{
+  "slug": "med-mimic3-ihm-all",
+  "title": "ICU in-hospital mortality on the MIMIC-III benchmark: every dated result",
+  "subtitle": "1 - AUROC for predicting in-hospital death from the first 48 hours of an ICU stay, on the fixed 3,236-stay test split of the MIMIC-III benchmark (Harutyunyan et al.); one row per published method, dated by publication (severity scores by the year the score was published).",
+  "unit": "1 - AUROC",
+  "group": "mimic3-ihm",
+  "lead": "in-hospital death, predicted at 48 h of ICU stay",
+  "series_kind": "A: best algorithm on a fixed benchmark (all dated results)",
+  "pre_trend": "Classical severity scores 1984-2013 sit at 0.22-0.28; the first learned models (2017) drop to 0.14-0.16; from March 2017 to March 2020 published results stay between 0.127 and 0.156 with no downward slope.",
+  "bend": "One step, not a trend: the move from point scores to models fitted on the benchmark's own training data (0.223 to about 0.14), then flat for 2017-2020. Nothing verified after 2020.",
+  "ai_exposure": "high, every row from 2017 is a machine-learned model; no LLM or EHR foundation-model result on this exact split was verified",
+  "upstream": [
+    "https://arxiv.org/abs/1703.07771",
+    "https://www.nature.com/articles/s41597-019-0103-9",
+    "https://arxiv.org/abs/2010.01149",
+    "https://github.com/YerevaNN/mimic3-benchmarks"
+  ],
+  "caveats": [
+    "Benchmark: Harutyunyan et al., in-hospital mortality from the first 48 hours of an ICU stay in MIMIC-III (one hospital, Boston, 2001-2012), fixed released test split of 3,236 ICU stays.",
+    "Rows after 2018 are each paper's own claim for its own method, read from that paper's table; the list of papers that kept the benchmark set-up comes from Bellamy, Celi & Beam (arXiv 2010.01149), which concluded 'there does not appear to be any significant progress in predictive performance since this benchmark was established'.",
+    "The series stops in March 2020, the end of that review's coverage. Later papers on MIMIC-III mostly changed the cohort, the inputs (notes, MIMIC-IV) or the split; none was verified as like-for-like, so no 2021-2026 row is given. This is a gap in what was checked, not evidence of no progress.",
+    "With 3,236 test stays the published 95% interval on one AUC is about +/-0.02, wider than every gap between the 2017-2020 methods.",
+    "The four severity scores are dated by the year the score was published but were evaluated in 2018 on this test set by the benchmark authors; they are fixed formulas applied without refitting.",
+    "Excluded: Horn et al. 2019 (M3-Mortality, GRU-D 85.7) because that paper discards some stays; Oh 2019, Qiu 2019, Popkes 2019, Gupta 2018 because the table could not be matched unambiguously to this task and split."
+  ],
+  "forecaster": "evolving",
+  "forecaster_note": "The data and test split are fixed and the method changes from row to row, so movement is the algorithm's.",
+  "domain": "medicine",
+  "direction": "lower_better",
+  "scale": "linear",
+  "kind": "level",
+  "n_rows": 17
+}

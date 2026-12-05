@@ -1,0 +1,35 @@
+{
+  "unit": "percentage points",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "finance",
+  "group": "tbill-fwd-3m",
+  "lead": "3 months",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": false,
+  "ai_exposure": "low; a market price, though trading is increasingly algorithmic",
+  "upstream": [
+    "https://fred.stlouisfed.org/series/DGS3MO",
+    "https://fred.stlouisfed.org/series/DGS6MO",
+    "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO",
+    "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS6MO"
+  ],
+  "slug": "fin-tbill-fwd3m-m",
+  "title": "T-bill forward rate: error forecasting the 3-month yield, 3 months ahead",
+  "subtitle": "Mean absolute error (percentage points) of the 3-month Treasury yield implied 3 months ahead by the 3- and 6-month constant-maturity yields, against the realised 3-month yield; computed here from FRED DGS3MO/DGS6MO, daily forecasts averaged by the month of the TARGET date",
+  "forecaster": "evolving",
+  "forecaster_note": "A market-implied forecast: the price is set by whoever trades Treasury bills at the time, so the forecaster changes continuously.",
+  "pre_trend": "No secular decline: the error tracks rate volatility (about 0.6 pp in the 1980s, 0.05 pp at the zero bound, 0.3-0.9 pp in the 2022-23 hiking cycle).",
+  "bend": "none attributable to forecasting practice; regime shifts at 2008, 2015, 2020 and 2022 follow monetary policy.",
+  "caveats": [
+    "Last period is 2026-11 (the last complete target month; FRED data run to 2026-12-03).",
+    "The forward rate embeds a term/liquidity premium, so it is a biased forecast (it sits above the realised rate on average); error mixes that premium with genuine expectation error.",
+    "Daily forecasts with overlapping 3-month horizons are pooled, so the n in each note overstates the independent sample; a month is close to one observation.",
+    "Error size scales with the level and volatility of short rates: near zero in 2009-15 and 2020-21, large around policy turning points. Compare with the no-change control in the same group, or use the ratio series.",
+    "Constant-maturity yields are interpolated by the Treasury, not traded prices; computed here, not a published verification statistic."
+  ],
+  "change_2026": "Jan-Nov mean of monthly MAE (pp): 2026 0.155, 2025 0.171, 2024 0.233, 2023 0.236, 2022 0.361, 2019 0.250.",
+  "n_rows": 539,
+  "last_period": "2026-11"
+}

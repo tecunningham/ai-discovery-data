@@ -1,0 +1,36 @@
+{
+  "unit": "ratio (forward MAE / no-change MAE)",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "finance",
+  "group": "tbill-fwd-3m",
+  "lead": "3 months",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": false,
+  "ai_exposure": "low; a market price, though trading is increasingly algorithmic",
+  "upstream": [
+    "https://fred.stlouisfed.org/series/DGS3MO",
+    "https://fred.stlouisfed.org/series/DGS6MO",
+    "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO",
+    "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS6MO"
+  ],
+  "slug": "fin-tbill-fwd3m-rel-m",
+  "title": "T-bill forward rate error relative to a no-change forecast, 3 months ahead",
+  "subtitle": "Ratio of the monthly mean absolute error of the forward-implied 3-month Treasury yield (3 months ahead) to that of a no-change forecast on the same dates; below 1 means the market-implied forecast beat no-change; computed here from FRED DGS3MO/DGS6MO, by month of the TARGET date",
+  "forecaster": "evolving",
+  "forecaster_note": "Market-implied forecast scored relative to a fixed no-change rule on the same targets, which removes most of the variation in how much rates moved.",
+  "pre_trend": "No trend: the monthly ratio has a median of about 1.3 over 1982-2025 (the forward carries a premium), below 1 when policy moves are anticipated and well above 1 when rates are pinned.",
+  "bend": "none visible",
+  "caveats": [
+    "Last period is 2026-11 (the last complete target month; FRED data run to 2026-12-03).",
+    "The forward rate embeds a term/liquidity premium, so it is a biased forecast (it sits above the realised rate on average); error mixes that premium with genuine expectation error.",
+    "Daily forecasts with overlapping 3-month horizons are pooled, so the n in each note overstates the independent sample; a month is close to one observation.",
+    "Error size scales with the level and volatility of short rates: near zero in 2009-15 and 2020-21, large around policy turning points. Compare with the no-change control in the same group, or use the ratio series.",
+    "Constant-maturity yields are interpolated by the Treasury, not traded prices; computed here, not a published verification statistic.",
+    "Months where the no-change MAE is below 0.005 pp are dropped (ratio undefined); ratios are unstable when rates barely move."
+  ],
+  "change_2026": "Pooled Jan-Nov ratio (sum of forward MAE over sum of no-change MAE): 2026 0.79, 2025 0.87, 2024 1.03, 2023 0.62, 2022 0.36, 2019 1.15. Monthly ratios are volatile (2026 range 0.31 to 15.97).",
+  "n_rows": 538,
+  "last_period": "2026-11"
+}

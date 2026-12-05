@@ -1,0 +1,37 @@
+{
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "other",
+  "group": "swpc-ap-1d",
+  "lead": "1 day",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "ai_exposure": "low; SWPC forecaster-issued values, no AI system is credited in the product",
+  "upstream": [
+    "ftp://ftp.swpc.noaa.gov/pub/warehouse/",
+    "https://ftp.swpc.noaa.gov/pub/warehouse/",
+    "https://kp.gfz.de/app/files/Kp_ap_Ap_SN_F107_since_1932.txt",
+    "https://www.swpc.noaa.gov/content/forecast-verification"
+  ],
+  "slug": "swx-swpc-ap-1d-rel-m",
+  "unit": "ratio (SWPC MAE / persistence MAE)",
+  "title": "SWPC planetary Ap index forecast error relative to persistence, 1-day lead",
+  "subtitle": "Ratio of the SWPC forecast mean absolute error to the persistence mean absolute error for the daily planetary geomagnetic Ap index, 1 day(s) ahead, same target days; below 1 means the forecast beat persistence; computed here; monthly by TARGET day",
+  "forecaster": "evolving",
+  "forecaster_note": "SWPC forecaster error scored relative to a fixed persistence rule on the same days, which removes most of the solar-cycle variation in difficulty.",
+  "pre_trend": "Pooled SWPC/persistence error ratio by era: 1997-2004 0.926, 2005-2012 0.903, 2013-2019 0.947, 2020-2025 0.905.",
+  "bend": "see era ratios; no sharp break",
+  "caveats": [
+    "Source files were fetched over anonymous FTP (ftp://ftp.swpc.noaa.gov/pub/warehouse/: yearly <YYYY>_RSGA.tar.gz for 1997-2025, daily files under 2026/RSGA/); the https mirror of the same host timed out during collection.",
+    "Last period is 2026-11, the last complete month; RSGA files run to 2026-12-04.",
+    "Computed here from the archived daily RSGA text products, not a verification statistic published by SWPC (whose own verification pages stopped updating years ago).",
+    "Error size follows the roughly 11-year solar cycle (cycle 25 peaked around 2024-25, minima near 2008-09 and 2019-20), so raw MAE cannot be read as skill; compare with the persistence control in the same group or use the ratio series.",
+    "Truth is the GFZ file (definitive Ap where available, nowcast for the latest weeks; DRAO observed F10.7); the most recent months may be revised slightly.",
+    "A few RSGA issues are missing or unparseable each year and are skipped; months with fewer than 20 scored days are dropped.",
+    "Geomagnetic activity has a semiannual (equinoctial) cycle, and Ap errors are dominated by a handful of storm days per month."
+  ],
+  "change_2026": "Pooled Jan-Nov ratio (SWPC absolute error / persistence absolute error): 2026 0.914, 2025 0.818, 2024 0.917, 2023 0.877, 2022 0.968, 2019 1.067, 2014 1.066.",
+  "n_rows": 358,
+  "last_period": "2026-11"
+}

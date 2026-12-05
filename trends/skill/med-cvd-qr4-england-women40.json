@@ -1,0 +1,27 @@
+{
+  "slug": "med-cvd-qr4-england-women40",
+  "title": "10-year cardiovascular risk, English women 40+: PCE, SCORE2, QR4 on one cohort",
+  "subtitle": "1 - C statistic (competing-risk concordance) for 10-year cardiovascular disease in women aged 40 and over in the QResearch English validation cohort, for three risk algorithms evaluated side by side; each plotted at the year it was published.",
+  "unit": "1 - AUROC",
+  "group": "cvd-10y",
+  "lead": "10 y",
+  "pre_trend": "0.233 (pooled cohort equations, 2013), 0.233 (SCORE2, 2021), 0.219 (QR4, 2024): 6% lower in 11 years, all of it from the last step.",
+  "bend": "PCE and SCORE2 are tied; QR4, derived on the same country's records by the study's own authors, is 0.014 better.",
+  "ai_exposure": "none, all versions are regression-derived point scores or equations built by clinical epidemiologists",
+  "upstream": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108771/"
+  ],
+  "caveats": [
+    "Values are quoted in the Results text of Hippisley-Cox et al., Nat Med 2024 (they summarise Extended Data Table 4, which is an image and was not read directly); the men's values are not given in the text ('a similar pattern for men').",
+    "The validation is by the developers of QR4 on a held-out cohort from the same source (QResearch) as its derivation cohort; PCE and SCORE2 were built elsewhere for somewhat narrower outcome definitions.",
+    "The number of women aged 40+ in the validation cohort is not stated in the text, so no n is recorded (the whole English validation cohort is 3,246,602 people aged 18-84)."
+  ],
+  "series_kind": "B: successive generations of a score, head-to-head on one cohort",
+  "forecaster": "evolving",
+  "forecaster_note": "Each row is a different, later-published version of the scoring formula applied to the same patients; the patients are fixed and the algorithm changes.",
+  "domain": "medicine",
+  "direction": "lower_better",
+  "scale": "linear",
+  "kind": "level",
+  "n_rows": 3
+}

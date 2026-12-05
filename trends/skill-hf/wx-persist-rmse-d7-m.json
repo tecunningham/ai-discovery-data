@@ -1,0 +1,38 @@
+{
+  "slug": "wx-persist-rmse-d7-m",
+  "title": "Persistence forecast 500 hPa height RMSE, day 7 (monthly control)",
+  "subtitle": "CONTROL SERIES: the error of forecasting that the 500 hPa height field will be unchanged from the analysis 7 days earlier. 500 hPa geopotential height at day 7 (T+168 h, 00 UTC run), Northern Hemisphere extratropics (20-90N, 1.5-degree grid), verified against the ECMWF IFS operational analysis; monthly root-mean-square error in metres, pooled over the forecasts verifying in the calendar month. COMPUTED HERE from ECMWF's open-data archive (not a published statistic).",
+  "unit": "metres (geopotential height RMSE)",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "weather",
+  "group": "ecmwf-opendata-rmse-m",
+  "lead": "7 days",
+  "kind": "level",
+  "pre_trend": "A fixed formula, so no improvement is possible; Too short for a fitted trend (33 months from 2024-03). Same-month year-on-year change in persistence RMSE: 2025 vs 2024 -3.3% (10 months), 2026 vs 2025 -1.0% (11 months).",
+  "bend": "none expected (fixed formula)",
+  "ai_exposure": "none - a fixed reference forecast.",
+  "upstream": [
+    "https://www.ecmwf.int/en/forecasts/datasets/open-data",
+    "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/",
+    "https://wmolcdnv.ecmwf.int/",
+    "https://confluence.ecmwf.int/display/FCST/Implementation+of+AIFS+Single+v1",
+    "https://confluence.ecmwf.int/display/FCST/Implementation+of+AIFS+Single+v2",
+    "https://confluence.ecmwf.int/display/FCST/Changes+to+the+forecasting+system"
+  ],
+  "caveats": [
+    "WHAT IT IS FOR. Persistence error measures how much the atmosphere changed over the lead time on the same verification days as the IFS and AIFS series in this group; divide a model's RMSE by it to remove month-to-month differences in how active the flow was.",
+    "COMPUTED HERE, NOT PUBLISHED. Daily 00 UTC forecasts and analyses of 500 hPa geopotential (height) were read from ECMWF's open-data archive on AWS (s3://ecmwf-forecasts, CC-BY-4.0) by byte-range request, decoded with a GRIB2/CCSDS reader written for this job (no GRIB library was available), sampled on the WMO 1.5-degree verification grid (nodes 21N-90N, cosine-latitude weights), and scored against the IFS operational analysis (step 0 of the 00 UTC IFS run). Monthly value = square root of the mean daily squared error over forecasts VERIFYING in the month. Scripts: skill-hf-work/nwp/scripts/{fetch_ecmwf_opendata,grib2_ccsds,decode_ecmwf_opendata,score_ecmwf_opendata,build_opendata}.py.",
+    "VALIDATION. The IFS series built this way reproduces the WMO Lead Centre's published ECMWF day-7 RMSE (wx-ecmwf-rmse-d7-m) in all 31 common full months: mean ratio 1.0001, largest single-month difference 0.22%. The AIFS and persistence series come out of the identical code path.",
+    "SAME TARGETS FOR ALL THREE. IFS, AIFS and persistence are scored on exactly the same verification days and against the same analysis; a day enters only if all three forecasts exist (the AIFS run of 2025-02-25 00 UTC is absent from the archive).",
+    "SHORT HISTORY. The open-data archive has the AIFS only from March 2024, so the baseline for 2026 is 2024-2025, not 2021-2025. 2024-03 is a partial month (n=24: the first forecasts verify 7 days after 2024-03-01). Before 2024-03-14 the AIFS fields are on the N320 reduced Gaussian grid and were bilinearly interpolated to the verification grid; later fields are on the 0.25-degree grid and sampled exactly.",
+    "LAST PERIOD 2026-11: the last complete verification month on 2026-12-05 (the archive is updated daily; December 2026 had four verifiable days and is omitted)."
+  ],
+  "n_rows": 33,
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2026-11",
+  "change_2026": "Jan-Nov 2026 mean 120.2 m against 122.9 m for the same months of 2024-2025 (-2.2%; only two prior years exist, and Jan-Feb have 2025 alone). Split at the 12 May 2026 upgrades: Jan-Apr 2026 139.9 m vs 148.9 m in 2024-2025; Jun-Nov 2026 107.6 m vs 106.9 m in Jun-Nov 2024-2025. A higher value means the flow changed more over the lead time, i.e. harder months.",
+  "forecaster": "fixed",
+  "forecaster_note": "Persistence: the same rule (tomorrow equals today) applied to the same analyses throughout; its error measures the atmosphere, not forecasting skill."
+}

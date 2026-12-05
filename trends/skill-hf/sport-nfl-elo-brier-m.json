@@ -1,0 +1,33 @@
+{
+  "slug": "sport-nfl-elo-brier-m",
+  "title": "NFL fixed-Elo control, monthly: Brier score of a frozen Elo formula on the same games",
+  "subtitle": "CONTROL SERIES. Two-outcome Brier score, 2*(p - outcome)^2 (0-2 scale; ties count 0.5), of a FIXED Elo computed here from the same file's scores with FiveThirtyEight's original published NFL constants (K=20, home field 65 points and 0 at neutral sites, margin-of-victory multiplier ln(margin+1)*2.2/(0.001*winner rating gap+2.2), one-third reversion to 1505 between seasons, all teams at 1500 in 1999; nothing fitted or changed), over every regular-season and playoff game played in the calendar month (date = month of the game), 2010 season onward (the same games as sport-nfl-closing-brier-m). The formula never changes, so this series measures how predictable each month's games were, not forecasting progress. Computed here, not published.",
+  "unit": "Brier score (two-outcome, scaled to 0-2)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "sport",
+  "group": "sport-nfl-m",
+  "lead": "pre-game (ratings as of the previous game)",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2026-11",
+  "forecaster": "fixed",
+  "forecaster_note": "One Elo formula with published constants replayed unchanged over every game since 1999; it cannot improve.",
+  "change_2026": "No visible change: pooled over the 2026 months with data (Jan, Sep, Oct, Nov; n=207) the Brier score is 0.435 (SE 0.023), against a mean of 0.450 for the same months of 2019-2025 (year-to-year SD 0.018; 2019 0.430 (3 of 4 months); 2020 0.428 (3 of 4 months); 2021 0.473; 2022 0.470; 2023 0.445; 2024 0.449; 2025 0.454), i.e. -0.8 SD from the prior-year mean (prediction t=-0.8 on 6 df; beyond +/-2.5 would be notable). Month by month, 2 of 4 2026 months are below their 2019-2025 same-month mean. Split by season: January 2026 (end of the 2025 season, n=28) is 0.431 against 0.451 for Januaries 2021-2025; September-November 2026 (start of the 2026 season, n=179) is 0.436 (SE 0.024) against 0.451 (range 0.428-0.484) for the same months of 2019-2025.",
+  "pre_trend": "Flat: OLS slope of the monthly value +0.012 per decade (SE 0.010) over 73 months, 2010-2025.",
+  "bend": "None visible.",
+  "ai_exposure": "none; a fixed formula computed for this dashboard.",
+  "upstream": [
+    "https://github.com/nflverse/nfldata/blob/master/data/games.csv",
+    "https://github.com/nflverse/nfldata/blob/master/DATASETS.md"
+  ],
+  "caveats": [
+    "Built only as the denominator for sport-nfl-closing-vs-elo-m. It is NOT FiveThirtyEight's published forecast (which added quarterback adjustments from 2019 and stopped in 2023) and is not an extension of sport-nfl-brier: it is a plain re-implementation started from 1500 in 1999, so its level differs slightly from that series.",
+    "Home-field advantage in the NFL has fallen since the constant of 65 points was published, so the frozen formula is slightly miscalibrated in recent seasons.",
+    "A month has only about 50-80 games (January 26-44), so one month's standard error is large (se= in each row's note). January rows with 25-29 games are kept but marked confidence medium; January 2013-2015 and 2018-2020 (playoffs only, 10 games each) are omitted.",
+    "Last period is 2026-11. games.csv is updated automatically (last commit 2026-12-05) and holds results to 3 December 2026; December 2026 is partial and not emitted.",
+    "Seasonality: the NFL plays September to early February only. Rows exist for September-January; February (the Super Bowl alone) and March-August have no games. September is the start of the season when teams are least known; January mixes the last regular-season week with the playoffs and has only 28-44 games."
+  ],
+  "n_rows": 77
+}

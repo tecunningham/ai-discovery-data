@@ -1,0 +1,35 @@
+{
+  "slug": "judg-fb-baseline-llm-super-ratio-overall-m",
+  "title": "ForecastBench: best no-tools LLM vs superforecasters (ratio)",
+  "subtitle": "Best model's difficulty-adjusted Brier score (overall) on ForecastBench's baseline leaderboard (ForecastBench-run models, fixed prompt, no tools or web search) divided by the superforecaster median's, same month-end snapshot. 1.0 = parity. Ratio computed here from the two published scores.",
+  "unit": "ratio (LLM Brier / superforecaster Brier)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "judgmental",
+  "group": "forecastbench-ratio",
+  "lead": "mixed horizons (dataset questions 7-365 days; market questions to resolution)",
+  "kind": "level",
+  "pre_trend": "1.34-1.40 in Oct-Dec 2025.",
+  "bend": "None visible: 1.38-1.50 at every snapshot from Oct 2025 to Nov 2026.",
+  "ai_exposure": "high, direct AI-versus-human comparison",
+  "upstream": [
+    "https://github.com/forecastingresearch/forecastbench-datasets/tree/main/leaderboards/csv",
+    "https://github.com/forecastingresearch/forecastbench/wiki/Changelog"
+  ],
+  "caveats": [
+    "Baseline leaderboard: models run by ForecastBench itself with a fixed zero-shot or scratchpad prompt, no tools, no web search and no crowd forecast supplied. A ratio of two published difficulty-adjusted Brier scores from the same snapshot.",
+    "Last period is Nov 2026 (snapshot of 17 Nov): ForecastBench removed the baseline leaderboard on 18 Nov 2026, saying models without web search 'are relatively handicapped'. The series cannot be extended.",
+    "Method change on 20 May 2026: market-question difficulty on this leaderboard switched to two-way fixed effects; the best baseline model's overall Brier moved from 0.122 (Apr) to 0.136 (May) with it.",
+    "Scores are ForecastBench's difficulty-adjusted Brier scores (two-way fixed effects on forecaster and question), re-estimated nightly on all questions resolved to date; every value, including the human baselines', is the estimate as published on the snapshot date, so the series is a sequence of re-estimates, not of fresh forecasts.",
+    "Superforecasters and the public were surveyed once (question set of 21 July 2024; a second human question set dated 25 Oct 2026 exists but no human scores from it are published yet). They answered different questions from every model evaluated since; comparability rests entirely on the fixed-effects adjustment.",
+    "The human baselines' adjusted scores drift with no new human forecasts: superforecaster overall 0.093 (Oct-Dec 2025), 0.085-0.086 (Jan-Apr 2026), then rising to 0.104 by Dec 2026, almost all from the market component (0.039 in Mar 2026 to 0.073 in Dec 2026). Levels are therefore not stable across snapshots; compare forecasters within a snapshot.",
+    "Discontinuity between the Dec 2025 and Jan 2026 snapshots: the superforecaster dataset score moved from 0.152 to 0.131 and the best LLM's from 0.153 to 0.142 on re-estimation."
+  ],
+  "n_rows": 14,
+  "frequency": "monthly",
+  "seasonal": false,
+  "last_period": "2026-11",
+  "change_2026": "No visible change: 1.40 in Jan 2026, 1.38 in Nov 2026 (range 1.38-1.50). Without tools the best model stayed about 40% worse than superforecasters all year, so the 2026 change on the tournament leaderboard comes from search, scaffolding and ensembling rather than from bare models.",
+  "forecaster": "evolving",
+  "forecaster_note": "Best bare LLM (new model releases enter over time) on a fixed prompt, relative to a fixed July 2024 human forecast set."
+}

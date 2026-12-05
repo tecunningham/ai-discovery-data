@@ -1,0 +1,33 @@
+{
+  "slug": "sport-nba-elo-brier-m",
+  "title": "NBA fixed-Elo control, monthly: Brier score of a frozen Elo formula on the same games",
+  "subtitle": "CONTROL SERIES. Two-outcome Brier score, 2*(p - outcome)^2 (0-2 scale), of a FIXED Elo computed here from the same file's scores with FiveThirtyEight's published NBA constants (K=20, home court 100 points, margin multiplier (margin+3)^0.8/(7.5+0.006*winner rating gap), 25% reversion to 1505 between seasons, every team at 1500 in October 2021; nothing fitted), over every regular-season game in the file played in the calendar month (date = UTC date of the game), from October 2022 (the 2021-22 season is used only to burn the ratings in). The formula never changes, so this measures how predictable each month's games were. Computed here, not published.",
+  "unit": "Brier score (two-outcome, scaled to 0-2)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "sport",
+  "group": "sport-nba-m",
+  "lead": "pre-game (ratings as of the previous game)",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2026-03",
+  "forecaster": "fixed",
+  "forecaster_note": "One Elo formula with published constants replayed unchanged; it cannot improve.",
+  "change_2026": "Only January to 13 March 2026 is covered (the file stops there). No visible change: pooled over the 2026 months with data (Jan, Feb, Mar; n=500) the Brier score is 0.436 (SE 0.017), against a mean of 0.445 for the same months of 2023-2025 (year-to-year SD 0.009; 2023 0.453; 2024 0.445; 2025 0.436), i.e. -1.0 SD from the prior-year mean (prediction t=-0.9 on 2 df; beyond +/-4.3 would be notable). Month by month, 1 of 3 2026 months are below their 2023-2025 same-month mean.",
+  "pre_trend": "Too short for a trend (four seasons).",
+  "bend": "None visible.",
+  "ai_exposure": "none; a fixed formula computed for this dashboard.",
+  "upstream": [
+    "https://data.mendeley.com/datasets/5mygfmbjsj/1",
+    "https://doi.org/10.17632/5mygfmbjsj.1",
+    "https://betbetter.world/studies/"
+  ],
+  "caveats": [
+    "Built only as the denominator for sport-nba-closing-vs-elo-m. Not FiveThirtyEight's published forecast and not an extension of sport-nba-brier: ratings start from 1500 in October 2021 with one season of burn-in, so early-2022-23 values are slightly worse than a long-history Elo would give.",
+    "Last period is 2026-03 and it is PARTIAL: the file (published 1 November 2026) stops at 2026-03-13, with 994 of the 2025-26 season's roughly 1,230 games and nothing from 2026-27, although the dataset's own description advertises NBA 2021-2026. There is therefore no NBA reading for April-November 2026.",
+    "The fixed Elo knows nothing about injuries, rest or trades, which the market prices.",
+    "Seasonality: the file covers regular seasons only, so rows exist for October-April and never for May-September. October and April are part-months (about 55-115 games against 160-235 in a full month); late-season months contain tanking and rested starters."
+  ],
+  "n_rows": 27
+}

@@ -1,0 +1,39 @@
+{
+ "slug": "elec-generic-ballot",
+ "title": "Generic congressional ballot: error of the final poll average on the margin",
+ "subtitle": "Absolute difference between the Democrat-minus-Republican margin in the final generic-ballot polling average and the Democrat-minus-Republican margin in the national US House popular vote, one row per general-election cycle. 1998-2022: simple mean of the generic-ballot polls in FiveThirtyEight's pollster-ratings database with median field date in the last 21 days, computed here. 2026: RealClearPolitics final average against the unofficial House vote (a different estimator and source; see caveats). Signed error is in each row's note.",
+ "unit": "percentage points",
+ "direction": "lower_better",
+ "scale": "linear",
+ "domain": "elections",
+ "group": "us-generic-ballot",
+ "lead": "final poll average (polls of the last three weeks before election day)",
+ "kind": "level",
+ "frequency": "per-cycle (every two years)",
+ "seasonal": false,
+ "last_period": "2026",
+ "forecaster": "evolving",
+ "forecaster_note": "Polls and poll averages are produced by a changing set of pollsters whose sampling, weighting and likely-voter methods are revised every cycle.",
+ "pre_trend": "No trend. 1998-2022, 13 cycles: mean absolute error 3.05 pp (midterms 3.07, range 0.33-6.34; presidential years 3.02). OLS slope -0.047 pp per year, indistinguishable from zero. In 9 of the 13 cycles the polls overstated the Democrats.",
+ "bend": "None visible; the series is dominated by cycle-to-cycle scatter.",
+ "change_2026": "2026: 5.3 pp, against a 1998-2022 midterm mean of 3.07 and an all-cycle mean of 3.05; only 2006 (6.34) is larger and 2002 (5.27) is about the same. The direction is new: the polls UNDERSTATED the Democrats by 5.3, where the largest earlier understatement was 1.88 (2008). The 2026 row is unofficial, on a different estimator, and should be read as about 5 pp, not to the decimal.",
+ "ai_exposure": "none; conventional surveys and simple averages of them.",
+ "upstream": [
+  "https://github.com/fivethirtyeight/data/tree/master/pollster-ratings",
+  "https://www.pewresearch.org/short-reads/2026/11/12/a-first-look-at-polling-performance-in-2026/",
+  "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections",
+  "https://www.thegreenpapers.com/G26/HouseVoteByParty.phtml"
+ ],
+ "caveats": [
+  "SPLICE AT 2026. No single source spans 1998-2026. The 1998-2022 rows are computed here from one file (FiveThirtyEight's pollster-ratings raw_polls.csv: every generic-ballot poll with median field date within 21 days of the election, simple unweighted mean, against the House popular-vote margin recorded in the same file). That file was never updated after the 2022 cycle and FiveThirtyEight was closed in March 2025. The 2026 row is the RealClearPolitics final average against the unofficial vote count and is marked confidence low.",
+  "2024 is missing: no source on either definition was reachable (the FiveThirtyEight file stops at 2022; realclearpolitics.com and realclearpolling.com return HTTP 403 to automated requests, as does the Cook Political Report vote tracker). It was not filled from memory.",
+  "The series could not be taken back to 1994 or earlier: the FiveThirtyEight database starts in 1998. RealClearPolitics has published final generic-ballot averages for earlier cycles but refuses automated access, and no complete third-party transcription was found.",
+  "2026 results are unofficial (The Green Papers tally as read on 2026-12-05; certification was not complete and two Louisiana districts go to a runoff). The margin moved from about D+13.5 on 2026-11-11 (Pew) to D+14.1-14.2 by early December as late ballots were counted, so the error grew from 4.7 to about 5.3.",
+  "Not comparable with the presidential series (elec-us-pres-rcp, elec-polling-error-us). A generic-ballot question names parties, not candidates; the House popular vote is distorted by uncontested seats (voters in a district with one major-party candidate cannot express the preference they gave the pollster) and, in 2026, by mid-decade redistricting; and midterm turnout is lower and harder to model. Generic-ballot errors run larger than presidential national-average errors for these reasons (a mean of about 3.1 pp here over 1998-2022, against 1.74 pp for the RCP presidential average 2008-2024 in elec-us-pres-rcp).",
+  "Midterm and presidential-year rows are in one series, labelled; presidential-year generic-ballot polls are fewer and overshadowed by the presidential race.",
+  "The House popular-vote margins in the FiveThirtyEight file differ by up to about 0.2 pp from other tallies (for example D+8.51 for 2018 against the commonly cited D+8.6).",
+  "This is the error of an average, not the average error of polls; it is smaller than the mean absolute error of the individual polls in the same file (about 2-7 pp by cycle).",
+  "One observation per cycle; 14 points with this scatter cannot establish a trend or a break."
+ ],
+ "n_rows": 14
+}

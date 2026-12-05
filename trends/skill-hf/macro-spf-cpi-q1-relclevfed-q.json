@@ -1,0 +1,34 @@
+{
+  "slug": "macro-spf-cpi-q1-relclevfed-q",
+  "title": "SPF nowcast error relative to the Cleveland Fed model on the same date, CPI inflation (quarterly)",
+  "subtitle": "Mean absolute error of the SPF median current-quarter forecast of annualised quarter-over-quarter headline CPI inflation DIVIDED BY the mean absolute error of the Cleveland Fed inflation nowcast standing on the SPF deadline date, both scored against the same initial release, over the trailing four target quarters ending at each date. Below 1 means the human panel beat the fixed model given the same information date. Computed here from macro-spf-cpi-q1-q and macro-clevfed-cpi-spfdate-q.",
+  "unit": "ratio (SPF MAE / Cleveland Fed nowcast MAE)",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "macroeconomics",
+  "group": "spf-relative",
+  "lead": "0 quarters, nowcast as of the SPF deadline (mid-quarter)",
+  "kind": "level",
+  "frequency": "quarterly",
+  "seasonal": false,
+  "last_period": "2026-08",
+  "forecaster": "evolving",
+  "forecaster_note": "Ratio of an evolving forecaster (SPF panel median) to an essentially fixed model (Cleveland Fed nowcast) on identical targets and information dates.",
+  "pre_trend": "Pooled ratio 1.22 over 2013Q4-2019 and 1.40 over 2022-2025; below 1 means the panel beat the model.",
+  "bend": "None visible.",
+  "change_2026": "Pooled ratio of SPF to Cleveland Fed mean absolute error at the same date: 2026Q1-Q3 0.65 (SPF 0.57 pp, model 0.88 pp, n=3), against 1.22 for 2013Q4-2019 (SPF 0.76, model 0.63, n=25) and 1.40 for 2022-2025 (SPF 1.16, model 0.83, n=16). 2020-2021, kept in the data but outside both baselines: 2.76. Three quarters, one of them (2026Q1) with an ambiguous actual, cannot establish a change.",
+  "ai_exposure": "none - human panel against a fixed econometric model.",
+  "upstream": [
+    "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+    "https://www.clevelandfed.org/-/media/files/webcharts/inflationnowcasting/nowcast_quarter.json",
+    "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/median-forecasts"
+  ],
+  "caveats": [
+    "Each row shares three quarters with its neighbour (n=4, overlapping); use the pooled era ratios in change_2026 for comparisons.",
+    "October 2025 CPI was never published, so the 2025Q4 quarterly average - numerator of 2025Q4 growth and base of 2026Q1 growth - does not exist. Three treatments give three actuals: the SPF's own history values (2.4 and 3.7, used here because they are what the SPF panel was asked to match), the Cleveland Fed's chart (2.92 and 3.41), and averaging only the published months in the real-time file (2.89 and 3.19). Errors for those two quarters move by up to 0.5 pp with the choice.",
+    "Panelists submit before the deadline, so the comparison slightly favours the model.",
+    "Forecast error measures how predictable the world was at least as much as how skilful the forecaster was. A quarter with a large error is usually a quarter in which the economy did something unusual; nothing in a single error series separates 'forecasters got worse' from 'the target got harder'.",
+    "Last period 2026Q3."
+  ],
+  "n_rows": 49
+}

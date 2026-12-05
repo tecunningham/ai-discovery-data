@@ -1,0 +1,38 @@
+{
+ "slug": "epi-flusight-xilabagents-wisratio-h3-w",
+ "title": "Xi_lab-Agents (AI model) in CDC FluSight: WIS relative to baseline, 3 weeks ahead",
+ "subtitle": "Weekly ratio of Xi_lab-Agents's mean weighted interval score to the FluSight-baseline's for forecasts of weekly laboratory-confirmed influenza hospital admissions (NHSN) at hub horizon 3, pooled over the state-level jurisdictions the model submitted that week (US national excluded; Puerto Rico excluded in 2024-25). Same metric, horizon, baseline and target data as epi-flusight-ens-wisratio-h3-w; the hub ensemble's ratio on exactly the same jurisdictions is in each row's note. Date is the TARGET week's end date (Saturday). Computed here from hub files. Lower is better.",
+ "unit": "model mean WIS / baseline mean WIS",
+ "direction": "lower_better",
+ "scale": "linear",
+ "domain": "epidemiology",
+ "group": "epi-flusight-wisratio",
+ "lead": "3 weeks ahead (hub horizon 3: the week ending 24 days after the Wednesday submission deadline, 4 weeks past the last observed week)",
+ "kind": "level",
+ "frequency": "weekly",
+ "seasonal": true,
+ "last_period": "2026-11-28",
+ "forecaster": "evolving",
+ "forecaster_note": "A single team's model, retrained every week and revised between seasons (the hub metadata records version changes); divided by the hub's fixed baseline on the same locations and dates.",
+ "pre_trend": "Mean weekly ratio by season (model vs hub ensemble on the same tasks): 2026-27: 0.54 vs 0.46 (4 weeks).",
+ "bend": "Not assessable as a trend.",
+ "change_2026": "By MMWR year, mean weekly ratio for the model against the hub ensemble on the same tasks: 2026: 0.54 vs 0.46 over 4 weeks (model better in 0% of weeks).",
+ "ai_exposure": "high; \"Median-based ensemble of quantile forecasts from AI agents\" ... \"from a suite of independent AI forecasting agents\" (model-metadata/Xi_lab-Agents.yml, methods and methods_long; model_name \"Ensemble of AI forecasting agents\")",
+ "upstream": [
+  "https://github.com/cdcepi/FluSight-forecast-hub",
+  "https://github.com/cdcepi/FluSight-forecast-hub/blob/main/model-metadata/Xi_lab-Agents.yml",
+  "https://reichlab.io/flusight-dashboard/"
+ ],
+ "caveats": [
+  "Credit rests on the hub's model-metadata file as it stood on 2026-12-05. The metadata describes the CURRENT model version; earlier seasons may have used a different architecture under the same model id.",
+  "The model does not submit every week or every jurisdiction; each row uses only the jurisdictions it submitted, and n is in the note. Weeks it skipped are absent, not interpolated.",
+  "The model is usually a member of the hub ensemble it is compared with, so the two are not independent.",
+  "Computed here, not published at this granularity. The hub dashboard publishes WIS and coverage by reference date pooled over horizons 0-3, or by horizon pooled over the season, never by week at one horizon. The recomputation reproduces the dashboard's published by-reference-date ensemble and baseline WIS and 95% coverage to machine precision for every scored week in 2023-24, 2025-26 and 2026-27 and, once Puerto Rico is excluded as the dashboard does, in 2024-25.",
+  "The baseline is a flat-line forecast with intervals from past week-to-week changes. Its method is fixed, but how badly it does depends on the epidemic phase: it is worst during steady growth or decline and hard to beat at a plateau or turning point. A low ratio in a rising phase is partly the phase, not the forecasters. Weeks are not independent.",
+  "Season start (first reference date): 2023-24 2023-10-14; 2024-25 2024-11-23; 2025-26 2025-11-22; 2026-27 2026-10-10. Seasons end late May. Only 2023-24 and 2026-27 have October-November forecasts, so the opening weeks of 2026-27 can be matched by calendar week to 2023-24 only.",
+  "Target data are the hub's latest version (downloaded 2026-12-05, last week ending 2026-11-28); forecasts are scored against revised data, as the hub dashboard does. The last two target weeks are marked confidence medium because NHSN counts are still revised.",
+  "Last period is the week ending 2026-11-28: forecasts for later weeks exist but their target weeks have not been observed yet.",
+  "Reference dates 2024-11-23, 2026-11-07, 2026-11-14 are scored here but are not in the hub dashboard's evaluation set; those rows are marked confidence medium."
+ ],
+ "n_rows": 4
+}

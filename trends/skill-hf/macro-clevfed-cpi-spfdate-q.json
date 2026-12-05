@@ -1,0 +1,36 @@
+{
+  "slug": "macro-clevfed-cpi-spfdate-q",
+  "title": "Cleveland Fed CPI nowcast on the SPF deadline date: error for quarterly CPI inflation (control)",
+  "subtitle": "CONTROL for macro-spf-cpi-q1-q. Absolute error of the Cleveland Fed's nowcast of annualised quarter-over-quarter headline CPI inflation standing on the Survey of Professional Forecasters' deadline date in the same quarter, scored against the same initial release the SPF is scored against. One row per target quarter 2013Q4-2026Q3. Computed here from the Cleveland Fed's quarterly chart data file, the Philadelphia Fed's deadline list and its real-time data set.",
+  "unit": "percentage points",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "macroeconomics",
+  "group": "spf-cpi-q1",
+  "lead": "0 quarters, nowcast as of the SPF deadline (mid-quarter)",
+  "kind": "level",
+  "frequency": "quarterly",
+  "seasonal": false,
+  "last_period": "2026-08",
+  "forecaster": "fixed",
+  "forecaster_note": "A fixed, small model (Knotek and Zaman 2017): monthly CPI/PCE components nowcast from daily oil prices, weekly retail gasoline prices and the previous months' inflation, with parameters re-estimated as data arrive and no judgmental adjustment. I know of no redesign since the 2013 start of the published history, but the Cleveland Fed's page was not searched exhaustively for method notes, so treat 'fixed' as 'essentially fixed'.",
+  "pre_trend": "Excluding 2020-2021: OLS +0.0042 pp per year (t = +0.19) off a 0.72 pp mean (n=44).",
+  "bend": "None visible.",
+  "change_2026": "2026 so far (2026Q1 1.22, 2026Q2 0.82, 2026Q3 0.60) averages 0.88 pp over n=3, against 0.63 (median 0.46, n=25) for 2011-2019 and 0.83 (median 0.49, n=16) for 2022-2025; 3 of 3 2026 quarters are above the 2011-2019 median and 1 above its 75th percentile (0.97). The shock years stay in the data but are left out of both baselines: 2020-2021 mean 0.73. The 2025Q4 and 2026Q1 actuals are ambiguous because October 2025 CPI does not exist (see caveats); those two rows are low confidence.",
+  "ai_exposure": "none - a small fixed econometric model.",
+  "upstream": [
+    "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+    "https://www.clevelandfed.org/-/media/files/webcharts/inflationnowcasting/nowcast_quarter.json",
+    "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/spf-release-dates.txt",
+    "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/real-time-data-set-for-macroeconomists"
+  ],
+  "caveats": [
+    "Forecast error measures how predictable the world was at least as much as how skilful the forecaster was. A quarter with a large error is usually a quarter in which the economy did something unusual; nothing in a single error series separates 'forecasters got worse' from 'the target got harder'. Compare with the fixed-formula control in the same group, or use the relative series.",
+    "October 2025 CPI was never published, so the 2025Q4 quarterly average - numerator of 2025Q4 growth and base of 2026Q1 growth - does not exist. Three treatments give three actuals: the SPF's own history values (2.4 and 3.7, used here because they are what the SPF panel was asked to match), the Cleveland Fed's chart (2.92 and 3.41), and averaging only the published months in the real-time file (2.89 and 3.19). Errors for those two quarters move by up to 0.5 pp with the choice.",
+    "SPF panelists submit over the weeks before the deadline, so the model's information is slightly fresher; this favours the model.",
+    "2013Q3 is absent: the published nowcast history starts 20 Aug 2013, after that quarter's SPF deadline.",
+    "Scored against the Philadelphia Fed initial release, not the 'actual' in the Cleveland Fed's own quarterly chart. The two agree to 0.02 pp except in fourth quarters, where the Cleveland figure predates the annual seasonal-factor revision and the Philadelphia vintage follows it (differences up to 1.0 pp, 2022Q4). The Cleveland chart's 2025Q4 'actual' is also the same number (2.92) for CPI, core CPI and PCE, which looks like a placeholder.",
+    "Last period 2026Q3; 2026Q4 needs the December 2026 CPI (January 2027)."
+  ],
+  "n_rows": 52
+}

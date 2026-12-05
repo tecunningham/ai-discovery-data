@@ -1,0 +1,29 @@
+{
+  "slug": "med-ehrshot-rerun-2026",
+  "title": "EHRSHOT: EHR representation methods of 2020-2026 rerun side by side",
+  "subtitle": "1 - macro AUROC across the 14 binary EHRSHOT tasks with full supervision, every method pretrained and evaluated by one November 2026 paper under a common protocol; each method is plotted at the year printed beside it in that paper's table.",
+  "unit": "1 - AUROC",
+  "group": "ehrshot",
+  "lead": "mixed: hospital outcomes, lab results within the stay, new diagnoses within a year",
+  "series_kind": "A: fixed benchmark, successive methods rerun head-to-head in one study",
+  "pre_trend": "Best-so-far among the reruns: 0.321 (BEHRT, 2020), 0.301 (BYOS-EHR, 2021), 0.281 (CLMBR-T, 2023), then no better through 2025 (ETHOS 0.297, EHRMamba 0.293); about 4% a year 2020-2023.",
+  "bend": "The 2026 entry (0.256) is 2.5 points below the 2023 best, but it is the proposing paper's own method; the other 2026 method in the table (TACT, 0.356) is worse than the 2020 one.",
+  "ai_exposure": "high, all are learned EHR representation models; none is a general-purpose LLM",
+  "upstream": [
+    "https://arxiv.org/abs/2611.41419v1",
+    "https://arxiv.org/abs/2307.02028"
+  ],
+  "caveats": [
+    "One paper's reruns under its own pretraining budget: every baseline scores far below its officially released version (CLMBR-T 0.719 here against 0.777 with the official weights, MOTOR 0.602), so levels are not comparable with the other EHRSHOT series.",
+    "Baselines were adapted or re-implemented by the authors of the newest method; treat the 2026 gap as an upper bound.",
+    "The 14-task macro average is dominated by lab-result and new-diagnosis tasks; only three tasks are prognosis in the strict sense.",
+    "Test-set sizes are not given with the table; no n recorded."
+  ],
+  "forecaster": "evolving",
+  "forecaster_note": "Fixed benchmark and protocol within one study; the method changes from row to row.",
+  "domain": "medicine",
+  "direction": "lower_better",
+  "scale": "linear",
+  "kind": "level",
+  "n_rows": 12
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "sport-football-odds-vs-elo-m",
+  "title": "Football pre-match odds relative to a fixed Elo, monthly (Brier ratio)",
+  "subtitle": "Sum of three-outcome Brier scores of Bet365's PRE-MATCH 1X2 odds (overround removed proportionally) divided by the sum of Brier scores of a FIXED Elo rating computed here on the same matches (ratings start at 1500 in 1993-94, promoted teams enter at 1425, K=10 with the World-Football-Elo goal-margin multiplier, home advantage 120 points, Davidson draw parameter 0.85; the four constants were grid-searched once on seasons 2000-01 to 2011-12 and never refit), over the identical set of matches played in the calendar month in the five big European leagues (England Premier League, Germany Bundesliga, Italy Serie A, Spain La Liga, France Ligue 1; football-data.co.uk files E0, D1, I1, SP1, F1). Equals 1 minus the bookmaker's Brier skill score against the fixed Elo. Same construction as sport-football-closing-vs-elo-m but with a bookmaker present since 2002, so the baseline is 24 years long. Computed here, not published; lower is better.",
+  "unit": "ratio of Brier scores (market / fixed Elo; below 1 = market better)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "sport",
+  "group": "sport-football-m",
+  "lead": "pre-match (odds collected about 1-3 days before kick-off)",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2026-11",
+  "forecaster": "evolving",
+  "forecaster_note": "The numerator is a bookmaker's operating price; the denominator is a frozen formula on the same matches.",
+  "change_2026": "No visible change: pooled over the 2026 months with data (Jan, Feb, Mar, Apr, May, Aug, Sep, Oct, Nov; n=1546) the Brier ratio (pre-match / fixed Elo) is 0.9744 (SE 0.0059), against a mean of 0.9701 for the same months of 2019-2025 (year-to-year SD 0.0056; 2019 0.9717; 2020 0.9622 (7 of 9 months); 2021 0.9691; 2022 0.9760; 2023 0.9741; 2024 0.9746; 2025 0.9629), i.e. +0.8 SD from the prior-year mean (prediction t=+0.7 on 6 df; beyond +/-2.5 would be notable). Month by month, 3 of 9 2026 months are below their 2019-2025 same-month mean.",
+  "pre_trend": "Slowly falling. OLS slope of the monthly value -0.0110 per decade (SE 0.0019) over 236 months to end-2025 (2002-2025): the bookmaker's edge over the frozen formula widened from 1.0% in seasons 2002-06 (pooled ratio 0.990) to 1.6% in 2007-11, 2.2% in 2012-18 and 3.0% in 2019-25 (0.970), part of which is the fixed home-advantage constant ageing.",
+  "bend": "No break; the drift is gradual and 2026 sits inside it.",
+  "ai_exposure": "low; no source credits a machine-learning system.",
+  "upstream": [
+    "https://www.football-data.co.uk/data.php",
+    "https://www.football-data.co.uk/notes.txt"
+  ],
+  "caveats": [
+    "Monthly SE about 0.012-0.02 (in each row's note); pool months before reading anything into a move.",
+    "Part of the long-run fall is mechanical: the Elo's home advantage was fitted on 2000-2011 and home advantage has since declined, so the frozen formula gets worse relative to any forecaster that tracks it. The Elo constants were also FITTED on 2000-2011, so the formula is in-sample there and out-of-sample afterwards, which works in the same direction.",
+    "Pre-closing odds collected one to three days ahead, not opening odds.",
+    "Months with fewer than 30 matches are omitted: June and July have no or almost no matches in every year except 2020 (the Covid restart); April 2020 had none; August 2020 (26 matches) and June 2024 (1) fall below 30. In the longer series June 2003, July 2005, June 2007 and June 2013 are likewise below 30 and omitted.",
+    "Last period is 2026-11. The 2026-27 season file was downloaded on 2026-12-05 and already holds matches to 3 December 2026; December 2026 is a partial month and is not emitted. Results and closing odds for played matches are final, so recent rows are not provisional.",
+    "Seasonality: through the league calendar rather than through skill: June and July have almost no matches and are omitted (except the Covid restart in June-July 2020), August has about half the usual matches and is the start of the season when squads are least known, December 2022 is thin (World Cup break), and May has end-of-season dead rubbers."
+  ],
+  "n_rows": 245
+}

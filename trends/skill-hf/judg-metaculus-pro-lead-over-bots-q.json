@@ -1,0 +1,39 @@
+{
+  "slug": "judg-metaculus-pro-lead-over-bots-q",
+  "title": "Metaculus: Pro forecasters' lead over the best bots",
+  "subtitle": "Metaculus Pro-forecaster team's average lead over the top AI-bot team on the same questions, in head-to-head spot peer score points (100 x mean log-ratio of the probability each team put on the realised outcome, scored at question close). Value = minus the bot team's published head-to-head score; 0 = parity, lower is better for the bots. One value per FutureEval / AI Benchmarking tournament that had a Pro comparison; published statistic.",
+  "unit": "head-to-head score points (100 x ln ratio)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "judgmental",
+  "group": "metaculus-bots-vs-pros",
+  "lead": "hours to about 3 months (questions resolve within the season; scored at close)",
+  "kind": "level",
+  "pre_trend": "No decline before 2026: 11.3, 8.9, 17.7, 20.0 over 2024Q3-2025Q2 (95% intervals about +/-10), which Metaculus described as 'no clear trend'.",
+  "bend": "A sharp fall to 1.25 (95% CI -2.4 to 4.9) in the Spring 2026 season, the first Pro comparison after a two-season gap; Metaculus attributes it to newer models (GPT-5.x) and better agentic scaffolds.",
+  "ai_exposure": "high, direct AI-versus-human comparison on identical questions",
+  "upstream": [
+    "https://www.metaculus.com/notebooks/28784/",
+    "https://www.metaculus.com/notebooks/35291/",
+    "https://www.metaculus.com/notebooks/38673/",
+    "https://www.metaculus.com/notebooks/40456/",
+    "https://www.metaculus.com/notebooks/45373/",
+    "https://www.metaculus.com/notebooks/43363/",
+    "https://www.metaculus.com/notebooks/28552/"
+  ],
+  "caveats": [
+    "Five observations only. No Pro comparison was run for the Fall 2025 season (Sep 2025-Jan 2026), and the Summer 2026 season (18 May-early Nov 2026) has no published Pro-versus-bot analysis as of 5 Dec 2026, so the last period is the Spring 2026 season (7 Jan-15 Apr 2026), dated here 2026Q1 although its questions resolved through May 2026.",
+    "Tournaments were quarterly through 2025Q2 and run three seasons a year since Fall 2025; 2025Q3 and 2025Q4 have no value.",
+    "Method is nearly but not exactly fixed: 2024Q3-Q4 used binary questions only, weighted questions and a weighted t-test, with the bot team chosen by best team size (9 bots, then 1 bot); from 2025Q1 numeric and multiple-choice questions are included and the team is the top 10 bots chosen on bot-only questions. Pros had 2 days per question through 2025, 3 days in 2026. Pro questions were hand-picked as harder in 2024-25 and randomly sampled in Spring 2026.",
+    "Each value rests on 93-113 questions; 95% intervals are about +/-10 points before 2026 and +/-3.6 in Spring 2026. The scale is relative, so question difficulty largely cancels, but a season of low-variance questions compresses the gap in either direction.",
+    "The human baseline is zero by construction (the Pro team median is the reference), so it is not emitted as a separate slug.",
+    "Metaculus's continuous FutureEval model leaderboard (skill scores with Pro and community baselines) could not be read: the page refuses automated access and its data endpoint requires credentials."
+  ],
+  "n_rows": 5,
+  "frequency": "quarterly",
+  "seasonal": false,
+  "last_period": "2026-02",
+  "change_2026": "Yes: the Pro lead was 17.7 and 20.0 points in the two 2025 comparisons and 1.25 (95% CI -2.4 to 4.9) in Spring 2026, the first season in which Pros and the top-10 bot team were statistically indistinguishable. Nine of ten individual Pros still beat every individual bot.",
+  "forecaster": "evolving",
+  "forecaster_note": "Each season's top bots (new models and scaffolds every season) scored against that season's human Pro team on the same questions."
+}

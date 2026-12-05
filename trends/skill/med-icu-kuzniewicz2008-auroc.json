@@ -1,0 +1,27 @@
+{
+  "slug": "med-icu-kuzniewicz2008-auroc",
+  "title": "ICU hospital mortality: SAPS II, APACHE IV, MPM0-III on one cohort",
+  "subtitle": "1 - AUROC for hospital mortality in 11,300 ICU patients from 35 California hospitals (2001-2004), for three risk-adjustment models applied to the same patients; each plotted at the year the model was published.",
+  "unit": "1 - AUROC",
+  "group": "icu-severity",
+  "lead": "hospital death, predicted at or within 24 h of ICU admission",
+  "pre_trend": "0.127 (SAPS II, 1993), 0.108 (APACHE IV, 2006), 0.191 (MPM0-III, 2007).",
+  "bend": "The 2006 model beats the 1993 one by 15% (about 1.2% a year); the 2007 model, built to need far less data, is worse than both.",
+  "ai_exposure": "none, all versions are regression-derived point scores or equations built by clinical epidemiologists",
+  "upstream": [
+    "https://doi.org/10.1378/chest.07-3061"
+  ],
+  "caveats": [
+    "Read from the abstract of Kuzniewicz et al., Chest 2008 (doi 10.1378/chest.07-3061; via Europe PMC; article not open access, tables not read). No confidence intervals are given in the abstract.",
+    "The three models come from three different families (SAPS, APACHE, MPM), so this is 'newer versus older model' rather than one lineage.",
+    "Data abstraction took 11 min per patient for MPM0-III, 20 min for SAPS II and 37 min for APACHE IV: the more accurate models buy accuracy with more inputs."
+  ],
+  "series_kind": "B: successive generations of a score, head-to-head on one cohort",
+  "forecaster": "evolving",
+  "forecaster_note": "Each row is a different, later-published version of the scoring formula applied to the same patients; the patients are fixed and the algorithm changes.",
+  "domain": "medicine",
+  "direction": "lower_better",
+  "scale": "linear",
+  "kind": "level",
+  "n_rows": 3
+}

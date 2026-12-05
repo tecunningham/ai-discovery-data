@@ -1,0 +1,32 @@
+{
+  "unit": "percent",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "energy",
+  "lead": "7 days (same hour one week earlier)",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "upstream": [
+    "https://www.eia.gov/electricity/gridmonitor/dashboard/electric_overview/US48/US48",
+    "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/",
+    "https://www.eia.gov/electricity/gridmonitor/about"
+  ],
+  "slug": "energy-load-naive7-swpp-m",
+  "title": "SPP demand: seven-day persistence error (monthly MAPE, fixed control)",
+  "subtitle": "Monthly mean absolute percentage error of a fixed naive forecast - demand in the same hour seven days (168 h) earlier - against hourly demand for the SWPP balancing authority, on exactly the hours used for energy-load-da-swpp-m. Computed here from the EIA-930 six-month BALANCE files ('Demand (MW)'). It measures how changeable demand was week to week, not anyone's skill. Hours used: forecast present and positive; raw 'Demand (MW)' present and positive and NOT replaced by EIA (the 'Demand (MW) (Imputed)' column is empty, i.e. EIA's anomaly screen did not flag the hour); |forecast/demand - 1| <= 50% (drops obviously broken forecast values, which EIA does not screen); and a valid demand value 168 hours earlier (so the naive control and the ratio use exactly the same hours). The raw demand column is used, not the 'Adjusted' one, so no imputed value enters as an outturn.",
+  "group": "energy-load-da",
+  "forecaster": "fixed",
+  "forecaster_note": "Same-hour-last-week persistence: one arithmetic rule applied identically in every month, so its error measures only how volatile demand was.",
+  "pre_trend": "Log-linear OLS trend of the monthly MAPE over 2016-2024: +0.8% a year (full-year means 2016: 7.69, 2024: 8.19).",
+  "bend": "A fixed rule; movements reflect weather volatility and load changes, not forecasting practice.",
+  "change_2026": "No 2026 observation (series ends 2025-04).",
+  "ai_exposure": "none - an arithmetic rule.",
+  "caveats": [
+    "Control series: it cannot improve. Use it only to difference against the operator series in the same group.",
+    "Hours dropped over 2015-07 to 2025-04: 3517 of 86208 (478 no forecast, 2460 no or zero demand, 1 EIA-imputed demand, 48 |error|>50%, 530 no valid demand 168 h earlier). Months omitted for having under half their hours usable: 2018-01 (n=349), 2018-06 (n=0), 2018-07 (n=0), 2018-08 (n=0).",
+    "Last period 2025-04: stopped deliberately, see the first caveat."
+  ],
+  "n_rows": 114,
+  "last_period": "2025-04"
+}

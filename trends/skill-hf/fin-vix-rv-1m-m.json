@@ -1,0 +1,35 @@
+{
+  "unit": "annualised volatility points",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "finance",
+  "group": "vix-rv-1m",
+  "lead": "1 month",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": false,
+  "ai_exposure": "low; an options-market price",
+  "upstream": [
+    "https://fred.stlouisfed.org/series/VIXCLS",
+    "https://fred.stlouisfed.org/series/SP500",
+    "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+    "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500"
+  ],
+  "slug": "fin-vix-rv-1m-m",
+  "title": "VIX error as a forecast of next-month S&P 500 volatility",
+  "subtitle": "Absolute difference (annualised volatility points) between the VIX close on the last trading day of the previous month and S&P 500 realised volatility over the calendar month; computed here from FRED VIXCLS and SP500; dated by the outcome month",
+  "forecaster": "evolving",
+  "forecaster_note": "An options-market-implied forecast; the set of traders and models pricing S&P 500 options changes continuously.",
+  "pre_trend": "No trend over 2017-2025: annual mean absolute error is typically 4-7 volatility points, with spikes in 2018 and 2020.",
+  "bend": "none visible",
+  "caveats": [
+    "Last period is 2026-11, the last complete month (FRED data run to 2026-12-03).",
+    "Starts 2017-02 because FRED carries only the most recent 10 years of S&P 500 closes; the window will roll.",
+    "VIX includes a variance risk premium and so sits above realised volatility on average: it is a biased forecast, and part of the error is that premium.",
+    "One forecast per month (n=1), so single months are very noisy; volatility spikes (2018-02, 2020-03) dominate.",
+    "VIX measures 30 calendar days of expected volatility in variance terms; the outcome here is calendar-month close-to-close realised volatility - a standard but not exact match. Computed here, not a published verification statistic."
+  ],
+  "change_2026": "Jan-Nov mean absolute error (vol points): 2026 5.64, 2025 7.08, 2024 3.80, 2023 4.26, 2022 3.61, 2021 8.24, 2019 6.12. Ratio VIX error / naive error, Jan-Nov: 2026 1.22, 2025 0.83, 2024 1.11, 2023 1.87, 2022 1.16, 2021 2.31, 2019 0.82.",
+  "n_rows": 118,
+  "last_period": "2026-11"
+}

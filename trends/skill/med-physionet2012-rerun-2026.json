@@ -1,0 +1,29 @@
+{
+  "slug": "med-physionet2012-rerun-2026",
+  "title": "PhysioNet 2012 ICU mortality: methods of 2016-2026 rerun side by side",
+  "subtitle": "1 - AUROC for in-hospital mortality on the PhysioNet/CinC 2012 dataset (12,000 ICU stays, first 48 hours), all methods trained and tested by one 2026 paper on the same splits (mean of five seeds); each method is plotted at the year it was first published.",
+  "unit": "1 - AUROC",
+  "group": "physionet2012",
+  "lead": "in-hospital death, predicted at 48 h of ICU stay",
+  "series_kind": "A: fixed benchmark, successive methods rerun head-to-head in one study",
+  "pre_trend": "Best-so-far goes 0.1555 (GRU-D, 2016) to 0.1512 (Warpformer, 2023): 0.4 percentage points in seven years, well inside the seed-to-seed spread of about 1-2 points.",
+  "bend": "The 2026 entry (0.1360) is 1.5 points below the 2023 best, but it is the proposing paper's own method scored against baselines it reran itself.",
+  "ai_exposure": "high, all methods are neural networks; the 2026 entry is a graph-attention model, not an LLM",
+  "upstream": [
+    "https://arxiv.org/abs/2608.10969v1",
+    "https://physionet.org/content/challenge-2012/1.0.0/"
+  ],
+  "caveats": [
+    "One paper's reruns: baselines were tuned by the authors of the newest method, the usual source of optimistic gaps.",
+    "Publication years of the baseline methods are assigned here from the methods' original papers; they are not in the table. Three RNN variants and MTSFormer are omitted because no publication year could be assigned with confidence.",
+    "The paper reports mean +/- std over five random seeds; the test-split size is not stated in the table, so no n is recorded.",
+    "Same table also reports PhysioNet 2019 sepsis (best 90.96 vs 90.01 AUROC) and a MIMIC-III mortality task (90.09 vs 89.17); not emitted."
+  ],
+  "forecaster": "evolving",
+  "forecaster_note": "Fixed dataset and splits within one study; the method changes from row to row.",
+  "domain": "medicine",
+  "direction": "lower_better",
+  "scale": "linear",
+  "kind": "level",
+  "n_rows": 12
+}

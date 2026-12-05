@@ -1,0 +1,32 @@
+{
+  "slug": "med-ehrshot-operational-all",
+  "title": "EHRSHOT operational-outcome prediction: baselines versus LLM encoders",
+  "subtitle": "1 - mean AUROC over the three EHRSHOT 'Operational Outcomes' tasks (long length of stay, 30-day readmission, ICU transfer), models trained on the full training set and scored on the fixed EHRSHOT test split; one row per model, dated by the publication it comes from.",
+  "unit": "1 - AUROC",
+  "group": "ehrshot",
+  "lead": "hospital-stay outcomes (long stay, ICU transfer) and 30-day readmission",
+  "series_kind": "A: best algorithm on a fixed benchmark (all dated results; includes LLM entries)",
+  "pre_trend": "Only two dates of evidence: the July 2023 baselines (count features + boosted trees and the CLMBR foundation model, both 0.176) and LLM-based encoders in 2025-2026 (0.203-0.237 alone; 0.179 combined with CLMBR).",
+  "bend": "No improvement: through August 2026 no LLM-based encoder beats the 2023 baselines on these prognosis tasks, and the best LLM+foundation-model combination ties them.",
+  "ai_exposure": "high, the comparison is general-purpose LLM embedding models against a purpose-built EHR foundation model and boosted trees on identical patients",
+  "upstream": [
+    "https://arxiv.org/abs/2502.17403v6",
+    "https://arxiv.org/abs/2307.02028",
+    "https://som-shahlab.github.io/ehrshot-website/"
+  ],
+  "caveats": [
+    "EHRSHOT: 6,739 adult Stanford Medicine patients with a fixed released train/validation/test split; the 'Operational Outcomes' group is the mean over three prognosis tasks (long length of stay, 30-day readmission, ICU transfer). The EHRSHOT paper's task table gives test splits of 2,195 / 2,189 / 2,037 labels (1,238 / 1,190 / 1,154 patients) for the three tasks; the value is a mean over tasks, so no single n is recorded.",
+    "All rows come from one paper's table. The three 2023 baselines are reported there as taken from the EHRSHOT paper and are dated to it; the LLM rows are dated to the arXiv version they are read from.",
+    "The LLM numbers moved between versions of the same preprint (Qwen3-Emb-8B: 0.776 in v4, 0.797 in v6; count-GBM: 0.774 in v4, 0.824 in v6), so version matters; v1 (Feb 2025) values were not read.",
+    "'Full training set' setting only; EHRSHOT's main purpose is few-shot evaluation, where pretrained models do relatively better.",
+    "Confidence intervals are about +/-0.02, so 0.797 versus 0.824 is a real but modest gap and 0.821 versus 0.824 is a tie.",
+    "The other task groups (lab results, new diagnoses, chest X-ray findings) are diagnosis-like rather than prognosis and are not emitted; on the macro average over all four groups the LLM+CLMBR combination (0.788) is ahead of CLMBR (0.769) and count-GBM (0.777)."
+  ],
+  "forecaster": "evolving",
+  "forecaster_note": "Fixed benchmark and split; the model changes from row to row.",
+  "domain": "medicine",
+  "direction": "lower_better",
+  "scale": "linear",
+  "kind": "level",
+  "n_rows": 12
+}

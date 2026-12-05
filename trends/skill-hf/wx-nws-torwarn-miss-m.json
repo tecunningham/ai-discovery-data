@@ -1,0 +1,34 @@
+{
+  "slug": "wx-nws-torwarn-miss-m",
+  "title": "US tornado warnings: share of tornado reports not warned (monthly)",
+  "subtitle": "Miss rate (1 minus probability of detection) of NWS tornado warnings: share of tornado local storm reports in the month that were not inside a valid tornado warning (computed here as IEM Cow unwarned_reports / reports_total), all NWS offices. Month = calendar month (UTC) of warning issuance / report time. Values are IEM Cow's statistics (default settings: 15 km report buffer, 1 km warning buffer), not official NWS Performance Management figures.",
+  "unit": "fraction of tornado reports",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "weather",
+  "group": "nws-tornado-warning-m",
+  "lead": "warning (tens of minutes)",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2026-11",
+  "forecaster": "evolving",
+  "forecaster_note": "Warnings are issued by NWS forecasters whose radar tools, guidance and warning policy change over time; there is no fixed-formula baseline for this target.",
+  "pre_trend": "Annual pooled value changes by +1.3% a year over 2008-2025 (log-linear fit); 0.28 pooled over 2008-12 against 0.34 over 2021-25.",
+  "bend": "none clearly visible; year-to-year differences track how many and what kind of tornado outbreaks occurred",
+  "change_2026": "Jan-Nov 2026 pooled 0.31 (n=1730) against 0.31 for Jan-Nov 2025 (n=1714) and 0.35 for Jan-Nov 2021-25 (n=8496); inside the 2016-25 range of Jan-Nov values (0.31 in 2025 to 0.42 in 2018). Peak-season months, 2026 vs 2016-25 pooled: Mar 0.28 (n=260) vs 0.32; Apr 0.24 (n=363) vs 0.28; May 0.27 (n=164) vs 0.35; Jun 0.32 (n=440) vs 0.44.",
+  "ai_exposure": "low - warnings are human decisions on radar data; no AI system is credited with issuing them.",
+  "upstream": [
+    "https://mesonet.agron.iastate.edu/cow/",
+    "https://mesonet.agron.iastate.edu/api/1/docs",
+    "https://verification.nws.noaa.gov/"
+  ],
+  "caveats": [
+    "Last period is November 2026 (data fetched 2026-12-05); December 2026 is incomplete and omitted. Recent months rest on preliminary local storm reports and can change as damage surveys add tornadoes.",
+    "This is NOT the official NWS verification (which uses the final Storm Data database and sits behind a login at verification.nws.noaa.gov, unreachable here); IEM Cow uses real-time local storm reports, so levels differ from the official GPRA numbers.",
+    "Months with fewer than 10 tornado local storm reports are omitted; winter months have few tornadoes and are noisy.",
+    "Strongly seasonal: spring outbreak tornadoes are warned better and earlier than cool-season and tropical-cyclone tornadoes, so compare like months.",
+    "Storm-based (polygon) warnings began 1 October 2007; the series starts in January 2008."
+  ],
+  "n_rows": 221
+}

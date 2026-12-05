@@ -1,0 +1,34 @@
+{
+  "slug": "macro-stlfed-rgdp-final-q",
+  "title": "St. Louis Fed Economic News Index: error of the final nowcast of US real GDP growth (quarterly)",
+  "subtitle": "Absolute error of the St. Louis Fed Economic News Index (ENI) real GDP nowcast - the value the FRED series STLENI holds for each quarter, which is the last weekly nowcast made for it - scored against the BEA's first estimate of annualised quarter-over-quarter real GDP growth (Philadelphia Fed real-time data set, first monthly vintage). One row per target quarter, 2013Q2-2026Q3. Computed here; the St. Louis Fed does not publish the error.",
+  "unit": "percentage points",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "macroeconomics",
+  "group": "nowcast-rgdp",
+  "lead": "final nowcast (the last weekly value FRED holds for the quarter)",
+  "kind": "level",
+  "frequency": "quarterly",
+  "seasonal": false,
+  "last_period": "2026-08",
+  "forecaster": "fixed",
+  "forecaster_note": "A news-index model (Grover, Kliesen and McCracken 2016) that maps data surprises relative to consensus into a GDP nowcast; no judgment. I know of no redesign since 2013, but did not find a change log, so 'fixed' is an assumption.",
+  "pre_trend": "Excluding 2020-2021: OLS +0.0444 pp per year (t = +1.11) off a 1.30 pp mean (n=46).",
+  "bend": "None visible outside 2020-2021.",
+  "change_2026": "2026 so far (2026Q1 0.51, 2026Q2 0.59, 2026Q3 0.18) averages 0.43 pp over n=3, against 1.01 (median 0.90, n=27) for 2011-2019 and 1.95 (median 1.61, n=16) for 2022-2025; 0 of 3 2026 quarters are above the 2011-2019 median and 0 above its 75th percentile (1.30). The shock years stay in the data but are left out of both baselines: 2020-2021 mean 5.10.",
+  "ai_exposure": "none - a small fixed econometric model.",
+  "upstream": [
+    "https://fred.stlouisfed.org/series/STLENI",
+    "https://fred.stlouisfed.org/graph/fredgraph.csv?id=STLENI",
+    "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/real-time-data-set-for-macroeconomists"
+  ],
+  "caveats": [
+    "Forecast error measures how predictable the world was at least as much as how skilful the forecaster was. A quarter with a large error is usually a quarter in which the economy did something unusual; nothing in a single error series separates 'forecasters got worse' from 'the target got harder'. Compare with the fixed-formula control in the same group, or use the relative series.",
+    "All rows medium confidence: the date of the last nowcast for each quarter is not in the FRED file, so the lead is 'final' by FRED's convention rather than a verified number of days. One ALFRED vintage check (28 Jul 2026, two days before the 2026Q2 advance estimate) returned the same 2026Q2 value as the current file, consistent with the value freezing at the release.",
+    "The ENI is driven by data SURPRISES relative to consensus, so during the 2025 shutdown, with few releases, it had little to update on (2025Q4 nowcast -0.17 against a first estimate of 1.42).",
+    "Shutdown: 2025Q3 GDP was first published on 23 Dec 2025 and 2025Q4 on 20 Feb 2026; the actual for those quarters is the first monthly real-time vintage carrying them, and the final nowcast is correspondingly later (or, where the model stopped updating, staler) than usual.",
+    "Last period 2026Q3."
+  ],
+  "n_rows": 54
+}

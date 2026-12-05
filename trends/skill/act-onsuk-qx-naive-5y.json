@@ -1,0 +1,39 @@
+{
+  "slug": "act-onsuk-qx-naive-5y",
+  "title": "Naive own-trend rule: error on the same age-sex groups and targets as the ONS projection, 5 years ahead",
+  "subtitle": "FIXED CONTROL. Median across age-sex groups of the absolute percentage error of a mechanical extrapolation - each group's own average rate of change over the previous ten years, from the same vintage's data - for death rate qx by single year of age and sex, UK at the same target year as the ONS 5-year projection, scored against the actual rate for that year in the 2024-based ONS workbook. Computed here. n = 202 age-sex groups per row, unweighted. Projection base years 2008-2018; one row per projection base, plotted against the projection base year.",
+  "unit": "percent (median absolute percentage error of the death rate qx)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "actuarial",
+  "group": "onsuk-qx-age-sex",
+  "lead": "5 y",
+  "kind": "level",
+  "pre_trend": "Weakly up. OLS of the statistic on projection base year over 2008-2018 (6 rows): +0.7428 percentage points per year (se 0.4667, t = +1.59). Excluding the 1 COVID-target row(s): +0.3716 per year (t = +1.74, 5 rows). First row 6.65, last 11.07, median 11.12.",
+  "bend": "Fixed control. It tracks the official error almost row for row (6.6, 10.0, 11.6, 11.2, 20.1, 11.1 against 7.9, 10.4, 11.2, 10.0, 20.6, 12.4): the rise is the target getting harder, not the method getting worse. Values by projection base year: 2008: 6.65; 2010: 9.99; 2012: 11.61; 2014: 11.17; 2016: 20.10; 2018: 11.07. COVID-target rows (target year 2020-2022): 2016 vintage -> 2021: 20.10; their mean is 1.99x the mean of the other 5 rows (10.10).",
+  "ai_exposure": "none - deterministic actuarial projections with expert-panel assumptions; no ML component.",
+  "forecaster": "fixed",
+  "forecaster_note": "Fixed by construction: the same mechanical own-trend extrapolation applied to every vintage's own data. Its error over time measures how predictable the target was, not any change in method; it is the denominator of the -skill- series in this family.",
+  "pooling": "One observation per single year of age (0-100) and sex, UK; the statistic is taken across age-sex groups within each vintage, one row per vintage.",
+  "weighting": "Unweighted across groups.",
+  "panel": "Balanced: identical 202 age-sex groups in every row.",
+  "covid": "COVID-target rows (target year 2020-2022) are kept and flagged in each row's note; slopes with and without them are in pre_trend and the shock multiple is in bend.",
+  "upstream": [
+    "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+    "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/adhocs/0063602008basedmortalityratesukcalendaryear",
+    "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/adhocs/0063612010basedmortalityratesukcalendaryear"
+  ],
+  "caveats": [
+    "NAIVE RULE (the fixed control): each age-sex group's death rate keeps falling at its own average rate of the previous ten years - an ordinary least-squares line through log qx for the eleven years ending in the base year, taken from the same workbook, extrapolated to the target year. A twenty-year lookback is a weaker benchmark for the early vintages and a stronger one for the late ones (official/naive ratio at 5 years 1.53, 1.34, 1.30, 1.03, 0.93, 0.67 for the 2008- to 2018-based), so the direction of the ratio's trend depends on the benchmark's lookback and should not be over-read.",
+    "Computed here, not published by ONS. ONS publishes, with each national population projection, a workbook of past and assumed period mortality rates qx (per 100,000) for the UK by single year of age 0-100 and sex; every value is derived by the scripts in skill-hf-work/mortality/scripts (ons_load.py, ons_build.py, xsec.py, summarise.py, emit.py) from the 2008- to 2018-based workbooks, scored against the historical rates in the 2024-based workbook (published 15 May 2026, actual rates to 2024).",
+    "POOLING: one observation per single year of age (0-100) and sex, UK only: 101 ages x 2 sexes = 202 groups in every row. WEIGHTING: unweighted - age 7 counts as much as age 80 although it has a few dozen deaths a year against tens of thousands; the statistic is a median across the 202 groups. Restricting to ages 30+ (142 groups) or 50-95 (92 groups) moves individual rows by a few points but no conclusion (ratios 0.87-1.25 and 0.71-1.72 at 5 years).",
+    "PANEL: balanced by construction - the same 202 age-sex groups in every vintage.",
+    "LEAD: counted from the projection base year, which is also the last year of actual rates in each workbook (each vintage's rates agree with later vintages up to and including its base year and diverge from base+1).",
+    "COVID: not dropped. Target years 2020-2022 are flagged in each row's note. At 5 years only the 2016-based row (target 2021) falls in the window; at 10 years the 2010- and 2012-based rows (targets 2020, 2022). Targets 2023-2024 still carry above-trend mortality. With- and without-COVID slopes are in pre_trend, the shock multiple in bend.",
+    "Short series: only the 2008- to 2018-based projections exist as open spreadsheets of qx and have a realised 5-year target (6 rows; 4 at 10 years). The 2006-based and earlier GAD/ONS projections (back to 1971-based) were not found as machine-readable age-specific rates; the National Archives web archive refused automated access. A slope on 4-6 points is descriptive only.",
+    "Single-year-of-age outturn rates are noisy at ages 1-30 where annual deaths are few, and the 2010-based workbook rounds period qx to whole numbers per 100,000, which adds up to +/-5% rounding error at those ages for that vintage. Both the official projection and the naive rule are scored against the same noisy outturn, so the ratio is less affected than the levels.",
+    "The outturn for 2012-2020 was rebased after the 2021 Census, so base-year rates in the older workbooks differ slightly from the 2024-based history (median 0.4-0.7% at ages 40-90).",
+    "Every vintage in the span over-projected improvement: the mean signed log error is negative in every row from the 2010-based onward (-1% to -21%), the mortality-improvement slowdown of the 2010s followed by the pandemic. This common error is what the relative, rank and ratio series are designed to remove."
+  ],
+  "n_rows": 6
+}

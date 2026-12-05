@@ -1,0 +1,35 @@
+{
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "energy",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": false,
+  "upstream": [
+    "https://www.eia.gov/outlooks/steo/outlook.php",
+    "https://www.eia.gov/outlooks/steo/archives/",
+    "https://www.eia.gov/outlooks/steo/archives/nov26_base.xlsx"
+  ],
+  "slug": "energy-nochange-brent-12m-m",
+  "title": "No-change benchmark error for the Brent crude oil spot price, 12 months ahead (fixed control)",
+  "subtitle": "Absolute percentage error of a no-change forecast of the monthly average Brent crude oil spot price: the last complete month's average as printed in the STEO issued 12 months before the target month, scored against the same outturn as energy-steo-brent-12m-m. Date is the target month. Computed here from EIA's archived STEO workbooks.",
+  "unit": "percent",
+  "group": "energy-steo-price-12m",
+  "lead": "13 months (last complete month before the STEO issue, held flat)",
+  "forecaster": "fixed",
+  "forecaster_note": "A no-change (random-walk) rule applied to real-time monthly averages; identical in every month, so its error measures only how much the price moved.",
+  "pre_trend": "No trend; full-year mean absolute percentage error by target year: 2015: 99%, 2016: 32%, 2017: 22%, 2018: 25%, 2019: 14%, 2020: 71%, 2021: 41%, 2022: 31%, 2023: 24%, 2024: 10%, 2025: 18%.",
+  "bend": "A fixed rule; movements are price shocks.",
+  "change_2026": "Months 01-10 of 2026: mean no-change absolute percentage error 27.1% against 31.4% for the same months averaged over 2019-2025 (yearly same-month means range 8.3% in 2024 to 78.8% in 2020; 2026 ranks 5 of 8 from lowest, -0.2 sd of the yearly means from their average). 7 of 10 months are below their 2019-2025 same-month mean and 3 above; 0 below the previous same-month minimum, 0 above the previous maximum.",
+  "ai_exposure": "none - an arithmetic rule.",
+  "caveats": [
+    "Control series: it cannot improve. Use it only to difference against the STEO series in the same group.",
+    "Twelve-month-ahead forecasts made a month apart share eleven months of the same price path, so consecutive monthly errors are strongly autocorrelated: a single price shock (2014-2015, 2020, 2022) fills a year of rows. Treat about one row in twelve as independent.",
+    "Forecast error for a commodity price measures how surprising the market was at least as much as how skilful the forecaster was; EIA's crude forecast leans on the futures curve. Read the series against the no-change control in the same group.",
+    "Outturns are the monthly averages printed as history in the latest archived STEO that still shows the month (each workbook carries about four years of history; the 2026-11 issue for 2022 onward, history through 2026-10); the December 2026 STEO was not yet out on 2026-12-05. The no-change control uses the last complete month as printed in each issue (real time).",
+    "Only issues archived as .xlsx are used (July 2013 onward), so the first target month is July 2014; earlier issues exist as .xls and were not parsed.",
+    "Last period 2026-10: the last month with a published monthly average in the latest archived STEO."
+  ],
+  "n_rows": 148,
+  "last_period": "2026-10"
+}

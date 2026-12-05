@@ -1,0 +1,35 @@
+{
+  "slug": "macro-clevfed-pce-m",
+  "title": "Cleveland Fed inflation nowcast: error for monthly headline PCE price index inflation",
+  "subtitle": "Absolute error of the Federal Reserve Bank of Cleveland's last daily nowcast of month-over-month headline PCE price index inflation (seasonally adjusted, percent) before the official release, scored against the 'actual' the Cleveland Fed plots on release day. One row per target month, 2013-07 to 2026-10; date is the target month. Computed here from the nowcast and actual series in the Cleveland Fed's chart data file; the Cleveland Fed publishes the two series but not the error.",
+  "unit": "percentage points (month-over-month % change)",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "macroeconomics",
+  "group": "nowcast-inflation",
+  "lead": "final nowcast, the last update before the official release (about 2 weeks after the month ends for CPI, 4 weeks for PCE)",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": false,
+  "last_period": "2026-10",
+  "forecaster": "fixed",
+  "forecaster_note": "A fixed, small model (Knotek and Zaman 2017): monthly CPI/PCE components nowcast from daily oil prices, weekly retail gasoline prices and the previous months' inflation, with parameters re-estimated as data arrive and no judgmental adjustment. I know of no redesign since the 2013 start of the published history, but the Cleveland Fed's page was not searched exhaustively for method notes, so treat 'fixed' as 'essentially fixed'.",
+  "pre_trend": "OLS +0.0031 pp per year (t = +3.61) over 2013-07 to 2026-10 off a 0.051 pp mean (n=160); excluding 2020-2021, +0.0029 pp per year (t = +3.60).",
+  "bend": "Era means: 2013-2019 0.038, 2020-2021 0.069, 2022-2025 0.061, 2026 0.053. A fixed model is not expected to improve; this is a CONTROL for how predictable monthly inflation was.",
+  "change_2026": "2026 (Jan-10, n=10) mean absolute error 0.053 pp (median 0.053), against 0.038 (median 0.035, n=78) for 2013-2019 and 0.061 (median 0.050, n=48) for 2022-2025; 5 of 10 2026 months are above the 2014-2019 median; the largest 2026 miss is 2026-02 (0.127). 2020-2021 are kept in the data and left out of both baselines (mean 0.069).",
+  "ai_exposure": "none - a small fixed econometric model.",
+  "upstream": [
+    "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+    "https://www.clevelandfed.org/-/media/files/webcharts/inflationnowcasting/nowcast_month.json"
+  ],
+  "caveats": [
+    "Forecast error measures how predictable the world was at least as much as how skilful the forecaster was. A quarter with a large error is usually a quarter in which the economy did something unusual; nothing in a single error series separates 'forecasters got worse' from 'the target got harder'. Compare with the fixed-formula control in the same group, or use the relative series.",
+    "Shutdown: no October 2025 CPI was ever published, so there is no October 2025 row for CPI or core CPI; the November 2025 'actual' is the source's own value for a month whose predecessor is missing and is marked low confidence. October and November 2025 PCE were published together in January 2026 with imputed CPI inputs and are marked medium.",
+    "The 'actual' is the unrounded month-over-month change the Cleveland Fed plots on the release date. For CPI it was checked here against the first print in the Philadelphia Fed real-time CPI file for the 53 months that are the last observation of a quarterly vintage: 52 agree within 0.01 pp (the exception, December 2013, differs by 0.06), so the actuals are first prints, not revised data. The PCE actuals could not be checked the same way.",
+    "Release dates are reconstructed from MM/DD chart labels; the plotted position of some actuals looks a day or two off the official release calendar, so dates in the notes are indicative only. They do not affect the error.",
+    "No evolving forecaster is scored on the same monthly targets in this group: the market consensus history is proprietary (see report). The series is carried as a fixed-model control for the difficulty of the period.",
+    "Last period 2026-10: the next month's official release had not been published when the file was downloaded (file stamped 2026-12-04 00:00).",
+    "Log scale: near-zero values (an error of a few thousandths of a point) are luck, not precision."
+  ],
+  "n_rows": 160
+}

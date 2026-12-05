@@ -1,0 +1,34 @@
+{
+ "slug": "epi-rsvhub-ens-wisratio-h3-w",
+ "title": "CDC RSV Forecast Hub ensemble: WIS relative to baseline, 3 weeks ahead",
+ "subtitle": "Weekly ratio of the RSVHub-ensemble's mean weighted interval score to the RSVHub-baseline's mean weighted interval score for forecasts of weekly RSV hospital admissions (NHSN) at hub horizon 3, pooled over the 52 state-level jurisdictions (50 states, DC, Puerto Rico), US national excluded. Date is the TARGET week's end date (Saturday); the forecast was submitted 24 days earlier. Computed here from the hub's forecast and target-data files, not published at this granularity. Lower is better; below 1 beats the baseline.",
+ "unit": "ensemble mean WIS / baseline mean WIS",
+ "direction": "lower_better",
+ "scale": "linear",
+ "domain": "epidemiology",
+ "group": "epi-rsvhub-wisratio",
+ "lead": "3 weeks ahead (hub horizon 3: the week ending 24 days after the Wednesday submission deadline, 4 weeks past the last observed week)",
+ "kind": "level",
+ "frequency": "weekly",
+ "seasonal": true,
+ "last_period": "2026-11-28",
+ "forecaster": "evolving",
+ "forecaster_note": "The ensemble is the median of whatever models teams submit each week, and the set of teams and their methods changes from week to week and season to season; it is divided by the hub's fixed flat-line baseline on the same locations and dates.",
+ "pre_trend": "Mean weekly ratio by season: 2025-26 0.90 (29 weeks); 2026-27 0.61 (7 weeks).",
+ "bend": "Not assessable as a trend: two seasons, the second only begun, and week-to-week variation driven by epidemic phase is as large as any difference between years.",
+ "change_2026": "January-June 2026 (second half of 2025-26, 24 weeks): mean weekly ratio 0.84. September-November 2026 (start of 2026-27, 7 weeks): 0.61. The only 2025 rows are 5 weeks (one in early October, the rest late November-December 2025; mean 1.20), because the hub opened in 2025-09 and paused until 2025-11-22, so there is no like-for-like earlier year to compare 2026 with.",
+ "ai_exposure": "medium to high; the ensemble is a median over member models and a growing share of members describe machine-learned or LLM-generated methods in their hub metadata (several new ones in 2026-27), but the ensemble itself is not credited to a machine-learning method.",
+ "upstream": [
+  "https://github.com/CDCgov/rsv-forecast-hub",
+  "https://github.com/CDCgov/rsv-forecast-hub"
+ ],
+ "caveats": [
+  "Computed here, not published at this granularity. The hub dashboard publishes WIS and coverage by reference date pooled over horizons 0-3, or by horizon pooled over the season, never by week at one horizon. The recomputation reproduces the dashboard's published by-reference-date ensemble and baseline WIS and 95% coverage to machine precision; for the RSV hub no published dashboard scores were checked - same script as the flu and COVID hubs.",
+  "Pooling: for each week, mean WIS over the 52 state-level jurisdictions (50 states, DC, Puerto Rico), US national excluded, then ensemble mean divided by baseline mean. Because WIS is in admissions, large states dominate. The US national forecast is not pooled (it is the sum of the states and would carry about half the weight); its own ratio is in each row's note.",
+  "The baseline is a flat-line forecast with intervals from past week-to-week changes. Its method is fixed, but how badly it does depends on the epidemic phase: it is worst during steady growth or decline and hard to beat at a plateau or turning point. A low ratio in a rising phase is partly the phase, not the forecasters. Weeks are not independent.",
+  "Season start (first reference date): 2025-26 2025-09-27 (then a gap to 2025-11-22); 2026-27 2026-09-26. The hub has only these two seasons.",
+  "Target data are the hub's latest version (downloaded 2026-12-05, last week ending 2026-11-28); forecasts are scored against revised data, as the hub dashboard does. The last two target weeks are marked confidence medium because NHSN counts are still revised.",
+  "Last period is the week ending 2026-11-28: forecasts for later weeks exist but their target weeks have not been observed yet."
+ ],
+ "n_rows": 36
+}

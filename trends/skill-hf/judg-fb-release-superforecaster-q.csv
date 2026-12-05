@@ -1,0 +1,2 @@
+date,value,label,credit,confidence,source_url,note
+2024-08,0.1037,2024Q3 (survey of July 2024),human,high,https://www.forecastbench.org/assets/data/sota_graph_tournament.csv,"n=578; Superforecaster median forecast; Brier Index 67.8, 95% CI [66.4, 69.4]; dated at the survey, scored as of Dec 2026."

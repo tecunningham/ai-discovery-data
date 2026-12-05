@@ -1,0 +1,31 @@
+{
+  "slug": "macro-nochange-ea-rgdp-1y-q",
+  "title": "No-change benchmark error for euro-area real GDP growth, one year ahead (quarterly control)",
+  "subtitle": "CONTROL for macro-ecbspf-rgdp-1y-q. Absolute error of a no-change forecast of year-on-year real GDP growth in the target quarter on the same targets: the forecast is the same rate one year earlier, which is the latest published value when the corresponding SPF round was taken. Computed here from the ECB Data Portal, current vintage.",
+  "unit": "percentage points",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "macroeconomics",
+  "group": "ecbspf-rgdp-1y",
+  "lead": "the quarter four quarters after the latest published quarter (two quarters after the survey quarter)",
+  "kind": "level",
+  "frequency": "quarterly",
+  "seasonal": false,
+  "last_period": "2026-08",
+  "forecaster": "fixed",
+  "forecaster_note": "A no-change (random-walk) rule on the year-on-year rate; identical formula in every quarter, so its error measures only how much the target moved over a year.",
+  "pre_trend": "Quarterly OLS trend +0.0822 pp per year (t = +1.87) off a 2.34 pp mean (n=109).",
+  "bend": "A fixed rule cannot improve; movement is the changing volatility of the target.",
+  "change_2026": "2026 so far (2026Q1 1.01, 2026Q2 0.16, 2026Q3 0.13) averages 0.43 pp over n=3, against 1.07 (median 0.73, n=36) for 2011-2019 and 2.47 (median 1.53, n=16) for 2022-2025; 1 of 3 2026 quarters are above the 2011-2019 median and 0 above its 75th percentile (1.59). The shock years stay in the data but are left out of both baselines: 2008-2009 mean 3.69, 2020-2021 mean 10.28.",
+  "ai_exposure": "none - a fixed arithmetic rule.",
+  "upstream": [
+    "https://data-api.ecb.europa.eu/service/data/MNA/Q.Y.I9.W2.S1.S1.B.B1GQ._Z._Z._Z.EUR.LR.GY"
+  ],
+  "caveats": [
+    "Forecast error measures how predictable the world was at least as much as how skilful the forecaster was. A quarter with a large error is usually a quarter in which the economy did something unusual; nothing in a single error series separates 'forecasters got worse' from 'the target got harder'. Compare with the fixed-formula control in the same group, or use the relative series.",
+    "Actual = year-on-year growth of chain-linked euro-area real GDP from the ECB national-accounts dataset as downloaded on 2026-12-05: the LATEST vintage, NOT the initial release. Euro-area GDP is revised materially (Irish multinational effects especially), so this series is not on the same footing as the US ones, and recent quarters will be revised again; all rows are medium confidence for that reason. Targets to 2025Q4 use the euro area of 20 countries (ECB area code I9); 2026 targets use the euro area of 21 (I10, after Bulgaria joined on 1 January 2026), because the 20-country series stops at 2026Q1. On the 121 quarters where both exist the two year-on-year rates differ by 0.04 pp on average (maximum 0.29). I10 is taken to be the 21-country aggregate from the ECB's area-code sequence; the file's title field was not checked.",
+    "Uses the current vintage for both the outcome and the starting value; in real time the starting value was a first release (GDP) or flash estimate (HICP).",
+    "Last period 2026Q3 (target 2026-Q3), the latest target for which the actual is published. Later targets (2026-Q4, 2027-Q1, 2027-Q2) have forecasts on file but no outcome yet."
+  ],
+  "n_rows": 109
+}

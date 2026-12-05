@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 import math
 import sys
 from datetime import date
@@ -100,6 +101,7 @@ DOMAIN_COLOURS = {
     "macroeconomics": "#c98a00",
     "judgmental": "#c1442f",
     "finance": "#5c940d",
+    "medicine": "#d6336c",
     "actuarial": "#2b8a3e",
     "sport": "#868e96",
     "epidemiology": "#c1442f",
@@ -455,6 +457,31 @@ SKILL_SHORT = {
     "elec-us-pres-gallup": "Gallup final poll",
     "elec-us-pres-aapor": "US national polls (AAPOR)",
     "elec-us-pres-rcp": "RCP final average",
+    "elec-generic-ballot": "House generic ballot",
+    "med-mimic3-ihm-all": "ICU mortality · MIMIC-III benchmark",
+    "med-physionet2012-auc-all": "ICU mortality · PhysioNet 2012",
+    "med-physionet2012-rerun-2026": "PhysioNet 2012 · methods rerun",
+    "med-ehrshot-operational-all": "EHRSHOT · incl. LLM encoders",
+    "med-ehrshot-rerun-2026": "EHRSHOT · methods rerun",
+    "med-ehrshot-mean14-best": "EHRSHOT · stated best",
+    "med-cvd-thin-women": "Heart risk, UK women · 3 scores",
+    "med-cvd-thin-men": "Heart risk, UK men · 3 scores",
+    "med-cvd-kpsc-pce-prevent": "Heart risk, US · PCE vs PREVENT",
+    "med-cvd-qr4-england-women40": "Heart risk, England · to QR4",
+    "med-cvd-qrisk3-qr4-england-women": "Heart risk · QRISK3 vs QR4",
+    "med-icu-keegan2012-auroc": "ICU scores, one cohort (2012)",
+    "med-icu-keegan2012-brier": "ICU scores, one cohort · Brier",
+    "med-icu-kuzniewicz2008-auroc": "ICU scores, one cohort (2008)",
+    "med-cardiac-ad2016-auroc": "Cardiac surgery · 3 scores",
+    "med-cardiac-ad2016-calib": "Cardiac surgery · calibration",
+    "med-sepsis-seymour-icu": "Sepsis criteria · in the ICU",
+    "med-sepsis-seymour-nonicu": "Sepsis criteria · outside the ICU",
+    "med-sepsis-raith-icu": "Sepsis criteria · ANZ ICUs",
+    "med-liver-meld-kim2021": "Liver waitlist · MELD versions",
+    "med-af-stroke-friberg2012": "Stroke in AF · CHADS2 versions",
+    "med-ews-pimentel2019": "Early warning · NEWS vs NEWS2",
+    "med-euroscore-drift-calib": "EuroSCORE calibration drift",
+    "elec-sengov-polling-avg": "Senate & governor polls",
     "macro-spf-rgdp-q1": "SPF real GDP · nowcast",
     "macro-spf-rgdp-1y": "SPF real GDP · 1 year",
     "macro-spf-unemployment-1y": "SPF unemployment · 1 year",
@@ -486,11 +513,233 @@ SKILL_SHORT = {
     "sport-nba-brier": "NBA Elo",
     "epi-covid-relwis-1wk": "COVID hub · 1 week",
     "epi-covid-relwis-4wk": "COVID hub · 4 weeks",
+    # trends/skill-hf/: the sub-annual series behind forecast-2026.html
+    "sport-football-closing-vs-elo-m": "Football closing odds ÷ fixed Elo",
+    "sport-football-odds-vs-elo-m": "Football pre-match odds ÷ fixed Elo",
+    "sport-football-closing-vs-prematch-m": "Football closing ÷ pre-match odds",
+    "sport-football-closing-brier-m": "Football closing odds · Brier",
+    "sport-football-odds-brier-m": "Football pre-match odds · Brier",
+    "sport-football-elo-brier-m": "Football fixed Elo · Brier",
+    "sport-nfl-closing-vs-elo-m": "NFL moneyline ÷ fixed Elo",
+    "sport-nfl-closing-brier-m": "NFL moneyline · Brier",
+    "sport-nfl-elo-brier-m": "NFL fixed Elo · Brier",
+    "sport-nba-closing-vs-elo-m": "NBA moneyline ÷ fixed Elo",
+    "sport-nba-closing-brier-m": "NBA moneyline · Brier",
+    "sport-nba-elo-brier-m": "NBA fixed Elo · Brier",
+    "sport-tennis-closing-brier-m": "Tennis closing odds · Brier",
 }
 
 
-def load_skill_series() -> list[dict]:
-    """Read trends/skill/: realised forecast-error series, one JSON per CSV.
+# The sub-annual folder holds families of series that differ in one or two
+# slots of the slug (which grid, which lead, which model), so their panel
+# titles are built from the slug rather than listed one by one. Presentation
+# only, like SKILL_SHORT; a "short" in the series' own metadata still wins.
+_GRID = {"be": "Belgium", "ciso": "CAISO", "erco": "ERCOT", "gb": "Britain",
+         "isne": "ISO-NE", "miso": "MISO", "nyis": "NYISO", "pjm": "PJM",
+         "swpp": "SPP"}
+_HUB = {"covidhub": "COVID", "flusight": "FluSight", "rsvhub": "RSV",
+        "respicast-ili": "RespiCast"}
+_HUB_MODEL = {"ens": "ensemble", "base": "baseline", "googlesai": "Google SAI",
+              "deepoutbreak": "DeepOutbreak", "xilabagents": "Xi-lab agents"}
+_MACRO_VAR = {"rgdp": "GDP", "cpi": "CPI", "unemployment": "unemp.",
+              "corecpi": "core CPI", "pce": "PCE", "corepce": "core PCE"}
+_MACRO_LEAD = {"q1": "nowcast", "1y": "1 year"}
+_NHC_WHO = {
+    "": ("NHC", "NHC"),
+    "gdmi": ("GDMI", "GDMI"),
+    "ocd5": ("CLIPER5", "SHIFOR5"),
+    "ofcl-gdmisample": ("NHC (GDMI set)", "NHC (GDMI set)"),
+    "vs-ocd5": ("NHC ÷ CLIPER5", "NHC ÷ SHIFOR5"),
+}
+
+
+def _short_from_slug(slug: str) -> str:
+    """A panel title for a slug in one of the sub-annual families, or ""."""
+    match = re.fullmatch(r"energy-(load|wind|solar)-(da|naive7|naive48)-([a-z]+)"
+                         r"(-asfiled)?(-rel)?-m", slug)
+    if match:
+        what, kind, grid, asfiled, rel = match.groups()
+        where = _GRID.get(grid, grid.upper())
+        if kind != "da":
+            days = "7-day" if kind == "naive7" else "2-day"
+            return f"{where} {what} · {days} persistence"
+        if rel:
+            return f"{where} {what} ÷ persistence"
+        return f"{where} {what}" + (", as filed" if asfiled else " · day ahead")
+    match = re.fullmatch(r"epi-(covidhub|flusight|rsvhub|respicast-ili)-([a-z]+)-"
+                         r"(wisratio|cov95)-h(\d)-w", slug)
+    if match:
+        hub, model, metric, lead = match.groups()
+        cover = " cover" if metric == "cov95" else ""
+        return (f"{_HUB[hub]} {_HUB_MODEL.get(model, model)}{cover}"
+                f" · {lead} wk")
+    match = re.fullmatch(r"macro-(spf|nochange)-([a-z]+)-(q1|1y)(-rel)?-q", slug)
+    if match:
+        who, var, lead, rel = match.groups()
+        var, lead = _MACRO_VAR.get(var, var), _MACRO_LEAD[lead]
+        if rel:
+            return f"SPF ÷ no-change · {var} {lead}"
+        return f"{'SPF' if who == 'spf' else 'No-change'} {var} · {lead}"
+    match = re.fullmatch(r"macro-clevfed-([a-z]+)-m", slug)
+    if match:
+        return f"Cleveland Fed · {_MACRO_VAR.get(match.group(1), match.group(1))}"
+    fixed = {
+        "macro-clevfed-cpi-spfdate-q": "Cleveland Fed CPI, SPF date",
+        "macro-gdpnow-rgdp-final-q": "GDPNow · final nowcast",
+        "macro-gdpnow-rgdp-spfdate-q": "GDPNow, SPF date",
+        "macro-nyfed-rgdp-final-q": "NY Fed · final nowcast",
+        "macro-stlfed-rgdp-final-q": "St. Louis Fed · final nowcast",
+        "macro-spf-cpi-q1-relclevfed-q": "SPF ÷ Cleveland Fed · CPI",
+        "macro-spf-rgdp-q1-relgdpnow-q": "SPF ÷ GDPNow · GDP",
+        "wx-nws-torwarn-far-m": "Tornado warnings · false alarms",
+        "wx-nws-torwarn-leadtime-m": "Tornado warnings · lead time",
+        "wx-nws-torwarn-miss-m": "Tornado warnings · missed",
+        "wx-clim-rmsanom-m": "500 hPa anomaly size (control)",
+        "med-shmi-cstat-m": "NHS mortality models · mean",
+        "med-shmi-cstat-median-m": "NHS mortality models · median",
+        "fin-sp500-eps-surprise-q": "S&P 500 earnings surprise",
+        "fin-sp500-eps-eoq-error-q": "Earnings consensus · quarter end",
+        "fin-sp500-eps-soq-error-q": "Earnings consensus · quarter start",
+        "fin-sp500-eps-naive-q": "Earnings · same as a year ago",
+        "fin-sp500-eps-eoq-rel-q": "Earnings consensus ÷ naive",
+        "fin-sp500-eps-beatmiss-q": "Earnings beats minus misses",
+        "fin-tbill-fwd3m-m": "T-bill forward · 3 months",
+        "fin-tbill-rw3m-m": "T-bill no-change · 3 months",
+        "fin-tbill-fwd3m-rel-m": "T-bill forward ÷ no-change",
+        "fin-vix-rv-1m-m": "VIX vs realised volatility",
+        "fin-vix-naive-1m-m": "Last month's volatility (naive)",
+        "fin-sofr-mpt-1q-q": "Options-implied SOFR · 1 quarter",
+        "fin-sofr-nochange-1q-q": "SOFR no-change · 1 quarter",
+        "swx-swpc-mflare-1d-m": "SWPC flare probability · Brier",
+        "swx-persist-mflare-1d-m": "Flare persistence · Brier",
+        "swx-clim-mflare-1d-m": "Flare climatology · Brier",
+        "judg-fb-llm-super-ratio-overall-m": "Best LLM ÷ superforecasters",
+        "judg-fb-llm-super-ratio-dataset-m": "LLM ÷ superforecasters · data qs",
+        "judg-fb-llm-super-ratio-market-m": "LLM ÷ superforecasters · markets",
+        "judg-fb-baseline-llm-super-ratio-overall-m": "No-tools LLM ÷ superforecasters",
+        "judg-fb-top-llm-overall-m": "Best LLM · adjusted Brier",
+        "judg-fb-superforecaster-overall-m": "Superforecasters · adj. Brier",
+        "judg-fb-public-overall-m": "General public · adj. Brier",
+        "judg-fb-release-best-overall-q": "Best LLM by release quarter",
+        "judg-fb-release-best-fbrun-overall-q": "Best benchmark-run LLM, by release",
+        "judg-fb-release-superforecaster-q": "Superforecasters (reference)",
+        "judg-metaculus-pro-lead-over-bots-q": "Metaculus pros' lead over bots",
+        "judg-metaculus-topbots-vs-gpt4o-q": "Metaculus top bots ÷ GPT-4o bot",
+        "judg-metaculus-cp-logloss-q": "Metaculus community · log loss",
+        "judg-kalshi-econ-rps-1d-q": "Kalshi economic releases · RPS",
+        "judg-kalshi-econ-brier-1d-q": "Kalshi economic releases · Brier",
+        "judg-polymarket-oneoff-brier-1d-m": "Polymarket one-offs · 1 day",
+        "judg-polymarket-oneoff-brier-7d-m": "Polymarket one-offs · 7 days",
+        "judg-polymarket-brier-1d-m": "Polymarket all markets · 1 day",
+        "judg-polymarket-brier-7d-m": "Polymarket all markets · 7 days",
+    }
+    if slug in fixed:
+        return fixed[slug]
+    match = re.fullmatch(r"wx-nhc-(track|intensity)-(atl|epac)-"
+                         r"(?:(gdmi|ocd5|ofcl-gdmisample|vs-ocd5)-)?(\d+)h-m", slug)
+    if match:
+        what, basin, variant, lead = match.groups()
+        who = _NHC_WHO[variant or ""][0 if what == "track" else 1]
+        basin = "Atl" if basin == "atl" else "EPac"
+        what = "track" if what == "track" else "int."
+        return f"{who} {basin} {what} {lead}h"
+    match = re.fullmatch(r"wx-(ifs|aifs|persist)-(rmse|relpersist)-d(\d+)-m", slug)
+    if match:
+        who, metric, day = match.groups()
+        who = {"ifs": "ECMWF physics (IFS)", "aifs": "ECMWF AI (AIFS)",
+               "persist": "Persistence"}[who]
+        tail = " ÷ persistence" if metric == "relpersist" else ""
+        return f"{who}{tail} · day {day}"
+    match = re.fullmatch(r"wx-aifs-ifs-ratio-d(\d+)-m", slug)
+    if match:
+        return f"ECMWF AI ÷ physics · day {match.group(1)}"
+    match = re.fullmatch(r"wx-(cmc|ecmwf)-rmseob-d(\d+)-m", slug)
+    if match:
+        return f"{match.group(1).upper()} vs radiosondes · day {match.group(2)}"
+    match = re.fullmatch(r"wx-emc-(gfs|aigfs|ecmwf)-acc-d5-q", slug)
+    if match:
+        return {"gfs": "GFS", "aigfs": "NOAA AI (AIGFS)",
+                "ecmwf": "ECMWF"}[match.group(1)] + " · day 5 (EMC)"
+    match = re.fullmatch(r"wx-([a-z]+)-(acc|rmse)(-rel)?-d(\d+)-m", slug)
+    if match:
+        centre, metric, rel, day = match.groups()
+        what = ("500 hPa" if metric == "acc"
+                else "RMSE ÷ climatology" if rel else "RMSE")
+        return f"{centre.upper()} {what} · day {day}"
+    match = re.fullmatch(r"act-(wpp-e0|wpp-imr|onsuk-qx|europop-qx)"
+                         r"(?:-(rel|rank|naive|skill|chgskill))?-(\d+)y", slug)
+    if match:
+        family, variant, lead = match.groups()
+        family = {"wpp-e0": "UN life exp.", "wpp-imr": "UN infant mort.",
+                  "onsuk-qx": "UK death rates", "europop-qx": "EU death rates"}[family]
+        variant = {None: "", "rel": " relative", "rank": " ranking",
+                   "naive": " trend rule", "skill": " ÷ trend rule",
+                   "chgskill": " change ÷ trend rule"}[variant]
+        return f"{family}{variant} · {lead} y"
+    match = re.fullmatch(r"swx-(swpc|persist)-(f107|ap)-(\d)d(-rel)?-m", slug)
+    if match:
+        who, what, day, rel = match.groups()
+        what = "F10.7" if what == "f107" else "Ap index"
+        if rel:
+            return f"SWPC ÷ persistence · {what} {day} d"
+        return f"{'SWPC' if who == 'swpc' else 'Persistence'} {what} · {day} d"
+    match = re.fullmatch(r"transit-mbta-(subway|bus)-(\d+)to(\d+)min-m", slug)
+    if match:
+        mode, lo, hi = match.groups()
+        return f"MBTA {mode} · {lo}–{hi} min ahead"
+    match = re.fullmatch(r"energy-(steo|nochange)-(brent|wti|hh)-12m(-rel)?-m", slug)
+    if match:
+        who, fuel, rel = match.groups()
+        fuel = {"brent": "Brent", "wti": "WTI", "hh": "Henry Hub"}[fuel]
+        if rel:
+            return f"EIA ÷ no-change · {fuel} 12 mo"
+        return f"{'EIA' if who == 'steo' else 'No-change'} {fuel} · 12 mo"
+    match = re.fullmatch(r"macro-(ecbspf|nochange-ea)-(hicp|rgdp)-1y(-rel)?-q", slug)
+    if match:
+        who, var, rel = match.groups()
+        var = "HICP" if var == "hicp" else "GDP"
+        if rel:
+            return f"ECB SPF ÷ no-change · {var}"
+        return f"{'ECB SPF' if who == 'ecbspf' else 'No-change'} euro {var} · 1 year"
+    return ""
+
+
+def _as_list(value) -> list:
+    """A metadata field the pages iterate over, whatever shape it was written in.
+
+    Most series give `caveats` and `upstream` as lists; a few give one string.
+    The pages map over them, so a bare string must not reach the browser.
+    """
+    if value is None or value == "":
+        return []
+    return list(value) if isinstance(value, (list, tuple)) else [value]
+
+
+def _period(value: str) -> tuple[int, int]:
+    """(year, period within the year) of a date, for same-period comparisons.
+
+    `2026-03` is (2026, 3); a quarterly row dated at its middle month falls out
+    of the same rule. A full date is a weekly row and gets its ISO year and
+    week, so that week 40 of one season is compared with week 40 of another.
+    """
+    parts = [int(part) for part in str(value).strip().split("-")]
+    if len(parts) == 1:
+        return parts[0], 0
+    if len(parts) == 2:
+        return parts[0], parts[1]
+    iso = date(*parts[:3]).isocalendar()
+    return iso[0], iso[1]
+
+
+def load_skill_series(folder: str = "skill", section: str = "skill",
+                      periods: bool = False) -> list[dict]:
+    """Read trends/<folder>/: realised forecast-error series, one JSON per CSV.
+
+    `folder` is "skill" for the annual series behind forecast-skill.html and
+    "skill-hf" for the monthly, quarterly and weekly ones behind
+    forecast-2026.html; `section` names their part of trends/curation.json.
+    With `periods`, each point also carries its year, its period within the
+    year and the sample size the row's note declares.
 
     Deliberately not routed through lib.bending.Series. Those are records, and
     Series asserts monotonicity and carries a fit grid this page does not use;
@@ -502,14 +751,14 @@ def load_skill_series() -> list[dict]:
     """
     import csv
 
-    directory = TRENDS / "skill"
+    directory = TRENDS / folder
     if not directory.is_dir():
         return []
     # lib.bending.load_curation returns only the "series" section, which is all
     # it needs; the skill section is read here, the same way the forecast
     # topics read theirs.
     path = TRENDS / "curation.json"
-    curation = (json.loads(path.read_text(encoding="utf-8")).get("skill", {})
+    curation = (json.loads(path.read_text(encoding="utf-8")).get(section, {})
                 if path.exists() else {})
     out: list[dict] = []
     for meta_path in sorted(directory.glob("*.json")):
@@ -545,13 +794,18 @@ def load_skill_series() -> list[dict]:
                 fitted = False
             if valid_through and t > year_fraction(str(valid_through)) + 0.999:
                 fitted = False
-            points.append({
+            point = {
                 "t": _round(t, 8), "y": _round(value, 8),
                 "label": row.get("label", ""),
                 "credit": row.get("credit", "unknown"),
                 "url": row.get("source_url", ""),
                 "fitted": fitted,
-            })
+            }
+            if periods:
+                point["yr"], point["per"] = _period(row["date"])
+                declared = re.match(r"\s*n=(\d+)\s*;", row.get("note", ""))
+                point["n"] = int(declared.group(1)) if declared else None
+            points.append(point)
         points.sort(key=lambda row: row["t"])
         if len(points) < MIN_POINTS:
             print(f"  skipping {slug}: only {len(points)} rows")
@@ -572,12 +826,17 @@ def load_skill_series() -> list[dict]:
             # better, so the page treats it as a control.
             "forecaster": meta.get("forecaster", "evolving"),
             "forecasterNote": meta.get("forecaster_note", ""),
-            "short": meta.get("short") or SKILL_SHORT.get(slug, ""),
+            "short": (meta.get("short") or SKILL_SHORT.get(slug)
+                      or _short_from_slug(slug)),
+            "frequency": meta.get("frequency", "annual"),
+            "seasonal": bool(meta.get("seasonal", False)),
+            "lastPeriod": meta.get("last_period", ""),
+            "change2026": meta.get("change_2026", ""),
             "preTrend": meta.get("pre_trend", ""),
             "bend": meta.get("bend", ""),
             "aiExposure": meta.get("ai_exposure", ""),
-            "caveats": meta.get("caveats", []),
-            "upstream": meta.get("upstream", []),
+            "caveats": _as_list(meta.get("caveats")),
+            "upstream": _as_list(meta.get("upstream")),
             "points": points,
         })
     return out
@@ -687,6 +946,7 @@ def main() -> int:
             script=dashboard_skill.SCRIPT,
             data={**shared, "series": skill},
             siblings=[("bending.html", "← curve bending"),
+                      ("forecast-2026.html", "did it change in 2026? →"),
                       ("forecast-error.html", "how wrong were the forecasts? →")],
             footer=(
                 'Built by <code>tools/build_dashboards.py</code> from '
@@ -699,6 +959,40 @@ def main() -> int:
         )
     else:
         print("trends/skill/ is empty; forecast-skill.html not written")
+
+    recent = load_skill_series("skill-hf", "skill_hf", periods=True)
+    if recent:
+        import dashboard_2026
+        print(f"loading {len(recent)} sub-annual error series")
+        render(
+            DOCS / "forecast-2026.html",
+            title="Did forecast error change in 2026?",
+            body=dashboard_2026.BODY,
+            script=dashboard_2026.SCRIPT,
+            # Hundreds of points a series: the per-point source URL and fit
+            # flag are not drawn on this page, and the CSV link carries the
+            # provenance. Nor is anything before 2011: the earliest baseline
+            # the page offers starts in 2012 and the panels draw one year of
+            # run-in before it. The CSVs keep the full history.
+            data={**shared, "series": [
+                {**item, "points": [
+                    {k: v for k, v in point.items()
+                     if k not in ("url", "fitted", "credit")}
+                    for point in item["points"] if point["t"] >= 2011]}
+                for item in recent]},
+            siblings=[("forecast-skill.html", "← has forecast error fallen?"),
+                      ("bending.html", "curve bending"),
+                      ("forecast-error.html", "how wrong were the forecasts?")],
+            footer=(
+                'Built by <code>tools/build_dashboards.py</code> from '
+                f'<a href="{BLOB_BASE}/trends/skill-hf/">trends/skill-hf/</a>. '
+                "Every row is a published or reproducibly computed "
+                "verification statistic with its own source URL. The "
+                "repository is the archival record."
+            ),
+        )
+    else:
+        print("trends/skill-hf/ is empty; forecast-2026.html not written")
     return 0
 
 

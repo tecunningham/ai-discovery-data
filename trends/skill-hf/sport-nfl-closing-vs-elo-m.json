@@ -1,0 +1,33 @@
+{
+  "slug": "sport-nfl-closing-vs-elo-m",
+  "title": "NFL moneyline relative to a fixed Elo, monthly (Brier ratio)",
+  "subtitle": "HEADLINE relative-skill series for the NFL. Sum of two-outcome Brier scores of the moneyline-implied home win probability (overround removed proportionally) divided by the sum of Brier scores of a FIXED Elo computed here from the same file's scores with FiveThirtyEight's original published NFL constants (K=20, home field 65 points and 0 at neutral sites, margin-of-victory multiplier ln(margin+1)*2.2/(0.001*winner rating gap+2.2), one-third reversion to 1505 between seasons, all teams at 1500 in 1999; nothing fitted or changed), over the identical games, over every regular-season and playoff game played in the calendar month (date = month of the game), 2010 season onward. Equals 1 minus the market's Brier skill score against the fixed Elo; dividing by the frozen formula removes most of the month's schedule mix and luck. Computed here, not published; lower is better.",
+  "unit": "ratio of Brier scores (market / fixed Elo; below 1 = market better)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "sport",
+  "group": "sport-nfl-m",
+  "lead": "pre-game (final moneyline)",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2026-11",
+  "forecaster": "evolving",
+  "forecaster_note": "The numerator is an operating betting market, the denominator a frozen formula on the same games, so movement in the ratio is movement in the market's skill (plus the baseline ageing).",
+  "change_2026": "No visible change: pooled over the 2026 months with data (Jan, Sep, Oct, Nov; n=207) the Brier ratio (moneyline / fixed Elo) is 0.955 (SE 0.030), against a mean of 0.942 for the same months of 2019-2025 (year-to-year SD 0.021; 2019 0.979 (3 of 4 months); 2020 0.949 (3 of 4 months); 2021 0.927; 2022 0.948; 2023 0.925; 2024 0.953; 2025 0.917), i.e. +0.6 SD from the prior-year mean (prediction t=+0.6 on 6 df; beyond +/-2.5 would be notable). Month by month, 1 of 4 2026 months are below their 2019-2025 same-month mean. Split by season: January 2026 (end of the 2025 season, n=28) is 0.920 against 0.844 for Januaries 2021-2025; September-November 2026 (start of the 2026 season, n=179) is 0.960 (SE 0.032) against 0.953 (range 0.940-0.979) for the same months of 2019-2025.",
+  "pre_trend": "At most a weak downward drift (t about -2): OLS slope of the monthly value -0.031 per decade (SE 0.015) over 73 months, 2010-2025; season ratios run 0.93-1.01 over 2010-2018 and 0.925-0.953 in every season 2019-2025.",
+  "bend": "None that survives the noise: seasons 2014-2016 sit near 1.00 against 0.93-0.96 in the seasons before and after, which 267-285 games a season cannot distinguish from luck.",
+  "ai_exposure": "low-to-medium, as for the moneyline itself.",
+  "upstream": [
+    "https://github.com/nflverse/nfldata/blob/master/data/games.csv",
+    "https://github.com/nflverse/nfldata/blob/master/DATASETS.md"
+  ],
+  "caveats": [
+    "The ratio's monthly standard error is 0.04-0.075 (se= in each row's note, delta method on paired per-game scores), larger than the market's whole 5-7% edge over the Elo; only season-length pooling says anything.",
+    "The fixed Elo ignores quarterback changes, injuries and rest, which the market prices; a month with many backup quarterbacks will show a lower ratio for that reason alone.",
+    "A month has only about 50-80 games (January 26-44), so one month's standard error is large (se= in each row's note). January rows with 25-29 games are kept but marked confidence medium; January 2013-2015 and 2018-2020 (playoffs only, 10 games each) are omitted.",
+    "Last period is 2026-11. games.csv is updated automatically (last commit 2026-12-05) and holds results to 3 December 2026; December 2026 is partial and not emitted.",
+    "Seasonality: the NFL plays September to early February only. Rows exist for September-January; February (the Super Bowl alone) and March-August have no games. September is the start of the season when teams are least known; January mixes the last regular-season week with the playoffs and has only 28-44 games."
+  ],
+  "n_rows": 77
+}

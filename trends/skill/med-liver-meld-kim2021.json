@@ -1,0 +1,27 @@
+{
+  "slug": "med-liver-meld-kim2021",
+  "title": "Liver transplant waitlist 90-day mortality: MELD-Na versus MELD 3.0",
+  "subtitle": "1 - Harrell's concordance for death within 90 days of US liver-transplant waitlist registration (validation set of 8,823 candidates registered 2016-2018), MELD-Na (2008) against MELD 3.0 (2021) on the same candidates.",
+  "unit": "1 - AUROC",
+  "group": "liver-waitlist",
+  "lead": "90 days",
+  "pre_trend": "0.1378 (MELD-Na, 2008) to 0.1307 (MELD 3.0, 2021): 5% lower in 13 years, 0.4% a year.",
+  "bend": "Two points only. The authors note the step is similar in size to the one from original MELD to MELD-Na (0.868 to 0.877 in the 2008 paper's own cohort).",
+  "ai_exposure": "none, all versions are regression-derived point scores or equations built by clinical epidemiologists",
+  "upstream": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8608337/"
+  ],
+  "caveats": [
+    "Table 3 of Kim et al., Gastroenterology 2021 (doi 10.1053/j.gastro.2021.08.050; author manuscript in PMC), concordance by Harrell; by Uno's method the pair is 0.8294 and 0.8378.",
+    "Developer-run split-sample validation: MELD 3.0 was fitted on the development portion of the same registry cohort. In the 2019 temporal validation (10,459 listings) the pair was 0.8641 and 0.8682.",
+    "The original 2001 MELD is not evaluated on this cohort in the paper, so the series has two generations, not three."
+  ],
+  "series_kind": "B: successive generations of a score, head-to-head on one cohort",
+  "forecaster": "evolving",
+  "forecaster_note": "Each row is a different, later-published version of the scoring formula applied to the same patients; the patients are fixed and the algorithm changes.",
+  "domain": "medicine",
+  "direction": "lower_better",
+  "scale": "linear",
+  "kind": "level",
+  "n_rows": 2
+}

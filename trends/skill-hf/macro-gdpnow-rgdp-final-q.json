@@ -1,0 +1,35 @@
+{
+  "slug": "macro-gdpnow-rgdp-final-q",
+  "title": "Atlanta Fed GDPNow: error of the final nowcast of US real GDP growth (quarterly)",
+  "subtitle": "Absolute error of the Atlanta Fed GDPNow model's last nowcast of annualised quarter-over-quarter US real GDP growth before the BEA's advance estimate, scored against that advance estimate. One row per target quarter, 2011Q3-2026Q3; date is the middle month of the target quarter. Published by the Atlanta Fed in the 'TrackRecord' sheet of its GDPNow workbook ('Absolute Error' column); not recomputed here.",
+  "unit": "percentage points",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "macroeconomics",
+  "group": "nowcast-rgdp",
+  "lead": "final nowcast, 0-2 days before the advance estimate (about 4 weeks after the quarter ends)",
+  "kind": "level",
+  "frequency": "quarterly",
+  "seasonal": false,
+  "last_period": "2026-08",
+  "forecaster": "fixed",
+  "forecaster_note": "GDPNow is a fixed-specification model: bridge equations plus a Bayesian VAR that mimic the BEA's methods, run with no judgmental adjustment (Higgins 2014). It is close to fixed rather than strictly fixed: the 2011Q3-2014Q1 entries were produced before public launch; coefficients are re-estimated as data arrive; and in 2025 the Atlanta Fed changed the treatment of gold in net exports after the 2025Q1 miss (the workbook carries a separate '25Q1TrackingHistoryGold' sheet). No other redesign is known to me, and the list may be incomplete.",
+  "pre_trend": "No trend: OLS +0.0093 pp per year (t = +0.37) over 2011Q3-2026Q3 off a 0.76 pp mean (n=61); excluding 2020-2021, -0.0045 pp per year (t = -0.27, mean 0.59).",
+  "bend": "None visible outside 2020-2021. A fixed model is not expected to improve; this series is a CONTROL for how hard each quarter was to nowcast.",
+  "change_2026": "2026 so far (2026Q1 0.75, 2026Q2 0.04, 2026Q3 0.10) averages 0.30 pp over n=3, against 0.56 (median 0.45, n=34) for 2011-2019 and 0.69 (median 0.52, n=16) for 2022-2025; 1 of 3 2026 quarters are above the 2011-2019 median and 0 above its 75th percentile (0.78). The shock years stay in the data but are left out of both baselines: 2020-2021 mean 1.93.",
+  "ai_exposure": "none - a fixed econometric model, not machine learning; no AI entrant is scored on the same footing.",
+  "upstream": [
+    "https://www.atlantafed.org/cqer/research/gdpnow",
+    "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/data/gdpnow/GDPTrackingModelDataAndForecasts.xlsx"
+  ],
+  "caveats": [
+    "Forecast error measures how predictable the world was at least as much as how skilful the forecaster was. A quarter with a large error is usually a quarter in which the economy did something unusual; nothing in a single error series separates 'forecasters got worse' from 'the target got harder'. Compare with the fixed-formula control in the same group, or use the relative series.",
+    "Shutdown: the 2025Q3 'advance' was the BEA's delayed initial estimate of 23 Dec 2025 and the 2025Q4 advance came on 20 Feb 2026, so GDPNow kept nowcasting those quarters for far longer than usual (its final nowcasts are dated weeks later than normal and saw more monthly data, though some monthly source data were themselves missing).",
+    "The lead is 'right before the advance estimate', not a calendar-fixed lead: normally about four weeks after the quarter ends, but 12 weeks for 2025Q3 and 7 weeks for 2025Q4.",
+    "2011Q3-2014Q1 are out-of-sample nowcasts from before the model was posted publicly (public launch mid-2014).",
+    "Shock years are kept in the data: 2020-2021 (2020Q1-Q3 errors of 3.8, 0.8 and 3.9 pp on swings of -33% and +33%) and the 2025-26 shutdown quarters.",
+    "Last period 2026Q3 (advance estimate 29 Oct 2026). 2026Q4 is still being nowcast; its advance estimate is due late January 2027.",
+    "Log scale: the smallest published errors are a few thousandths of a point (0.002 pp in 2023Q2), which is luck, not precision."
+  ],
+  "n_rows": 61
+}

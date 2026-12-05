@@ -1,0 +1,27 @@
+{
+  "slug": "med-ews-pimentel2019",
+  "title": "Early warning scores and death within 24 hours: NEWS versus NEWS2",
+  "subtitle": "1 - c-statistic for in-hospital death within 24 hours of a vital-signs observation, among 48,898 adult admissions at risk of type II respiratory failure in five UK hospitals, NEWS (2012) against NEWS2 (2017) on the same admissions.",
+  "unit": "1 - AUROC",
+  "group": "early-warning",
+  "lead": "24 h",
+  "pre_trend": "0.119 (NEWS, 2012) to 0.140 (NEWS2, 2017): the newer version is 18% worse in the patients it was changed for.",
+  "bend": "Two points; the revision made discrimination worse in this subgroup.",
+  "ai_exposure": "none, all versions are regression-derived point scores or equations built by clinical epidemiologists",
+  "upstream": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6995996/"
+  ],
+  "caveats": [
+    "Abstract and Results of Pimentel et al., Resuscitation 2019 (doi 10.1016/j.resuscitation.2018.09.026). NEWS2 differs from NEWS only in the oxygen-saturation scale for patients at risk of hypercapnic respiratory failure, so the comparison is restricted to that subgroup (48,898 of 251,266 admissions); for all other patients the two scores are identical.",
+    "In the 1,394 admissions with documented type II respiratory failure the pair was 0.862 (NEWS) and 0.841 (NEWS2).",
+    "The unit of analysis is the observation set, clustered within admissions; n is admissions."
+  ],
+  "series_kind": "B: successive generations of a score, head-to-head on one cohort",
+  "forecaster": "evolving",
+  "forecaster_note": "Each row is a different, later-published version of the scoring formula applied to the same patients; the patients are fixed and the algorithm changes.",
+  "domain": "medicine",
+  "direction": "lower_better",
+  "scale": "linear",
+  "kind": "level",
+  "n_rows": 2
+}

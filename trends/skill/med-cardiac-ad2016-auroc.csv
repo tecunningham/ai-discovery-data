@@ -1,0 +1,4 @@
+date,value,label,credit,confidence,source_url,note
+1999,0.181,EuroSCORE I,human,high,https://doi.org/10.1016/j.athoracsur.2016.01.105,"n=11788; AUC 0.819; abstract of Ad et al. 2016; mean predicted mortality 7.8% vs 1.8% observed; date is the year the score was published, assigned here"
+2008,0.154,STS risk score,human,high,https://doi.org/10.1016/j.athoracsur.2016.01.105,"n=11788; AUC 0.846; same abstract; mean predicted mortality 2.7% vs 1.8% observed; date is the year the score was published, assigned here"
+2012,0.156,EuroSCORE II,human,high,https://doi.org/10.1016/j.athoracsur.2016.01.105,"n=11788; AUC 0.844; same abstract; mean predicted mortality 3.3% vs 1.8% observed; date is the year the score was published, assigned here"

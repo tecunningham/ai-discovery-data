@@ -1,0 +1,36 @@
+{
+  "unit": "Brier score (0-1)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "other",
+  "group": "swpc-mflare-1d",
+  "lead": "1 day",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": false,
+  "ai_exposure": "low; forecaster-issued probabilities, no AI system credited in the product",
+  "upstream": [
+    "ftp://ftp.swpc.noaa.gov/pub/warehouse/",
+    "https://ftp.swpc.noaa.gov/pub/warehouse/",
+    "ftp://ftp.swpc.noaa.gov/pub/indices/old_indices/",
+    "https://arxiv.org/abs/2508.01114"
+  ],
+  "slug": "swx-swpc-mflare-1d-m",
+  "title": "SWPC M-class flare probability forecast: Brier score, 1-day lead",
+  "subtitle": "Brier score of the NOAA SWPC daily probability of an M-class (or larger) solar flare on the next UT day, against flare occurrence in the SWPC Daily Solar Data; computed here; monthly mean by TARGET day",
+  "forecaster": "evolving",
+  "forecaster_note": "SWPC duty forecasters issue these probabilities daily with whatever tools and practice are current.",
+  "pre_trend": "No secular decline in the raw score (it follows the solar cycle). Brier skill versus 120-day climatology by era (all months): 1997-2004 +0.16, 2005-2012 +0.20, 2013-2019 +0.15, 2020-2025 +0.14.",
+  "bend": "none visible beyond the solar cycle",
+  "caveats": [
+    "Source files were fetched over anonymous FTP (ftp://ftp.swpc.noaa.gov/pub/warehouse/: yearly <YYYY>_RSGA.tar.gz for 1997-2025, daily files under 2026/RSGA/); the https mirror of the same host timed out during collection.",
+    "Last period is 2026-11, the last complete month; RSGA and DSD files run to early December 2026.",
+    "Computed here from archived RSGA forecasts and DSD flare counts, not a verification statistic published by SWPC. An independent published verification for 1998-2024 (Camporeale and Berger, arXiv:2508.01114) reaches a similar conclusion about skill against baselines.",
+    "Brier score depends heavily on the base rate: it is near zero at solar minimum (no M flares, low probabilities) and largest around solar maximum (2000-02, 2012-14, 2023-25). Compare with the two control series in the same group rather than reading the level.",
+    "DSD flare counts are preliminary as-published values; months with zero Brier score (no events and all forecasts at 0-1%) can occur at solar minimum and are dropped only if exactly zero.",
+    "Event defined here as one or more M- or X-class flares on the UT day; SWPC's Class M probability is taken to mean M-class or greater."
+  ],
+  "change_2026": "Pooled Jan-Nov Brier score: 2026 0.176, 2025 0.219, 2024 0.184, 2023 0.218, 2022 0.159, 2014 0.196. Brier skill versus 120-day climatology (1 - BS/BS_clim), Jan-Nov: 2026 +0.10, 2025 +0.12, 2024 +0.13, 2023 +0.18, 2022 +0.17, 2014 +0.10.",
+  "n_rows": 355,
+  "last_period": "2026-11"
+}

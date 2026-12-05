@@ -1,0 +1,36 @@
+{
+  "direction": "lower_better",
+  "domain": "finance",
+  "kind": "level",
+  "frequency": "quarterly",
+  "seasonal": false,
+  "ai_exposure": "medium; sell-side analyst consensus, where AI tools are in growing use but no source credits a model",
+  "upstream": [
+    "https://insight.factset.com/topic/earnings",
+    "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_MMDDYY.pdf",
+    "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026.pdf"
+  ],
+  "slug": "fin-sp500-eps-naive-q",
+  "title": "Naive benchmark: S&P 500 earnings equal to the year-ago quarter",
+  "subtitle": "Control series: absolute percent error of forecasting S&P 500 aggregate earnings to equal the same quarter a year earlier, i.e. the absolute year-over-year earnings growth rate FactSet reports late in the season; same quarters as fin-sp500-eps-eoq-error-q",
+  "unit": "percent of year-ago earnings",
+  "scale": "log",
+  "group": "sp500-eps-aggregate",
+  "lead": "end of quarter (about 2-10 weeks before reports)",
+  "forecaster": "fixed",
+  "forecaster_note": "A fixed seasonal-random-walk rule (same as the year-ago quarter) replayed over history; its error is just how fast earnings grew or shrank.",
+  "pre_trend": "None expected (fixed rule).",
+  "bend": "none (control series)",
+  "caveats": [
+    "Last period is 2026Q3 (reporting season essentially complete by late November 2026); 2026Q4 reports begin mid-January 2027.",
+    "Starts 2016Q4 because FactSet's public PDF archive is reachable only from December 2016; earlier issues return 404.",
+    "Each quarter is read from the last weekly issue whose text still states the figure, when 93-100% of companies had reported; the share reported is in each row's note, and late reporters can move the final number by a few tenths; rows read with under 95% reported (including 2026Q3, at 93%) are marked confidence medium as provisional.",
+    "S&P 500 membership and sector weights change over time; a handful of mega-cap companies can dominate the aggregate in a given quarter (FactSet attributes much of the 2026Q3 shortfall to three companies).",
+    "Computed here from two growth rates that FactSet publishes (blended actual growth late in the season, and the estimate on the last day of the quarter); the year-ago base is common to both, so the ratio is the revision in the aggregate earnings level between quarter end and the reported result.",
+    "The blended growth rate still includes estimates for the 0-7% of companies yet to report.",
+    "FactSet restates the quarter-end estimate slightly from week to week (range shown in each note); the most frequently quoted value is used (the 4 December 2026 issue, for example, prints the Q4 figure of 27.6% against a Q3 label)."
+  ],
+  "change_2026": "By quarter since 2025 (%): 2025Q1 13.3; 2025Q2 11.9; 2025Q3 13.4; 2025Q4 14.2; 2026Q1 28.6; 2026Q2 52.0; 2026Q3 32.9.",
+  "n_rows": 40,
+  "last_period": "2026-08"
+}

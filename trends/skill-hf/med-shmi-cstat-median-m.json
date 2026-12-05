@@ -1,0 +1,38 @@
+{
+  "slug": "med-shmi-cstat-median-m",
+  "title": "SHMI hospital-mortality models, England: median 1 - c-statistic",
+  "subtitle": "1 - c-statistic of the logistic-regression models behind the Summary Hospital-level Mortality Indicator (death in hospital or within 30 days of discharge, all non-specialist acute trusts in England), unweighted median over the 142-144 diagnosis-group models; computed here from NHS England's monthly 'SHMI model fit statistics' files, not published as a single figure. Dated by the END month of each publication's 12-month reporting period.",
+  "unit": "1 - c-statistic",
+  "group": "shmi",
+  "lead": "death in hospital or within 30 days of discharge, predicted from admission characteristics",
+  "frequency": "monthly",
+  "seasonal": false,
+  "last_period": "2026-06",
+  "series_kind": "C: deployed model monitored over time on fresh patients (control)",
+  "pre_trend": "Between 0.1640 and 0.1719 throughout (2020-05 to 2026-06); log-linear slope +0.37% a year over periods ending 2020-05 to 2025-12.",
+  "bend": "None of substance: the whole 6-year range is 0.0079, and the largest moves coincide with pandemic-era data entering and leaving the 3-year fitting window.",
+  "change_2026": "Data periods ending January-June 2026 against the same months of 2025: 01 0.1701 vs 0.1703, 02 0.1694 vs 0.1698, 03 0.1701 vs 0.1704, 04 0.1704 vs 0.1702, 05 0.1701 vs 0.1696, 06 0.1697 vs 0.1696; mean difference -0.0000 (2026 minus 2025). Mixed sign, no visible change.",
+  "ai_exposure": "none, a fixed-specification logistic regression maintained by NHS England",
+  "upstream": [
+    "https://digital.nhs.uk/data-and-information/publications/statistical/shmi",
+    "https://nhsd-proxy.openprescribing.net/data-and-information/publications/statistical/shmi"
+  ],
+  "caveats": [
+    "In-sample fit, not out-of-sample forecast error: each month NHS England refits one logistic regression per diagnosis group on a rolling 3-year dataset and publishes that fit's c-statistic. Covariates are fixed (age, sex, admission method, month of admission, Charlson comorbidity index, year index, birthweight for perinatal groups); only coefficients change.",
+    "Consecutive months share 35 of the 36 months of fitting data, so the series is very smooth and adjacent points are far from independent.",
+    "The summary across diagnosis groups is computed here. Weighted mean uses the PAIRS column (deaths x survivors per group), so it is dominated by large, hard-to-discriminate groups; the unweighted median is about 0.08 higher in c. The two are separate slugs.",
+    "The number of diagnosis-group models rose from 142 to 144 with the 2024-05 publication (Jan23-Dec23 data).",
+    "Last period is Jul25-Jun26 (published 2026-11): NHS England publishes monthly about five months after the end of the reporting period. The December 2026 publication page existed on 2026-12-05 but had no model-fit file yet.",
+    "Earliest standalone model-fit file is the October 2020 publication; before that the statistics were inside zip bundles that were not processed. The December 2020 publication's page did not link a model-fit file, leaving one gap (period ending 2020-07 missing).",
+    "Three publications (2024-09, 2025-04, 2025-09) link only the .xlsx version of the file; those were read from the workbook's Data sheet.",
+    "digital.nhs.uk refuses automated requests (HTTP 403), so publication pages were read through the OpenPrescribing mirror (nhsd-proxy.openprescribing.net) to find the file links; the data files themselves were downloaded from NHS England's own file host (files.digital.nhs.uk), which is the source_url on every row.",
+    "Reporting periods ending 2020-2022 include the COVID-19 pandemic, which changed hospital case-mix."
+  ],
+  "forecaster": "fixed",
+  "forecaster_note": "Same model specification throughout; coefficients are re-estimated every month on a rolling 3-year window (continuous recalibration), so movement reflects how predictable hospital death is from these covariates, not a better algorithm.",
+  "domain": "medicine",
+  "direction": "lower_better",
+  "scale": "linear",
+  "kind": "level",
+  "n_rows": 73
+}

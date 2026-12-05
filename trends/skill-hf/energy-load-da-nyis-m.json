@@ -1,0 +1,35 @@
+{
+  "unit": "percent",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "energy",
+  "lead": "day-ahead (as filed on Form EIA-930)",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "upstream": [
+    "https://www.eia.gov/electricity/gridmonitor/dashboard/electric_overview/US48/US48",
+    "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/",
+    "https://www.eia.gov/electricity/gridmonitor/about"
+  ],
+  "slug": "energy-load-da-nyis-m",
+  "title": "NYISO day-ahead demand forecast error (monthly MAPE)",
+  "subtitle": "Monthly mean absolute percentage error of the day-ahead demand forecast that New York ISO files with the US EIA (Form EIA-930, 'Demand Forecast (MW)') against hourly demand ('Demand (MW)') for the NYIS balancing authority; date is the month of the target hours (local data date). Computed here from the EIA-930 six-month BALANCE files, not published by EIA. Hours used: forecast present and positive; raw 'Demand (MW)' present and positive and NOT replaced by EIA (the 'Demand (MW) (Imputed)' column is empty, i.e. EIA's anomaly screen did not flag the hour); |forecast/demand - 1| <= 50% (drops obviously broken forecast values, which EIA does not screen); and a valid demand value 168 hours earlier (so the naive control and the ratio use exactly the same hours). The raw demand column is used, not the 'Adjusted' one, so no imputed value enters as an outturn.",
+  "group": "energy-load-da",
+  "forecaster": "evolving",
+  "forecaster_note": "The grid operator's own operational load forecast, whose models, inputs and staff change over the span.",
+  "pre_trend": "Log-linear OLS trend of the monthly MAPE over 2016-2025: -2.8% a year (full-year means 2016: 3.08, 2025: 2.70).",
+  "bend": "Slow decline from about 3.3-3.6% in 2017-2018 to about 2.4-2.8% since 2020, tracking a shrinking forecast-minus-demand offset; flat since 2020.",
+  "change_2026": "Months 01-11 of 2026: mean MAPE 2.66% against 2.62% for the same months averaged over 2019-2025 (yearly same-month means range 2.40% in 2023 to 2.88% in 2019; 2026 ranks 5 of 8 from lowest, +0.2 sd of the yearly means from their average). 6 of 11 months are below their 2019-2025 same-month mean and 5 above; 2 below the previous same-month minimum, 2 above the previous maximum.",
+  "ai_exposure": "medium - system operators' load forecasts are model-based and machine-learning methods are plausible inputs, but the EIA file does not identify the model behind any submission; no row is AI-credited.",
+  "caveats": [
+    "The forecast runs persistently BELOW EIA demand by about 2-3% at every hour of the day in every year, a level offset that looks definitional; most of the MAPE is this offset.",
+    "About one day in most half-years has a zero forecast or zero demand in the file; those hours are dropped (counted under missing).",
+    "Computed here from EIA's hourly file, not a statistic EIA or the operator publishes. EIA-930 'demand' is net generation minus interchange as filed by the balancing authority, which need not be the quantity the operator's load forecast targets; a constant gap between the two shows up as error. The monthly mean signed error is in every row's note so the offset can be seen.",
+    "EIA does not record when each forecast was made. Form EIA-930 asks for the day-ahead forecast, but the file cannot confirm that every operator's submission was made a day ahead, or that the vintage stayed the same over the years.",
+    "Hours dropped over 2015-07 to 2026-11: 474 of 100105 (299 no forecast, 15 no or zero demand, 0 EIA-imputed demand, 0 |error|>50%, 160 no valid demand 168 h earlier).",
+    "Last period 2026-11: the latest complete month in the EIA file downloaded 2026-12-05 (the file runs to 3 Dec 2026)."
+  ],
+  "n_rows": 137,
+  "last_period": "2026-11"
+}

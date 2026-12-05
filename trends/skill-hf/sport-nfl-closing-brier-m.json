@@ -1,0 +1,34 @@
+{
+  "slug": "sport-nfl-closing-brier-m",
+  "title": "NFL moneyline, monthly: Brier score of the betting market's win probability",
+  "subtitle": "Two-outcome Brier score, 2*(p - outcome)^2 (same 0-2 scale as the football series; ties count 0.5), of the home team's win probability implied by the pre-game moneylines in nflverse's games.csv (home_moneyline, away_moneyline; American odds converted to implied probabilities and normalised to sum to 1, i.e. overround removed proportionally), over every regular-season and playoff game played in the calendar month (date = month of the game), 2010 season onward. Computed here from the per-game file, not published; lower is better.",
+  "unit": "Brier score (two-outcome, scaled to 0-2)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "sport",
+  "group": "sport-nfl-m",
+  "lead": "pre-game (final moneyline)",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2026-11",
+  "forecaster": "evolving",
+  "forecaster_note": "A betting-market price, set by bookmakers and bettors whose methods change continuously; replaces the fixed-Elo sport-nfl-brier, which stopped in 2022 and measured only predictability.",
+  "change_2026": "No visible change: pooled over the 2026 months with data (Jan, Sep, Oct, Nov; n=207) the Brier score is 0.416 (SE 0.023), against a mean of 0.424 for the same months of 2019-2025 (year-to-year SD 0.014; 2019 0.421 (3 of 4 months); 2020 0.406 (3 of 4 months); 2021 0.438; 2022 0.446; 2023 0.412; 2024 0.428; 2025 0.416), i.e. -0.6 SD from the prior-year mean (prediction t=-0.5 on 6 df; beyond +/-2.5 would be notable). Month by month, 1 of 4 2026 months are below their 2019-2025 same-month mean. Split by season: January 2026 (end of the 2025 season, n=28) is 0.397 against 0.381 for Januaries 2021-2025; September-November 2026 (start of the 2026 season, n=179) is 0.419 (SE 0.024) against 0.430 (range 0.406-0.459) for the same months of 2019-2025.",
+  "pre_trend": "Flat: OLS slope of the monthly value -0.003 per decade (SE 0.011) over 73 months, 2010-2025.",
+  "bend": "None visible.",
+  "ai_exposure": "low-to-medium; the line aggregates bookmaker models and syndicate money, some of it machine-learned, but nothing is credited.",
+  "upstream": [
+    "https://github.com/nflverse/nfldata/blob/master/data/games.csv",
+    "https://github.com/nflverse/nfldata/blob/master/DATASETS.md"
+  ],
+  "caveats": [
+    "The file does not document which sportsbook the moneylines come from or their exact timestamp. They behave as closing lines: on the 97 games of weeks 2-7 of 2026 they agree with an independent set of no-vig closing probabilities (The Odds API via Mendeley Data 10.17632/5mygfmbjsj.1) to a mean absolute difference of 0.006 and a correlation of 0.999.",
+    "Moneylines are complete from the 2010 season; 2006-2009 are partly missing and are not used.",
+    "A month has only about 50-80 games (January 26-44), so one month's standard error is large (se= in each row's note). January rows with 25-29 games are kept but marked confidence medium; January 2013-2015 and 2018-2020 (playoffs only, 10 games each) are omitted.",
+    "A month's raw Brier depends on how lopsided and lucky that month's games were; use sport-nfl-closing-vs-elo-m.",
+    "Last period is 2026-11. games.csv is updated automatically (last commit 2026-12-05) and holds results to 3 December 2026; December 2026 is partial and not emitted.",
+    "Seasonality: the NFL plays September to early February only. Rows exist for September-January; February (the Super Bowl alone) and March-August have no games. September is the start of the season when teams are least known; January mixes the last regular-season week with the playoffs and has only 28-44 games."
+  ],
+  "n_rows": 77
+}

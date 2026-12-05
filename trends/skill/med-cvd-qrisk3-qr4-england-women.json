@@ -1,0 +1,28 @@
+{
+  "slug": "med-cvd-qrisk3-qr4-england-women",
+  "title": "10-year cardiovascular risk, English women 18-84: QRISK3 versus QR4",
+  "subtitle": "1 - C statistic for 10-year cardiovascular disease in women aged 18-84 in the QResearch English validation cohort, QRISK3 (2017) against its successor QR4 (2024) on the same patients.",
+  "unit": "1 - AUROC",
+  "group": "cvd-10y",
+  "lead": "10 y",
+  "pre_trend": "0.138 (QRISK3, 2017) to 0.136 (QR4, 2024): 1.4% lower in seven years.",
+  "bend": "Two points; the change is 0.002.",
+  "ai_exposure": "none, all versions are regression-derived point scores or equations built by clinical epidemiologists",
+  "upstream": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108771/"
+  ],
+  "caveats": [
+    "Table 2 of Hippisley-Cox et al., Nat Med 2024. Men: 0.848 to 0.849. In the second validation cohort (CPRD: Scotland, Wales, Northern Ireland) women 0.831 to 0.835, men 0.812 to 0.814.",
+    "n is women in the English validation cohort, derived as 3,246,602 total minus 1,564,545 men (Table 1).",
+    "Table 2 as extracted prints calibration slopes of 1.00 for QRISK3 and 0.870 for QR4 in this cohort, although the paper's text describes QR4 as the better calibrated of the two; the slope is recorded in the notes but no calibration series is emitted.",
+    "Developer-run validation on the developers' own data source."
+  ],
+  "series_kind": "B: successive generations of a score, head-to-head on one cohort",
+  "forecaster": "evolving",
+  "forecaster_note": "Each row is a different, later-published version of the scoring formula applied to the same patients; the patients are fixed and the algorithm changes.",
+  "domain": "medicine",
+  "direction": "lower_better",
+  "scale": "linear",
+  "kind": "level",
+  "n_rows": 2
+}

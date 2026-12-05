@@ -38,6 +38,10 @@ stretch of each is close to straight on a linear or a log axis.
   verification statistics from the domains that forecast repeatedly and score
   themselves: weather, elections, macroeconomics, actuarial projection, sport,
   epidemics.
+- [**Did forecast error change in 2026?**](docs/forecast-2026.html) — the same
+  domains at monthly, quarterly and weekly frequency, each 2026 period held
+  against the same period of earlier years, with the forecaster's error
+  divided by a fixed naive rule's wherever the source allows.
 - [**How wrong were the forecasts?**](docs/forecast-error.html) — backtests of
   those extrapolations against what happened, beside published institutional
   projections of the same shape.

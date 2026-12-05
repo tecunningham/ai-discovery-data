@@ -1,0 +1,37 @@
+{
+  "slug": "macro-gdpnow-rgdp-spfdate-q",
+  "title": "Atlanta Fed GDPNow on the SPF deadline date: error for US real GDP growth (quarterly control)",
+  "subtitle": "CONTROL for macro-spf-rgdp-q1-q. Absolute error of the GDPNow model nowcast of annualised quarter-over-quarter US real GDP growth that was standing on the Survey of Professional Forecasters' deadline date in the same quarter, scored against the same initial release the SPF is scored against. So the model and the panel are compared on the same target with the same information date. One row per target quarter 2011Q4-2026Q3. Computed here from the daily archive sheets of the Atlanta Fed GDPNow workbook, the Philadelphia Fed's deadline list and its real-time data set.",
+  "unit": "percentage points",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "macroeconomics",
+  "group": "spf-rgdp-q1",
+  "lead": "0 quarters, nowcast as of the SPF deadline (mid-quarter)",
+  "kind": "level",
+  "frequency": "quarterly",
+  "seasonal": false,
+  "last_period": "2026-08",
+  "forecaster": "fixed",
+  "forecaster_note": "GDPNow is a fixed-specification model: bridge equations plus a Bayesian VAR that mimic the BEA's methods, run with no judgmental adjustment (Higgins 2014). It is close to fixed rather than strictly fixed: the 2011Q3-2014Q1 entries were produced before public launch; coefficients are re-estimated as data arrive; and in 2025 the Atlanta Fed changed the treatment of gold in net exports after the 2025Q1 miss (the workbook carries a separate '25Q1TrackingHistoryGold' sheet). No other redesign is known to me, and the list may be incomplete.",
+  "pre_trend": "Excluding 2020-2021: OLS +0.0286 pp per year (t = +1.11) off a 1.14 pp mean (n=50).",
+  "bend": "None visible outside 2020-2021.",
+  "change_2026": "2026 so far (2026Q1 1.03, 2026Q2 2.32, 2026Q3 1.36) averages 1.57 pp over n=3, against 1.05 (median 0.89, n=32) for 2011-2019 and 1.25 (median 1.02, n=15) for 2022-2025; 3 of 3 2026 quarters are above the 2011-2019 median and 1 above its 75th percentile (1.71). The shock years stay in the data but are left out of both baselines: 2020-2021 mean 4.36.",
+  "ai_exposure": "none - a fixed econometric model.",
+  "upstream": [
+    "https://www.atlantafed.org/cqer/research/gdpnow",
+    "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/data/gdpnow/GDPTrackingModelDataAndForecasts.xlsx",
+    "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/spf-release-dates.txt",
+    "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/real-time-data-set-for-macroeconomists"
+  ],
+  "caveats": [
+    "Forecast error measures how predictable the world was at least as much as how skilful the forecaster was. A quarter with a large error is usually a quarter in which the economy did something unusual; nothing in a single error series separates 'forecasters got worse' from 'the target got harder'. Compare with the fixed-formula control in the same group, or use the relative series.",
+    "Missing quarters: 2011Q3, 2012Q2, 2025Q4 - GDPNow had not begun nowcasting the quarter by the SPF deadline. For 2025Q4 that is the shutdown: the model starts a quarter only when the previous quarter's GDP is released, and 2025Q3 GDP was not released until 23 Dec 2025, six weeks after the 11 Nov 2025 survey deadline.",
+    "SPF panelists submit over the two to three weeks before the deadline, so the panel's information is on average slightly OLDER than the model's on the deadline date; this favours the model a little.",
+    "The latest GDPNow update can be a few days before the deadline (it updates only on data-release days); the gap in days is in each row's note.",
+    "Shutdown: the 2025Q3 'advance' was the BEA's delayed initial estimate of 23 Dec 2025 and the 2025Q4 advance came on 20 Feb 2026, so GDPNow kept nowcasting those quarters for far longer than usual (its final nowcasts are dated weeks later than normal and saw more monthly data, though some monthly source data were themselves missing).",
+    "Shock years are kept in the data: 2020-2021 (2020Q1-Q3 errors of 3.8, 0.8 and 3.9 pp on swings of -33% and +33%) and the 2025-26 shutdown quarters.",
+    "Last period 2026Q3 (advance estimate 29 Oct 2026). 2026Q4 is still being nowcast; its advance estimate is due late January 2027."
+  ],
+  "n_rows": 58
+}

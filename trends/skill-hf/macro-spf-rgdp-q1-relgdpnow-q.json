@@ -1,0 +1,35 @@
+{
+  "slug": "macro-spf-rgdp-q1-relgdpnow-q",
+  "title": "SPF nowcast error relative to GDPNow on the same date, US real GDP growth (quarterly)",
+  "subtitle": "Mean absolute error of the SPF median current-quarter forecast of annualised US real GDP growth DIVIDED BY the mean absolute error of the Atlanta Fed GDPNow nowcast standing on the SPF deadline date, both scored against the same initial release, over the last four scored target quarters ending at each date (a quarter with no GDPNow nowcast at the deadline - 2012Q2, 2025Q4 - is skipped, so those windows reach back five quarters). Below 1 means the human panel beat the fixed model given the same information date. Computed here from macro-spf-rgdp-q1-q and macro-gdpnow-rgdp-spfdate-q.",
+  "unit": "ratio (SPF MAE / GDPNow MAE)",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "macroeconomics",
+  "group": "spf-relative",
+  "lead": "0 quarters, nowcast (SPF deadline date)",
+  "kind": "level",
+  "frequency": "quarterly",
+  "seasonal": false,
+  "last_period": "2026-08",
+  "forecaster": "evolving",
+  "forecaster_note": "Ratio of an evolving forecaster (SPF panel median) to an essentially fixed model (GDPNow) on identical targets and information dates; the ratio moves when panel practice moves relative to the model.",
+  "pre_trend": "Pooled ratio 0.71 over 2011Q3-2019Q4, 0.72 over 2014-2019 (public GDPNow era), 1.38 over 2022-2025: below 1 means the panel beat the model at mid-quarter. The era ratios differ, but each rests on a few dozen noisy quarters and single large misses (2022Q1, 2025Q1) move them.",
+  "bend": "None visible.",
+  "change_2026": "Pooled ratio of SPF to GDPNow mean absolute error at the same date: 2026Q1-Q3 0.46 (SPF 0.72 pp, GDPNow 1.57 pp, n=3), against 0.71 for 2011-2019 (SPF 0.75, GDPNow 1.05, n=32) and 1.38 for 2022-2025 (SPF 1.73, GDPNow 1.25, n=15). 2020-2021, kept in the data but outside both baselines: 0.94. Three quarters cannot establish a change.",
+  "ai_exposure": "none - human panel against a fixed econometric model.",
+  "upstream": [
+    "https://www.atlantafed.org/cqer/research/gdpnow",
+    "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/data/gdpnow/GDPTrackingModelDataAndForecasts.xlsx",
+    "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/median-forecasts"
+  ],
+  "caveats": [
+    "Each row shares three quarters with its neighbour (n=4, overlapping); use the pooled era ratios in change_2026 for comparisons.",
+    "2011Q3, 2012Q2, 2025Q4 have no GDPNow nowcast at the SPF deadline and are skipped; every 2026 row's window therefore spans 2025Q1-2026Q3 less 2025Q4, and the shutdown quarter - where the panel forecast without a jump-off value - is not in the comparison at all.",
+    "Panelists submit before the deadline, so the comparison slightly favours the model.",
+    "Forecast error measures how predictable the world was at least as much as how skilful the forecaster was. A quarter with a large error is usually a quarter in which the economy did something unusual; nothing in a single error series separates 'forecasters got worse' from 'the target got harder'.",
+    "Shutdown: the 2025Q3 'advance' was the BEA's delayed initial estimate of 23 Dec 2025 and the 2025Q4 advance came on 20 Feb 2026, so GDPNow kept nowcasting those quarters for far longer than usual (its final nowcasts are dated weeks later than normal and saw more monthly data, though some monthly source data were themselves missing).",
+    "Last period 2026Q3 (advance estimate 29 Oct 2026). 2026Q4 is still being nowcast; its advance estimate is due late January 2027."
+  ],
+  "n_rows": 55
+}

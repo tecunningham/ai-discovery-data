@@ -1,0 +1,36 @@
+{
+  "slug": "macro-ecbspf-hicp-1y-q",
+  "title": "ECB SPF forecast error for euro-area HICP inflation, one year ahead (quarterly)",
+  "subtitle": "Absolute error of the MEAN point forecast in the ECB Survey of Professional Forecasters for year-on-year HICP inflation in the target month (December, March, June, September), at the survey's rolling one-year-ahead horizon: 12 months after the latest published month (about 11 months after the survey). One row per quarterly survey round, by target period, 1999Q4-2026Q3; date is the middle month of the target quarter. Computed here, not published: forecasts from the ECB Data Portal SPF dataset, outcomes from the ECB Data Portal.",
+  "unit": "percentage points",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "macroeconomics",
+  "group": "ecbspf-hicp-1y",
+  "lead": "12 months after the latest published month (about 11 months after the survey)",
+  "kind": "level",
+  "frequency": "quarterly",
+  "seasonal": false,
+  "last_period": "2026-08",
+  "forecaster": "evolving",
+  "forecaster_note": "A panel of about 50-60 professional forecasters in the EU whose membership and methods change over time; the mean is whatever current practice produces.",
+  "pre_trend": "Quarterly OLS trend +0.0497 pp per year (t = +2.94) over 1999Q4-2026Q3 off a 1.00 pp mean (n=108); excluding 2008, 2009, 2020 and 2021, +0.0527 pp per year (t = +2.87).",
+  "bend": "Era means: 1999-2007 0.47 (n=33); 2008-2009 1.57 (n=8); 2010-2019 0.67 (n=40); 2020-2021 1.45 (n=8); 2022-2025 2.39 (n=16); 2026 1.20 (n=3).",
+  "change_2026": "2026 so far (2026Q1 0.62, 2026Q2 0.98, 2026Q3 2.00) averages 1.20 pp over n=3, against 0.69 (median 0.69, n=36) for 2011-2019 and 2.39 (median 0.59, n=16) for 2022-2025; 2 of 3 2026 quarters are above the 2011-2019 median and 1 above its 75th percentile (1.01). The shock years stay in the data but are left out of both baselines: 2008-2009 mean 1.57, 2020-2021 mean 1.45.",
+  "ai_exposure": "none - human panel; no credited machine-learning entrant.",
+  "upstream": [
+    "https://www.ecb.europa.eu/stats/ecb_surveys/survey_of_professional_forecasters/html/index.en.html",
+    "https://data-api.ecb.europa.eu/service/data/SPF/M.U2.HICP.POINT.P12M.Q.AVG",
+    "https://data-api.ecb.europa.eu/service/data/HICP/M.U2.N.000000.4D0.ANR"
+  ],
+  "caveats": [
+    "Forecast error measures how predictable the world was at least as much as how skilful the forecaster was. A quarter with a large error is usually a quarter in which the economy did something unusual; nothing in a single error series separates 'forecasters got worse' from 'the target got harder'. Compare with the fixed-formula control in the same group, or use the relative series.",
+    "Actual = year-on-year HICP rate from the ECB's HICP dataset as downloaded on 2026-12-05 (LATEST vintage, not the first release; one decimal). Euro-area HICP annual rates are revised little: the pre-February-2026 dataset differs from the current one in 24 of 348 months, each time by 0.1 pp. From February 2026 the HICP follows a new classification (ECOICOP 2), so 2026 actuals are on the new basis while the forecasts made in 2025 were formed on the old one.",
+    "Euro-area aggregate only: the ECB SPF asks about the euro area as a whole, so there is no country cross-section to pool over, and one common shock (energy prices in 2021-22 and again in 2026) dominates every forecaster's error in a given quarter.",
+    "The forecast is the cross-sectional MEAN of point forecasts (the ECB's headline aggregate), not the median used for the US SPF series.",
+    "Target-month coding in the source is irregular for two rounds (targets 2020-02 and 2025-03); both rows are low confidence and explained in their notes.",
+    "One observation per quarter (n=1), and consecutive one-year-ahead targets overlap by nine months, so adjacent errors are strongly correlated: a single shock produces a run of four large errors. Three large 2026 errors are closer to one observation than three.",
+    "Last period 2026Q3 (target 2026-09), the latest target for which the actual is published. Later targets (2026-12, 2027-03, 2027-06, 2027-09) have forecasts on file but no outcome yet."
+  ],
+  "n_rows": 108
+}

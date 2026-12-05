@@ -1,0 +1,36 @@
+{
+ "slug": "epi-covidhub-ens-wisratio-h3-w",
+ "title": "CDC COVID-19 Forecast Hub ensemble: WIS relative to baseline, 3 weeks ahead",
+ "subtitle": "Weekly ratio of the CovidHub-ensemble's mean weighted interval score to the CovidHub-baseline's mean weighted interval score for forecasts of weekly COVID-19 hospital admissions (NHSN) at hub horizon 3, pooled over the 52 state-level jurisdictions (50 states, DC, Puerto Rico), US national excluded. Date is the TARGET week's end date (Saturday); the forecast was submitted 24 days earlier. Computed here from the hub's forecast and target-data files, not published at this granularity. Lower is better; below 1 beats the baseline.",
+ "unit": "ensemble mean WIS / baseline mean WIS",
+ "direction": "lower_better",
+ "scale": "linear",
+ "domain": "epidemiology",
+ "group": "epi-covidhub-wisratio",
+ "lead": "3 weeks ahead (hub horizon 3: the week ending 24 days after the Wednesday submission deadline, 4 weeks past the last observed week)",
+ "kind": "level",
+ "frequency": "weekly",
+ "seasonal": true,
+ "last_period": "2026-11-28",
+ "forecaster": "evolving",
+ "forecaster_note": "The ensemble is the median of whatever models teams submit each week, and the set of teams and their methods changes from week to week and season to season; it is divided by the hub's fixed flat-line baseline on the same locations and dates.",
+ "pre_trend": "Mean weekly ratio by MMWR year: 2024 0.53 (3 weeks); 2025 0.78 (45 weeks); 2026 0.66 (47 weeks).",
+ "bend": "Not assessable as a trend: two years of weekly data, and week-to-week variation driven by epidemic phase is as large as any difference between years.",
+ "change_2026": "Over the 41 MMWR weeks present in both years (weeks 1-42): mean weekly ratio 0.67 in 2026 against 0.79 in 2025. weeks 1-13: 0.84 against 0.96. weeks 14-26: 0.61 against 0.66. weeks 27-39: 0.64 against 0.70. October-November 2026 (8 weeks): 0.46, with almost no 2025 counterpart because the hub was paused from early October to mid-November 2025.",
+ "ai_exposure": "medium to high; the ensemble is a median over member models and a growing share of members describe machine-learned or LLM-generated methods in their hub metadata (several new ones in 2026-27), but the ensemble itself is not credited to a machine-learning method.",
+ "upstream": [
+  "https://github.com/CDCgov/covid19-forecast-hub",
+  "https://reichlab.io/covidhub-dashboard/",
+  "https://github.com/reichlab/covidhub-dashboard/tree/predevals/data"
+ ],
+ "caveats": [
+  "Computed here, not published at this granularity. The hub dashboard publishes WIS and coverage by reference date pooled over horizons 0-3, or by horizon pooled over the season, never by week at one horizon. The recomputation reproduces the dashboard's published by-reference-date ensemble and baseline WIS and 95% coverage to machine precision for all 97 published reference dates.",
+  "Pooling: for each week, mean WIS over the 52 state-level jurisdictions (50 states, DC, Puerto Rico), US national excluded, then ensemble mean divided by baseline mean. Because WIS is in admissions, large states dominate. The US national forecast is not pooled (it is the sum of the states and would carry about half the weight); its own ratio is in each row's note.",
+  "The baseline is a flat-line forecast with intervals from past week-to-week changes. Its method is fixed, but how badly it does depends on the epidemic phase: it is worst during steady growth or decline and hard to beat at a plateau or turning point. A low ratio in a rising phase is partly the phase, not the forecasters. Weeks are not independent.",
+  "The hub runs all year: reference dates 2024-11-23 to 2026-12-05 with two gaps (2025-01-25; 2025-10-04 to 2025-11-15). Compare a week with the same MMWR week of the previous year.",
+  "Target data are the hub's latest version (downloaded 2026-12-05, last week ending 2026-11-28); forecasts are scored against revised data, as the hub dashboard does. The last two target weeks are marked confidence medium because NHSN counts are still revised.",
+  "Last period is the week ending 2026-11-28: forecasts for later weeks exist but their target weeks have not been observed yet.",
+  "Reference dates 2024-11-23 are scored here but are not in the hub dashboard's evaluation set; those rows are marked confidence medium."
+ ],
+ "n_rows": 95
+}

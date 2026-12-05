@@ -12,6 +12,8 @@
   "pre_trend": "Negative but not distinguishable from flat over the full span: -0.091 pp per year (se 0.101, t = -0.90) over 2009-2024. Dropping 2009 and 2020 it becomes -0.094 pp per year (t = -2.32) off a 0.81 pp mean, the only nominally significant improvement anywhere in this group - but on 14 points, after discarding the two hardest years, and driven mostly by 2010 and 2012 being early and bad. Treat as suggestive at best.",
   "bend": "Same two-state shape as the autumn series and uniformly worse, as a six-month-longer lead should be: era means 3.75 pp over 2009-2010, 0.70 pp over 2011-2019, 6.88 pp in 2020, 0.48 pp over 2021-2024. The gap between the spring and autumn views (0.70 vs 0.45 pp in 2011-2019) is the value of six more months of data in a calm decade - about a third of the error. In 2020 the gap is only 6.88 against 6.68: six extra months of watching the world in 2019 bought essentially nothing, because the thing that mattered had not happened yet. After 2020 the ordering reverses (0.48 spring against 0.84 autumn), which on four points is more likely luck than signal.",
   "ai_exposure": "none - WEO projections are built up from IMF country desks' judgement and country-team models and signed off through the IMF's internal review process. No machine-learning entrant is credited anywhere in the WEO or its database, and the WEO records nothing about method, so an AI contribution would be invisible here rather than demonstrably absent.",
+  "forecaster": "evolving",
+  "forecaster_note": "The forecaster is the IMF's WEO process, which evolves across the span in staff, models and review.",
   "upstream": [
     "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
     "https://db.nomics.world/IMF",

@@ -1,0 +1,34 @@
+{
+  "slug": "macro-imf-country-rel-1y",
+  "title": "IMF WEO error on RELATIVE next-year GDP growth, median across ~190 countries",
+  "subtitle": "Median across countries of |relative actual - relative forecast|, in percentage points, where within each target year the forecasts are demeaned by their own UNWEIGHTED cross-country mean and the actuals are separately demeaned by theirs, over an IDENTICAL panel of countries on both sides. Equivalently, the median absolute deviation of country errors from the cross-country mean error. This removes the common global shock and leaves the part that reflects how well the IMF tells countries apart. Autumn vintage; target years 2009-2024, 2012 missing.",
+  "unit": "percentage points",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "macroeconomics",
+  "group": "imf-weo-country-relative",
+  "lead": "about 14 months (October of T-1 for calendar year T)",
+  "kind": "level",
+  "pre_trend": "Flat. OLS over 2009-2024 gives -0.0148 pp per year (se 0.0399, t = -0.37). On the balanced panel of countries present in every year: -0.0154 per year (t = -0.39). Overall median 1.114.",
+  "bend": "Era means: 1.953 over 2009-2010, 1.094 over 2011-2019, 3.370 in 2020, 1.279 over 2021-2024. The shock years stand at 2.3x (2009) and 3.1x (2020) the 2011-2019 mean. This is the headline result of the exercise. Demeaning cuts the 2020 spike from 8.0x the 2011-2019 mean to 3.1x, and 2009 from 4.6x to 2.3x: most of what looks like forecast failure in a crisis year is the common shock nobody called, not a loss of ability to rank countries. What survives is still real - 2020 and 2021 are genuinely the two worst years for relative forecasting too, because the pandemic hit tourism-dependent and commodity economies very unevenly - but it is a quarter the size. The series begins in 2009 and says nothing about the Great Moderation; for that see the 'spf' group, which runs from 1969.",
+  "ai_exposure": "none - WEO projections are built up from IMF country desks' judgement and country-team models and signed off through the IMF's internal review process. No machine-learning entrant is credited anywhere in the WEO, and the WEO records nothing about method.",
+  "forecaster": "evolving",
+  "forecaster_note": "The forecaster is the IMF's WEO process, which evolves across the span in staff, models and review; the fixed control is the naive five-year-mean rule, which is held constant by construction and appears as the denominator of macro-imf-country-skill-1y.",
+  "upstream": [
+    "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+    "https://db.nomics.world/IMF"
+  ],
+  "caveats": [
+    "Forecast error measures how predictable the world was at least as much as how skilful the forecaster was. That is exactly why this family of series exists: the level series still carry the common global shock, the RELATIVE and RANK series strip it out, and the SKILL series divides it out against a fixed naive rule. Read across the family - the shock multiples fall monotonically from 14.9x on the world aggregate to 1.8x on the rank statistic - rather than reading any one series as 'the' answer.",
+    "Conventions, identical to the macro-imf-world-1y series: forecast = the October (or for the spring variants April) WEO of year T-1; actual = the value for T printed in the April WEO of year T+1, the IMF's first full-year estimate after the year ends.",
+    "Panel: ALL countries carried in both the forecast vintage and the actual vintage with a value for the target year - 180 in 2009 rising to 193 by 2020, n recorded in every row's note. The panel is not fixed; 173 countries are present in all 15 autumn years. Recomputing every series on that balanced panel changes the slopes in the third decimal place and no conclusion (balanced-panel slope and t are quoted in pre_trend for each series).",
+    "Provenance: imf.org refuses programmatic download of the archived WEO database files, so the vintages were read from DBnomics' mirror of them (dataset IMF/WEO:<yyyy-mm>, indicator NGDP_RPCH, 34 vintages April 2008 to April 2025). DBnomics is a redistribution, not the IMF. Spot checks against published WEO headlines match exactly (October 2019 projected 3.4% world growth for 2020; April 2021 reported -3.3%).",
+    "Attempt to extend before 2009, and its result: the IMF's April 2025 WEO database page does advertise a 'Historical WEO Forecasts Database (XLSX)' at https://www.imf.org/-/media/files/publications/weo/weo-database/2025/april/weohistorical.xlsx, which would carry country-level forecasts by vintage back to about 1990. That URL, and every variant of it tried, returns HTTP 404 with the body {\"error\":\"Blob not found\"} - a broken link on the IMF's side rather than an access block. No workaround was attempted. The series therefore stops at what the mirror carries, which begins with the April 2008 vintage and so with target year 2009.",
+    "Second source checked and rejected: the OECD Economic Outlook archive on the public OECD SDMX endpoint (sdmx.oecd.org, no key required) carries only editions No 114 to No 120, i.e. November 2023 onward - at most two usable target years, not the 1990s. The legacy stats.oecd.org SDMX service that held the older EO vintages now returns 301 and is retired. No macro-oecd-* series was built.",
+    "The demeaning is UNWEIGHTED (a simple cross-country average, each country counting once), not GDP-weighted. A GDP-weighted demeaning would subtract something close to world growth instead and would give a different, smaller, correction.",
+    "The forecast side and the actual side are demeaned over the IDENTICAL panel of countries within each year, so the two means are computed on the same set and the demeaning cannot introduce a composition artefact. Because the panel changes between years, the cross-year comparison still carries a small composition effect.",
+    "Demeaning removes the common shock but not common MIS-FORECASTING of a subgroup: if the IMF were systematically wrong about, say, all oil exporters at once, that would survive here.",
+    "2012 has no row: there is no October 2011 WEO vintage in the archive."
+  ],
+  "n_rows": 15
+}

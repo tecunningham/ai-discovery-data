@@ -1,0 +1,33 @@
+{
+  "slug": "macro-imf-country-1y",
+  "title": "IMF WEO error on next-year GDP growth, median across ~190 countries",
+  "subtitle": "Median across all countries of the absolute error, in percentage points, of the autumn (October) WEO projection of each country's real GDP growth for the following calendar year. Forecast from the October WEO of T-1, actual from the April WEO of T+1, all countries carrying both (n = 180 to 193, recorded per row). Target years 2009-2024, 2012 missing.",
+  "unit": "percentage points",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "macroeconomics",
+  "group": "imf-weo-country",
+  "lead": "about 14 months (October of T-1 for calendar year T)",
+  "kind": "level",
+  "pre_trend": "Flat. OLS over 2009-2024 gives -0.0098 pp per year (se 0.1021, t = -0.10). On the balanced panel of countries present in every year: -0.0112 per year (t = -0.11). Overall median 1.041.",
+  "bend": "Era means: 2.818 over 2009-2010, 0.907 over 2011-2019, 7.229 in 2020, 1.328 over 2021-2024. The shock years stand at 4.6x (2009) and 8.0x (2020) the 2011-2019 mean. Pooling across ~190 countries already halves the shock multiples relative to the world aggregate (8.1x and 14.9x on macro-imf-world-1y), because idiosyncratic country noise averages out while the common global shock does not - that is the whole point of the relative and rank series in this family. Post-pandemic (2021-2024) the median error is running above the 2011-2019 level, so on this measure too the world has got harder, not the forecasters worse. The series begins in 2009 and says nothing about the Great Moderation; for that see the 'spf' group, which runs from 1969.",
+  "ai_exposure": "none - WEO projections are built up from IMF country desks' judgement and country-team models and signed off through the IMF's internal review process. No machine-learning entrant is credited anywhere in the WEO, and the WEO records nothing about method.",
+  "forecaster": "evolving",
+  "forecaster_note": "The forecaster is the IMF's WEO process, which evolves across the span in staff, models and review; the fixed control is the naive five-year-mean rule, which is held constant by construction and appears as the denominator of macro-imf-country-skill-1y.",
+  "upstream": [
+    "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+    "https://db.nomics.world/IMF"
+  ],
+  "caveats": [
+    "Forecast error measures how predictable the world was at least as much as how skilful the forecaster was. That is exactly why this family of series exists: the level series still carry the common global shock, the RELATIVE and RANK series strip it out, and the SKILL series divides it out against a fixed naive rule. Read across the family - the shock multiples fall monotonically from 14.9x on the world aggregate to 1.8x on the rank statistic - rather than reading any one series as 'the' answer.",
+    "Conventions, identical to the macro-imf-world-1y series: forecast = the October (or for the spring variants April) WEO of year T-1; actual = the value for T printed in the April WEO of year T+1, the IMF's first full-year estimate after the year ends.",
+    "Panel: ALL countries carried in both the forecast vintage and the actual vintage with a value for the target year - 180 in 2009 rising to 193 by 2020, n recorded in every row's note. The panel is not fixed; 173 countries are present in all 15 autumn years. Recomputing every series on that balanced panel changes the slopes in the third decimal place and no conclusion (balanced-panel slope and t are quoted in pre_trend for each series).",
+    "Provenance: imf.org refuses programmatic download of the archived WEO database files, so the vintages were read from DBnomics' mirror of them (dataset IMF/WEO:<yyyy-mm>, indicator NGDP_RPCH, 34 vintages April 2008 to April 2025). DBnomics is a redistribution, not the IMF. Spot checks against published WEO headlines match exactly (October 2019 projected 3.4% world growth for 2020; April 2021 reported -3.3%).",
+    "Attempt to extend before 2009, and its result: the IMF's April 2025 WEO database page does advertise a 'Historical WEO Forecasts Database (XLSX)' at https://www.imf.org/-/media/files/publications/weo/weo-database/2025/april/weohistorical.xlsx, which would carry country-level forecasts by vintage back to about 1990. That URL, and every variant of it tried, returns HTTP 404 with the body {\"error\":\"Blob not found\"} - a broken link on the IMF's side rather than an access block. No workaround was attempted. The series therefore stops at what the mirror carries, which begins with the April 2008 vintage and so with target year 2009.",
+    "Second source checked and rejected: the OECD Economic Outlook archive on the public OECD SDMX endpoint (sdmx.oecd.org, no key required) carries only editions No 114 to No 120, i.e. November 2023 onward - at most two usable target years, not the 1990s. The legacy stats.oecd.org SDMX service that held the older EO vintages now returns 301 and is retired. No macro-oecd-* series was built.",
+    "A handful of countries dominate the unweighted mean. Across the 15 years the three worst-forecast countries account for an average of 19% of the total absolute error over about 190 countries, peaking at 31% in 2013 (South Sudan 45.2, Central African Republic 40.2, Libya 26.1 pp). Libya alone is the worst or second-worst country in six of the fifteen years and reaches 101.2 pp in 2021. Winsorising at the 5th/95th percentile cuts the mean substantially (2021: mean 3.45, winsorised 2.75, median 1.93 pp) but still tracks the mean rather than the median. I CHOSE THE MEDIAN as the headline cross-sectional statistic (macro-imf-country-1y); the raw mean is published alongside as macro-imf-country-mean-1y, and every row's note of both series carries the median, the raw mean and the 5/95 winsorised mean so the three can be compared directly.",
+    "2012 has no row: there is no October 2011 WEO vintage in the archive. It is present in the spring variant.",
+    "Countries are weighted equally: Tuvalu counts as much as China. This is deliberate - the question is how well the IMF forecasts a country, not how well it forecasts world output - but it means the series is dominated numerically by small economies, whose growth is intrinsically more volatile."
+  ],
+  "n_rows": 15
+}

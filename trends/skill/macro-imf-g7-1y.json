@@ -12,6 +12,8 @@
   "pre_trend": "Flat. OLS gives -0.007 pp per year (se 0.116, t = -0.06) over 2009-2024; excluding 2009 and 2020 the sign even turns slightly positive (+0.007 pp per year, t = +0.22) around a mean of 0.76 pp. No improvement in the IMF's one-year-ahead view of the major advanced economies over the span the archive covers.",
   "bend": "Same two-state structure as the world series, with larger shocks because country-level growth is more volatile than a PPP-weighted world aggregate and errors across the G7 are strongly correlated rather than averaging out: era means 2.75 pp over 2009-2010, 0.53 pp over 2011-2019, 7.78 pp in 2020, and 1.06 pp over 2021-2024. The last of these is twice the 2011-2019 level and includes 2022 at 1.77 pp, so on this measure the post-pandemic world is genuinely harder to forecast than the 2010s were. No part of the series reaches back to the Great Moderation.",
   "ai_exposure": "none - WEO projections are built up from IMF country desks' judgement and country-team models and signed off through the IMF's internal review process. No machine-learning entrant is credited anywhere in the WEO or its database, and the WEO records nothing about method, so an AI contribution would be invisible here rather than demonstrably absent.",
+  "forecaster": "evolving",
+  "forecaster_note": "The forecaster is the IMF's WEO process, which evolves across the span; no fixed-method control is included in this series.",
   "upstream": [
     "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
     "https://db.nomics.world/IMF",

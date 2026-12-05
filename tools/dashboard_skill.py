@@ -68,6 +68,19 @@ A domain whose error is flat may be facing a target that got harder at the same
 rate it improved. Nothing here separates the two, and the places where that
 matters most are called out on each panel.</p>
 
+<p>How much of a forecast error is the forecaster's can be measured, where
+there is a cross-section to work with. The IMF's one-year-ahead forecast of
+<em>world</em> growth is a single number a year, and in 2020 it missed by 15
+times its 2011–19 average. Scored instead across about 190 countries, the
+median country error in 2020 is 8 times its usual size; scored on each
+country's growth <em>relative to the others</em>, which removes the shock they
+shared, 3 times; and scored on whether the IMF ranked the countries correctly,
+less than twice. Most of what reads as forecast failure in a crisis is the
+common shock nobody called. The same four statistics are flat over 2009–2024,
+so the IMF has not got better at telling countries apart either — but that is
+a finding about the forecaster, where the world series is mostly a record of
+2009 and 2020.</p>
+
 <p>What the page is after is whether forecasting <em>methods</em> are getting
 better, and that rules some series out as evidence. A single fixed formula
 scored over a century — an Elo rating replayed over every NFL season since 1920

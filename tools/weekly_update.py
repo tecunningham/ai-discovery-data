@@ -853,6 +853,13 @@ def cmd_email(args: argparse.Namespace) -> int:
         print(f"Subject: {subject}\n\n{text}")
         return 0
 
+    # The run page keeps the digest even when the email cannot be sent, so a
+    # broken mailbox costs a click instead of the week's findings.
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as handle:
+            handle.write(f"## {subject}\n\n{text}\n")
+
     host = os.environ.get("SCAN_SMTP_HOST", "smtp.gmail.com")
     port = int(os.environ.get("SCAN_SMTP_PORT", "587"))
     user = os.environ.get("SCAN_SMTP_USERNAME", "")
@@ -878,7 +885,19 @@ def cmd_email(args: argparse.Namespace) -> int:
                                   cid=f"<{cids[problem['slug']]}>")
     with smtplib.SMTP(host, port, timeout=60) as smtp:
         smtp.starttls()
-        smtp.login(user, password)
+        try:
+            smtp.login(user, password)
+        except (smtplib.SMTPAuthenticationError,
+                smtplib.SMTPServerDisconnected) as error:
+            # Gmail answers a revoked app password by hanging up mid-AUTH
+            # (SMTPServerDisconnected), not always with a 535.
+            raise SystemExit(
+                f"{host} refused the login for {user} ({error!r}). The app "
+                "password in SCAN_SMTP_PASSWORD has most likely been revoked "
+                "(a Google password change revokes every app password): make "
+                "a new one and update the secret. The digest is on the run's "
+                "summary page."
+            ) from error
         smtp.send_message(message)
     print(f"emailed {to}: {subject}")
     return 0

@@ -14,7 +14,8 @@ sys.path.insert(0, str(HERE.parents[1]))
 from lib.prose import missing, prose, report  # noqa: E402
 from lib.table import read_csv  # noqa: E402
 
-WORDS = {8: "eight", 18: "eighteen", 19: "nineteen", 20: "twenty"}
+WORDS = {8: "eight", 18: "eighteen", 19: "nineteen", 20: "twenty",
+         21: "twenty-one"}
 
 
 def main() -> int:

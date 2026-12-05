@@ -11,6 +11,9 @@ AI = "#c1442f"
 # Shared here so the PNGs and the interactive pages use one soft red.
 AI_SOFT = "#e09a8c"
 HUMAN = "#2f6cc1"
+# Credited jointly to people and an AI system (FrontierMath's "Solved (human +
+# AI)"): a purple between the two, so it reads as neither side's alone.
+HUMAN_AI = "#7d4ea3"
 # The interactive pages' softened human blue, for sensitivity overlays.
 HUMAN_SOFT = "#8fb3d9"
 FUZZ = "#c98a00"

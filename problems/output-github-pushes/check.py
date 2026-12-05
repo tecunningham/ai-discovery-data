@@ -65,8 +65,8 @@ def offline(rows: list[dict[str, str]], prose: str) -> list[str]:
     by_quarter = {row["quarter"]: row for row in rows}
     claims = {
         "135.4 million in 2022-Q4": ("2022-Q4", 135.4),
-        "167.8 million in 2024-Q4": ("2024-Q4", 167.8),
-        "319.8 million in 2026-Q1": ("2026-Q1", 319.8),
+        "177.7 million in 2025-Q1": ("2025-Q1", 177.7),
+        "407.6 million in 2026-Q2": ("2026-Q2", 407.6),
         "246.8 million in 2025-Q4": ("2025-Q4", 246.8),
     }
     for phrase, (quarter, millions) in claims.items():
@@ -82,7 +82,7 @@ def offline(rows: list[dict[str, str]], prose: str) -> list[str]:
     middle = by_quarter["2022-Q4"]
     growth = {
         "adds 68%": (first, middle),
-        "adds 136%": (middle, last),
+        "adds 201%": (middle, last),
     }
     for phrase, (start, end) in growth.items():
         stated = int(re.search(r"(\d+)", phrase).group(1))

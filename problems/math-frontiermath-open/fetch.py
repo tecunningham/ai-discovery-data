@@ -4,7 +4,8 @@
 Run: python3 problems/math-frontiermath-open/fetch.py
 
 The problem list comes from the site's sitemap and each problem's own page:
-the status chip ("Solved (AI)", "Solved (human)", "Unsolved"), the field chip,
+the status chip ("Solved (AI)", "Solved (human)", "Solved (human + AI)",
+"Unsolved"), the field chip,
 the task-type chips, and the notability badge are all server-rendered HTML, so
 the ledger is a mechanical read of what each page states on the day it runs.
 An unrecognised status chip is a hard failure rather than a guessed mapping,
@@ -38,6 +39,9 @@ PREFIX = "https://epoch.ai/frontiermath/open-problems/"
 STATUS = {
     "Solved (AI)": "solved_ai",
     "Solved (human)": "solved_human",
+    # Added by Epoch in autumn 2026 for solves it credits jointly; kept as its
+    # own value rather than folded into either side.
+    "Solved (human + AI)": "solved_human_ai",
     "Unsolved": "unsolved",
 }
 # The badge is usually one of the four notability tiers, but not always:
@@ -57,7 +61,7 @@ def parse_page(url: str) -> dict[str, str]:
     page = fetch(url).decode("utf-8")
     title = re.search(r'<h1 class="title"[^>]*>([^<]+)</h1>', page)
     status = re.search(
-        r'<span class="chip chip-(?:unsolved|solved(?:-human)?) ui-4">'
+        r'<span class="chip chip-(?:unsolved|solved(?:-ai)?(?:-human)?) ui-4">'
         r'.*?</span>([^<]+)</span>',
         page, re.S)
     meta_start = page.find('<div class="problem-meta"')

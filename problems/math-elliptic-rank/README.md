@@ -7,8 +7,8 @@ counted as one step per record, split into a proved-lower-bound frontier and a
 frontier of ranks known exactly; a third table holds every curve on the ICARM
 leaderboard with its rank and its size, and a fourth dates the posts around the
 2026 rank ≥ 30 record
-- **Coverage:** twenty record steps, 1938 to 2026, dated by year; the
-leaderboard snapshot spans 2026-05-27 to 2026-09-14, read 2026-09-14
+- **Coverage:** twenty-one record steps, 1938 to 2026, dated by year; the
+leaderboard snapshot spans 2026-05-27 to 2026-12-05, read 2026-12-05
 - **Data:**
 [`elliptic-curve-rank-records.csv`](elliptic-curve-rank-records.csv),
 [`elliptic-curve-rank-exact.csv`](elliptic-curve-rank-exact.csv),
@@ -18,8 +18,8 @@ leaderboard snapshot spans 2026-05-27 to 2026-09-14, read 2026-09-14
 both frontiers, one subpage per record;
 <https://elliptic-rank.icarm.cloud/database.json> for the leaderboard table;
 the five dated posts and reads listed in `rank30-timeline.csv`
-- **Verdict:** inconclusive — 2 record steps in 2026 against 0 in 2025 and 1
-in 2024; 4 steps over 2001–2026 against 14 over 1974–2000
+- **Verdict:** inconclusive — 3 record steps in 2026 against 0 in 2025 and 1
+in 2024; 5 steps over 2001–2026 against 14 over 1974–2000
 
 ![Record rank of an elliptic curve over Q from 1938 to 2026; the 2026 rank 30 step is AI-credited.](discovery-math-elliptic-rank.png)
 
@@ -54,27 +54,28 @@ are certified before a curve is recorded:
 
 ## Facts
 
-- **steps:** 20 recorded steps, 1938 to 2026, 19 credited human and 1 credited
+- **steps:** 21 recorded steps, 1938 to 2026, 20 credited human and 1 credited
   ai
-- **span:** rank ≥ 3 (Billing, 1938) to rank ≥ 31 (Alp&ouml;ge–Howell, 2026)
-- **by-period:** 2 steps over 1938–1945 · 14 steps over 1974–2000 · 4 steps
+- **span:** rank ≥ 3 (Billing, 1938) to rank ≥ 32 (Elkies–Klagsbrun–Li, 2026)
+- **by-period:** 2 steps over 1938–1945 · 14 steps over 1974–2000 · 5 steps
   over 2001–2026
 - **longest gap:** 29 years, from 1945 to 1974
 - **recent steps:** rank ≥ 28 (Elkies, 2006) · rank ≥ 29 (Elkies–Klagsbrun,
   2024) · rank ≥ 30 (Alp&ouml;ge–Howell, 2026) · rank ≥ 31 (Alp&ouml;ge–Howell,
-  2026)
-- **exact frontier:** 8 recorded steps, rank = 10 (Kretschmer, 1986) to rank =
-  20 (Elkies–Klagsbrun, 2020)
-- **ai-attributed:** 1 of 20 record steps, the 2026 rank ≥ 30 step
+  2026) · rank ≥ 32 (Elkies–Klagsbrun–Li, 2026)
+- **exact frontier:** 10 recorded steps, rank = 10 (Kretschmer, 1986) to rank =
+  22 (Li, 2026)
+- **ai-attributed:** 1 of 21 record steps, the 2026 rank ≥ 30 step
 
 ![Conductor against proved rank for every curve on the ICARM leaderboard.](leaderboard-math-elliptic-rank.png)
 
-- **board rows:** 3558 curves, 2026-05-27 to 2026-09-28, from 46 submitters,
-  covering ranks 0 to 31
+- **board rows:** 8744 curves, 2026-05-27 to 2026-12-05, from 58 submitters,
+  covering ranks 0 to 32
 - **board cadence:** 71 curves in 2026-05 · 171 in 2026-06 · 22 in 2026-07 ·
-  210 in 2026-08 · 3084 in 2026-09
-- **board record curve:** curve #302, rank ≥ 31, log conductor 375.2224, naive
-  height 468.2771, submitted 2026-08-23
+  210 in 2026-08 · 3263 in 2026-09 · 2575 in 2026-10 · 2200 in 2026-11 · 232
+  in 2026-12
+- **board record curve:** curve #4239, rank ≥ 32, log conductor 414.0857, naive
+  height 498.3114, submitted 2026-10-15
 - **timeline:** 5 dated events, 2024-08-29 to 2026-08-20
 - **challenge to record:** rank ≥ 30 posed publicly on 2026-08-05 and
   submitted on 2026-08-20, 15 days later
@@ -110,7 +111,10 @@ of the series measures:
 The rank ≥ 30 record then stood for three days on the board: curve #302, with
 31 independent points, was submitted on 2026-08-23 under Ava Howell's name,
 and Dujella's table records the rank ≥ 31 record as Alp&ouml;ge–Howell, 2026,
-under an ordinary human credit. The standing record is rank ≥ 31.
+under an ordinary human credit. Dujella's table then records a rank ≥ 32
+record as Elkies–Klagsbrun–Li, 2026, also under a human credit; the board's
+first rank-32 curve, #4239, was submitted on 2026-10-15 by the account
+`zevklagsbrun`. The standing record is rank ≥ 32.
 
 ## Method
 
@@ -130,7 +134,10 @@ The leaderboard CSV is the ICARM board's own `/database.json`, one row per
 curve. The conductor and discriminant are integers hundreds of digits long, so
 the vendored columns are their natural logarithms — the quantities the board
 plots — and the exact integers stay upstream. Submitter and submission date are
-recorded as the board gives them.
+recorded as the board gives them. The board updates an existing curve's row in
+place: a curve's rank rises when more independent points are certified for it,
+and a submitter's display name can change, so a refetch can rewrite earlier
+rows as well as append new ones.
 
 [`rank30-timeline.csv`](rank30-timeline.csv) is the one table here with no
 fetcher: its five rows are transcribed by hand from four public posts and one
@@ -161,7 +168,7 @@ both frontiers on one panel.
 ## Limitations
 
 - **a secondary chronology.** The record rows reproduce one maintainer's
-  table and its subpages rather than twenty primary papers read in turn.
+  table and its subpages rather than twenty-one primary papers read in turn.
   Dujella's own reference list is carried on the same page and is not
   transcribed here.
 - **the table is the scoring rule.** The page's prose still named rank ≥ 29
@@ -190,9 +197,10 @@ both frontiers on one panel.
 
 ## AI attribution
 
-One of the 20 record steps carries an AI credit: the `credit` column is `ai`
-for the 2026 row and `human` for the other 19 — the credit sits on the rank
-≥ 30 step, and the rank ≥ 31 step that followed it is credited human. No AI
+One of the 21 record steps carries an AI credit: the `credit` column is `ai`
+for the 2026 row and `human` for the other 20 — the credit sits on the rank
+≥ 30 step, and the rank ≥ 31 and rank ≥ 32 steps that followed it are
+credited human. No AI
 credit appears anywhere in Dujella's tables or subpages as of the 2026-09-14
 read.
 

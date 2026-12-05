@@ -1,14 +1,38 @@
 # trends/ — reference trends and forecast records
 
 Four cross-series dashboards are built from this directory by
-[`tools/build_dashboards.py`](../tools/build_dashboards.py):
+[`tools/build_dashboards.py`](../tools/build_dashboards.py). They come as two
+pairs, each pair one question.
 
-| Page | Question |
-| --- | --- |
-| [`docs/bending.html`](../docs/bending.html) | Fit a pre-trend, extrapolate it, and ask whether anything recent is off it. |
-| [`docs/forecast-skill.html`](../docs/forecast-skill.html) | In domains that forecast repeatedly and score themselves, has the error actually fallen? |
-| [`docs/forecast-2026.html`](../docs/forecast-2026.html) | Month by month and quarter by quarter: is forecast error in 2026 different from the same periods of earlier years? |
-| [`docs/forecast-error.html`](../docs/forecast-error.html) | How wrong were extrapolations and published institutional projections? |
+**Forecast accuracy** — *how has forecast accuracy improved over time, across
+every domain that publishes scores for its own forecasts, and is there a bend
+in that curve in 2026?*
+
+| Page | Half of the question | Data | Page source |
+| --- | --- | --- | --- |
+| [`docs/forecast-skill.html`](../docs/forecast-skill.html) | The long run: has realised error fallen over decades, and how fast? | `skill/` (annual) | [`tools/dashboard_skill.py`](../tools/dashboard_skill.py) |
+| [`docs/forecast-2026.html`](../docs/forecast-2026.html) | The bend: is error in 2026 different from the same months, quarters or weeks of earlier years? | `skill-hf/` (sub-annual) | [`tools/dashboard_2026.py`](../tools/dashboard_2026.py) |
+
+Both pages open with the same three sections — the question, how it is
+measured, the main findings — written once in
+[`tools/dashboard_question.py`](../tools/dashboard_question.py). The headline
+figures there are a dated reading of what the pages compute; each page prints
+a by-domain table beneath them that is recomputed from the data, so after a
+data change compare the two and restate the text if they have parted.
+
+**Discovery records** — *is a record off its own pre-trend, and what was
+extrapolating that trend worth?*
+
+| Page | Half of the question | Data | Page source |
+| --- | --- | --- | --- |
+| [`docs/bending.html`](../docs/bending.html) | Fit a pre-trend, extrapolate it, and ask whether anything recent is off it. | `series/` | [`tools/dashboard_bending.py`](../tools/dashboard_bending.py) |
+| [`docs/forecast-error.html`](../docs/forecast-error.html) | How wrong were those extrapolations, and published institutional projections of the same shape? | `series/`, `forecasts/` | [`tools/dashboard_forecast.py`](../tools/dashboard_forecast.py) |
+
+The two forecast pages are ordered the same way: the question, how it is
+measured, the main findings, findings by domain, the charts, the numbers
+behind them, the method, what the method cannot tell you, and the per-series
+sources. `curation.json` holds every editorial override for all four pages,
+each with its reason.
 
 This directory is **not** `problems/`. A problem folder answers *what happened
 in this domain, and is it accelerating?*, and its inclusion rule is a consistent

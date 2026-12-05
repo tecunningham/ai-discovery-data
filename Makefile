@@ -36,7 +36,7 @@ help:
 	@echo "check-links        check every documented URL (network, may see transient failures)"
 	@echo "index              rewrite README's and CUMULATIVE.md's generated tables (runs check-figures)"
 	@echo "docs               rebuild the interactive chart pages in docs/ (GitHub Pages)"
-	@echo "dashboards         rebuild the three cross-series pages from trends/"
+	@echo "dashboards         rebuild the four cross-series pages from trends/"
 	@echo "fetch              refetch every automatable series from upstream (network, slow)"
 	@echo "fetch-one PROBLEM=x  refetch one folder"
 

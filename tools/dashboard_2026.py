@@ -10,21 +10,26 @@ about what happened inside the year.
 
 from __future__ import annotations
 
+from dashboard_question import kicker, opening
+
 BODY = r"""
+__KICKER__
 <h1>Did forecast error change in 2026?</h1>
 <p class="lede">Forecast error measured every month, quarter or week, up to the
-latest period each source has published, and set against the same months of the
-years before. The <a href="forecast-skill.html" target="_self">annual page</a>
-asks whether forecasting has improved over decades; this one asks whether
-anything moved inside the last year.</p>
+latest period each source has published, and set against the same periods of
+the years before.</p>
+<p class="toc"><a href="#question">Question</a> · <a href="#measured">How it
+is measured</a> · <a href="#findings">Main findings</a> ·
+<a href="#detail">Findings by domain</a> · <a href="#charts">Charts</a> ·
+<a href="#numbers">Numbers</a> · <a href="#method">Method</a> ·
+<a href="#limits">Limits</a> · <a href="#sources">Sources</a></p>
 
-<p><strong>Read in early December 2026, two things moved, and both are where
-a machine-learned system arrived. A national weather centre's error stepped
-down the month after it put an AI hybrid into operations, and language models
-went from well behind expert human forecasters to level with them on the two
-benchmarks that score both. Almost everything else had a year like the ones
-before it.</strong> The charts below recompute every reading from the data;
-this is what they and the sources behind them add up to.</p>
+__OPENING__
+<div id="by-domain"></div>
+
+<h2 id="detail">Findings by domain</h2>
+<p>What the charts below and the sources behind them add up to, domain by
+domain.</p>
 <ul>
 <li><strong>Canada's global weather model.</strong> Its five-day error (one
 minus the anomaly correlation of the 500&nbsp;hPa height forecast) was 0.082
@@ -92,29 +97,10 @@ slightly worse than in 2025 on what their own prices say were harder
 questions.</li>
 </ul>
 
-<p>Three things make a one-year change hard to read, and the page is built
-around them.</p>
-<ul>
-<li><strong>Seasons.</strong> A January weather forecast is harder than a July
-one and a January grid forecast harder than an April one. So 2026 is only ever
-compared with the <em>same</em> months, quarters or weeks of earlier years, and
-only over the periods 2026 has data for.</li>
-<li><strong>How predictable the world was.</strong> A calm year flatters every
-forecaster. Wherever a source allows, the series here is the forecaster's error
-<em>divided by</em> the error of a fixed naive rule on the same events — a
-seven-day persistence forecast of electricity demand, a no-change forecast of
-GDP growth, a fixed Elo rating for football. That ratio moves when the
-forecaster changes and stays put when only the weather does. The fixed rules
-themselves are kept as controls, off by default.</li>
-<li><strong>Many series.</strong> With dozens of series a few will sit two
-standard errors from expectation by chance. The count that would happen by
-chance is printed next to the count that did.</li>
-</ul>
-
 <div class="controls" id="controls"></div>
 <p class="note" id="controls-note"></p>
 
-<h2>2026 against its own recent past</h2>
+<h2 id="charts">2026 against its own recent past</h2>
 <p>For each series: the average of 2026's periods, as a percentage above or
 below what the same periods of the baseline years lead you to expect. Negative
 is better. The whisker is one standard error of that expectation, built from
@@ -123,7 +109,7 @@ crosses zero is a year like any other.</p>
 <p class="note" id="verdict"></p>
 <div id="summary" class="wide"></div>
 
-<h2>Too new for a baseline</h2>
+<h2 id="short-head">Too new for a baseline</h2>
 <p>Some of the most interesting series began in 2023 or later — the epidemic
 forecast hubs in their current form, the machine-learned entrants in them, the
 benchmarks that score language models against human forecasters. They have
@@ -149,10 +135,29 @@ series with no 2026 reading</label></div>
 <div id="panels" class="wide"></div>
 <p class="note" id="panels-note"></p>
 
-<h2>The numbers</h2>
+<h2 id="numbers">The numbers</h2>
 <div id="table"></div>
 
-<h2>Method</h2>
+<h2 id="method">Method</h2>
+<p>Three things make a one-year change hard to read, and the page is built
+around them.</p>
+<ul>
+<li><strong>Seasons.</strong> A January weather forecast is harder than a July
+one and a January grid forecast harder than an April one. So 2026 is only ever
+compared with the <em>same</em> months, quarters or weeks of earlier years, and
+only over the periods 2026 has data for.</li>
+<li><strong>How predictable the world was.</strong> A calm year flatters every
+forecaster. Wherever a source allows, the series here is the forecaster's error
+<em>divided by</em> the error of a fixed naive rule on the same events — a
+seven-day persistence forecast of electricity demand, a no-change forecast of
+GDP growth, a fixed Elo rating for football. That ratio moves when the
+forecaster changes and stays put when only the weather does. The fixed rules
+themselves are kept as controls, off by default.</li>
+<li><strong>Many series.</strong> With dozens of series a few will sit two
+standard errors from expectation by chance. The count that would happen by
+chance is printed next to the count that did.</li>
+</ul>
+
 <p>Take the periods of 2026 a series has (say January to November). For each
 baseline year, average the logarithm of the error over those same periods; a
 baseline year missing more than a fifth of them is left out. That gives one
@@ -188,9 +193,37 @@ before believing it — one bad month can carry a year.</p>
 all. Series that end before 2026 are listed in the table with no reading rather
 than dropped, because "the source stopped" is worth knowing.</p>
 
-<h2>Sources and caveats</h2>
+<h2 id="limits">What this cannot tell you</h2>
+<ul>
+<li><strong>One year is one observation.</strong> Each series contributes a
+single 2026 number, judged against five to eight earlier years treated as
+independent draws. That is enough to notice a large step and not enough to
+confirm a small one.</li>
+<li><strong>The series are not independent of each other.</strong> Four lead
+times of one weather model are one event, and every grid operator on a
+continent shares its weather. The count of series beyond two standard errors
+overstates how many separate things happened.</li>
+<li><strong>A step in a series is not always a step in forecasting.</strong>
+Sources change what they file, how they score and which questions they ask.
+Where a step has been traced to a reporting change the series is left out with
+the reason recorded; where it has not, the findings above say so.</li>
+<li><strong>Attribution rests on dates.</strong> No source here labels which
+model version produced a forecast. Where a change lines up with an announced
+system upgrade, that coincidence is the evidence.</li>
+<li><strong>2026 is not finished.</strong> Sources publish with lags of weeks
+to quarters, so each reading covers the periods published so far, compared
+with the same periods of earlier years.</li>
+<li><strong>These are the domains that score themselves.</strong> A field
+that publishes verification statistics is already unusual. Nothing here
+represents forecasting in general.</li>
+</ul>
+
+<h2 id="sources">Sources and caveats</h2>
 <div id="caveats"></div>
 """
+
+BODY = (BODY.replace("__KICKER__", kicker("2026"))
+            .replace("__OPENING__", opening("2026")))
 
 SCRIPT = r"""
 const S = DATA.series;
@@ -715,12 +748,63 @@ function caveats() {
   }).join("");
 }
 
+/* ---- by domain ---------------------------------------------------------- */
+
+/* The headline table under "Main findings": every domain's 2026 reading under
+   both expectations at once, whatever the control bar's choice between them,
+   because the gap between the two is part of the answer. A domain that was
+   already improving beats its own average every year; only a break from its
+   trend is a bend. */
+function byDomain(list) {
+  const node = document.getElementById("by-domain");
+  const was = state.mode;
+  const read = mode => {
+    state.mode = mode;
+    return list.map(reading).filter(r => r.pct !== null);
+  };
+  const avg = read("mean"), trend = read("trend");
+  state.mode = was;
+  if (!avg.length && !trend.length) { node.innerHTML = ""; return; }
+  const domains = Array.from(new Set(list.map(s => s.domain))).sort((a, b) => {
+    const ia = DOMAIN_ORDER.indexOf(a), ib = DOMAIN_ORDER.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
+  });
+  const cells = rs => rs.length
+    ? `<td class="num">${rs.length}</td>
+       <td class="num">${pct(median(rs.map(r => r.pct)))}</td>
+       <td class="num">${rs.filter(r => r.z < -2).length}</td>
+       <td class="num">${rs.filter(r => r.z > 2).length}</td>`
+    : `<td class="num">0</td><td class="num">—</td><td class="num">—</td><td class="num">—</td>`;
+  const row = (label, pick, strong) => {
+    const total = list.filter(s => pick(s)).length;
+    const text = strong ? `<strong>${esc(label)}</strong>` : esc(label);
+    return `<tr><td>${text}</td><td class="num">${total}</td>
+      ${cells(avg.filter(r => pick(r.s)))}${cells(trend.filter(r => pick(r.s)))}</tr>`;
+  };
+  node.innerHTML = `<table class="compact">
+    <thead>
+      <tr><th rowspan="2">Domain</th><th rowspan="2">Series</th>
+        <th colspan="4">2026 against the earlier years' average</th>
+        <th colspan="4">2026 against the earlier years' trend</th></tr>
+      <tr><th>with a reading</th><th>median</th><th>better by &gt;2 se</th><th>worse by &gt;2 se</th>
+        <th>with a reading</th><th>median</th><th>better by &gt;2 se</th><th>worse by &gt;2 se</th></tr>
+    </thead>
+    <tbody>${domains.map(d => row(d, s => s.domain === d, false)).join("")}
+      ${row("All domains", () => true, true)}</tbody></table>
+    <p class="note">Negative is a smaller error than expected. "Series" counts
+    every series shown; one gets a reading only if it has 2026 data and enough
+    earlier years, and the newer ones are under
+    <a href="#short-head">Too new for a baseline</a>. "other" is space weather
+    and transit.</p>`;
+}
+
 function render() {
   const list = visible();
   const rs = list.map(reading);
   const withNow = rs.filter(r => r.nNow > 0).length;
   document.getElementById("controls-note").textContent =
     `${list.length} series shown, ${withNow} with at least one 2026 period.`;
+  byDomain(list);
   summary(rs);
   shortSeries(rs);
   panels(rs);

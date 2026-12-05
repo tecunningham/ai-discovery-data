@@ -25,23 +25,32 @@ A companion [cumulative index](CUMULATIVE.md) redraws every series in one
 shared format — a single step function of progress to date, declining toward
 zero where the series has a known denominator.
 
-Three cross-series dashboards sit alongside the problem folders and ask a
+Four cross-series dashboards sit alongside the problem folders and ask a
 different question of a different selection of series — not *is this
 accelerating?* but *was it on trend, and what was the trend worth?* They are
-built from [`trends/`](trends/), which holds series chosen because a long
-stretch of each is close to straight on a linear or a log axis.
+built from [`trends/`](trends/), and come as two pairs.
+
+**Forecast accuracy.** *How has forecast accuracy improved over time, across
+every domain that publishes scores for its own forecasts — and is there a bend
+in that curve in 2026?* Both pages open with the question, how it is measured
+and the main findings.
+
+- [**Has forecast error fallen?**](docs/forecast-skill.html) — the long run:
+  one realised error a year per series, in weather, elections, macroeconomics,
+  mortality and population projection, clinical risk prediction and sport,
+  and the rate at which each has fallen.
+- [**Did forecast error change in 2026?**](docs/forecast-2026.html) — the
+  bend: the same kind of series at monthly, quarterly and weekly frequency,
+  each 2026 period held against the same period of earlier years, with the
+  forecaster's error divided by a fixed naive rule's wherever the source
+  allows.
+
+**Discovery records.** Series chosen because a long stretch of each is close
+to straight on a linear or a log axis.
 
 - [**Curve bending**](docs/bending.html) — fit a pre-trend up to a break year you
   choose, extrapolate it, and see every later observation against it, in native
   units and in years ahead of schedule.
-- [**Has forecast error fallen?**](docs/forecast-skill.html) — realised
-  verification statistics from the domains that forecast repeatedly and score
-  themselves: weather, elections, macroeconomics, actuarial projection, sport,
-  epidemics.
-- [**Did forecast error change in 2026?**](docs/forecast-2026.html) — the same
-  domains at monthly, quarterly and weekly frequency, each 2026 period held
-  against the same period of earlier years, with the forecaster's error
-  divided by a fixed naive rule's wherever the source allows.
 - [**How wrong were the forecasts?**](docs/forecast-error.html) — backtests of
   those extrapolations against what happened, beside published institutional
   projections of the same shape.

@@ -70,6 +70,24 @@ summary { cursor: pointer; color: var(--muted); font-size: 0.9em; }
 footer { margin-top: 3.5em; color: var(--muted); font-size: 0.85em;
          border-top: 1px solid var(--rule); padding-top: 0.8em; }
 .empty { color: var(--muted); font-style: italic; padding: 1em 0; }
+.kicker { color: var(--muted); font-size: 0.8em; letter-spacing: 0.05em;
+          text-transform: uppercase; margin: 0 0 0.35em; }
+.question { font-size: 1.18em; line-height: 1.45; margin: 0.5em 0 0.9em;
+            padding: 0.15em 0 0.15em 0.9em; border-left: 3px solid var(--ink);
+            max-width: 66ch; }
+.toc { font-size: 0.88em; color: var(--muted); margin: 0 0 0.4em; }
+ol > li { margin-bottom: 0.5em; }
+/* The by-domain summary under "Main findings": a short table with a two-row
+   header, so none of the wide-table rules above (sticky header, a wide first
+   column, full width) should apply to it. */
+table.compact { width: auto; max-width: 100%; }
+table.compact th { position: static; cursor: default; white-space: normal;
+                   text-align: right; min-width: 0; vertical-align: bottom; }
+table.compact th:first-child, table.compact td:first-child { min-width: 9em; }
+table.compact thead tr + tr th:first-child { min-width: 0; text-align: right; }
+table.compact thead th[colspan] { text-align: center; }
+table.compact thead tr:first-child th:first-child { text-align: left; }
+table.compact tbody tr:last-child td { border-top: 2px solid var(--muted); }
 </style>
 </head>
 <body>

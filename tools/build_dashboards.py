@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
-"""Generate docs/bending.html, docs/forecast-skill.html and docs/forecast-error.html.
+"""Generate the four cross-series pages in docs/ that are built from `trends/`.
 
     python3 tools/build_dashboards.py
 
-Three cross-series pages built from `trends/`, which holds reference trends —
-series chosen because a long stretch of each is close to straight on a linear
-or a log axis. The problem folders answer "what happened?"; these two pages
-answer "was it off trend, and by how much?", which needs a different selection
-rule and so lives in a different directory.
+Two pairs of pages:
+
+  records    bending.html         is a discovery record off its own pre-trend?
+             forecast-error.html  what was extrapolating that trend worth?
+  forecasts  forecast-skill.html  has realised forecast error fallen over decades?
+             forecast-2026.html   is that error off its own path in 2026?
+
+`trends/` holds reference trends — series chosen because a long stretch of each
+is close to straight on a linear or a log axis. The problem folders answer
+"what happened?"; these pages answer "was it off trend, and by how much?",
+which needs a different selection rule and so lives in a different directory.
 
 `bending.html` fits a pre-trend up to a break year the reader chooses,
 extrapolates it, and shows every later observation against that extrapolation —
@@ -19,6 +25,12 @@ in the domains that forecast the same thing over and over and publish their own
 scores — weather, elections, macroeconomics, actuarial projection, sport,
 epidemics — has the realised error actually fallen, and how fast? Those series
 live in `trends/skill/` and are verification statistics, not records.
+
+`forecast-2026.html` is the second half of that question: the same kind of
+series at monthly, quarterly or weekly frequency (`trends/skill-hf/`), each
+2026 period held against the same period of earlier years. The two pages open
+with one shared statement of the question, how it is measured and the main
+findings, which lives in tools/dashboard_question.py.
 
 `forecast-error.html` asks what that extrapolation was worth. It refits at every
 vintage in each series' own history, scores the forecast against what happened,
@@ -402,6 +414,24 @@ summary { cursor: pointer; color: var(--muted); font-size: 0.9em; }
 footer { margin-top: 3.5em; color: var(--muted); font-size: 0.85em;
          border-top: 1px solid var(--rule); padding-top: 0.8em; }
 .empty { color: var(--muted); font-style: italic; padding: 1em 0; }
+.kicker { color: var(--muted); font-size: 0.8em; letter-spacing: 0.05em;
+          text-transform: uppercase; margin: 0 0 0.35em; }
+.question { font-size: 1.18em; line-height: 1.45; margin: 0.5em 0 0.9em;
+            padding: 0.15em 0 0.15em 0.9em; border-left: 3px solid var(--ink);
+            max-width: 66ch; }
+.toc { font-size: 0.88em; color: var(--muted); margin: 0 0 0.4em; }
+ol > li { margin-bottom: 0.5em; }
+/* The by-domain summary under "Main findings": a short table with a two-row
+   header, so none of the wide-table rules above (sticky header, a wide first
+   column, full width) should apply to it. */
+table.compact { width: auto; max-width: 100%; }
+table.compact th { position: static; cursor: default; white-space: normal;
+                   text-align: right; min-width: 0; vertical-align: bottom; }
+table.compact th:first-child, table.compact td:first-child { min-width: 9em; }
+table.compact thead tr + tr th:first-child { min-width: 0; text-align: right; }
+table.compact thead th[colspan] { text-align: center; }
+table.compact thead tr:first-child th:first-child { text-align: left; }
+table.compact tbody tr:last-child td { border-top: 2px solid var(--muted); }
 """
 
 VEGA_CDN = (
@@ -938,16 +968,24 @@ def main() -> int:
             "row. The repository is the archival record."
         ),
     )
+    # The two forecast-accuracy pages share an opening that states how many
+    # series each rests on, so both sets are loaded before either is written.
+    recent = load_skill_series("skill-hf", "skill_hf", periods=True)
+
+    def counted(body: str) -> str:
+        return (body.replace("__N_ANNUAL__", str(len(skill)))
+                    .replace("__N_HF__", str(len(recent))))
+
     if skill:
         render(
             DOCS / "forecast-skill.html",
             title="Has forecast error fallen?",
-            body=dashboard_skill.BODY,
+            body=counted(dashboard_skill.BODY),
             script=dashboard_skill.SCRIPT,
             data={**shared, "series": skill},
-            siblings=[("bending.html", "← curve bending"),
-                      ("forecast-2026.html", "did it change in 2026? →"),
-                      ("forecast-error.html", "how wrong were the forecasts? →")],
+            siblings=[("forecast-2026.html", "part 2: did it change in 2026? →"),
+                      ("bending.html", "curve bending"),
+                      ("forecast-error.html", "how wrong were the forecasts?")],
             footer=(
                 'Built by <code>tools/build_dashboards.py</code> from '
                 f'<a href="{BLOB_BASE}/trends/skill/">trends/skill/</a>. Every '
@@ -960,14 +998,13 @@ def main() -> int:
     else:
         print("trends/skill/ is empty; forecast-skill.html not written")
 
-    recent = load_skill_series("skill-hf", "skill_hf", periods=True)
     if recent:
         import dashboard_2026
         print(f"loading {len(recent)} sub-annual error series")
         render(
             DOCS / "forecast-2026.html",
             title="Did forecast error change in 2026?",
-            body=dashboard_2026.BODY,
+            body=counted(dashboard_2026.BODY),
             script=dashboard_2026.SCRIPT,
             # Hundreds of points a series: the per-point source URL and fit
             # flag are not drawn on this page, and the CSV link carries the
@@ -980,7 +1017,7 @@ def main() -> int:
                      if k not in ("url", "fitted", "credit")}
                     for point in item["points"] if point["t"] >= 2011]}
                 for item in recent]},
-            siblings=[("forecast-skill.html", "← has forecast error fallen?"),
+            siblings=[("forecast-skill.html", "← part 1: has forecast error fallen?"),
                       ("bending.html", "curve bending"),
                       ("forecast-error.html", "how wrong were the forecasts?")],
             footer=(

@@ -233,10 +233,14 @@
       "reason": "eleven quarters over three years; see epi-covid-relwis-1wk."
     },
     "sport-nfl-brier": {
-      "reason": "kept with its retrodiction flag intact. Rows before 2014 score 538's Elo run backwards over seasons it did not forecast at the time, so the early part measures how predictable those seasons were, not how good anyone's forecast was. The source agent marked those rows confidence: low and the caveats lead on it."
+      "reason": "kept with its retrodiction flag intact. Rows before 2014 score 538's Elo run backwards over seasons it did not forecast at the time, so the early part measures how predictable those seasons were, not how good anyone's forecast was. The source agent marked those rows confidence: low and the caveats lead on it.",
+      "forecaster": "fixed",
+      "forecaster_note": "FiveThirtyEight's Elo is one fixed formula with fixed constants, replayed over every season from the box scores. Nothing about the forecaster changes from one year to the next, so the series cannot show forecasting getting better or worse; what moves it is how predictable the league was (parity, schedule, rule changes). It is kept as a control and is off by default on the page, because the page's question is whether forecasting algorithms improve."
     },
     "sport-nba-brier": {
-      "reason": "same retrodiction caveat as sport-nfl-brier; rows before 2015-16 are backward-scored."
+      "reason": "same retrodiction caveat as sport-nfl-brier; rows before 2015-16 are backward-scored.",
+      "forecaster": "fixed",
+      "forecaster_note": "FiveThirtyEight's Elo is one fixed formula with fixed constants, replayed over every season from the box scores. Nothing about the forecaster changes from one year to the next, so the series cannot show forecasting getting better or worse; what moves it is how predictable the league was (parity, schedule, rule changes). It is kept as a control and is off by default on the page, because the page's question is whether forecasting algorithms improve."
     },
     "elec-us-pres-rcp": {
       "trend_quality": "short",

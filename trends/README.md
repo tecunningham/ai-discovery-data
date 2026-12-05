@@ -103,6 +103,14 @@ The overrides that change what a page says:
   These are hidden by default and shown by a control on the page.
 - **`break_at`** — a break the source itself declares, pinned so the page's
   break-year control offers it.
+- **`forecaster: "fixed"`** — one unchanging formula scored over history.
+  `sport-nfl-brier` and `sport-nba-brier` are FiveThirtyEight's Elo replayed
+  over every season, so their error over time records how predictable the
+  league was and cannot show forecasting improving. The skill page asks whether
+  forecasting *methods* get better, so these are controls, off by default. A
+  fixed formula earns its place when a real forecaster is scored on the same
+  events: the gap between them is the forecaster with the target's
+  predictability taken out.
 
 ## Method, and its limits
 

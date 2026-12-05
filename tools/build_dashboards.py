@@ -98,6 +98,8 @@ DOMAIN_COLOURS = {
     "weather": "#1098ad",
     "elections": "#7048e8",
     "macroeconomics": "#c98a00",
+    "judgmental": "#c1442f",
+    "finance": "#5c940d",
     "actuarial": "#2b8a3e",
     "sport": "#868e96",
     "epidemiology": "#c1442f",
@@ -431,6 +433,53 @@ __SCRIPT__
 """
 
 
+# Panel titles for the small-multiples grid on the skill page, where the full
+# title does not fit above a 170-pixel chart. A series may carry its own
+# "short" in its metadata; this is the fallback for the ones vendored before
+# the grid existed. Presentation only: nothing is computed from these.
+SKILL_SHORT = {
+    "wx-nhc-track-24h": "NHC track · 24 h",
+    "wx-nhc-track-48h": "NHC track · 48 h",
+    "wx-nhc-track-72h": "NHC track · 72 h",
+    "wx-nhc-track-120h": "NHC track · 120 h",
+    "wx-nhc-intensity-24h": "NHC intensity · 24 h",
+    "wx-nhc-intensity-48h": "NHC intensity · 48 h",
+    "wx-nhc-intensity-72h": "NHC intensity · 72 h",
+    "wx-nhc-intensity-120h": "NHC intensity · 120 h",
+    "wx-ecmwf-acc-d3": "ECMWF 500 hPa · day 3",
+    "wx-ecmwf-acc-d5": "ECMWF 500 hPa · day 5",
+    "wx-ecmwf-acc-d7": "ECMWF 500 hPa · day 7",
+    "wx-ecmwf-acc-d10": "ECMWF 500 hPa · day 10",
+    "elec-polling-error-world": "Polls, 45 countries",
+    "elec-polling-error-us": "Polls, US final week",
+    "elec-us-pres-gallup": "Gallup final poll",
+    "elec-us-pres-aapor": "US national polls (AAPOR)",
+    "elec-us-pres-rcp": "RCP final average",
+    "macro-spf-rgdp-q1": "SPF real GDP · nowcast",
+    "macro-spf-rgdp-1y": "SPF real GDP · 1 year",
+    "macro-spf-unemployment-1y": "SPF unemployment · 1 year",
+    "macro-spf-cpi-1y": "SPF CPI · 1 year",
+    "macro-imf-world-1y": "IMF world GDP · autumn",
+    "macro-imf-world-spring-1y": "IMF world GDP · spring",
+    "macro-imf-g7-1y": "IMF G7 GDP · autumn",
+    "act-le-onsuk-male-10y": "UK life exp., men · 10 y",
+    "act-le-onsuk-male-20y": "UK life exp., men · 20 y",
+    "act-le-onsuk-female-10y": "UK life exp., women · 10 y",
+    "act-le-onsuk-female-20y": "UK life exp., women · 20 y",
+    "act-population-onsuk-10y": "UK population · 10 y",
+    "act-population-onsuk-20y": "UK population · 20 y",
+    "act-ssa-cost-4y": "SSA cost · 4 y",
+    "act-ssa-benefits-4y": "SSA benefits · 4 y",
+    "sport-football-closing-brier": "Football closing odds",
+    "sport-football-odds-brier": "Football pre-match odds",
+    "sport-spi-brier": "FiveThirtyEight SPI",
+    "sport-nfl-brier": "NFL Elo",
+    "sport-nba-brier": "NBA Elo",
+    "epi-covid-relwis-1wk": "COVID hub · 1 week",
+    "epi-covid-relwis-4wk": "COVID hub · 4 weeks",
+}
+
+
 def load_skill_series() -> list[dict]:
     """Read trends/skill/: realised forecast-error series, one JSON per CSV.
 
@@ -508,6 +557,13 @@ def load_skill_series() -> list[dict]:
             "group": meta.get("group", ""),
             "lead": meta.get("lead", ""),
             "trendQuality": meta.get("trend_quality", "regular"),
+            # "fixed" marks one unchanging formula replayed over history (an
+            # Elo rating, a persistence baseline). Its error over time says
+            # how predictable the target was, not whether forecasting got
+            # better, so the page treats it as a control.
+            "forecaster": meta.get("forecaster", "evolving"),
+            "forecasterNote": meta.get("forecaster_note", ""),
+            "short": meta.get("short") or SKILL_SHORT.get(slug, ""),
             "preTrend": meta.get("pre_trend", ""),
             "bend": meta.get("bend", ""),
             "aiExposure": meta.get("ai_exposure", ""),

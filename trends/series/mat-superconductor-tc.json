@@ -1,0 +1,32 @@
+{
+  "slug": "mat-superconductor-tc",
+  "title": "Record superconducting critical temperature",
+  "subtitle": "Highest reported superconducting transition temperature in a real material, at any pressure, from Kamerlingh Onnes's mercury in 1911 to today; retracted and unreplicated claims excluded",
+  "unit": "K",
+  "direction": "higher_better",
+  "scale": "linear",
+  "domain": "materials",
+  "kind": "record",
+  "pre_trend": "Yes, close to linear in year: an OLS fit to the eleven pre-cuprate records 1911-1974 gives 0.271 K per year (about 2.7 K per decade) with R2 = 0.97; the endpoint rate 1911-1974 is 0.30 K per year. Including the flat 1974-1986 stretch brings the pre-1986 slope to about 0.26 K per year.",
+  "bend": "Two sharp upward bends. First the cuprates: Bednorz and Mueller's La-Ba-Cu-O in 1986 broke a 12-year plateau at 23.2 K, and within 27 months the record went 30 to 93 to 125 K - roughly 40 K per year, 150 times the pre-1986 rate. Then the high-pressure hydrides: after 21 years stuck at 164 K, H3S reached 203 K in 2015 and LaH10 about 250 K in 2019. Both bends are regime changes rather than accelerations of the old trend, and the second one is bought with megabar pressure rather than with a better material.",
+  "ai_exposure": "low-to-medium, no record in this series is credited to an AI system; density-functional crystal-structure prediction (notably USPEX and related codes) did predict the hydride superconductors before they were synthesised, so computational search is genuinely upstream of the 2015-2021 records, but that is simulation rather than a modern AI system and no paper credits one",
+  "upstream": [
+    "https://arxiv.org/abs/1505.06393",
+    "https://en.wikipedia.org/wiki/History_of_superconductivity",
+    "https://srdata.nist.gov/CeramicDataPortal/Hts",
+    "https://roomtsc.com/wiki/claims/"
+  ],
+  "caveats": [
+    "RETRACTION 1: Snider, Dasenbrock-Gammon, ... Dias et al., 'Room-temperature superconductivity in a carbonaceous sulfur hydride', Nature 586, 373-377 (14 October 2020), claimed 287.7 K at 267 GPa. RETRACTED 26 September 2022 (Nature 610, 804, doi:10.1038/s41586-022-05294-9) over the processing and analysis of the magnetic susceptibility data; all nine authors disagreed with the retraction. Not a row in this series.",
+    "RETRACTION 2: Dasenbrock-Gammon, ... Dias et al., 'Evidence of near-ambient superconductivity in a N-doped lutetium hydride', Nature 615, 244-250 (8 March 2023), claimed 294 K at about 1 GPa. RETRACTED 7 November 2023 (Nature 624, 460, doi:10.1038/s41586-023-06774-2) at the request of eight co-authors, over provenance, measurements and data-processing protocols. Not a row in this series.",
+    "RETRACTION 3 (same group): Snider et al., 'Synthesis of yttrium superhydride superconductor with a transition temperature up to 262 K', Phys. Rev. Lett. 126, 117003 (2021), retracted by PRL in June 2024. Ranga Dias was found to have committed research misconduct by a University of Rochester investigation and left the university on 19 November 2024.",
+    "REFUTED: LK-99 (copper-substituted lead apatite, Lee, Kim and Kwon, arXiv preprints, July 2023), claimed ambient-pressure superconductivity up to about 400 K. Never peer reviewed and refuted within weeks; the resistance drop was traced to a Cu2S impurity phase transition near 104 C and the partial levitation to ordinary ferromagnetism. See Garisto, Nature 620, 705-706 (2023), doi:10.1038/d41586-023-02585-7. Not a row in this series.",
+    "ALSO EXCLUDED as unconfirmed: a September 2025 Jilin University preprint claiming LaSc2H24 at 271-298 K and about 260 GPa (a second group failed to make the compound in seven attempts, not peer reviewed), and a 2026 boron-doped Q-carbon ambient-pressure claim of 112-187 K that remains single-group.",
+    "PRESSURE IS NOT COMPARABLE ACROSS THE SERIES. The pressure_GPa column was added at the END of the CSV header for this reason: 0 means ambient. Every record from September 1993 onward is a diamond-anvil-cell measurement on a sample tens of micrometres across, at 15 to 183 GPa (the hydrides are at roughly 1.5 to 1.8 million atmospheres). These are not comparable with a bulk ambient-pressure Tc and have no engineering use. Consider plotting the ambient subset as a second line: 23.2 K (1974) to 30 (1986) to 93 (1987) to 105 (1988) to 125 (1988) to 133 K (1993), and then flat for more than 30 years.",
+    "The highest uncontested AMBIENT-pressure Tc is still the 1993 Hg-1223 result, about 133 K (up to 135 K annealed, and 138 K for the Tl-substituted variant that NIST tabulates from Dai et al., Physica C 243 (1995) 201). A March 2026 PNAS paper from C. W. Chu's Houston group (Deng et al., doi:10.1073/pnas.2536178123) reports 151 K at ambient pressure in Hg-1223 via a pressure-quench protocol, but the phase is metastable, zero resistance was not confirmed and there is no independent replication, so it is not included.",
+    "Niobium (about 9.2-10 K, 1930s) is omitted: sources disagree on both the value and the year and no primary source was located. The 1913 lead row rests on Wikipedia alone and is flagged low.",
+    "Several values are onsets rather than zero-resistance temperatures (notably the 1986 LBCO and 1988 Tl-Ba-Ca-Cu-O rows), which inflates them relative to a strict zero-resistance definition.",
+    "AI Impacts' write-up of this series quotes 0.41 K/year for the pre-1987 trend against the 0.27 K/year fitted here; the difference is a different point set. The fit here is computed from the rows in this CSV."
+  ],
+  "n_rows": 22
+}

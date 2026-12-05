@@ -1,4 +1,4 @@
-.PHONY: help figure-image figures figure check check-figures check-links index docs fetch fetch-one clean
+.PHONY: help figure-image figures figure check check-figures check-links index docs dashboards fetch fetch-one clean
 
 FIGURE_IMAGE ?= ai-discovery-data-figures:python3.12.13
 FIGURE_PLATFORM := linux/amd64
@@ -36,6 +36,7 @@ help:
 	@echo "check-links        check every documented URL (network, may see transient failures)"
 	@echo "index              rewrite README's and CUMULATIVE.md's generated tables (runs check-figures)"
 	@echo "docs               rebuild the interactive chart pages in docs/ (GitHub Pages)"
+	@echo "dashboards         rebuild the three cross-series pages from trends/"
 	@echo "fetch              refetch every automatable series from upstream (network, slow)"
 	@echo "fetch-one PROBLEM=x  refetch one folder"
 
@@ -74,6 +75,12 @@ index: figure-image
 # vendored CSV changes, alongside `make figures`.
 docs:
 	python3 tools/build_docs.py
+
+# The three cross-series pages. Separate from `docs` because they read
+# trends/ rather than problems/ and nothing in problems/ depends on them:
+# rebuild whenever a trends/ CSV or trends/curation.json changes.
+dashboards:
+	python3 tools/build_dashboards.py
 
 # Kept out of `figures` because these need the network and several sources
 # rate-limit. Responses are cached for the day under .cache/, so two folders

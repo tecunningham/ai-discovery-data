@@ -1,0 +1,25 @@
+{
+  "slug": "eia-natgas-price",
+  "title": "EIA Annual Energy Outlook natural gas price projections",
+  "subtitle": "Natural gas price delivered to the US electric power sector, AEO Reference case, in real 2012 US dollars per thousand cubic feet (NOT Henry Hub: EIA's retrospective tracks the delivered electric-power price, so that is the series used here)",
+  "unit": "2012 USD per thousand cubic feet",
+  "scale": "log",
+  "error_metric": "ratio",
+  "domain": "energy",
+  "kind": "forecast",
+  "n_vintages": 20,
+  "vintage_span": "2005-2025",
+  "direction_of_bias": "Almost entirely one-directional and too high: the shale revolution made realised gas prices far lower than every AEO vintage from 2005 to about 2015 expected, with a median projected/actual ratio of 1.47 at a 5-year horizon (median absolute error 47%, 12 of 15 vintages too high) and 2.10 at a 10-year horizon (median absolute error 110%, 9 of 10 too high); only the post-2016 vintages, made after shale gas was in the data, are roughly unbiased, and at a 0-year horizon the median ratio is 1.00.",
+  "upstream": [
+    "https://www.eia.gov/outlooks/aeo/retrospective/",
+    "https://www.eia.gov/outlooks/aeo/retrospective/csv/dashappdata_allcases.csv"
+  ],
+  "caveats": [
+    "This is the delivered price to the electric power sector, not Henry Hub. The AEO Retrospective data file does not carry a Henry Hub series across vintages, and the spec's preference for Henry Hub could not be met without reconstructing it from each AEO's own tables. The electric-power delivered price is EIA's own retrospective benchmark (Tables 8a/8b of the AEO 2022 Retrospective) and is defined consistently across vintages.",
+    "Units are dollars per thousand cubic feet. The 2022 Retrospective workbook publishes the same series in dollars per million Btu; the two differ by each year's heat content (about 2.5-3%). Nothing from that workbook was mixed in here, so this file is internally in one unit.",
+    "Deflator: the GDP chain-type price index published in the AEO Retrospective data file itself (equals 1.000 in 2012). Actuals use the same index.",
+    "Only AEO2005 onward are included. Extending back to AEO1994 would have required converting the 2022 Retrospective's per-million-Btu figures with vintage-specific heat contents, which was not worth the risk of error for a secondary topic.",
+    "There is no AEO2024; the vintage list runs 2005-2023 and then 2025.",
+    "Only target years at or after the AEO's own publication year are kept, so the shortest horizon is 0 years. Actuals run to 2024."
+  ]
+}

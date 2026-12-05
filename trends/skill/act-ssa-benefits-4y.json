@@ -1,0 +1,30 @@
+{
+  "slug": "act-ssa-benefits-4y",
+  "title": "Social Security Trustees benefit-payment projection error, 4 years ahead",
+  "subtitle": "Absolute percentage error of projected (net) benefit payments of the combined OASI and DI Trust Funds for a calendar year, as projected 4 years earlier in that year's Trustees Report under intermediate assumptions, scored against the actual reported in the verifying report; plotted against the year the projection was made. Taken from Table III.A4 of the Trustees Reports for 2003 to 2010, which verified a benefit-payments measure rather than the total-cost measure used from 2011 on.",
+  "unit": "percent of actual benefit payments",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "actuarial",
+  "group": "ssa-trustees",
+  "lead": "4 y",
+  "kind": "level",
+  "pre_trend": "Flat then rising: absolute error sits between 1.1% and 2.7% for projection years 1998-2003, then rises to 4.9% and 6.2% for 2004 and 2005. Over the whole 8-year span there is no improvement.",
+  "bend": "The 2004 and 2005 projection years are the break: both under-projected benefit payments for 2008 and 2009 by 4.9% and 6.2%, as the financial crisis pushed retirement and disability claims above assumption. Earlier projection years alternate in sign with no trend.",
+  "ai_exposure": "none, SSA's short-range model is a conventional actuarial projection model",
+  "upstream": [
+    "https://www.ssa.gov/OACT/TR/TR03/III_cyoper.html",
+    "https://www.ssa.gov/OACT/"
+  ],
+  "caveats": [
+    "8 realised observations only, projection years 1998-2005.",
+    "Metric break inside the series: SSA labels the measure 'Benefit payments' in the 2003-2007 reports and 'Net benefit payments' in the 2008-2010 reports; the per-row note records which. Both are narrower than the 'Total cost' measure used from the 2011 report on, which is why that period is carried as a separate slug.",
+    "Trustees Reports before 2002 verified fiscal-year rather than calendar-year operations, so the series cannot be extended back past projection year 1998 on this basis.",
+    "Lead time is fixed at 4 years because SSA's Table III.A4 only ever shows the five most recent reports, so the oldest estimate it verifies was made 4 years before the target calendar year. No longer lead time is available from this table, and SSA publishes no equivalent verification of its 10-, 25- or 75-year projections.",
+    "The 'actual' is the actual as stated in the verifying report, i.e. the first published outturn for that calendar year, not a later revision; SSA notes that income actuals reflect adjustments for prior years made on an estimated basis.",
+    "SSA computes the percentage differences before rounding; the published values are given to one decimal place.",
+    "SSA's own note: differences arise both from assumptions that turned out wrong and from legislation enacted after the Trustees completed their estimates, so this is forecast error under a current-law assumption that legislation sometimes broke.",
+    "Intermediate (alternative II) assumptions only."
+  ],
+  "n_rows": 8
+}

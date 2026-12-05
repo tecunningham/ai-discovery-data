@@ -1,0 +1,28 @@
+{
+  "slug": "ai-milestone-surveys",
+  "title": "Expert-survey forecasts of when AI would reach specific milestones",
+  "subtitle": "Median / aggregate year at which surveyed AI researchers gave a 50% chance that each named capability milestone would be feasible, against the year it actually happened",
+  "unit": "years",
+  "scale": "linear",
+  "error_metric": "difference",
+  "domain": "ai",
+  "kind": "forecast",
+  "n_vintages": 3,
+  "vintage_span": "2016-2023",
+  "direction_of_bias": "Mixed, and that is the interesting part. On the 32 narrow tasks in the 2016 survey the modal median answer was \"10 years\", i.e. 2026, which bunches most of the list at a single uninformative point. Language and reasoning tasks were forecast far too late relative to what LLMs did by 2023: the high-school history essay was put at 2023, open-ended question answering at 2026, Putnam-level maths at 2051 and journal-publishable theorem proving at 2066. Game-playing tasks were, if anything, forecast about right or slightly late (Atari-all 2026 vs a 2020 announcement; poker 2019 vs 2019; StarCraft 2021 vs 2019). Physical tasks (fold laundry 2021.5, assemble any LEGO set 2026, 5km bipedal race 2026) have not been met. At the aggregate level the surveys also revise sharply downward over time: HLMI moved from 2056 (2016) to 2059 (2022) to 2047 (2023), and full automation of labour from 2164 (2022) to 2116 (2023).",
+  "upstream": [
+    "https://aiimpacts.org/2016-expert-survey-on-progress-in-ai/",
+    "https://aiimpacts.org/2022-expert-survey-on-progress-in-ai/",
+    "https://wiki.aiimpacts.org/ai_timelines/predictions_of_human-level_ai_timelines/ai_timeline_surveys/2023_expert_survey_on_progress_in_ai"
+  ],
+  "caveats": [
+    "This file is forecast-rich and actual-poor, deliberately. Only 3 of the 32 narrow 2016 milestones have a dated public result that can be cited without a judgement call, and two of those three are near-matches rather than the literal milestone; both are flagged confidence low with the mismatch spelled out in the note. The rest are left out rather than guessed. Treat the actual file as illustrative, not as a complete resolution of the survey.",
+    "The 2016 values are medians of individual respondents' answers under the \"fixed probabilities\" framing (how many years until a 50% chance). The survey also ran a \"fixed years\" framing on a different half of respondents, which systematically produced LATER timelines for almost every task; the paper's headline numbers are instead a gamma-CDF aggregate. The three sets of numbers are not interchangeable, and the 2022 and 2023 rows in this file are aggregates, not medians, so cross-wave comparison within this file mixes two statistics.",
+    "Each 2016 respondent received a random four of the 32 tasks, so per-task sample sizes are small and are not published per task.",
+    "The 2016 page gives no fielding month, only \"Published June 2016\". Calendar years were formed as 2016 + the median years-to-50%, so every 2016 target year carries roughly +/-0.5 years of slack. Fractional medians (e.g. 4.5, 5.5, 17.5 years) are kept as decimals in forecast_value and rounded in target.",
+    "The survey defines feasibility, not deployment: a task counts once one of the best-resourced labs could implement it in under a year if it chose to. An actual dated public demonstration is therefore a conservative (late) reading of when the milestone was met.",
+    "The HLMI and full-automation rows have not resolved and never appear in the actual file.",
+    "The 2022 FAOL figure (2164) is quoted from the 2023 write-up, not read from the 2022 page; the 2023 write-up also says the 2022 HLMI figure was 2060 while the 2022 page says 2059. Both discrepancies are in the sources.",
+    "The AI Impacts page at https://aiimpacts.org/2023-ai-survey-of-2778-six-things-we-learned/ returns HTTP 404; the 2023 numbers come from the AI Impacts wiki page instead. The 2023 survey's per-task 50% years for its 39 tasks are published only as a figure image and so are not in this file."
+  ]
+}

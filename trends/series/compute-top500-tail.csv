@@ -1,0 +1,69 @@
+date,value,label,credit,confidence,source_url,note
+1993-06,0.000422,VP-200,human,high,https://www.top500.org/lists/top500/1993/06/,debis Systemhaus (Germany); vendor Fujitsu
+1993-11,0.000472,VP200EX,human,high,https://www.top500.org/lists/top500/1993/11/,Technische Universitaet Dresden (Germany); vendor Fujitsu
+1994-06,0.000822,X-MP/416,human,medium,https://www.top500.org/lists/top500/1994/06/,NASA/Marshall Space Flight Center (United States); vendor Cray Inc.; TOP500 Performance Development page gives 0.00084 TFlop/s for #500 on this list
+1994-11,0.001114,Y-MP M98/41024,human,medium,https://www.top500.org/lists/top500/1994/11/,University of Alaska - ARSC (United States); vendor Cray Inc.; TOP500 Performance Development page gives 0.00116 TFlop/s for #500 on this list
+1995-06,0.001955,POWER CHALLENGE,human,high,https://www.top500.org/lists/top500/1995/06/,Sandia National Laboratories (United States); vendor SGI
+1995-11,0.002489,Y-MP C94/364,human,high,https://www.top500.org/lists/top500/1995/11/,Environmental Protection Agency (United States); vendor Cray Inc.
+1996-06,0.003306,SPP1000/XA-32,human,high,https://www.top500.org/lists/top500/1996/06/,University of Michigan (United States); vendor Hewlett-Packard
+1996-11,0.00462,POWER CHALLENGE,human,high,https://www.top500.org/lists/top500/1996/11/,Goodyear - Technical Center (Luxembourg); vendor SGI
+1997-06,0.00767,SX-4/4,human,high,https://www.top500.org/lists/top500/1997/06/,Houston Area Research Center (United States); vendor NEC
+1997-11,0.009513,HPC 10000,human,high,https://www.top500.org/lists/top500/1997/11/,News International (United Kingdom); vendor Sun Microsystems
+1998-06,0.01339,HPC 6000,human,high,https://www.top500.org/lists/top500/1998/06/,Southwestern Bell (United States); vendor Sun Microsystems
+1998-11,0.01712,HPC 10000,human,high,https://www.top500.org/lists/top500/1998/11/,Koeln Universitaet (Germany); vendor Sun Microsystems
+1999-06,0.0247,T3E900,human,high,https://www.top500.org/lists/top500/1999/06/,CIEMAT (Spain); vendor Cray Inc.
+1999-11,0.03309,HPC 10000 400 MHz,human,high,https://www.top500.org/lists/top500/1999/11/,Bank (United States); vendor Sun Microsystems
+2000-06,0.04382,HPC 10000 400 MHz,human,high,https://www.top500.org/lists/top500/2000/06/,EDS (United States); vendor Sun Microsystems
+2000-11,0.0553,SP Power3 375 MHz,human,high,https://www.top500.org/lists/top500/2000/11/,Zurich American (United States); vendor IBM
+2001-06,0.06778,SP Power3 375 MHz,human,high,https://www.top500.org/lists/top500/2001/06/,Bank (I) (United Kingdom); vendor IBM
+2001-11,0.0943,T3E1200,human,high,https://www.top500.org/lists/top500/2001/11/,Environmental Protection Agency (United States); vendor Cray Inc.
+2002-06,0.1343,Pentium 3 Cluster 1.0 GHz,human,high,https://www.top500.org/lists/top500/2002/06/,University of Maine (United States); vendor Microway
+2002-11,0.1958,SuperDome/HyperPlex,human,high,https://www.top500.org/lists/top500/2002/11/,LG-EDS Systems (Korea; South); vendor Hewlett-Packard
+2003-06,0.2451,SuperDome 750 MHz/HyperPlex,human,medium,https://www.top500.org/lists/top500/2003/06/,Wachovia Corporation (United States); vendor Hewlett-Packard; TOP500 Performance Development page gives 0.2414 TFlop/s for #500 on this list
+2003-11,0.4025,xSeries Cluster Xeon 2.4 GHz - Gig-E,human,medium,https://www.top500.org/lists/top500/2003/11/,ShengriLi (China); vendor IBM; TOP500 Performance Development page gives 0.3786 TFlop/s for #500 on this list
+2004-06,0.624258,eServer pSeries 655 (1.5 GHz Power4+; Gi,human,medium,https://www.top500.org/lists/top500/2004/06/,Retailer B (United States); vendor IBM; TOP500 Performance Development page gives 0.6069 TFlop/s for #500 on this list
+2004-11,0.8506,SuperDome 875 MHz/HyperPlex,human,medium,https://www.top500.org/lists/top500/2004/11/,SberBank (Russia); vendor Hewlett-Packard; TOP500 Performance Development page gives 0.84002 TFlop/s for #500 on this list
+2005-06,1.166,T3E1200,human,high,https://www.top500.org/lists/top500/2005/06/,Government (United States); vendor Cray Inc.
+2005-11,1.6457,Blade Cluster BL-20P; Pentium4 Xeon 3.2 ,human,high,https://www.top500.org/lists/top500/2005/11/,Sun Trust Florida (United States); vendor Hewlett-Packard
+2006-06,2.026,xSeries Xeon 2.8 GHz; Gig-Ethernet,human,high,https://www.top500.org/lists/top500/2006/06/,Semiconductor Company (C) (United States); vendor IBM
+2006-11,2.7369,Blade Cluster BL-20P; Pentium4 Xeon 3.06,human,high,https://www.top500.org/lists/top500/2006/11/,Telecommunication Company (United States); vendor Hewlett-Packard
+2007-06,4.005,Integrity Superdome; Itanium2 1.5 GHz; H,human,medium,https://www.top500.org/lists/top500/2007/06/,BMW AG (Germany); vendor Hewlett-Packard; TOP500 Performance Development page gives 4.031 TFlop/s for #500 on this list
+2007-11,5.9296,Cluster Platform 3000 BL460c; Xeon 53xx ,human,high,https://www.top500.org/lists/top500/2007/11/,Semiconductor Company (O) (United Kingdom); vendor Hewlett-Packard
+2008-06,8.99678,BladeCenter HS21 Cluster; Xeon QC HT 3 G,human,high,https://www.top500.org/lists/top500/2008/06/,Geoscience (P) (United States); vendor IBM
+2008-11,12.5935,Cluster Platform 3000 BL460c; Xeon E54xx,human,high,https://www.top500.org/lists/top500/2008/11/,Semiconductor Company (O) (United Kingdom); vendor Hewlett-Packard
+2009-06,17.0888,BladeCenter HS21 Cluster; Xeon dual core,human,high,https://www.top500.org/lists/top500/2009/06/,Financial Services (O) (United Kingdom); vendor IBM
+2009-11,20.051,BladeCenter JS21 Cluster; PPC 970; 2.5 G,human,high,https://www.top500.org/lists/top500/2009/11/,University of Reading (United Kingdom); vendor IBM
+2010-06,24.67,BladeCenter HS21 Cluster; Xeon QC 2.66 G,human,high,https://www.top500.org/lists/top500/2010/06/,Retail (United States); vendor IBM
+2010-11,31.1122,Cluster Platform 3000 BL460c G1; Xeon L5,human,high,https://www.top500.org/lists/top500/2010/11/,Computacenter (UK) LTD (United Kingdom); vendor Hewlett-Packard
+2011-06,40.1873,BladeCenter HS22 Cluster; Xeon QC GT 2.6,human,high,https://www.top500.org/lists/top500/2011/06/,Engineering Company (China); vendor IBM
+2011-11,50.9414,HP ProLiant SL390s G7 Xeon 6C X5680 3.3 ,human,high,https://www.top500.org/lists/top500/2011/11/,IT Service Provider (United States); vendor Hewlett-Packard
+2012-06,60.8244,Cluster Platform 3000 280c G7; Xeon X567,human,high,https://www.top500.org/lists/top500/2012/06/,IT Service Provider (United States); vendor Hewlett-Packard
+2012-11,76.411,xSeries x3650M3 Cluster; Xeon E5649 6C 2,human,high,https://www.top500.org/lists/top500/2012/11/,Service Provider (Japan); vendor IBM
+2013-06,96.619,Cluster Platform 3000SL SL170s/160z; Xeo,human,high,https://www.top500.org/lists/top500/2013/06/,Web Company (F) (United States); vendor Hewlett-Packard
+2013-11,117.8313,Cluster Platform 3000 BL460c G7; Xeon X5,human,high,https://www.top500.org/lists/top500/2013/11/,Banking (M) (United States); vendor Hewlett-Packard
+2014-06,133.7,Cray XC30; Intel Xeon E5-2670v2 10C 2.50,human,high,https://www.top500.org/lists/top500/2014/06/,Deutscher Wetterdienst (Germany); vendor Cray Inc.
+2014-11,153.381,Cluster Platform DL360e Gen8; Xeon E5-24,human,high,https://www.top500.org/lists/top500/2014/11/,Software Company (M) (United States); vendor Hewlett-Packard
+2015-06,164.79072,xSeries x3650M3 Cluster; Xeon E5649 6C 2,human,high,https://www.top500.org/lists/top500/2015/06/,E-Commerce (United States); vendor IBM
+2015-11,206.304,MEGWARE MiriQuid; Intel Xeon E5-2670v2 1,human,high,https://www.top500.org/lists/top500/2015/11/,Karlsruher Institut für Technologie (KIT) (Germany); vendor MEGWARE
+2016-06,286.1,Inspur TS10000; Intel Xeon E5-2650v2 8C ,human,high,https://www.top500.org/lists/top500/2016/06/,Internet Company (China); vendor Inspur
+2016-11,349.333,Cluster Platform DL360; Xeon E5-2673v3 1,human,high,https://www.top500.org/lists/top500/2016/11/,Software Company (M) (United States); vendor HPE
+2017-06,430.459,bullx DLC 720; Xeon E5-2690v3 12C 2.6GHz,human,medium,https://www.top500.org/lists/top500/2017/06/,Bull (France); vendor Bull; TOP500 Performance Development page gives 433.3 TFlop/s for #500 on this list
+2017-11,548.672,Rackable Cluster; Xeon E5-2697v3 14C 2.6,human,high,https://www.top500.org/lists/top500/2017/11/,NASA/Goddard Space Flight Center (United States); vendor HPE
+2018-06,715.551,BlueGene/Q; Power BQC 16C 1.600GHz; Cust,human,high,https://www.top500.org/lists/top500/2018/06/,Swiss National Supercomputing Centre (CSCS) (Switzerland); vendor IBM
+2018-11,874.8,Inspur SA5212M4; Xeon E5-2682v4 16C 2.5G,human,high,https://www.top500.org/lists/top500/2018/11/,Internet Service A (China); vendor Inspur
+2019-06,1021,Inspur SA5212H5; Xeon E5-2682v4 16C 2.5G,human,high,https://www.top500.org/lists/top500/2019/06/,Internet Service A (China); vendor Inspur
+2019-11,1142,Inspur TS10000; Xeon Platinum 8160 24C 2,human,high,https://www.top500.org/lists/top500/2019/11/,Service Provider T (China); vendor Inspur
+2020-06,1228,Huawei X6800 V3; Xeon E5-2683 v4 16C 2.1,human,high,https://www.top500.org/lists/top500/2020/06/,SharcNet (Canada); vendor Huawei
+2020-11,1316.84,Lenovo HR650x; Xeon Gold 6133 20C 2.5GHz,human,high,https://www.top500.org/lists/top500/2020/11/,Service Provider T (China); vendor Lenovo
+2021-06,1511,Inspur TS10000; Xeon Platinum 8160 24C 2,human,high,https://www.top500.org/lists/top500/2021/06/,Service Provider T (China); vendor Inspur
+2021-11,1649.11,Lenovo C1040; Xeon E5-2673v4 20C 2.3GHz;,human,high,https://www.top500.org/lists/top500/2021/11/,Software Company (M) (Netherlands); vendor Lenovo
+2022-06,1649.11,Lenovo C1040; Xeon E5-2673v4 20C 2.3GHz;,human,high,https://www.top500.org/lists/top500/2022/06/,Hosting Services (United States); vendor Lenovo
+2022-11,1729,Inspur SA5212H5; Xeon Platinum 8163 24C ,human,high,https://www.top500.org/lists/top500/2022/11/,Internet Service A (China); vendor Inspur
+2023-06,1872,Inspur TS10000; Xeon Gold 6130 16C 2.1GH,human,high,https://www.top500.org/lists/top500/2023/06/,Internet Service P (China); vendor Inspur
+2023-11,2015,PowerEdge C6420; Xeon Platinum 8260 24C ,human,high,https://www.top500.org/lists/top500/2023/11/,MIT Lincoln Laboratory Supercomputing Center (United States); vendor ACTION
+2024-06,2129.92,Megware D50TNP; Xeon Platinum 8360Y 36C ,human,high,https://www.top500.org/lists/top500/2024/06/,Helmut-Schmidt-Universität/Universität der Bundeswehr Hamburg (Germany); vendor MEGWARE
+2024-11,2310.23,HPE Cray EX; AMD EPYC 9654 96C 2.4GHz; S,human,high,https://www.top500.org/lists/top500/2024/11/,Army Research Laboratory DoD Supercomputing Resource Center (ARL DSRC) (United States); vendor HPE
+2025-06,2435,Sugon TC4600; Xeon Gold 6142 16C 2.6GHz;,human,high,https://www.top500.org/lists/top500/2025/06/,China Meteorological Administration (China); vendor Sugon
+2025-11,2574.02,ThinkSystem HR650X; Xeon Gold 6233 24C 2,human,high,https://www.top500.org/lists/top500/2025/11/,Service Provider T (China); vendor Lenovo
+2026-06,2661.46,ThinkSystem HR650X; Xeon Gold 6133 20C 2,human,high,https://www.top500.org/lists/top500/2026/06/,Service Provider T (China); vendor Lenovo
+2026-11,2867.64,ThinkSystem SR650; Xeon Gold 6238 22C 2.,human,high,https://www.top500.org/lists/top500/2026/11/,Financial Services P (China); vendor Lenovo

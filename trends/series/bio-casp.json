@@ -1,0 +1,33 @@
+{
+  "slug": "bio-casp",
+  "title": "Best protein-structure prediction accuracy at CASP",
+  "subtitle": "Highest median GDT_TS achieved by any single prediction group on the hardest target category of each CASP round (free-modelling units for CASP10-CASP15; units labelled 'hard' for CASP16-CASP17), taking each group's best of its submitted models per unit",
+  "unit": "GDT_TS (0-100)",
+  "direction": "higher_better",
+  "scale": "linear",
+  "domain": "biology",
+  "kind": "record",
+  "pre_trend": "Roughly linear on a linear axis and shallow before deep learning: about +5 GDT_TS per two-year round from CASP10 (2012, 30.2) to CASP12 (2016, 40.9).",
+  "bend": "Sharp bend in 2018-2020: DeepMind's AlphaFold (group A7D) lifted the frontier to 58.2 in CASP13 (2018, +17 in one round) and AlphaFold2 to 87.0 in CASP14 (2020, +29 in one round, against 61.0 for the next best group); the level has held since, and CASP's own 2020 press release called the result an artificial-intelligence solution to the problem.",
+  "ai_exposure": "high - CASP13 (2018) and CASP14 (2020) are the AI rounds, where the record-holding group IS the AI system (AlphaFold, AlphaFold2); from CASP15 (2022) onward essentially every leading pipeline is AlphaFold2-derived, so the post-2020 plateau is also AI-determined even though the groups are human teams.",
+  "upstream": [
+    "https://predictioncenter.org/",
+    "https://predictioncenter.org/casp14/zscores_final.cgi",
+    "https://predictioncenter.org/casp14/domains_summary.cgi",
+    "https://predictioncenter.org/casp14/doc/CASP14_press_release.html",
+    "https://predictioncenter.org/download_area/",
+    "https://predictioncenter.org/download_area/CASP_historic_performance_web.xlsx",
+    "https://web.archive.org/web/20170716103718/http://www.predictioncenter.org/casp10/domains_summary.cgi"
+  ],
+  "caveats": [
+    "Statistic: for every group that submitted on ALL of the round's hardest-category evaluation units open to all groups, take that group's best-scoring submitted model per unit, take the median GDT_TS over units, then report the maximum over groups. This reproduces the published headline numbers (CASP13 58.9 published vs 58.17 here; CASP14 87.0 published vs 86.96 here).",
+    "CASP1-CASP9 (1994-2010) are missing. GDT_TS exists from CASP4 onward, but predictioncenter.org no longer serves machine-readable per-group, per-domain score tables for rounds before CASP10, and no FM/template-free domain classification is published for CASP9 and earlier. No values were reconstructed for these rounds.",
+    "CASP10 (2012) rests on only 14 FM units, and its FM classification was read from an Internet Archive copy of the CASP10 domain-definition page because the live page returns a server error.",
+    "CASP16 (2024) and CASP17 (2026) abandoned the FM/TBM classification in favour of easy/medium/hard. Those two rows use the 'hard' class, which is a stricter and much smaller selection (8 and 2 units) than FM was (23-39 units). The apparent fall after 2022 is mostly this definitional change plus small-sample noise, not a regression in the field. Both rows are marked low confidence.",
+    "CASP17 results only went live on 2026-11-29 and the published classification covers 39 evaluation units; the figures may change as assessment is completed.",
+    "'Winning group' here means the group with the highest value of this statistic, which is not always the group CASP ranks first by cumulative Z-score (the two agree for CASP13 and CASP14; they differ for CASP11, CASP12 and CASP15 - see the per-row notes).",
+    "Targets designated 'server only' are excluded so that human and server groups are compared on the same set.",
+    "GDT_TS measures backbone accuracy only, and round-to-round target difficulty is not held constant even within the FM category."
+  ],
+  "n_rows": 8
+}

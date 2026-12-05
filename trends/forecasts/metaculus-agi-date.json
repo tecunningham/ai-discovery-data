@@ -1,0 +1,27 @@
+{
+  "slug": "metaculus-agi-date",
+  "title": "Metaculus community median date for AGI",
+  "subtitle": "Metaculus recency-weighted community median for the arrival date of weakly general AI (Q3479) and of general AI (Q5121), expressed as a decimal calendar year",
+  "unit": "year",
+  "scale": "linear",
+  "error_metric": "difference",
+  "domain": "ai",
+  "kind": "forecast",
+  "n_vintages": 147,
+  "vintage_span": "2020-2026",
+  "direction_of_bias": "Not an error series - neither question has resolved - but a revision series, and the revisions run almost entirely downward. The weak-AGI median (Q3479) fell from 2055 in Feb 2020 to about 2042 through 2021, stepped sharply down over May-July 2022 (2043 to 2029), drifted to 2027-10 by Dec 2022, then dropped again in April 2023 just after the 14 Mar 2023 release of GPT-4 (2027-11 in March to 2026-06 in April, bottoming at 2026-02 in May 2023); since late 2024 it has drifted back out, reaching 2028-10 in Aug 2026 before falling again to 2027-09 in Oct-Nov 2026. The full-AGI median (Q5121) shows the same two step changes, much larger in absolute terms: 2056 in Jan 2022, 2036-07 by July 2022, 2040-01 in March 2023, 2031-10 in April 2023, then roughly flat at 2031-2034 until a fresh fall over Oct-Dec 2026 to 2030-03. The net move over the life of each series is about 27 years earlier for weak AGI (2055-02 at the Feb 2020 vintage to 2027-09 at the Nov 2026 vintage) and about 20 years earlier for full AGI (2049-12 at the Nov 2020 vintage to 2030-03 at the Dec 2026 vintage).",
+  "upstream": [
+    "https://www.metaculus.com/questions/3479/date-weakly-general-ai-is-publicly-known/",
+    "https://www.metaculus.com/questions/5121/date-of-artificial-general-intelligence/",
+    "https://www.metaculus.com/api/posts/3479/",
+    "https://www.metaculus.com/api/posts/5121/"
+  ],
+  "caveats": [
+    "Neither question has resolved, so the accompanying -actual.csv is deliberately empty (header only). These rows are forecast revisions, not forecast errors.",
+    "The question titles are much weaker than the word \"AGI\" suggests. Q3479 (\"weakly general AI\") resolves on a single system that passes a 2-hour adversarial Turing test, scores >=90% on a robust Winograd Schema Challenge, scores >=75% on each section of a full SAT exam, and achieves human-level performance on Montezuma's Revenge - all four, in one unified system. Q5121 (\"general AI\") additionally requires a 2-hour adversarial Turing test with text, images and audio, and general robotic capability demonstrated by autonomously assembling a scale model car from human-readable instructions. Neither is \"AI can do any human job\".",
+    "The Metaculus API no longer returns aggregation history (or resolutions) to unauthenticated callers: /api/posts/<id>/?with_cp=true returns aggregations.recency_weighted.history = [] and latest = null, and the question pages themselves are behind a Cloudflare challenge. Every number here was therefore read out of the Next.js payload embedded in web.archive.org copies of the live question pages, which still carry the full history array.",
+    "Values are the recency-weighted community median (\"centers\"), stored by Metaculus as a position in [0,1] on the question scale. They were converted to dates using the scaling returned by the live API: Q3479 is a log-like date scale (range 2020-03-27 to 2200-01-01, zero_point 2020-01-17, derivative ratio 943.5), Q5121 is linear (2020-08-25 to 2080-01-01). The conversion was checked against the 201-point continuous_range grid the API returns and reproduces it exactly at grid points.",
+    "Rows with fewer than 10 forecasters in the aggregate were dropped (this removes only the first few days of each question). Sampling is one row per calendar month (the first history entry starting in that month), not every update; Metaculus revises the aggregate on every new forecast.",
+    "scenario is used to identify the question rather than a published scenario name, because the two questions share a topic."
+  ]
+}

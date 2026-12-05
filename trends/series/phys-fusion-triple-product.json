@@ -1,0 +1,27 @@
+{
+  "slug": "phys-fusion-triple-product",
+  "title": "Record fusion triple product",
+  "subtitle": "Highest fusion triple product achieved by any confinement concept, in keV s / m^3: n_i0*T_i0*tau_E* for magnetic confinement and n*<T>_n*tau_stag for inertial confinement, as compiled by Wurzel and Hsu",
+  "unit": "keV s / m^3",
+  "direction": "higher_better",
+  "scale": "log",
+  "domain": "energy",
+  "kind": "record",
+  "pre_trend": "Log-linear and remarkably steep from ZETA (1957) to TFTR (1995): 1.74 orders of magnitude per decade, i.e. 0.58 decades per order of magnitude, over 38 years and nearly six orders of magnitude, on an OLS fit to log10(value).",
+  "bend": "Yes - a long stall followed by a single inertial-confinement step. Magnetic confinement stopped advancing after TFTR shot 83546 on 17 February 1995 (7.9e20) and has never beaten it in 31 years; JET's famous 1997 record shot (4.7e20) and its 2021 and 2023 D-T campaigns (2.2e20 and 1.4e20) are all below it, and no 2025-2026 result from JET's final campaign, EAST, KSTAR, W7-X or a private company comes close. The frontier only resumed because laser inertial confinement overtook it: NIF crossed TFTR in 2014 and reached 1.7e22 in August 2017. Since 2017 the frontier is flat again. Critically, the inertial-confinement results did NOT restart the trend in the way the headlines suggest: NIF's ignition shot of 5 December 2022 and its higher-gain repeats through 2025 raised scientific gain Q_sci from 0.69 to 4.13, but Wurzel and Hsu publish no triple product for any of them, so on this axis the record has not moved since 2017.",
+  "ai_exposure": "low - progress here is set by machine construction, target fabrication and plasma control. Machine learning is used for tokamak control and for NIF target design, but no source credits an AI system with any record in this compendium.",
+  "upstream": [
+    "https://arxiv.org/abs/2505.03834",
+    "https://arxiv.org/html/2505.03834v6",
+    "https://arxiv.org/abs/2105.10954"
+  ],
+  "caveats": [
+    "Magnetic and inertial confinement are NOT on the same axis, and the three NIF rows from 2014 onward should be read as a separate frontier drawn on the same chart. Magnetic rows use n_i0*T_i0*tau_E* with tau_E* an energy confinement time of order 0.01-1 s; inertial rows use n*<T>_n*tau_stag with tau_stag a stagnation time of order 1e-10 s and densities 1e4 to 1e5 times higher. Wurzel and Hsu publish them in separate tables (their Tables 1-2 vs Table 3) precisely because the quantities are only loosely comparable. If the series is restricted to magnetic confinement it is simply flat at 7.9e20 from 1995 to the present.",
+    "The recent NIF ignition shots are absent by necessity, not by choice. N221204 (5 December 2022, Q_sci 1.51), N230729 (Q_sci 1.89), N240210 (2.36) and N250406 (4.13) all appear in Wurzel and Hsu's Table 4 for scientific gain, but their Table 3 of triple products stops at 14 July 2022. The stagnation parameters needed to compute a triple product for an igniting capsule are not published, so no triple-product value exists for the ignition era and none has been invented here.",
+    "No 2025 or 2026 result displaces the 2017 record. EAST's 1066 s H-mode (January 2025) and its density-limit result, KSTAR's 48 s at 100 million degrees, W7-X's record of 0.077 atm s and JET's final D-T campaign are duration, density or temperature milestones, all with triple products well below TFTR's 1995 value.",
+    "The compendium's values for older machines are reconstructions by Wurzel and Hsu from the original publications, not figures the original teams quoted as triple products; the 2025 paper also issues a correction to their 2022 original. Some entries are for a single named shot, others for 'multiple identical shots' or a 'summary', so the time resolution is uneven.",
+    "Only rows that were records at the time are kept. Notable omissions include JET shot 42976 (1997, 4.7e20), JT-60U E26939 (1996, 5.1e20) and W7-X (2017, 6.2e19), none of which beat the then-current frontier.",
+    "The 12-year gap between ZETA (1957) and T-3 (1969) is a gap in the compendium, not an interpolated flat stretch; the only other 1950s-60s entries Wurzel and Hsu list (Model C stellarator 1969, 1.0e14) are below ZETA."
+  ],
+  "n_rows": 13
+}

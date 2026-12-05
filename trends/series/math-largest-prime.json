@@ -1,0 +1,27 @@
+{
+  "slug": "math-largest-prime",
+  "title": "Largest known prime number",
+  "subtitle": "Decimal digits in the largest prime number known at the time, by date of discovery",
+  "unit": "decimal digits",
+  "direction": "higher_better",
+  "scale": "log",
+  "domain": "mathematics",
+  "kind": "record",
+  "pre_trend": "Log-linear and remarkably steady: over 1951-2024 the digit count doubles every 3.8 years (x10 every 12.6 years), R2 = 0.97 over 39 records, with no visible change of slope across the mainframe (1952-1985), Cray (1979-1996) and GIMPS (1996-) eras; the 1996-2024 GIMPS-only sub-period doubles every 4.5 years.",
+  "bend": "No bend in rate, but a stall at the end: the record has not moved since 2024-10-12, and the 5.9-year gap from M82589933 (2018-12-07) to M136279841 (2024-10-12) is the longest record-free interval since 1963-1971. The 2024 record itself came from a change of hardware, not of mathematics - Luke Durant's GPU cloud running Gpuowl.",
+  "ai_exposure": "low - records come from exhaustively running the Lucas-Lehmer/PRP test on more silicon; no AI system has been credited with any record, and the search space and test are fixed.",
+  "upstream": [
+    "https://t5k.org/notes/by_year.html",
+    "https://www.mersenne.org/primes/",
+    "https://en.wikipedia.org/wiki/Largest_known_prime_number"
+  ],
+  "caveats": [
+    "Checked 2026-12-04: M136279841 (41024320 digits, 2024-10-12) is still the record. GIMPS lists it as a provisional ranking because not all exponents between 82589933 and 136279841 have been tested, but it is unambiguously the largest prime known.",
+    "Pre-1952 rows (1588, 1772, 1867) are year-only and the attribution of 'largest known at the time' for those centuries is reconstructed by the Prime Pages, not contemporaneous.",
+    "The two 1951 records (Ferrier 44 digits, Miller & Wheeler 79 digits) are given in that order by t5k, which notes the ordering is doubtful.",
+    "All but one record since 1952 is a Mersenne prime, because Lucas-Lehmer is far cheaper than a general primality test; the series therefore measures progress on one special family, not on primes in general. The single exception is 391581*2^216193-1 (1989, Amdahl Six), for which only the year is sourced.",
+    "Several Mersenne primes were found after a larger one and are correctly excluded as non-records (M4253 in 1961, M37156667 in 2008, M42643801 in 2009, M110503 in 1988).",
+    "Digit counts are exact; discovery dates for Mersenne primes come from GIMPS and are the date the find was reported, not the date verification completed."
+  ],
+  "n_rows": 43
+}

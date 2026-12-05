@@ -1,0 +1,32 @@
+{
+  "slug": "ai-benchmark-forecasts",
+  "title": "Forecasts of state-of-the-art accuracy on MATH",
+  "subtitle": "Professional, crowd and expert forecasts of the best accuracy any ML system would reach on the MATH competition-mathematics dataset on 30 June of each year, in percent, against the realised result",
+  "unit": "% accuracy",
+  "scale": "linear",
+  "error_metric": "difference",
+  "domain": "ai",
+  "kind": "forecast",
+  "direction_of_bias": "Forecasts made before mid-2022 ran enormously low, and the under-prediction grew with the horizon. The Aug-2021 Hypermind crowd predicted 12.7% for June 2022 against an outturn of 50.3% (-37.6pp), 21% for 2023 against 69.6% (-48.6pp), 31% for 2024 against 91.1% (-60.1pp) and 52% for 2025 against 96.4% (-44.4pp); Steinhardt reports the 2022 outturn fell outside the crowd's 90% credible interval. A re-run that closed on 2022-08-14, after Minerva had already moved SOTA to 50.3%, still predicted 65.0% for 2023 against 69.6% (-4.6pp) - an order of magnitude smaller error. The Metaculus community, forecasting from July 2022 onward, flipped sign and ran high, then converged: its last pre-close monthly median was 78.1% for a 69.6% outturn (+8.5pp in 2023), 90.5% for 91.1% (-0.6pp in 2024) and 97.4% for 96.4% (+1.0pp in 2025). So the bias is large and negative for anything forecast before Minerva, and small and mildly positive afterwards.",
+  "upstream": [
+    "https://bounded-regret.ghost.io/ai-forecasting/",
+    "https://bounded-regret.ghost.io/ai-forecasting-one-year-in/",
+    "https://bounded-regret.ghost.io/scoring-ml-forecasts-for-2023/",
+    "https://bounded-regret.ghost.io/forecasting-math-and-mmlu-in-2023/",
+    "https://www.metaculus.com/questions/11675/math-sota-in-2023-2025/"
+  ],
+  "caveats": [
+    "All values are percentage accuracy on the benchmark's test set, as \"the highest credibly claimed benchmark accuracy by any ML system\" on 30 June of the target year. The Hypermind and Metaculus questions share this resolution wording, and both are resolved by Jacob Steinhardt's judgement in case of ambiguity, so forecasts and actuals are on the same definition. No unit conversion or rebasing was done anywhere in these files.",
+    "The Hypermind rows all come from one contest with one vintage, so they are four points on a single 2021 forecast curve, not four independent forecasts.",
+    "Metaculus rows are a revision series for a fixed target date: many vintages, one target. They are sampled one row per calendar month (first history entry starting that month), dropping aggregates with fewer than 5 forecasters.",
+    "The Metaculus API no longer serves aggregation history or resolution values to unauthenticated callers (aggregations.recency_weighted.history comes back as [] and resolution as null), and the live question pages are behind a Cloudflare challenge. Every Metaculus number here was read out of the Next.js payload embedded in web.archive.org copies of the question pages.",
+    "Forecaster counts on the Metaculus benchmark questions are small (16-37 on most vintages), far smaller than on the headline AGI-date questions.",
+    "The XPT (Karger et al. 2023) rows are secondhand: they are reported in Steinhardt's 2023-08-19 post rather than read from the XPT report itself, and that post does not state the exact resolution date of the XPT 2024 questions. They are flagged confidence low for that reason.",
+    "Benchmark SOTA is reported with a lag and under contested eligibility rules (scaffolding, tool use, majority voting, fine-tuning data). Steinhardt notes one MATH result of about 10pp higher that was disqualified for using non-allowed training data. A different eligibility rule would move the actuals by several points.",
+    "The 2023/2024/2025 Hypermind point estimates (21/31/52) are given in the 2021-08-18 post text; the corresponding MMLU, CIFAR-10 and Something Something v2 numbers appear only in a chart and are in the companion MMLU file flagged confidence low.",
+    "The 2025-06-30 actual (96.4%) is the Metaculus resolution read from an archived page; the numeric resolution is not exposed by the public API and no model or paper is named, so it is flagged medium rather than high.",
+    "Steinhardt both set and resolved these questions, which he acknowledges in the 2022-07-17 post."
+  ],
+  "n_vintages": 38,
+  "vintage_span": "2021-2025"
+}

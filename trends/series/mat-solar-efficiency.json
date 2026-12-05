@@ -1,0 +1,29 @@
+{
+  "slug": "mat-solar-efficiency",
+  "title": "Record single-junction solar cell efficiency",
+  "subtitle": "Highest independently confirmed one-sun (non-concentrator) single-junction research-cell efficiency, any technology, from NREL's Best Research-Cell Efficiency Chart",
+  "unit": "%",
+  "direction": "higher_better",
+  "scale": "linear",
+  "domain": "energy",
+  "kind": "record",
+  "pre_trend": "Not a regular trend: roughly linear at about 0.55 percentage points per year from 1976 to 1989 (0.6% to 26.0%), then almost flat for 18 years, then about 0.33 points per year from 2007 to 2018; it has been exactly flat at 29.1% since October 2018.",
+  "bend": "The bend is a flattening, not an acceleration: the frontier has not moved since October 2018 (Alta Devices GaAs thin-film, 29.1%), because it is now within about 4 points of the Shockley-Queisser limit.",
+  "ai_exposure": "low, no record on the NREL table is credited to an AI system; machine learning appears in perovskite materials screening but no confirmed record cell is attributed to it",
+  "upstream": [
+    "https://www.nrel.gov/pv/cell-efficiency",
+    "https://www.nrel.gov/media/docs/libraries/pv/cell-efficiency-data-table.xlsx",
+    "https://web.archive.org/web/20260403110411/https://www.nrel.gov/media/docs/libraries/pv/cell-efficiency-data-table.xlsx",
+    "https://www.nrel.gov/docs/libraries/pv/nrel-record-cell-efficiency-data-table-guide.pdf"
+  ],
+  "caveats": [
+    "Efficiency is physically bounded: the Shockley-Queisser detailed-balance limit for a single-junction cell under the unconcentrated AM1.5G spectrum is about 33.2% (about 33.7% at the optimal 1.34 eV band gap), and the practical limit for GaAs specifically is near 30-31%. A bounded quantity cannot keep a constant growth rate, so this series must not be extrapolated with an exponential or constant-slope fit.",
+    "The frontier is restricted to ONE-SUN (non-concentrator) cells. Concentrator single-junction cells go higher (NREL, 30.8% GaAs at 61 suns, 2022) because concentration raises the detailed-balance bound; mixing them in would blur the definition.",
+    "Tandem and multijunction cells are excluded by definition. They are far higher (47.6% III-V multijunction concentrator; 35.0% perovskite/Si tandem) and are not bounded by the single-junction Shockley-Queisser limit.",
+    "Values are NREL's plotted 'Combined efficiency', which for pre-1990 entries differs from the as-reported number because NREL adjusts old measurements made under non-standard spectra and areas (e.g. the 1976 Matsushita CdTe cell was reported at 8.7% under 70 mW/cm2 and is plotted at 8.874%).",
+    "The two March 1989 rows (ASEC 24.54%, Varian 24.64%) carry the same month, so their order within that month cannot be resolved from the data table; both are marked medium confidence.",
+    "NREL's own domain was unreachable from the machine that built this series, so the data table was read from the Internet Archive snapshot of 3 April 2026. Any record confirmed between April and December 2026 would not appear here; no 2026 single-junction claim found in searching exceeded 29.1% (the highest 2026 results are 28.1% for silicon and 28.0% for perovskite, both in Solar Cell Efficiency Tables version 68).",
+    "'Confirmed' means measured by an independent recognised test lab (NREL, AIST, JRC-ESTI, Fraunhofer ISE, Newport, NPVM, ISFH) under IEC 60904-3 / ASTM G173 standard reporting conditions, which is NREL's inclusion rule for the chart. The two 1976 rows predate that regime and carry no test-centre attribution."
+  ],
+  "n_rows": 14
+}

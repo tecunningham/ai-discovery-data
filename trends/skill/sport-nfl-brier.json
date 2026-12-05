@@ -1,0 +1,27 @@
+{
+  "slug": "sport-nfl-brier",
+  "title": "NFL: Brier score of FiveThirtyEight's Elo pre-game win probability",
+  "subtitle": "Two-outcome Brier score, 2*(p - outcome)^2 averaged over all regular-season and playoff games in the season (same 0-2 scale as the three-outcome football series), of the home team's pre-game Elo win probability (elo_prob1). Ties count as outcome 0.5. Computed by me from FiveThirtyEight's nfl_elo.csv; lower is better.",
+  "unit": "Brier score (two-outcome, scaled to 0-2)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "sport",
+  "group": "sport-forecast",
+  "lead": "pre-game",
+  "kind": "level",
+  "pre_trend": "Error RISES, it does not fall: OLS slope +0.013 Brier per decade (SE 0.0014) over 1920-2022, about +3.2% per decade; restricted to 1970-2022 it is still +0.0065 per decade (SE 0.0024), about +1.5% per decade.",
+  "bend": "Error climbs steeply from about 0.33 in the 1920s-1940s to about 0.44 by 1980 and is then flat at 0.41-0.47 for forty years. The rise reflects the NFL becoming more competitively balanced (draft, salary cap, free agency), not the model getting worse.",
+  "ai_exposure": "none; Elo is a fixed arithmetic rating system and FiveThirtyEight never credited a machine-learning model for it.",
+  "upstream": [
+    "https://github.com/fivethirtyeight/data/tree/master/nfl-elo",
+    "https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv"
+  ],
+  "caveats": [
+    "ONLY THE 2014-2022 ROWS ARE FORECASTS. FiveThirtyEight launched its NFL Elo ratings in September 2014; every earlier season is a retrodiction produced in 2014 by running the modern model backwards over historical results. The 1920-2013 rows are marked confidence low for that reason and should not be read as 'forecasts in 1950 were this good'.",
+    "Because one fixed model is applied to every season, this series measures how PREDICTABLE each NFL season was, not whether forecasting improved. On the nine genuinely prospective seasons (2014-2022) the slope is +0.034 per decade (SE 0.017): no improvement, if anything the opposite.",
+    "elo_prob1 is used rather than qbelo_prob1 because the quarterback-adjusted probability only exists from 2008 and would break comparability; qbelo itself was introduced in 2015 and backfilled.",
+    "The source file is no longer served: projects.fivethirtyeight.com now redirects to abcnews.com after FiveThirtyEight was shut down in March 2025. The values here come from a Wayback Machine copy captured in 2024, which ends with the 2022 season.",
+    "Games per season grow from 42 (1943) to 285 (2021), so early rows are noisy; playoff games are included throughout."
+  ],
+  "n_rows": 103
+}

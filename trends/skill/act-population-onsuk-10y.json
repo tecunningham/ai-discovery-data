@@ -1,0 +1,27 @@
+{
+  "slug": "act-population-onsuk-10y",
+  "title": "UK population projection error, 10 years ahead",
+  "subtitle": "Absolute percentage error of the ONS principal national population projection of total UK mid-year population 10 years after the projection base year, scored against the ONS mid-year population estimate for the target year; plotted against the projection base year.",
+  "unit": "percent of population",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "actuarial",
+  "group": "population",
+  "lead": "10 y",
+  "kind": "level",
+  "pre_trend": "No decline: a log-linear fit over base years 1971-2012 gives +1.2% a year, i.e. a slight drift upward; the series is better described as flat and noisy within a 0.21-3.88% band.",
+  "bend": "No improvement to bend. The worst errors are the 2002- and 2004-based projections (3.88% and 2.92% under-projection of mid-2012 and mid-2014), driven by net international migration far above assumption; the 2010- and 2012-based projections return to 0.5-0.6% but their target years, 2020 and 2022, are the COVID-19 and post-Brexit migration years.",
+  "ai_exposure": "none, cohort-component projections with judgement-based assumptions",
+  "upstream": [
+    "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonofmidyearpopulationestimateswithprojectionsukandconstituentcountries",
+    "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/methodologies/comparingnationalpopulationprojectionstoestimatesreport"
+  ],
+  "caveats": [
+    "22 realised observations only; base years are biennial, so the series is not annual.",
+    "Rebasing: the realised value is the mid-year population estimate as it stands in the ONS dataset published 28 January 2025 and updated 2 March 2026, i.e. rebased on the 2021 Census. Earlier vintages of the same 'actual' differ, so the error of any given projection depends on which vintage you score against.",
+    "ONS notes mid-year estimates may be revised again as components of change are adjusted.",
+    "Error is projection minus estimate, expressed as a percentage of the estimate; the CSV carries the absolute value and the note carries the sign.",
+    "Principal projection only; variant projections (including the 2020-based migration variant) are excluded."
+  ],
+  "n_rows": 22
+}

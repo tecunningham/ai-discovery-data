@@ -1,0 +1,639 @@
+"""The body and the script of docs/forecast-skill.html.
+
+One question: in domains that forecast the same thing over and over and score
+themselves afterwards, has the error actually fallen, and how fast? The series
+are realised verification statistics — a hurricane track error, a polling error,
+a survey of forecasters' GDP miss — one number per year at a fixed lead time.
+The same fitting machinery as the other two pages is applied to them, because
+"has forecast skill bent?" is the same shape of question as "has this record
+bent?".
+"""
+
+from __future__ import annotations
+
+BODY = r"""
+<h1>Has forecast error fallen?</h1>
+<p class="lede">Realised forecast error, year by year, in the domains that
+forecast the same thing repeatedly and publish their own scores. Weather,
+elections, macroeconomics, actuarial and demographic projection, sport and
+epidemics — fitted the same way as the record series on the other two pages, so
+the rates are comparable.</p>
+
+<p>This is a different question from the one the <a href="bending.html"
+target="_self">curve-bending page</a> asks, and from the one on the
+<a href="forecast-error.html" target="_self">extrapolation page</a>. Those ask
+how wrong a particular forecast turned out. This asks whether a whole
+forecasting enterprise has got better at its job — whether the error it makes
+this decade is smaller than the error it made last decade, and by how much a
+year.</p>
+
+<p>The answer is not the same everywhere, and the spread is the whole finding.
+<strong>One domain has improved and most of the others have not.</strong></p>
+
+<p>Weather is the one. The National Hurricane Center's official Atlantic track
+error has fallen about <strong>3.4% a year for fifty-six years</strong> at the
+48-hour lead, R² 0.89 on a log axis — from 186 nautical miles in 1970 to 53 in
+2025, which makes it one of the straightest long trends in this whole
+collection, records included. ECMWF's 500 hPa anomaly correlation improves at
+3.4% a year at day three over the window where numbers rather than pictures are
+published.</p>
+
+<p>Almost nothing else moves. Polling error across 61 national elections since
+1942 declines at 0.3% a year, which is indistinguishable from flat. The Survey
+of Professional Forecasters' one-year-ahead real GDP error declines at 0.3% a
+year over fifty-three years; its unemployment and CPI errors have got
+<em>worse</em>. Three independent sport-forecasting series are flat or
+deteriorating. UK population projections at a twenty-year lead are worse by 4% a
+year, and the Social Security Trustees' four-year cost projection worse by 9%.
+These are not obscure backwaters: they are domains with enormous data, enormous
+computing and strong incentives, and their published error looks much as it did
+decades ago.</p>
+
+<p>Two things are worth noticing before drawing a moral from that. The first is
+that weather's own rate of improvement has <em>slowed</em>: ECMWF's day-three
+error fell 4.6% a year over 2012–19 and 1.5% a year over 2019–25, and the break
+is before the machine-learned models arrived, not after. The second is the
+contrast inside the hurricane series itself — track error fell 4–5% a year
+through the 1990s and 2000s while <em>intensity</em> error over the same years
+did not move at all, and only began to fall after 2010. Two forecasts, one
+agency, one set of observations, opposite histories. Whatever explains weather's
+success, it is not simply effort.</p>
+
+<p>Before reading any of it as a verdict on forecasters, note the caveat that
+governs the whole page: <strong>realised error measures how predictable the world
+was as much as how good the forecaster is</strong>. A macroeconomic forecast
+error that doubles in 2008 and again in 2020 is telling you about 2008 and 2020.
+A domain whose error is flat may be facing a target that got harder at the same
+rate it improved. Nothing here separates the two, and the places where that
+matters most are called out on each panel.</p>
+
+<div class="controls" id="controls"></div>
+<p class="note" id="controls-note"></p>
+
+<h2>Rate of improvement</h2>
+<p>The fitted trend in each error series, as a percentage change per year.
+Negative is improvement. The bar is the point estimate; the whisker is one
+standard error of the slope, so a bar whose whisker crosses zero is a series
+with no trend worth claiming.</p>
+<div id="rates" class="wide"></div>
+
+<h2>Error over time, each series against its own starting point</h2>
+<p>Every series divided by its own first observation and drawn on a log axis, so
+a constant percentage improvement is a straight line and the slopes can be
+compared directly whatever the units.</p>
+<div id="indexed" class="wide"></div>
+
+<h2>Is the improvement itself speeding up or slowing down?</h2>
+<p>Each series split at its midpoint and fitted twice. A domain improving at a
+constant percentage rate sits on the diagonal; above it the rate has slowed,
+below it the rate has picked up. This is the curve-bending question applied to
+forecasting itself.</p>
+<div id="eras" class="wide"></div>
+<p class="note">Only series with at least twelve observations and enough span on
+both sides of the midpoint appear here.</p>
+
+<h2>Series by series</h2>
+<div class="grid" id="cards"></div>
+
+<h2>The numbers</h2>
+<div id="table"></div>
+
+<h2>Method</h2>
+<p>Each series is one published verification statistic, at one fixed lead time,
+over one fixed population, one row per year or season. Lead time is held fixed
+within a series because it dominates everything else: a 24-hour hurricane track
+error and a 120-hour one are different series, not different rows, and they are
+given the same <code>group</code> so they can be read together.</p>
+
+<p>Lower is better everywhere on this page. Where a source publishes a skill
+score that rises with skill — an anomaly correlation, a Brier skill score — the
+series records either the complement or the score itself with its direction
+declared, never a mixture, and the conversion is stated in the series' own
+subtitle.</p>
+
+<p>Rates are fitted by least squares on base-10 logarithms where the series is
+log-scaled, so the slope converts to a constant percentage per year; on the
+values themselves otherwise. The standard error on the slope is the usual one
+and assumes independent residuals, which these are not — a bad forecasting year
+is bad for everyone in the domain at once, and errors within a season are
+correlated. Treat the whiskers as indicative.</p>
+
+<p>Several series have an entry that is machine-learned. Since 2023 several
+weather models trained on reanalysis have matched or beaten the physics-based
+models on headline scores, and where a source publishes a dated like-for-like
+comparison the relevant rows carry an AI credit with the crediting sentence
+quoted. Where no such series exists, that is recorded in the series' caveats
+rather than approximated — and so is every domain where a usable series could
+not be assembled at all.</p>
+
+<h3>What this cannot tell you</h3>
+<ul>
+<li>Error is predictability times skill. The single most important caveat, and
+it cuts both ways: an improving series may be facing an easier world, and a flat
+one may be holding its own against a harder one.</li>
+<li>Verification populations change. Forecast evaluations get restated when the
+target, the basin, the question set or the scoring rule changes; where that
+happened the series either stops or splits, and the caveats say which.</li>
+<li>These are the domains that score themselves. A field that publishes
+verification statistics is already unusual, and probably unusually good. Nothing
+here represents forecasting in general.</li>
+<li>An election or a season is one observation, not many. Errors are correlated
+within a cycle, so a series with twenty elections in it has rather less
+information than twenty independent draws.</li>
+</ul>
+
+<h3>Domains where no usable series could be built</h3>
+<p>A domain is missing from this page either because nobody scores it publicly
+or because what is published cannot be joined into one comparable series. Both
+are findings, and leaving them out silently would make the page's selection look
+like the world's.</p>
+<ul>
+<li><strong>Epidemic forecasting</strong> has no series spanning more than three
+seasons on one definition. CDC's FluSight changed its target in 2021-22 (weighted
+ILI to hospital admissions) and its horizon convention again in 2023-24; the
+pre-2021 era scored an exponentiated multibin log score that is on no common
+scale with the weighted interval score used since. Worse, the relative skill
+published per season is <em>pairwise</em>, measured against whichever other
+models submitted that season and a baseline re-estimated each year, so an
+apparent fall from 0.71 to 0.62 may be a change in the competitor pool rather
+than in anybody's forecast. The COVID-19 hub series shown here is quarterly over
+three years within a single pandemic, and tracks the epidemic's phase rather
+than the calendar. A real epidemiology series would require rescoring the hub's
+own model outputs with one fixed horizon set and one fixed definition, and would
+still not bridge 2021-22.</li>
+<li><strong>Machine-learned weather models, as a series.</strong> This is the
+one most relevant to why this collection exists, and it does not exist. Every
+published comparison of an ML model against the physics-based models is a
+<em>one-off fixed test period</em> — GraphCast on 2018, Pangu-Weather on 2018,
+GenCast on 2019, WeatherBench 2 on 2020 and 2022, ECMWF's own AIFS on 2023 —
+so there is no dated, like-for-like, year-by-year series to put beside the
+operational ones above. ECMWF's live AI-versus-IFS chart plots score against
+forecast day for one rolling season and keeps no archive. What can be said from
+operational verification is that through 2025 the ML models have not bent
+ECMWF's own curve; the measurable change in that window is a slowdown that
+predates them. The clearest dated AI credit in this domain is not ECMWF's but
+the National Hurricane Center's 2025 verification report, which records that
+one model, Google DeepMind's ensemble mean, slightly outperformed the official
+forecast at 12 to 72 hours, and beat it and every consensus aid at 48 to 120
+hours in the east Pacific. 2025 is the first season NHC used AI guidance
+operationally; the 2025 row of all eight hurricane series carries that quote,
+credited <code>unknown</code> rather than <code>ai</code>, because the official
+forecast remains a human product.</li>
+<li><strong>Published forecast-tournament calibration.</strong> FiveThirtyEight's
+"Checking Our Work" was the only cross-cycle scoring series computed the same way
+over many years. ABC shut the site down in March 2025 and every path under it now
+returns an HTML page; the GitHub repository retains one cycle. Nothing else
+published scores the same race universe with the same rule across cycles, so
+splicing sources would answer the question falsely.</li>
+<li><strong>Long-horizon actuarial projection.</strong> The US Social Security
+Trustees publish a verification table at a four-year lead and nothing longer, so
+the 10-, 25- and 75-year projections that matter most to the programme have no
+published accuracy series at all.</li>
+</ul>
+
+<details>
+<summary>Per-series caveats, as delivered with each series</summary>
+<div id="caveats"></div>
+</details>
+"""
+
+SCRIPT = r"""
+const S = DATA.series;
+const C = DATA.domainColours;
+const THIN = DATA.thinPoints;
+
+const state = {
+  domains: new Set(S.map(s => s.domain)),
+  // A series whose whole span is a few years can post a huge percentage rate
+  // and sit at the top of the ranking while saying nothing about decades. Those
+  // are curated "short" in trends/curation.json and are off by default rather
+  // than dropped, because "no trend inside this window" is still a finding.
+  short: false,
+};
+
+const fmt = (x, d = 2) => (x === null || x === undefined || !isFinite(x))
+  ? "—" : x.toLocaleString(undefined, {maximumFractionDigits: d});
+const yr = x => (x === null || x === undefined || !isFinite(x))
+  ? "—" : String(Math.round(x));
+const signed = (x, d = 1) => (x === null || !isFinite(x)) ? "—"
+  : (x > 0 ? "+" : "") + fmt(x, d);
+const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g,
+  c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+
+const EMBED = {actions: {export: true, source: false, compiled: false,
+                         editor: false}, renderer: "svg"};
+
+function toZ(s, y) { return s.scale === "log" ? Math.log10(y) : y; }
+function fromZ(s, z) { return s.scale === "log" ? Math.pow(10, z) : z; }
+
+/* Least squares, in the browser this time: unlike the other two pages there is
+   no grid of control settings to precompute, only one fit per series and one
+   per half, and doing it here keeps the payload to the observations. */
+function ols(pts) {
+  const n = pts.length;
+  if (n < 3) return null;
+  const tm = pts.reduce((a, p) => a + p.t, 0) / n;
+  const zm = pts.reduce((a, p) => a + p.z, 0) / n;
+  let sxx = 0, sxy = 0;
+  for (const p of pts) { sxx += (p.t - tm) ** 2; sxy += (p.t - tm) * (p.z - zm); }
+  if (sxx <= 0) return null;
+  const slope = sxy / sxx;
+  const intercept = zm - slope * tm;
+  let ssr = 0, szz = 0;
+  for (const p of pts) {
+    ssr += (p.z - intercept - slope * p.t) ** 2;
+    szz += (p.z - zm) ** 2;
+  }
+  const sigma = Math.sqrt(ssr / (n - 2));
+  return {slope, intercept, n, sigma, tMean: tm, sxx,
+          se: sigma / Math.sqrt(sxx),
+          r2: szz > 0 ? 1 - ssr / szz : 1, tFirst: pts[0].t,
+          tLast: pts[n - 1].t};
+}
+
+function obs(s) {
+  return s.points
+    .filter(p => p.fitted && (s.scale !== "log" || p.y > 0))
+    .map(p => ({t: p.t, y: p.y, z: toZ(s, p.y), label: p.label,
+                credit: p.credit, url: p.url}));
+}
+
+/* A slope in log10 units per year becomes a percentage per year. For a linear
+   series the same question has no single answer, so the percentage is taken
+   against the series' own mean level and labelled as such. */
+function seriesMean(s) {
+  const pts = obs(s);
+  return pts.reduce((a, p) => a + p.y, 0) / Math.max(1, pts.length);
+}
+
+function percentPerYear(s, fit) {
+  if (!fit) return null;
+  if (s.scale === "log") return (Math.pow(10, fit.slope) - 1) * 100;
+  const mean = seriesMean(s);
+  return mean ? 100 * fit.slope / mean : null;
+}
+
+/* The same transform applied to one standard error of the slope, so that every
+   bar in the ranking gets a whisker. It has to be the same transform and the
+   same denominator as the rate, or the whisker is not on the rate's scale.
+   Without this the linear-scale series - 29 of the 41 here - drew a bare point,
+   and the ranking put a slope indistinguishable from zero at the top of the
+   chart with nothing on screen to say so. */
+function percentSe(s, fit) {
+  if (!fit || !isFinite(fit.se)) return null;
+  if (s.scale === "log") {
+    return (Math.pow(10, fit.slope + fit.se) - Math.pow(10, fit.slope - fit.se)) * 50;
+  }
+  const mean = seriesMean(s);
+  return mean ? 100 * fit.se / Math.abs(mean) : null;
+}
+
+function visible() {
+  return S.filter(s => state.domains.has(s.domain)
+    && (state.short || s.trendQuality !== "short"));
+}
+
+function fitted() {
+  const out = [];
+  for (const s of visible()) {
+    const pts = obs(s);
+    const fit = ols(pts);
+    if (!fit) continue;
+    out.push({s, pts, fit, rate: percentPerYear(s, fit)});
+  }
+  return out;
+}
+
+/* ---- controls ---------------------------------------------------------- */
+
+function controls() {
+  const domains = Array.from(new Set(S.map(s => s.domain))).sort();
+  const el = document.getElementById("controls");
+  const nShort = S.filter(s => s.trendQuality === "short").length;
+  el.innerHTML = `<div class="control"><label>Domains</label>
+      <div class="chips">${domains.map(d =>
+        `<button class="chip" data-domain="${esc(d)}" aria-pressed="true"
+          style="border-color:${C[d] || "#777"}">${esc(d)}</button>`).join("")}
+      </div></div>
+    <div class="control"${nShort ? "" : " hidden"}>
+      <label><input type="checkbox" id="short"> include short series</label>
+      <span class="note">${nShort} series span only a few years; a percentage
+        rate from one of those can top the ranking without meaning anything
+        about decades.</span>
+    </div>`;
+  el.addEventListener("click", ev => {
+    const chip = ev.target.closest(".chip");
+    if (!chip) return;
+    const d = chip.dataset.domain;
+    const on = chip.getAttribute("aria-pressed") === "true";
+    chip.setAttribute("aria-pressed", String(!on));
+    if (on) state.domains.delete(d); else state.domains.add(d);
+    render();
+  });
+  const box = document.getElementById("short");
+  if (box) box.addEventListener("change", () => {
+    state.short = box.checked;
+    render();
+  });
+}
+
+/* ---- panels ------------------------------------------------------------ */
+
+function rates() {
+  const values = fitted().map(({s, fit, rate}) => {
+    const seRate = percentSe(s, fit);
+    return {
+      series: s.title, slug: s.slug, domain: s.domain, group: s.group || "",
+      lead: s.lead || "", rate, se: seRate,
+      lo: seRate === null ? rate : rate - seRate,
+      hi: seRate === null ? rate : rate + seRate,
+      n: fit.n, r2: fit.r2,
+      span: `${yr(fit.tFirst)}–${yr(fit.tLast)}`,
+    };
+  }).filter(v => v.rate !== null && isFinite(v.rate));
+  values.sort((a, b) => a.rate - b.rate);
+  const node = document.getElementById("rates");
+  if (!values.length) { node.innerHTML = '<p class="empty">Nothing selected.</p>'; return; }
+  const ds = Array.from(new Set(values.map(v => v.domain)));
+  vegaEmbed(node, {
+    $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+    data: {values},
+    width: "container",
+    height: Math.max(200, 23 * values.length),
+    layer: [
+      {mark: {type: "bar", height: 12, cornerRadiusEnd: 2},
+       encoding: {
+         x: {field: "rate", type: "quantitative",
+             title: "Change in forecast error, per cent a year (negative is improvement)"},
+         y: {field: "series", type: "nominal", sort: values.map(v => v.series),
+             title: null, axis: {labelLimit: 300}},
+         color: {field: "domain", type: "nominal",
+                 scale: {domain: ds, range: ds.map(d => C[d] || "#777")},
+                 legend: {orient: "bottom", title: null}},
+         tooltip: [
+           {field: "series", type: "nominal", title: "series"},
+           {field: "lead", type: "nominal", title: "lead time"},
+           {field: "span", type: "nominal", title: "span"},
+           {field: "n", type: "quantitative", title: "observations"},
+           {field: "rate", type: "quantitative", format: ".2f",
+            title: "per cent a year"},
+           {field: "se", type: "quantitative", format: ".2f",
+            title: "± one standard error"},
+           {field: "r2", type: "quantitative", format: ".3f", title: "R²"},
+         ],
+       }},
+      {mark: {type: "rule", color: "#1f2328", strokeWidth: 1.2,
+              opacity: 0.55},
+       encoding: {
+         x: {field: "lo", type: "quantitative"},
+         x2: {field: "hi"},
+         y: {field: "series", type: "nominal", sort: values.map(v => v.series)},
+       }},
+      {mark: {type: "rule", color: "#1f2328", strokeWidth: 1},
+       encoding: {x: {datum: 0}}},
+    ],
+    config: {view: {stroke: null}, axis: {labelFontSize: 11, titleFontSize: 11}},
+  }, EMBED);
+}
+
+function indexed() {
+  const values = [];
+  for (const {s, pts} of fitted()) {
+    const base = pts[0].y;
+    if (!base) continue;
+    for (const p of pts) {
+      values.push({series: s.title, slug: s.slug, domain: s.domain,
+                   t: p.t, rel: p.y / base, y: p.y, label: p.label,
+                   unit: s.unit});
+    }
+  }
+  const node = document.getElementById("indexed");
+  if (!values.length) { node.innerHTML = '<p class="empty">Nothing selected.</p>'; return; }
+  const ds = Array.from(new Set(values.map(v => v.domain)));
+  vegaEmbed(node, {
+    $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+    data: {values},
+    width: "container",
+    height: 400,
+    layer: [
+      {mark: {type: "rule", color: "#999", strokeDash: [3, 3]},
+       encoding: {y: {datum: 1}}},
+      {mark: {type: "line", strokeWidth: 1.6, opacity: 0.9,
+              point: {size: 16, filled: true}},
+       encoding: {
+         x: {field: "t", type: "quantitative", title: "Year",
+             scale: {nice: false, zero: false}, axis: {format: "d"}},
+         y: {field: "rel", type: "quantitative",
+             title: "Error, as a fraction of this series' own first observation",
+             scale: {type: "log", nice: false}},
+         color: {field: "domain", type: "nominal",
+                 scale: {domain: ds, range: ds.map(d => C[d] || "#777")},
+                 legend: {orient: "bottom", title: null}},
+         detail: {field: "slug", type: "nominal"},
+         tooltip: [
+           {field: "series", type: "nominal", title: "series"},
+           {field: "label", type: "nominal", title: "period"},
+           {field: "t", type: "quantitative", format: "d", title: "year"},
+           {field: "y", type: "quantitative", format: ".4~g", title: "error"},
+           {field: "unit", type: "nominal", title: "unit"},
+           {field: "rel", type: "quantitative", format: ".3f",
+            title: "× its first value"},
+         ],
+       }},
+    ],
+    config: {view: {stroke: null}, axis: {labelFontSize: 11, titleFontSize: 11}},
+  }, EMBED);
+}
+
+function eras() {
+  const values = [];
+  for (const {s, pts} of fitted()) {
+    if (pts.length < 12) continue;
+    const mid = (pts[0].t + pts[pts.length - 1].t) / 2;
+    const early = pts.filter(p => p.t <= mid);
+    const late = pts.filter(p => p.t > mid);
+    if (early.length < 5 || late.length < 5) continue;
+    const a = ols(early), b = ols(late);
+    if (!a || !b) continue;
+    values.push({
+      series: s.title, slug: s.slug, domain: s.domain,
+      early: percentPerYear(s, a), late: percentPerYear(s, b),
+      mid: Math.round(mid), nEarly: a.n, nLate: b.n,
+    });
+  }
+  const node = document.getElementById("eras");
+  if (!values.length) { node.innerHTML = '<p class="empty">No series is long enough under these settings.</p>'; return; }
+  const all = values.flatMap(v => [v.early, v.late]).filter(isFinite);
+  const lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+  const pad = Math.max(0.5, (hi - lo) * 0.1);
+  const ds = Array.from(new Set(values.map(v => v.domain)));
+  vegaEmbed(node, {
+    $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+    width: "container",
+    height: 380,
+    layer: [
+      {data: {values: [{a: lo - pad, b: lo - pad}, {a: hi + pad, b: hi + pad}]},
+       mark: {type: "line", color: "#999", strokeDash: [4, 4]},
+       encoding: {x: {field: "a", type: "quantitative"},
+                  y: {field: "b", type: "quantitative"}}},
+      {data: {values},
+       mark: {type: "point", filled: true, size: 110, opacity: 0.85},
+       encoding: {
+         x: {field: "early", type: "quantitative",
+             title: "Per cent a year, first half of the series",
+             scale: {domain: [lo - pad, hi + pad], nice: false}},
+         y: {field: "late", type: "quantitative",
+             title: "Per cent a year, second half",
+             scale: {domain: [lo - pad, hi + pad], nice: false}},
+         color: {field: "domain", type: "nominal",
+                 scale: {domain: ds, range: ds.map(d => C[d] || "#777")},
+                 legend: {orient: "bottom", title: null}},
+         tooltip: [
+           {field: "series", type: "nominal", title: "series"},
+           {field: "mid", type: "quantitative", format: "d", title: "split at"},
+           {field: "early", type: "quantitative", format: ".2f",
+            title: "early rate (%/yr)"},
+           {field: "late", type: "quantitative", format: ".2f",
+            title: "late rate (%/yr)"},
+         ],
+       }},
+    ],
+    config: {view: {stroke: null}, axis: {labelFontSize: 11, titleFontSize: 11}},
+  }, EMBED);
+}
+
+function cardSpec(s, pts, fit) {
+  const tMin = pts[0].t, tMax = pts[pts.length - 1].t;
+  const pad = Math.max(0.5, (tMax - tMin) * 0.04);
+  const line = [];
+  for (let i = 0; i <= 60; i++) {
+    const t = tMin + (tMax - tMin) * i / 60;
+    line.push({t, y: fromZ(s, fit.intercept + fit.slope * t)});
+  }
+  const xScale = {nice: false, zero: false, domain: [tMin - pad, tMax + pad]};
+  const yScale = {type: s.scale === "log" ? "log" : "linear", nice: true,
+                  zero: false};
+  return {
+    $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+    width: "container", height: 190,
+    layer: [
+      {data: {values: line},
+       mark: {type: "line", color: "#2f6cc1", strokeWidth: 1.5},
+       encoding: {x: {field: "t", type: "quantitative", scale: xScale,
+                      title: null, axis: {format: "d"}},
+                  y: {field: "y", type: "quantitative", scale: yScale,
+                      title: s.unit}}},
+      {data: {values: pts},
+       mark: {type: "point", filled: true, size: 40},
+       encoding: {
+         x: {field: "t", type: "quantitative", scale: xScale, title: null,
+             axis: {format: "d"}},
+         y: {field: "y", type: "quantitative", scale: yScale, title: s.unit},
+         color: {field: "credit", type: "nominal",
+                 scale: {domain: ["human", "ai", "unknown"],
+                         range: ["#2f6cc1", "#c1442f", "#777777"]},
+                 legend: null},
+         href: {field: "url", type: "nominal"},
+         tooltip: [
+           {field: "label", type: "nominal", title: "period"},
+           {field: "y", type: "quantitative", format: ".4~g", title: s.unit},
+           {field: "t", type: "quantitative", format: "d", title: "year"},
+           {field: "credit", type: "nominal", title: "credited"},
+         ],
+       }},
+    ],
+    config: {view: {stroke: null},
+             axis: {labelFontSize: 10, titleFontSize: 10, grid: true,
+                    gridColor: "#e7eaee"}},
+  };
+}
+
+function cards() {
+  const host = document.getElementById("cards");
+  host.innerHTML = "";
+  const list = fitted().slice().sort((a, b) => {
+    const g = (a.s.group || "").localeCompare(b.s.group || "");
+    return g || a.rate - b.rate;
+  });
+  for (const {s, pts, fit, rate} of list) {
+    const card = document.createElement("div");
+    card.className = "card";
+    const halving = rate < 0 ? Math.log(0.5) / Math.log(1 + rate / 100) : null;
+    const ai = (s.points || []).some(p => p.credit === "ai");
+    const badges =
+      (s.trendQuality === "short"
+        ? '<span class="badge" style="background:#fff3cd;color:#7a5600">short span</span>' : "")
+      + (ai
+        ? '<span class="badge" style="background:#fbe9e7;color:#9c2a18">has an AI-credited row</span>' : "");
+    card.innerHTML = `<h4>${esc(s.title)}${badges}</h4>
+      <p class="meta">${esc(s.subtitle)}</p>
+      <div class="chartbox"></div>
+      <p class="stat"><strong>${signed(rate, 2)}% a year</strong>
+        over ${yr(fit.tFirst)}–${yr(fit.tLast)} on ${fit.n} observations,
+        R² ${fmt(fit.r2, 2)}${halving && isFinite(halving)
+          ? `; error halves every ${fmt(halving, 1)} years` : ""}.</p>
+      <p class="stat">${esc(s.preTrend || "")}</p>`;
+    host.appendChild(card);
+    vegaEmbed(card.querySelector(".chartbox"), cardSpec(s, pts, fit), EMBED);
+  }
+}
+
+function table() {
+  const rows = fitted().map(({s, pts, fit, rate}) => ({
+    title: s.title, slug: s.slug, domain: s.domain, group: s.group || "",
+    lead: s.lead || "", unit: s.unit,
+    span: `${yr(fit.tFirst)}–${yr(fit.tLast)}`,
+    n: fit.n, rate, r2: fit.r2,
+    first: pts[0].y, last: pts[pts.length - 1].y,
+    ratio: pts[0].y ? pts[pts.length - 1].y / pts[0].y : null,
+  }));
+  rows.sort((a, b) => a.rate - b.rate);
+  const cell = (v, d) => `<td class="num">${v === null ? "—" : fmt(v, d)}</td>`;
+  document.getElementById("table").innerHTML = `<table><thead><tr>
+    <th>Series</th><th>Domain</th><th>Lead</th><th>Span</th><th>Obs</th>
+    <th>% a year</th><th>R²</th><th>First</th><th>Latest</th>
+    <th>Latest ÷ first</th></tr></thead><tbody>`
+    + rows.map(r => `<tr>
+      <td><a href="${DATA.blobBase}/trends/skill/${esc(r.slug)}.csv">${esc(r.title)}</a></td>
+      <td class="num">${esc(r.domain)}</td><td class="num">${esc(r.lead)}</td>
+      <td class="num">${esc(r.span)}</td>${cell(r.n, 0)}
+      <td class="num ${r.rate < 0 ? "pos" : "neg"}">${signed(r.rate, 2)}</td>
+      ${cell(r.r2, 3)}${cell(r.first, 4)}${cell(r.last, 4)}${cell(r.ratio, 3)}
+    </tr>`).join("") + "</tbody></table>";
+}
+
+function caveats() {
+  document.getElementById("caveats").innerHTML = S.map(s => {
+    const items = (s.caveats || []).map(c => `<li>${esc(c)}</li>`).join("");
+    const links = (s.upstream || []).map(u =>
+      `<a href="${esc(u)}">${esc(u.replace(/^https?:\/\//, "").slice(0, 80))}</a>`)
+      .join("<br>");
+    return `<h3>${esc(s.title)}</h3>
+      <p class="note">${esc(s.preTrend)}</p>
+      <p class="note"><strong>Bend as described by the source:</strong> ${esc(s.bend)}</p>
+      <p class="note"><strong>AI exposure:</strong> ${esc(s.aiExposure)}</p>
+      <ul class="note">${items}</ul>
+      <p class="note">${links}</p>`;
+  }).join("") || '<p class="note">No skill series are vendored yet.</p>';
+}
+
+function render() {
+  const f = fitted();
+  const nd = new Set(f.map(x => x.s.domain)).size;
+  const ng = new Set(f.map(x => x.s.group).filter(Boolean)).size;
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  document.getElementById("controls-note").textContent =
+    `${plural(f.length, "error series", "error series")} across `
+    + `${plural(nd, "domain", "domains")} and `
+    + `${plural(ng, "verification programme", "verification programmes")}.`;
+  rates();
+  indexed();
+  eras();
+  cards();
+  table();
+}
+
+controls();
+caveats();
+render();
+"""

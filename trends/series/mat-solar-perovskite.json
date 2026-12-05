@@ -1,0 +1,26 @@
+{
+  "slug": "mat-solar-perovskite",
+  "title": "Record perovskite solar cell efficiency",
+  "subtitle": "Highest independently confirmed one-sun single-junction perovskite research-cell efficiency, from NREL's Best Research-Cell Efficiency Chart",
+  "unit": "%",
+  "direction": "higher_better",
+  "scale": "linear",
+  "domain": "energy",
+  "kind": "record",
+  "pre_trend": "Steep and fairly regular: about 1.1 percentage points per year from 2013 to 2026 (14.1% to 28.0%), but front-loaded - roughly 2.0 points per year over 2013-2016 and about 0.6 points per year since 2019.",
+  "bend": "A decelerating bend around 2019-2020, when the steep early climb settled into roughly 0.2-0.7 points per year as the cells approached the same Shockley-Queisser ceiling that caps every single-junction technology.",
+  "ai_exposure": "low, no NREL entry is credited to an AI system; machine-learning composition screening is widely used in perovskite research but no record cell on this chart is attributed to it",
+  "upstream": [
+    "https://www.nrel.gov/pv/cell-efficiency",
+    "https://web.archive.org/web/20260403110411/https://www.nrel.gov/media/docs/libraries/pv/cell-efficiency-data-table.xlsx",
+    "https://www.pv-magazine.com/2026/06/08/all-solar-cell-efficiencies-at-a-glance-updated-7/"
+  ],
+  "caveats": [
+    "This series starts at 14.1% in 2013, not at the often-quoted 3.8% from Kojima et al. 2009. The 2009 and 2011 results were not independently confirmed by an accredited test centre and so do not appear on the NREL chart; this series deliberately keeps NREL's confirmed-only rule rather than splicing in uncertified early numbers.",
+    "The same Shockley-Queisser bound applies: about 33.2% for a single junction under unconcentrated AM1.5G. Perovskite is the steepest line on the NREL chart but it cannot keep that slope.",
+    "Record perovskite cells are tiny - mostly 0.05 to 0.1 cm2, two orders of magnitude smaller than a commercial cell - and the chart does not record operational stability, which is perovskite's actual unsolved problem.",
+    "The 2026 row (28.0%, Hainan University) comes from Solar Cell Efficiency Tables version 68 via pv magazine rather than from the NREL table, because NREL's site was unreachable and the latest Internet Archive snapshot of the data table is from April 2026. Marked medium confidence.",
+    "A January 2026 claim of 27.87% by the Chinese startup SolaEon (0.076 cm2, certified by NPVM) was found in searching but is a company announcement that does not appear in the NREL table or the efficiency tables, so it is not included as a row."
+  ],
+  "n_rows": 18
+}

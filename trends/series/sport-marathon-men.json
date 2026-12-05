@@ -1,0 +1,29 @@
+{
+  "slug": "sport-marathon-men",
+  "title": "Men's marathon world record",
+  "subtitle": "Fastest ratified men's marathon ever run, IAAF/World Athletics progression, 1908-2026",
+  "unit": "s",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "human-performance",
+  "kind": "record",
+  "pre_trend": "Very regular on a linear axis: the record fell about 0.5%/year from 1908 to 1969 (2:55:18 to 2:08:34, averaging roughly 46 s off the record per year) and about 0.15%/year from 1981 to 2023 (2:08:18 to 2:00:35, roughly 11 s/year), so the series is two straight segments with a near-flat 1969-1981 plateau between them.",
+  "bend": "Decelerating overall - the big gains were 1908-1970 and the post-1981 slope is about a quarter of the early slope, with a visible 12-year flat spot 1969-1981 - but the most recent decade bends the other way: 2018-2026 took 2:01:39 to 1:59:30 (about 16 s/year), faster than any stretch since the 1960s, coinciding with carbon-plated super shoes and paced record-attempt races.",
+  "ai_exposure": "none - athletic world records are included as a no-AI control series, since no AI system has any plausible causal role in them.",
+  "upstream": [
+    "https://en.wikipedia.org/wiki/Marathon_world_record_progression#Men",
+    "https://worldathletics.org/records/by-category/world-records",
+    "https://worldathletics.org/competitions/world-athletics-label-road-races/news/sawe-two-hour-assefa-world-record-london-marathon",
+    "https://en.wikipedia.org/wiki/List_of_world_records_in_athletics"
+  ],
+  "caveats": [
+    "Marks before April 2002 were IAAF-listed 'world bests', not ratified world records; the marathon has been a ratified world record event only since 1 January 2004 (Tergat's 2003 mark was the first ratified). The series mixes the two statuses.",
+    "Marathon courses are not uniform. Several early marks were run on point-to-point or downhill courses (the Polytechnic Marathon), on courses later judged short (Suh 1947, Clayton 1969, Edelen 1963) or long (Kolehmainen 1920 at 42750 m). World Athletics only imposed modern course-measurement, drop and separation rules later.",
+    "Rows recognised only by the Association of Road Racing Statisticians (ARRS) and not by the IAAF are excluded, so the staircase is the IAAF/World Athletics lineage only.",
+    "Shoe technology: from the 2017 Nike Vaporfly onward, carbon-plated 'super shoes' are estimated to give roughly a 2-4% running-economy benefit. Every record from Kipchoge 2018 on was set in such a shoe. World Athletics capped road-shoe sole stack height at 40 mm and banned prototypes from 31 January 2020 (stack limit later revised), which legalised rather than reversed the gain.",
+    "Pacing and course selection matter: most modern records were set in Berlin or London on flat, fast, heavily paced courses. Kipchoge's 1:59:40 (Vienna 2019) and 2:00:25 (Monza 2017) are excluded because the rotating pacer and vehicle setups made them record-ineligible.",
+    "Sawe's 1:59:30 is a 65-second improvement, the largest single step since 1967; it is well attested (World Athletics report plus ratification) but is an unusually large step for this series.",
+    "Hand timing to a fifth or tenth of a second was used for early marks; values are the published ratified times."
+  ],
+  "n_rows": 44
+}

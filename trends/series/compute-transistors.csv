@@ -1,0 +1,40 @@
+date,value,label,credit,confidence,source_url,note
+1971,2250,Intel 4004,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,first single-chip microprocessor
+1972,3500,Intel 8008,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,
+1973,11000,Toshiba TLCS-12,human,low,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,"listed as ""11,000+"" in the compendium; built for the Ford EEC engine controller so commercial availability as a merchant part is doubtful; compendium cites http://www.shmj.or.jp/english/pdf/ic/exhibi739E.pdf"
+1978,29000,Intel 8086,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,compendium cites https://www.righto.com/2023/01/counting-transistors-in-8086-processor.html
+1979,68000,Motorola 68000,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,compendium cites https://spectrum.ieee.org/chip-hall-of-fame-motorola-mc68000-microprocessor
+1982,134000,Intel 80286,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,
+1984,190000,Motorola 68020,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,compendium cites http://www.realworldtech.com/arms-race/
+1985,275000,Intel 80386,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,
+1986,375000,NEC V60,human,medium,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,
+1987,730000,Hitachi Gmicro/200,human,medium,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,
+1989,1180235,Intel 80486,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,
+1990,1200000,Motorola 68040,human,medium,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,Motorola 68040; IBM POWER1 (6.9M) is excluded as a multi-chip CPU spread over separately packaged chips
+1991,1350000,MIPS R4000,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,
+1992,1680000,Alpha 21064,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,
+1993,3100000,Pentium,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,IBM POWER2 (23.0M) excluded as a multi-chip CPU implementation
+1995,9300000,Alpha 21164 EV5,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,
+1996,9660000,Alpha 21164A EV56,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,compendium cites https://web.archive.org/web/20110723210647/http://www.hotchips.org/archives/hc8/2_Mon/HC8.S1/HC8.1.2.pdf
+1998,15200000,Alpha 21264 EV6,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,
+1999,27400000,Pentium II Mobile Dixon,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,
+2000,42000000,Pentium 4 Willamette,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,
+2001,191000000,SPARC64 V,human,medium,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,compendium year of introduction; SPARC64 V was announced in 2001 but shipped in volume later
+2002,220000000,Itanium 2 McKinley,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,
+2003,410000000,Itanium 2 Madison 6M,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,
+2004,592000000,Itanium 2 (9 MB cache),human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,
+2006,1700000000,Dual-core Itanium 2,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,compendium cites http://www.intel.com/pressroom/kits/itanium2/
+2008,1900000000,Six-core Xeon 7400,human,medium,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,
+2010,2300000000,Xeon Nehalem-EX,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,compendium cites http://www.intel.com/pressroom/archive/releases/20090526comp.htm
+2011,2600000000,Xeon Westmere-EX,human,medium,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,
+2012,5000000000,Xeon Phi (61-core),human,medium,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,Xeon Phi SE10X coprocessor; 61 x86 cores; compendium cites http://www.techpowerup.com/gpudb/1891/xeon-phi-se10x.html
+2014,5560000000,Xeon Haswell-E5,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,compendium cites http://www.pcper.com/reviews/Processors/Intel-Xeon-E5-2600-v3-Processor-Overview-Haswell-EP-18-Cores/5
+2015,10000000000,SPARC M7,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,IBM z13 Storage Controller (7.1B) excluded as a cache chip rather than a CPU; compendium cites http://www.enterprisetech.com/2014/08/13/oracle-cranks-cores-32-sparc-m7-chip/
+2017,19200000000,AMD Epyc (32-core),human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,first-generation 32-core AMD Epyc; 4-die multi-chip module
+2019,39540000000,AMD Epyc Rome,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,AMD Epyc Rome; 8 CCD chiplets + 1 I/O die in one package
+2021,57000000000,Apple M1 Max,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,Apple M1 Max; monolithic die; compendium cites https://www.bbc.com/news/technology-58917992
+2022,114000000000,Apple M1 Ultra,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,Apple M1 Ultra; two M1 Max dies joined by UltraFusion in one package; compendium cites https://www.apple.com/newsroom/2022/03/apple-unveils-m1-ultra-the-worlds-most-powerful-chip-for-a-personal-computer/
+2023,134000000000,Apple M2 Ultra,human,high,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,Apple M2 Ultra; two M2 Max dies; compendium cites https://www.apple.com/newsroom/2023/06/apple-introduces-m2-ultra/
+2024,146000000000,AMD Instinct MI300A,human,medium,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,APU: 24 Zen4 x86 cores plus CDNA3 GPU chiplets in one package; compendium dates it 2024 though AMD announced it in Dec 2023; compendium cites https://www.amd.com/en/products/accelerators/instinct/mi300/mi300a.html
+2025,184000000000,Apple M3 Ultra,human,high,https://www.apple.com/newsroom/2025/03/apple-reveals-m3-ultra-taking-apple-silicon-to-a-new-extreme/,two M3 Max dies joined by UltraFusion; taken from Apple's own announcement because the compendium microprocessor table has no M3 Ultra row
+2026,227000000000,NVIDIA Vera (88-core MCM),human,low,https://en.wikipedia.org/wiki/Transistor_count#Microprocessors,transistor count sourced by the compendium to a SemiAnalysis newsletter; NVIDIA has not published a figure. Vera entered full production in 2026 with partner availability in H2 2026; compendium cites https://newsletter.semianalysis.com/p/vera-rubin-extreme-co-design-an-evolution

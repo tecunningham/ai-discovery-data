@@ -1,0 +1,28 @@
+{
+  "slug": "eia-oil-price",
+  "title": "EIA Annual Energy Outlook crude oil price projections",
+  "subtitle": "Imported crude oil price (imported refiner acquisition cost, the series EIA labels the \"world oil price\" in older AEOs), AEO Reference case, in real 2012 US dollars per barrel",
+  "unit": "2012 USD per barrel",
+  "scale": "log",
+  "error_metric": "ratio",
+  "domain": "energy",
+  "kind": "forecast",
+  "n_vintages": 31,
+  "vintage_span": "1994-2025",
+  "direction_of_bias": "The bias is emphatically NOT one-directional: AEO vintages from 1994 to about 2004 projected oil prices far too low (the AEO2003 Reference case 5 years out was 0.30x the realised price, and the 1998-2004 vintages are typically 0.3-0.5x at a 10-year horizon), while vintages from about 2009 to 2015 projected them far too high (AEO2011-AEO2015 are 1.8-2.6x realised at 5 years and AEO2010 is 3.1x at 10 years), with the sign flipping around the 2008 price spike and again, mildly, after 2016; at a 5-year horizon the median absolute error is about 49% (mean 52%, 12 of 26 vintages too high) and at 10 years about 65% (mean 67%, 9 of 21 too high), so the errors are large and roughly symmetric in direction rather than a persistent one-way miss like the solar-capacity forecasts.",
+  "upstream": [
+    "https://www.eia.gov/outlooks/aeo/retrospective/",
+    "https://www.eia.gov/outlooks/aeo/retrospective/csv/dashappdata_allcases.csv",
+    "https://www.eia.gov/outlooks/aeo/retrospective/archive/2022/",
+    "https://www.eia.gov/outlooks/aeo/retrospective/excel/AEO%202022%20Retrospective%20(all%20tables).xlsx"
+  ],
+  "caveats": [
+    "Two sources are spliced. AEO2005-AEO2025 come from the AEO 2025 Retrospective machine-readable data file, which EIA publishes already rebased to real 2012 dollars. AEO1994-AEO2004 come from Table 4a of the AEO 2022 Retrospective workbook, which publishes each AEO in that AEO's own dollar year; those 11 vintages were divided by the GDP chain-type price index for their dollar year (2012=1), taken from the same 2025 data file. Applying that conversion to AEO2005-AEO2022 reproduces EIA's own 2012-dollar numbers to within 0.3%, so the splice is consistent, but the pre-2005 rows are marked confidence=medium because of it.",
+    "Deflator: the GDP chain-type price index published in the AEO Retrospective data file itself (column ECI_INDX_NA_NA_GDP_NA_NA_Y09EQ1D3Z, which despite its legacy name equals exactly 1.000 in 2012). Actuals are deflated with the same index, so forecast and actual are on identical footing.",
+    "There is no AEO2024; EIA skipped that edition, so the vintage list runs 1994-2023 and then 2025.",
+    "Each AEO's projection table opens with one or two years that are history or near-complete estimates rather than projections. Only target years at or after the AEO's own publication year are kept, so the shortest horizon in the file is 0 years.",
+    "The 2022 and 2025 Retrospectives disagree for three vintages. For AEO2009 the 2022 workbook gives a 2009 nominal price of $39.99/bbl while the 2025 data file gives $61.09/bbl (AEO2009 had an early release in December 2008 and an updated Reference case in April 2009). For AEO2015 and AEO2016 the 2022 workbook's figures look like the light sweet/Brent series rather than the imported refiner acquisition cost. This file uses the 2025 data file for all three, since it is the later publication and is internally consistent with the imported-RAC actuals.",
+    "Vintages are recorded as the AEO edition year only. AEO full reports were released between January and April of their edition year (AEO2012 and AEO2016 later in the year), so the true information cutoff is a few months before the stated vintage in some cases.",
+    "Actuals run to 2024, the last complete year in EIA's historical series as of the August 2025 data pull; target years 2025 onward have no realised value yet."
+  ]
+}

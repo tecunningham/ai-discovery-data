@@ -25,6 +25,26 @@ A companion [cumulative index](CUMULATIVE.md) redraws every series in one
 shared format — a single step function of progress to date, declining toward
 zero where the series has a known denominator.
 
+Three cross-series dashboards sit alongside the problem folders and ask a
+different question of a different selection of series — not *is this
+accelerating?* but *was it on trend, and what was the trend worth?* They are
+built from [`trends/`](trends/), which holds series chosen because a long
+stretch of each is close to straight on a linear or a log axis.
+
+- [**Curve bending**](docs/bending.html) — fit a pre-trend up to a break year you
+  choose, extrapolate it, and see every later observation against it, in native
+  units and in years ahead of schedule.
+- [**Has forecast error fallen?**](docs/forecast-skill.html) — realised
+  verification statistics from the domains that forecast repeatedly and score
+  themselves: weather, elections, macroeconomics, actuarial projection, sport,
+  epidemics.
+- [**How wrong were the forecasts?**](docs/forecast-error.html) — backtests of
+  those extrapolations against what happened, beside published institutional
+  projections of the same shape.
+
+[`trends/README.md`](trends/README.md) documents the schema, the curation layer
+and the series that were investigated and rejected.
+
 ## Series
 
 <!-- BEGIN GENERATED: series-index -->

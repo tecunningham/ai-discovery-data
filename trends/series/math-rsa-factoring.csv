@@ -1,0 +1,18 @@
+date,value,label,credit,confidence,source_url,note
+1991-04-01,330,RSA-100,human,high,https://en.wikipedia.org/wiki/RSA_Factoring_Challenge,100 decimal digits; Arjen K. Lenstra; quadratic sieve
+1992-04-14,364,RSA-110,human,high,https://en.wikipedia.org/wiki/RSA_Factoring_Challenge,110 decimal digits; Lenstra & Manasse; quadratic sieve
+1993-07-09,397,RSA-120,human,high,https://en.wikipedia.org/wiki/RSA_Factoring_Challenge,120 decimal digits; Denny Dodson Lenstra & Manasse; quadratic sieve
+1994-04-26,426,RSA-129,human,high,https://en.wikipedia.org/wiki/RSA_Factoring_Challenge,"129 decimal digits; Atkins Graff Lenstra Leyland and about 600 volunteers; MPQS, about 5000 MIPS-years. Posed by Martin Gardner in 1977"
+1996-04-10,430,RSA-130,human,high,https://en.wikipedia.org/wiki/RSA_Factoring_Challenge,130 decimal digits; Lenstra et al.; first RSA-challenge record using the general number field sieve
+1999-02-02,463,RSA-140,human,high,https://en.wikipedia.org/wiki/RSA_Factoring_Challenge,140 decimal digits; te Riele et al.; GNFS
+1999-08-22,512,RSA-155,human,high,https://en.wikipedia.org/wiki/RSA_Factoring_Challenge,155 decimal digits; te Riele et al.; GNFS. First 512-bit RSA modulus factored
+2002-01-19,524,cofactor of 2^953+1,human,low,https://members.loria.fr/PZimmermann/records/factor-previous.html,"158 decimal digits; University of Bonn group on about 25 PCs. Bit length derived from the digit count (522-525), source gives digits only"
+2003-04-01,530,RSA-160,human,high,https://en.wikipedia.org/wiki/RSA_Factoring_Challenge,160 decimal digits; Franke Bahr Kleinjung Lochter & Boehm at Bonn and BSI
+2003-12-03,576,RSA-576,human,high,https://en.wikipedia.org/wiki/RSA_Factoring_Challenge,174 decimal digits; Franke Kleinjung Montgomery te Riele et al.; won a US$10000 prize
+2005-05-02,584,cofactor of 11^281+1,human,low,https://members.loria.fr/PZimmermann/records/factor-previous.html,"176 decimal digits; Aoki Kida Shimoyama & Ueda at NTT and Rikkyo University. Bit length derived from the digit count (582-585), source gives digits only"
+2005-05-09,663,RSA-200,human,high,https://en.wikipedia.org/wiki/RSA_Factoring_Challenge,"200 decimal digits; Bahr Boehm Franke & Kleinjung at Bonn/BSI on 80 Opterons. RSA-640 (640 bits) followed in Nov 2005 but was smaller, so it is not a record row"
+2009-12-12,768,RSA-768,human,high,https://en.wikipedia.org/wiki/RSA_Factoring_Challenge,232 decimal digits; Kleinjung Aoki Franke Lenstra Thome et al.; about 2000 core-years
+2019-12-02,795,RSA-240,human,high,https://en.wikipedia.org/wiki/RSA_Factoring_Challenge,240 decimal digits; Boudot Gaudry Guillevic Heninger Thome & Zimmermann with CADO-NFS
+2020-02-28,829,RSA-250,human,high,https://caramba.loria.fr/rsa250.txt,"250 decimal digits; Boudot Gaudry Guillevic Heninger Thome & Zimmermann; about 2700 core-years. Stood as the record for 6.5 years"
+2026-09-03,862,RSA-260,ai,high,https://cognition.com/blog/factoring-rsa-260,"260 decimal digits; Eric Lu at Cognition. GPU CADO-NFS about 4900 GPU-days. The post credits the Devin agent with most of the implementation: ""Devin is a sufficiently powerful software engineer to solve a challenging problem"" and ""My name is on the result but it's not clear to me how to apportion credit among myself Devin"" and the hardware"
+2026-09-19,896,RSA-896,ai,high,https://saweis.net/posts/rsa-896.html,"270 decimal digits; Stephen A. Weis. The post says ""I factored with Claude on September 19 2026"" and ""Claude was used to port CADO-NFS to run on GPUs""; up to 256 nodes of 8 H100s for about 30 GPU-years over 10.07 days. Current record as of 2026-12-04"

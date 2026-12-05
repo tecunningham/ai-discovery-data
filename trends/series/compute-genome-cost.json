@@ -1,0 +1,27 @@
+{
+  "slug": "compute-genome-cost",
+  "title": "Cost to sequence one human genome",
+  "subtitle": "NHGRI Genome Sequencing Program production cost per human-sized (3000 Mb) genome, US dollars, 2001-2022",
+  "unit": "USD",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "biology",
+  "kind": "record",
+  "pre_trend": "Log-linear from Sep 2001 to Oct 2007: cost per genome falls from $95.3M to $7.15M, halving every ~1.7 years (OLS on log cost, R2 = 0.96) - i.e. slightly faster than Moore's law over that span.",
+  "bend": "Sharp downward bend at January 2008, when the GSP centers switched from Sanger capillary sequencing to massively parallel 'second-generation' platforms: cost per genome drops from $7.15M (Oct 2007) to $3.06M (Jan 2008) to $752K (Jul 2008), and the 2008-2015 segment halves every ~0.9 years; after ~2015-2016 the series flattens again to a ~3.5-year halving time and is roughly flat (~$500-900) from 2019 on.",
+  "ai_exposure": "none - the 2008 bend is a sequencing-chemistry and instrument change (454/Illumina/SOLiD), with no AI involvement; this series is included as a reference case for what a genuine technology-driven bend looks like.",
+  "upstream": [
+    "https://www.genome.gov/about-genomics/fact-sheets/DNA-Sequencing-Costs-Data",
+    "https://www.genome.gov/sites/default/files/media/files/2023-05/Sequencing_Cost_Data_Table_May2022.xls"
+  ],
+  "caveats": [
+    "These are NHGRI production costs at NHGRI-funded sequencing centers, not a market price and not what a consumer or clinic pays. Included: labour, administration, management, utilities, reagents, consumables, instruments amortised over three years, production informatics, data submission and related indirect costs. Excluded: quality assessment, technology development, bioinformatics tool development, project management, informatics equipment and all downstream analysis (assembly, alignment, variant calling, interpretation).",
+    "'Cost per genome' is derived from the same underlying data as cost per Mb, not measured per project: it assumes a 3000 Mb genome and a platform-dependent coverage factor (6x for Sanger, 10x for 454, 30x for Illumina/SOLiD). The platform change at Jan 2008 therefore changes the coverage assumption at the same moment as the chemistry, so part of the step is definitional.",
+    "Quality basis changes at the bend too: Sanger data are costed at Phred Q20 minimum; for second-generation platforms NHGRI accepts each manufacturer's own quality scores as 'equivalent to or greater than Q20'.",
+    "The published series flattens after ~2019 and is noisy quarter to quarter (e.g. $606 in May 2019, $942 in Aug 2019, $851 in Feb 2021); do not read short runs as trend.",
+    "NHGRI last updated the downloadable table in May 2022 (file dated May 2023), so the series stops at 2022-05-31 and does not cover the post-2022 period in which vendors have advertised sub-$200 genomes.",
+    "Dollars are nominal, not inflation-adjusted.",
+    "Dates are the quarter-end dates NHGRI publishes; the cadence is roughly semi-annual in 2001-2003, quarterly from 2004 to 2015, then irregular quarterly."
+  ],
+  "n_rows": 78
+}

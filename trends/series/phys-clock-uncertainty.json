@@ -1,0 +1,28 @@
+{
+  "slug": "phys-clock-uncertainty",
+  "title": "Best atomic clock fractional frequency uncertainty",
+  "subtitle": "Lowest published systematic (fractional) frequency uncertainty of any atomic clock, dimensionless, by the year the evaluation was published",
+  "unit": "dimensionless (fractional frequency uncertainty)",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "physics",
+  "kind": "record",
+  "pre_trend": "Log-linear over the whole span 1955-2025, improving at 0.82 decades per order of magnitude (1.22 orders of magnitude per decade) on an OLS fit to log10(value); the fit is almost unchanged if split at 1999 (0.83 decades/order for 1955-1999, 0.74 for 1999-2025), making this one of the straightest log-linear frontiers in science.",
+  "bend": "None visible. The handover from caesium microwave standards to optical clocks around 2006 produced a one-off step of roughly an order of magnitude but did not change the slope; the last four records (2019, 2024, 2025) are spaced more widely and improve by factors of ~1.2-1.7 rather than ~10, which is the first hint of flattening but is not yet a bend on this fit.",
+  "ai_exposure": "low - clock records come from apparatus engineering, systematic-shift evaluation and metrology, with no source crediting an AI system for any record here.",
+  "upstream": [
+    "https://tf.nist.gov/general/pdf/2039.pdf",
+    "https://tf.nist.gov/cesium/atomichistory.htm",
+    "https://arxiv.org/abs/2504.13071",
+    "https://arxiv.org/abs/2403.10664"
+  ],
+  "caveats": [
+    "Two different quantities are chained together: 'accuracy' as NBS/NIST reported it for the caesium beam standards (Lombardi et al. Table 1, 'best published accuracy') and 'total systematic uncertainty' as modern optical-clock papers report it. They are close in spirit but not identically defined, and the older figures are not accompanied by modern uncertainty budgets.",
+    "Dating is imprecise for several caesium rows. NIST's table gives each standard's best published accuracy and its years of service, but not always the year that accuracy was reached; rows where the text says 'eventually reached' (NBS-6, NIST-7) are marked medium confidence and could be one to several years late.",
+    "A clock's systematic uncertainty is not the same as its demonstrated agreement with another clock, nor the same as the uncertainty of an absolute frequency measurement against the SI second (which is floored by caesium). This series tracks the former.",
+    "Non-US laboratories (PTB, NPL, RIKEN, SYRTE, NMIJ, NICT) have held or tied records at several points; the series is dominated by NIST/JILA results because those are the ones with clearly published record claims. A PTB Yb+ single-ion clock at 3x10^-18 (2016) and a VTT MIKES Sr+ clock at 7.9x10^-19 are examples of near-record results not shown.",
+    "An arXiv preprint of December 2025 (arXiv:2512.07346) reports 1.1x10^-19 and 1.4x10^-19 for two Lu+ single-ion references. It is not peer-reviewed and is a two-system comparison rather than a single-clock evaluation, so it is excluded; if it stands it would be a large step below the 2025 record.",
+    "Rosenband et al. Science 319, 1808 (2008) reported Al+ and Hg+ systematics between the 2006 and 2010 rows, but the published and NIST-catalogue values disagree (2.3 vs 2.4 x 10^-17 for Al+), so no 2008 row is included."
+  ],
+  "n_rows": 16
+}

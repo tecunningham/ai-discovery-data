@@ -1,0 +1,26 @@
+{
+  "slug": "math-pi-digits",
+  "title": "Decimal digits of pi computed",
+  "subtitle": "Number of decimal digits of pi computed, by date of the record computation, electronic-computer era only (1949 onward)",
+  "unit": "decimal digits",
+  "direction": "higher_better",
+  "scale": "log",
+  "domain": "computing",
+  "kind": "record",
+  "pre_trend": "Log-linear over the whole 1949-2025 span: the digit count doubles every 1.87 years (x10 every 6.2 years), R2 = 0.97 over 50 records. The slope is mildly concave - doubling every 2.0 years over 1949-2000 and every 2.8 years over 2000-2025 - but there is no break.",
+  "bend": "None visible. The only structural change is a shift of platform rather than of rate: the record left supercomputers for single commodity PCs with Bellard in 2009 and has since been set by storage-hardware vendors and media companies (StorageReview, Linus Media Group, Kioxia, Micron), where the binding constraint is disk bandwidth and uptime, not algorithms.",
+  "ai_exposure": "low - every record since 2009 is the same y-cruncher program running the Chudnovsky series on bigger storage; no record has been credited to an AI system.",
+  "upstream": [
+    "https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi",
+    "https://www.guinnessworldrecords.com/news/commercial/2026/6/pi-high-computing-achievement-technology-companies-calculate-pi-to-340-trillionth-digit"
+  ],
+  "caveats": [
+    "Checked 2026-12-04: 314 trillion digits (StorageReview with Micron, 2025-11-23) is the current record; Guinness World Records recognised it in June 2026. No 2026 record was found. The Guinness headline says '340 trillionth' but its body text says 314 trillion, which appears to be a headline error.",
+    "Hand-computation records are deliberately excluded from the CSV so the series is a single technology regime. The last pre-computer records were Ferguson 620 digits (1946), 710 (1947-01), 808 (1947-09) and Smith & Wrench 1120 (1949), all with desk calculators; adding them would extend the log-linear fit only slightly and with much worse date precision.",
+    "Only rows that were records at the time are included. Omitted non-records from the upstream table: Gerard 20000 (1961), Ushiro & Kanada 10013395 (1983-10-31), Kanada & Takahashi 3221220000 (1995-06-26) and Ranous 100 trillion (2023-04-18), which exactly tied Iwao's 2022 figure rather than beating it.",
+    "The two 1981 records (2000036 and 2000050 digits) differ by 14 digits and their within-year order is uncertain; both are marked medium confidence. The July 1989 Chudnovsky billion-digit row is placed after the 1989-07-13 Kanada row on Wikipedia's ordering alone.",
+    "'Digits computed' is not uniformly verified across the series; modern runs are checked by computing a block of hexadecimal digits with the BBP formula, earlier ones by recomputation with a second algorithm.",
+    "Several modern records are set by commercial sponsors as marketing exercises, so the timing of announcements can be tuned to Pi Day (14 March) - three records fall on that date."
+  ],
+  "n_rows": 50
+}

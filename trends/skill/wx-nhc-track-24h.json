@@ -1,0 +1,30 @@
+{
+  "slug": "wx-nhc-track-24h",
+  "title": "NHC Atlantic track forecast error, 24 h",
+  "subtitle": "Annual mean great-circle error of the National Hurricane Center official (OFCL) track forecast at 24 h lead, Atlantic basin tropical storms and hurricanes (tropical depressions excluded), verified against the NHC best track.",
+  "unit": "nautical miles",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "weather",
+  "group": "nhc-track",
+  "lead": "24 h",
+  "kind": "level",
+  "pre_trend": "Falls about 2.8% a year over 1970-2025 (84 n mi in 1970 to 32 n mi in 2025), but the decline is far from uniform: only about 0.8% a year 1970-1990, then about 4.3% a year 1990-2010.",
+  "bend": "Yes - the series is nearly flat through the 1970s and 1980s and then steepens sharply around 1990, when global models, satellite data assimilation and consensus aids started to drive the official forecast; the rate eases to about 2.7% a year after 2010.",
+  "ai_exposure": "low - the series measures the human-issued official forecast; AI model guidance (Google DeepMind) entered NHC operations only in 2025 and beat NHC at 12-72 h that season, so future rows are exposed but no row yet is AI-credited.",
+  "upstream": [
+    "https://www.nhc.noaa.gov/verification/verify5.shtml",
+    "https://www.nhc.noaa.gov/verification/pdfs/1970-present_OFCL_ATL_annual_trk_errors_noTDs.pdf",
+    "https://www.nhc.noaa.gov/verification/",
+    "https://www.nhc.noaa.gov/verification/pdfs/Verification_2025.pdf"
+  ],
+  "caveats": [
+    "Verification population is Atlantic basin tropical storms and hurricanes only; forecasts for tropical depressions are excluded throughout, because pre-1989 depression forecasts are not available in digital form. NHC's parallel 1989-2025 table that includes depressions gives slightly different levels but the same trend.",
+    "The sample is homogeneous with the best-track 5-day CLIPER5 model and includes subtropical systems, so the set of verified cases is not identical from year to year.",
+    "Errors are recomputed each year against the current best-track database (as of 12 May 2026 for this edition), so historical values shift slightly between editions of the table.",
+    "Sample sizes vary enormously by season (N=3 at 72 h in 1970 vs N=203 at 12 h in 2025); quiet seasons are noisy and early-1970s long-lead values rest on a handful of forecasts.",
+    "36-h forecasts began in 1988; 96- and 120-h forecasts began in 2001.",
+    "2025 is the first season in which NHC used AI-based model guidance operationally. The official forecast remains a human product, so no row is credited to AI."
+  ],
+  "n_rows": 56
+}

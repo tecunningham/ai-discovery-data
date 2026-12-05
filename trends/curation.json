@@ -1,0 +1,246 @@
+{
+  "_comment": [
+    "Editorial corrections applied on top of each series' own JSON header by",
+    "lib/bending.py's load_curation(). The header beside each CSV describes the",
+    "series as its source gives it; this file holds the judgments this",
+    "collection makes about it, each with a reason, so that refetching a series",
+    "cannot quietly drop them and so that a reader can see in one place every",
+    "place the pages depart from what upstream says.",
+    "",
+    "fit_from is where the straight stretch starts. break_at is the break the",
+    "source itself names, which is what the dashboards fit up to by default;",
+    "both reasons are quoted or paraphrased from the series' own pre_trend and",
+    "bend fields rather than chosen to produce a result. valid_through marks",
+    "where a series stops measuring what it claims to measure: observations",
+    "after it are drawn and are never fitted, scored, or counted as a deviation.",
+    "trend_quality marks a series whose shape is set by something other than the",
+    "process being tracked; an irregular series is drawn and is kept out of the",
+    "aggregate statistics by default. kind corrects a series filed as a record",
+    "that is not monotone.",
+    "",
+    "The forecasts section only sets how a topic is drawn. A topic whose forecast and outcome are both dates, or that has not resolved, is not a projection path and must not be drawn as one."
+  ],
+  "series": {
+    "astro-exoplanets": {
+      "fit_from": "1995",
+      "fit_from_reason": "Log-linear 1995-2013; 1992 and 1994 are the two pulsar planets, a different detection regime with a three-year gap after it.",
+      "break_at": "2013",
+      "break_at_reason": "Kepler's bulk statistical validations begin the year after, producing 872 in 2014 and 1504 in 2016.",
+      "valid_through": "2025",
+      "valid_through_reason": "The archive was queried on 2026-12-04, so the 2026 bin is a partial year and would read as a collapse.",
+      "trend_quality": "regular"
+    },
+    "astro-minor-planets": {
+      "fit_from": "1850",
+      "fit_from_reason": "Log-linear from about 1850 to 1990, roughly an order of magnitude every 45 to 50 years; before 1850 the counts are single objects found by eye.",
+      "break_at": "1997",
+      "break_at_reason": "LINEAR at Socorro began automated CCD sweeps in 1998: 5,324 in 1997, 16,006 in 1998, 50,854 by 2000.",
+      "valid_through": "2010",
+      "valid_through_reason": "The list counts objects numbered today, binned by discovery year, and numbering needs a secure multi-opposition orbit. Bins from 2011 on hold only the fraction already numbered - 45 for 2024 against 72,775 for 2005 - so the apparent collapse is the backlog, not the discovery rate.",
+      "trend_quality": "regular"
+    },
+    "astro-gravitational-waves": {
+      "valid_through": "2024",
+      "valid_through_reason": "GWOSC publishes O4 in batches and the latest event in the public catalog is 2025-02-07, so the 2025 bin is a release schedule rather than a detection rate.",
+      "trend_quality": "irregular",
+      "trend_quality_reason": "The series is a step function on observing runs: structural zeros in 2016, 2018, 2021 and 2022 when the interferometers were down for upgrades, and two steps of about tenfold and twofold when O3 and O4 began. No axis makes it straight, so no extrapolation from it means anything. It is kept as the worked example of a series that must not be fitted."
+    },
+    "astro-nearest-bh": {
+      "fit_from": "1972",
+      "fit_from_reason": "The whole series; there is nothing before Cygnus X-1.",
+      "break_at": "2026",
+      "break_at_reason": "Gaia DR4 was released in December 2026 and the record fell twice in 48 hours.",
+      "trend_quality": "regular",
+      "note": "Three observations before 2026, which is below the point at which this collection calls a fit thin. That is the finding rather than a defect: the chart these pages answer fitted the same three points."
+    },
+    "astro-redshift-record": {
+      "fit_from": "1960",
+      "fit_from_reason": "log(1+z) rises at 0.0183 dex/yr with r-squared 0.90 over 1960-2016; the 1956 row predates the run.",
+      "break_at": "2021",
+      "break_at_reason": "JWST began science operations in mid-2022; 2016-2022 is a flat stretch because HST had reached its limit at GN-z11.",
+      "trend_quality": "regular"
+    },
+    "compute-genome-cost": {
+      "kind": "level",
+      "kind_reason": "NHGRI's quarterly production cost is an observed level, not a record: it rose between 2005-04-30 and 2005-07-31 and in a few later quarters. Filing it as a record would assert a staircase the source does not have.",
+      "fit_from": "2001",
+      "fit_from_reason": "Log-linear from September 2001 to October 2007, halving every 1.7 years, r-squared 0.96 - the whole Sanger era.",
+      "break_at": "2007-10",
+      "break_at_reason": "The GSP centers switched to massively parallel platforms in January 2008; cost per genome falls from $7.15M in October 2007 to $752K by July 2008."
+    },
+    "compute-top500": {
+      "fit_from": "1993",
+      "fit_from_reason": "Log-linear and very regular over the whole run to June 2013, r-squared 0.991 across 41 lists.",
+      "break_at": "2013-06",
+      "break_at_reason": "The source dates the slowdown to the June 2013 list: a factor of ten every 3.56 years before it, every 6.30 years after."
+    },
+    "compute-transistors": {
+      "fit_from": "1971",
+      "fit_from_reason": "Log-linear across the whole span, doubling every 2.03 years, r-squared 0.992.",
+      "break_at": "2013",
+      "break_at_reason": "No break is claimed for this series. The year is set to match compute-top500 so the two can be read against each other: the question is whether the transistor record slowed when the LINPACK record did."
+    },
+    "math-goldbach-verification": {
+      "fit_from": "1885",
+      "fit_from_reason": "The whole run, but only six points fall before 1998 and eighteen of twenty-five are milestones of one project.",
+      "break_at": "2007",
+      "break_at_reason": "The record has not moved since 4e18 in 2012, and the source attributes the stop to the project ending rather than to the problem getting harder.",
+      "trend_quality": "irregular",
+      "trend_quality_reason": "Eighteen of twenty-five rows are progress reports from a single verification project between 2003 and 2012, so the slope measures one group's compute budget rather than a field's rate. Kept because that is a common and under-recognised failure of record series, not because the trend means much."
+    },
+    "math-largest-prime": {
+      "fit_from": "1951",
+      "fit_from_reason": "Log-linear and steady over 1951-2024, doubling every 3.8 years, r-squared 0.97, with no slope change across the mainframe, Cray and GIMPS eras. The four centuries before 1951 are hand computation and belong to a different process.",
+      "break_at": "2018-12",
+      "break_at_reason": "The 5.9-year gap from M82589933 to M136279841 is the longest record-free interval since 1963-1971, and the record has not moved since October 2024."
+    },
+    "math-pi-digits": {
+      "fit_from": "1949",
+      "fit_from_reason": "Log-linear across the whole 76-year machine era, doubling every 1.87 years, r-squared 0.97.",
+      "break_at": "2019",
+      "break_at_reason": "No break is claimed for this series. The year is a neutral recent cut, chosen so the last three records can be read against the preceding seventy years."
+    },
+    "math-rsa-factoring": {
+      "fit_from": "1991",
+      "fit_from_reason": "Linear in bits from 1991 to 2020, 17.0 bits per year, r-squared 0.94 over fifteen records.",
+      "break_at": "2020-02",
+      "break_at_reason": "RSA-250 stood for six and a half years; the next two records landed sixteen days apart in September 2026 and both are AI-credited."
+    },
+    "sport-100m-men": {
+      "fit_from": "1968",
+      "fit_from_reason": "Fully automatic timing only. Hand times run 0.2 to 0.25 s fast, so splicing the two eras would manufacture a step at the join.",
+      "break_at": "2009-08",
+      "break_at_reason": "Bolt's 9.58 has stood for over seventeen years, the longest stretch in the electronic era."
+    },
+    "sport-highjump-men": {
+      "fit_from": "1912",
+      "fit_from_reason": "5.5 mm per year over 1912-1993 in near-constant steps of one to two centimetres.",
+      "break_at": "1993-07",
+      "break_at_reason": "Sotomayor's 2.45 m has stood for over thirty-three years."
+    },
+    "sport-marathon-men": {
+      "fit_from": "1981",
+      "fit_from_reason": "There is no single straight stretch: about 0.5 percent a year from 1908 to 1969, a flat plateau to 1981, then about 0.15 percent a year. The modern run is the one a forecast made in this century would have used.",
+      "break_at": "2017",
+      "break_at_reason": "Every record from Kipchoge 2018 onward was run in carbon-plated shoes, and 2018-2026 took the record from 2:01:39 to 1:59:30, the fastest stretch since the 1960s."
+    },
+    "sport-mile-men": {
+      "fit_from": "1913",
+      "fit_from_reason": "The cleanest of the four: straight from 1913 to 1999 at 0.36 s per year.",
+      "break_at": "1999-07",
+      "break_at_reason": "El Guerrouj's 3:43.13 stood for twenty-seven years before Kerr broke it in July 2026."
+    },
+    "phys-clock-uncertainty": {
+      "fit_from": "1955",
+      "fit_from_reason": "Log-linear across the whole span at 0.82 decades per order of magnitude; splitting at 1999 barely changes the slope, which makes this the straightest series in the collection.",
+      "break_at": "2015",
+      "break_at_reason": "No break is claimed. The year is a neutral recent cut, so the last three records - which improve by factors of only 1.2 to 1.7 - can be read against the preceding sixty years."
+    },
+    "phys-accelerator-energy": {
+      "fit_from": "1953",
+      "fit_from_reason": "Log-linear 1953-1987 at 0.85 orders of magnitude per decade. Earlier machines are omitted upstream because true centre-of-mass energy pins them to the proton rest-mass floor, which is an artifact rather than the Livingston rise.",
+      "break_at": "1987",
+      "break_at_reason": "1987-2022 runs at 0.29 orders per decade, a threefold slowdown, and the record has been flat at 13.6 TeV since July 2022."
+    },
+    "phys-fusion-triple-product": {
+      "fit_from": "1957",
+      "fit_from_reason": "Log-linear 1957-1995 at 1.74 orders of magnitude per decade, nearly six orders in thirty-eight years.",
+      "break_at": "1995-02",
+      "break_at_reason": "Magnetic confinement peaked at TFTR shot 83546 in February 1995 and has not been beaten in thirty-one years; the frontier only resumed because laser inertial confinement overtook it in 2014."
+    },
+    "mat-solar-efficiency": {
+      "fit_from": "1976",
+      "fit_from_reason": "The whole confirmed-record run. The series is not regular across it - about 0.55 points a year to 1989, nearly flat to 2007, then about 0.33 - and saying so is part of what the panel shows.",
+      "break_at": "2007",
+      "break_at_reason": "The frontier resumed in 2007 after eighteen near-flat years, then stopped again at 29.1 percent in October 2018 and has not moved in eight years.",
+      "trend_quality": "irregular",
+      "trend_quality_reason": "Three different rates across one span with no single straight stretch, and a hard thermodynamic ceiling about four points above the current record. Drawn, and kept out of the aggregates, because extrapolating a bounded quantity that has already stopped is exactly the error these pages are about."
+    },
+    "mat-solar-perovskite": {
+      "fit_from": "2013",
+      "fit_from_reason": "The confirmed-record run begins at 14.1 percent in 2013; the 2009 result was never confirmed by an accredited test centre and is not on the chart the rest of the series comes from.",
+      "break_at": "2019",
+      "break_at_reason": "About 1.1 points a year overall, decelerating since 2019 as the technology approaches the same thermodynamic ceiling."
+    },
+    "mat-superconductor-tc": {
+      "fit_from": "1911",
+      "fit_from_reason": "Linear in year over the eleven records from 1911 to 1974 at 0.271 K per year, r-squared 0.97.",
+      "break_at": "1985",
+      "break_at_reason": "The cuprates took the record from 23.2 K to 125 K in twenty-seven months over 1986-88, about 150 times the prior rate."
+    },
+    "energy-battery-price": {
+      "kind": "level",
+      "kind_reason": "The survey price rose in 2022 and again in 2026, so the series is an observed level and not a monotone record.",
+      "fit_from": "2013",
+      "fit_from_reason": "Log-linear and regular over 2013-2021 at about -20 percent a year, r-squared 0.96.",
+      "break_at": "2021",
+      "break_at_reason": "The decline stopped: a metal-price spike lifted the 2022 figure and the 2026 survey is about 5 percent higher again in real terms."
+    },
+    "bio-casp": {
+      "kind": "level",
+      "reason": "a per-round best score, not a running maximum: CASP15's 86.88 is a hair below CASP14's 86.96, and the later rounds fall further. Treating it as a record would assert a monotonicity the data does not have.",
+      "valid_through": "2022",
+      "valid_through_reason": "CASP16 dropped the free-modelling/template-based labels for easy/medium/hard. The 2024 row rests on 8 'hard' units and the 2026 row on 2, against 23-39 FM units in the earlier rounds, so the apparent fall from 86.9 to 71.9 to 53.1 is mostly a change of category definition and small-sample noise rather than a regression in the field. The rows stay in the CSV, flagged confidence: low by their source, and are excluded from the fit and the trend reading.",
+      "break_at": "2018",
+      "break_reason": "CASP13, where DeepMind's A7D entry won the free-modelling category (sum-Z 61.77 against 42.63 for the next group). The larger step is CASP14 in 2020, +29 GDT_TS in one round, which the curation offers as the other pinned break.",
+      "trend_quality_reason": "Not fitted, and the reason is specific rather than a judgment call: CASP runs every two years, so the three rounds before the declared 2018 break span only four years, under this page's eight-year minimum for a fit. The page therefore cannot produce a fit at the break that matters and snaps to the next feasible one, 2022 - which puts AlphaFold2's 2020 jump inside the fitted window and reports CASP as 0.7 years behind its own trend, the opposite of what happened. A biennial series with four pre-bend points is outside what this method can ask. The card is shown with 'include irregular series' and the chart tells the story the fit cannot: 30.2, 30.5, 40.9 over three rounds, then 58.2 in 2018 when DeepMind's A7D entered and 87.0 in 2020 with AlphaFold2, against 61.0 for the next best group that year.",
+      "trend_quality": "irregular"
+    },
+    "bio-pdb": {
+      "fit_from": "1986",
+      "reason": "the archive's first decade is a handful of structures a year and is not on the log-linear stretch; the doubling-every-three-years run is roughly 1986 to 2007.",
+      "break_at": "2007",
+      "break_reason": "growth turns from log-linear to roughly linear here. Worth noting for this collection's purposes that there is no bend at 2020-21: AlphaFold2 did not change experimental deposition rates, and 2025 was the archive's fastest year."
+    },
+    "bio-cryoem-resolution": {
+      "break_at": "2013",
+      "break_reason": "direct electron detectors, the 'resolution revolution'. A second step follows at 2020 (atomic resolution on apoferritin), after which the series is flat at 1.1-1.3 angstrom.",
+      "trend_quality": "irregular",
+      "trend_quality_reason": "two step changes rather than one rate, and flat since 2020 against a physical floor. Also a best-of-year over released maps, so it tracks what was deposited as much as what was achievable.",
+      "reason": "not AI-driven; kept as a frontier series that bent hard for reasons that have nothing to do with machine learning.",
+      "kind": "level",
+      "kind_reason": "a best-of-year over maps released that year, not a running minimum: 2005's best (6.8 angstrom) is worse than 2004's (6.0), because what the series measures is what happened to be deposited, not the standing frontier."
+    }
+  },
+  "forecasts": {
+    "metaculus-agi-date": {
+      "chart": "revision",
+      "chart_reason": "Neither question has resolved, so there is no error to plot. What the rows hold is the same forecast revised 147 times, which is read against the date it was made rather than against an outcome."
+    },
+    "ai-milestone-surveys": {
+      "chart": "milestone",
+      "chart_reason": "The forecast and the outcome are both dates, and only three of thirty-two milestones have a dated public result that can be cited without a judgment call, so the topic is shown as the table it is rather than as a fan."
+    },
+    "itrs-roadmap": {
+      "score_from": "2016",
+      "score_from_reason": "The realised DRAM half-pitch before 2016 is not an independent measurement: no public year-by-year series of measured half-pitch exists for that era, so those rows are the ITRS's own horizon-0 nowcast - each edition's reading of its own publication year, from its industry surveys. Scoring a roadmap against its own nowcast makes the error zero at horizon 0 by construction, and turns the apparent pessimism of the 1999-2007 editions into a measure of how far the roadmap kept revising its own targets inward. From 2016 the actuals are independent TechInsights teardown measurements, so only those targets are scored. The fan chart still draws every vintage."
+    }
+  },
+  "skill": {
+    "_comment": "Overrides for trends/skill/. Same contract as `series`: every entry carries the reason it exists, because the metadata JSONs are refetchable and a judgment that can be silently overwritten will be.",
+    "epi-flusight-relwis-h1to4": {
+      "skip": "two seasons (2021-22, 2022-23). Not a series, and the hub changed its horizon convention in 2023-24 so it cannot be joined to the later one. The epidemiology finding is 'no usable series', recorded in the page's caveats rather than drawn as a two-point trend."
+    },
+    "epi-flusight-relwis-h0to3": {
+      "skip": "three seasons (2023-24 to 2025-26), and the statistic is scoringutils' scaled pairwise relative skill, whose value depends on which other models submitted that season and on a baseline re-estimated each season. The apparent 0.71 -> 0.62 fall could be a change in the competitor pool. Recorded in the page's caveats instead."
+    },
+    "epi-covid-relwis-1wk": {
+      "trend_quality": "short",
+      "reason": "twelve quarters over three years, all within one pandemic. Kept because 'no trend within the window' is the honest finding and the fitted whisker says so, but three years cannot answer a question about decades."
+    },
+    "epi-covid-relwis-4wk": {
+      "trend_quality": "short",
+      "reason": "eleven quarters over three years; see epi-covid-relwis-1wk."
+    },
+    "sport-nfl-brier": {
+      "reason": "kept with its retrodiction flag intact. Rows before 2014 score 538's Elo run backwards over seasons it did not forecast at the time, so the early part measures how predictable those seasons were, not how good anyone's forecast was. The source agent marked those rows confidence: low and the caveats lead on it."
+    },
+    "sport-nba-brier": {
+      "reason": "same retrodiction caveat as sport-nfl-brier; rows before 2015-16 are backward-scored."
+    },
+    "elec-us-pres-rcp": {
+      "trend_quality": "short",
+      "reason": "five elections, 2008-2024, and the 2020 row is confidence: low because the American Presidency Project's printed RCP final average implies an error of 0.1 pp, which contradicts AAPOR and every other account of 2020. Shown, but the five points set no rate."
+    }
+  }
+}

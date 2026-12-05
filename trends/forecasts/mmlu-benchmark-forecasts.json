@@ -1,0 +1,31 @@
+{
+  "slug": "mmlu-benchmark-forecasts",
+  "title": "Forecasts of state-of-the-art accuracy on MMLU",
+  "subtitle": "Professional, crowd and expert forecasts of the best accuracy any ML system would reach on the MMLU / Massive Multitask dataset on 30 June of each year, in percent, against the realised result",
+  "unit": "% accuracy",
+  "scale": "linear",
+  "error_metric": "difference",
+  "domain": "ai",
+  "kind": "forecast",
+  "direction_of_bias": "Professional forecasters ran low at every horizon and the gap widened with the horizon, though by much less than on MATH. The Aug-2021 Hypermind crowd predicted 57.1% for June 2022 against 67.5% (-10.4pp), ~63.7% for 2023 against 86.4% (-22.7pp), ~68.7% for 2024 against 88.7% (-20.0pp) and ~76.2% for 2025 against 92.3% (-16.1pp); Steinhardt reports the 2022 outturn fell outside the crowd's 90% credible interval and the 2023 outturn \"far outside\" the re-run's distribution. The Aug-2022 Hypermind re-run barely corrected, at 73.2% for 2023 against 86.4% (-13.2pp) - Steinhardt had publicly called that number too bearish at the time. The Metaculus community was almost exactly right for 2023 (last pre-close median 86.7% vs 86.4%, +0.2pp) and then crossed over to mild over-prediction as the benchmark saturated: 90.2% vs an 88.7% outturn (+1.5pp in 2024) and 94.2% vs 92.3% (+1.9pp in 2025).",
+  "upstream": [
+    "https://bounded-regret.ghost.io/ai-forecasting/",
+    "https://bounded-regret.ghost.io/ai-forecasting-one-year-in/",
+    "https://bounded-regret.ghost.io/scoring-ml-forecasts-for-2023/",
+    "https://www.metaculus.com/questions/11676/mmlu-sota-in-2023-2025/"
+  ],
+  "caveats": [
+    "All values are percentage accuracy on the benchmark's test set, as \"the highest credibly claimed benchmark accuracy by any ML system\" on 30 June of the target year. The Hypermind and Metaculus questions share this resolution wording, and both are resolved by Jacob Steinhardt's judgement in case of ambiguity, so forecasts and actuals are on the same definition. No unit conversion or rebasing was done anywhere in these files.",
+    "The Hypermind rows all come from one contest with one vintage, so they are four points on a single 2021 forecast curve, not four independent forecasts.",
+    "Metaculus rows are a revision series for a fixed target date: many vintages, one target. They are sampled one row per calendar month (first history entry starting that month), dropping aggregates with fewer than 5 forecasters.",
+    "The Metaculus API no longer serves aggregation history or resolution values to unauthenticated callers (aggregations.recency_weighted.history comes back as [] and resolution as null), and the live question pages are behind a Cloudflare challenge. Every Metaculus number here was read out of the Next.js payload embedded in web.archive.org copies of the question pages.",
+    "Forecaster counts on the Metaculus benchmark questions are small (16-37 on most vintages), far smaller than on the headline AGI-date questions.",
+    "The XPT (Karger et al. 2023) rows are secondhand: they are reported in Steinhardt's 2023-08-19 post rather than read from the XPT report itself, and that post does not state the exact resolution date of the XPT 2024 questions. They are flagged confidence low for that reason.",
+    "Benchmark SOTA is reported with a lag and under contested eligibility rules (scaffolding, tool use, majority voting, fine-tuning data). Steinhardt notes one MATH result of about 10pp higher that was disqualified for using non-allowed training data. A different eligibility rule would move the actuals by several points.",
+    "The 2023, 2024 and 2025 Hypermind point estimates, and the Aug-2021 MMLU baseline in the actual file, are not in the post text. They were read off the published chart by pixel measurement; the method reproduces the four values the post does state to within 0.6pp, so treat them as +/-1pp. They are flagged confidence low.",
+    "The Hypermind question asks for \"state-of-the-art few-shot or transfer accuracy\", which is narrower than \"best MMLU score by any method\"; the Metaculus wording tracks it.",
+    "MMLU is near saturation over this window, so a one-point absolute error late in the series is a much larger share of the remaining headroom than the same error in 2022."
+  ],
+  "n_vintages": 43,
+  "vintage_span": "2021-2025"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "astro-exoplanets",
+  "title": "Confirmed exoplanets discovered per year",
+  "subtitle": "Count of planets in the NASA Exoplanet Archive's confirmed-planet table (pscomppars), binned by their credited year of discovery",
+  "unit": "planets",
+  "direction": "higher_better",
+  "scale": "log",
+  "domain": "astronomy",
+  "kind": "count",
+  "pre_trend": "Log-linear from 1995 to 2013: roughly a doubling of annual confirmed discoveries every 3 years, from 1 in 1995 to 128 in 2013, driven by radial-velocity programmes (notably HARPS at La Silla and Keck) and then ground-based transit surveys.",
+  "bend": "Two upward steps rather than one smooth bend: the Kepler space telescope's bulk statistical validations produce spikes of 872 in 2014 and 1504 in 2016 that are an order of magnitude above the prior trend, and TESS establishes a new plateau of roughly 250-560 per year from 2021 onward, well above the pre-2014 trend but below the Kepler spikes.",
+  "ai_exposure": "low - transit vetting and candidate classification have used machine-learning classifiers since about 2018 (and ML recovered a handful of Kepler planets), but the rate is set overwhelmingly by which space telescope is flying, so this is close to a pure instrument-driven control series",
+  "upstream": [
+    "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+disc_year,count(*)+from+pscomppars+group+by+disc_year+order+by+disc_year&format=csv",
+    "https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html"
+  ],
+  "caveats": [
+    "2026 is a partial year: the query was run on 2026-12-04 and does not include discoveries confirmed in the remainder of the year.",
+    "pscomppars reflects TODAY's confirmed set attributed to each planet's discovery year, so earlier years are revised UPWARD over time as candidates are later confirmed, and occasionally downward when a planet is retracted. This is a snapshot, not the count as it stood in that year.",
+    "The spikes in 2014 and 2016 are Kepler bulk validation papers, which confirmed over a thousand planets at once on statistical grounds rather than individually; whether these count as 'discoveries in that year' is a definitional choice made by the archive.",
+    "The archive's 'discovery year' is the year of the announcing publication, which can lag the observation by years.",
+    "pscomppars holds one row per planet with parameters drawn from a default reference; a few 1989-1991 candidates and controversial objects are not included, so the series effectively begins in 1992 with the Arecibo pulsar planets.",
+    "Labels give the single most productive discovery facility that year, not the only one."
+  ],
+  "n_rows": 34
+}

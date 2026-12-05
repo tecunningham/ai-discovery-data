@@ -1,0 +1,34 @@
+{
+  "slug": "astro-redshift-record",
+  "title": "Redshift of the most distant known galaxy",
+  "subtitle": "Spectroscopically confirmed redshift z of the most distant galaxy known at that date - galaxies only, quasars and gamma-ray bursts excluded",
+  "unit": "z (dimensionless redshift)",
+  "direction": "higher_better",
+  "scale": "log",
+  "domain": "astronomy",
+  "kind": "record",
+  "pre_trend": "Strikingly regular once you plot (1+z) rather than z on a log axis: log10(1+z) rises almost linearly at 0.0183 dex/yr from 1960 to 2016 (r^2 = 0.90, n = 25), i.e. (1+z) doubles every ~16 years and gains a factor of 10 every ~55 years. Plain z on a linear axis curves sharply upward and plain log(z) blows up near the 1956-1960 rows where z < 1, so (1+z) on a log axis - which is the physical quantity, the factor by which the universe has expanded since emission - is the right choice. The early decades are slightly faster (0.0216 dex/yr, 1960-1999) than the whole span.",
+  "bend": "No upward bend: the JWST points sit slightly BELOW an extrapolation of the 1960-2016 line, not above it. Extrapolating the pre-JWST fit predicts z = 13.9 for Dec 2022, 14.8 for May 2024 and 15.4 for May 2025 against actuals of 13.20, 14.32 and 14.44, i.e. (1+z) is 4-6% short of trend. What JWST (NIRSpec, from mid-2022) actually did was end a 6-year flat stretch - GN-z11 at z = 11.09 stood unbeaten from 2016 to 2022 once HST had reached its limit - and restore the historical rate; the discontinuity is in the instrument, not in the long-run slope. There is also a visible flattening at the very top: three JWST records in three years moved z only from 13.20 to 14.44, and nothing has beaten MoM-z14 (z = 14.44, May 2025) as of December 2026.",
+  "ai_exposure": "none - records come from ground- and space-based spectroscopy (Keck, Subaru, HST, JWST); no source credits an AI system with any of these confirmations.",
+  "upstream": [
+    "https://arxiv.org/abs/astro-ph/9912082",
+    "https://en.wikipedia.org/wiki/List_of_the_most_distant_astronomical_objects",
+    "https://arxiv.org/abs/2505.11263",
+    "https://arxiv.org/abs/2405.18485",
+    "https://arxiv.org/abs/2212.04568",
+    "https://arxiv.org/abs/1603.00461",
+    "https://arxiv.org/abs/2610.12121"
+  ],
+  "caveats": [
+    "Rule applied: GALAXIES ONLY, spectroscopically confirmed. Quasars held the overall most-distant-object record from 1964 (3C 147, z = 0.545) to 1997 and gamma-ray burst GRB 090423 (z = 8.2) held it from 2009 to 2015; neither appears here. A quasar-or-anything series would be systematically higher than this one between 1964 and 1997 but would reach the same values from 1997 onward.",
+    "Rows up to 1998 are taken from one compendium, Table 1 of Stern & Spinrad 1999 (PASP 111, 1475, 'Search Techniques for Distant Galaxies'), which is itself the standard published record list; they are marked medium confidence because the individual discovery papers were not refetched.",
+    "Photometric-only candidates are excluded throughout. Notable omissions: UDFj-39546284 (claimed z ~ 10.3 in 2011, never confirmed), GRB 090429B (photometric z ~ 9.4), Abell 1835 IR1916 (claimed z = 10 in 2004, not reproduced), CW-LRD-z10 (z ~ 10.36 candidate) and MIDIS-z25-3 (zp ~ 25.6).",
+    "UDFy-38135539 (Lehnert et al. 2010, Nature) was published as a spectroscopic z = 8.55 and would have been a record; the Lyman-alpha detection was not reproduced by independent reanalyses, so it is excluded.",
+    "Two record values were later revised downward: GN-z11 from z = 11.09 (HST grism, 2016) to z = 10.60 (JWST/NIRSpec, Bunker et al. 2023), and JADES-GS-z14-0 from z = 14.32 (NIRSpec, 2024) to z = 14.1793 (ALMA [OIII], 2025). The CSV carries the value published when the record was claimed; using the revised values would leave the staircase monotone but would shrink the 2016 step.",
+    "The 2005 row (SDF J132522.3+273520, z = 6.597) is a 0.3% step over the 2003 record and the individual redshift could not be confirmed from the Taniguchi et al. 2005 abstract - confidence low.",
+    "Dates are the arXiv v1 posting date where it was verified and the publication year otherwise, so the time axis is slightly inhomogeneous; e.g. SXDF-NB1006-2 is dated 2011-12-17 but is usually cited as a 2012 result.",
+    "A record staircase is censored by construction: only upward steps are observed, and gaps between records are not evidence of a plateau in capability.",
+    "No galaxy beyond z = 14.44 has been spectroscopically confirmed as of 2026-12-04; checked against arXiv listings and the October 2026 review arXiv:2610.12121, which still quotes z = 14.44 as the record. The highest 2026 confirmations are PAN-z14-1 at z = 13.53 and EGS-z11-R0 at z = 11.452."
+  ],
+  "n_rows": 29
+}

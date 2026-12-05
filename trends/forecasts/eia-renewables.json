@@ -1,0 +1,25 @@
+{
+  "slug": "eia-renewables",
+  "title": "EIA Annual Energy Outlook wind and solar generation projections",
+  "subtitle": "US wind plus solar net generation, AEO Reference case, billion kilowatthours per year (the two series as published in EIA's retrospective data file, added together)",
+  "unit": "billion kWh per year",
+  "scale": "log",
+  "error_metric": "ratio",
+  "domain": "energy",
+  "kind": "forecast",
+  "n_vintages": 20,
+  "vintage_span": "2005-2025",
+  "direction_of_bias": "Strongly and consistently one-directional, too low, and getting worse with horizon: the median projected/actual ratio is 0.61 at a 5-year horizon (median absolute error 39%, only 1 of 15 vintages too high) and 0.30 at a 10-year horizon (median absolute error 70%, 0 of 10 too high), reaching about 0.10 at 16 years; EIA attributes this to the Reference case's rule that tax credits expire on schedule, when in fact the wind and solar credits were repeatedly extended. This is the same direction as the IEA's solar bias and a sharp contrast with EIA's two-sided oil-price errors.",
+  "upstream": [
+    "https://www.eia.gov/outlooks/aeo/retrospective/",
+    "https://www.eia.gov/outlooks/aeo/retrospective/csv/dashappdata_allcases.csv"
+  ],
+  "caveats": [
+    "Wind and solar are published as separate columns in EIA's data file and are summed here; the addition is the only arithmetic applied. They were combined rather than taken separately because solar generation is near zero in the early vintages, which makes a log ratio unstable.",
+    "The solar series appears to be utility-scale only: the 2024 actual of 218.5 billion kWh matches EIA's utility-scale solar and excludes the roughly 75 billion kWh of small-scale distributed PV. Projections and actuals come from the same retrospective file so they should be on the same basis, but EIA's own release notes warn that the historical renewable series was revised over time and that some vintages show a gap between history and the start of projections.",
+    "Each AEO's Reference case assumes current laws and regulations persist and that tax credits expire on their statutory dates. That is a case-design choice, not a best estimate, which is part of why the bias is so one-sided; EIA says as much in the Retrospective's text.",
+    "There is no AEO2024; the vintage list runs 2005-2023 and then 2025.",
+    "Only target years at or after the AEO's own publication year are kept, so the shortest horizon is 0 years. Actuals run to 2024.",
+    "A separate effort covers IEA solar projections; this topic is EIA's AEO only and uses wind+solar combined, so it does not duplicate that series."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "macro-spf-cpi-1y",
+  "title": "SPF forecast error for US CPI inflation, four quarters ahead",
+  "subtitle": "Mean absolute error of the SPF MEDIAN forecast of annualised quarter-over-quarter CPI inflation at a fixed horizon of four quarters ahead (H=5), averaged over the four quarters of each target year. Scored against the initial release. Target years 1995-2024 - the span is shorter than the other series in this group because the Philadelphia Fed real-time file carries initial-release CPI actuals only from 1994:Q2.",
+  "unit": "percentage points",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "macroeconomics",
+  "group": "spf",
+  "lead": "4 quarters (H=5)",
+  "kind": "level",
+  "pre_trend": "Positive, i.e. getting WORSE, though not significantly so: +0.041 pp per year (se 0.026, t = +1.59) over 1995-2024 off a 1.61 pp mean. Over the subset that overlaps the Great Moderation, 1995-2007, the upward trend is significant (+0.100 pp per year, t = +3.71), but that is 13 points and is driven by the oil-price years at its end.",
+  "bend": "The quiet stretch is at the start: mean 1.22 pp over 1995-2007 with a maximum of 2.10 pp. Error then rises to 1.55 pp over 2008-2019, 3.53 pp in 2020-2021 and 2.20 pp over 2022-2024, with four of the five worst years in the record being 2008, 2020, 2021 and 2022 - the oil shock and the post-pandemic inflation. Medians tell a gentler story (1.19 pp before 2008, 1.17 pp 2008-2019, 0.90 pp 2022-2024), so the deterioration is concentrated in a few years rather than spread across the distribution. Excluding 2008, 2009, 2020 and 2021 the trend is +0.024 pp per year (t = +1.18): still no improvement.",
+  "ai_exposure": "none - human panel, no credited machine-learning entrant.",
+  "upstream": [
+    "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
+    "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters",
+    "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/data-files/RGDP/SPF_Error_Statistics_RGDP_3_AICt.txt"
+  ],
+  "caveats": [
+    "Forecast error measures how predictable the world was, not only how skilful the forecasters were. Every large value in this series sits on an unusual year for the economy itself - 1974, 1980-82, 2008-09, 2020-21 - and the quiet 1984-2007 stretch coincides with the Great Moderation, a documented fall in the variance of US output growth. A flat error series is therefore consistent with forecasting methods improving while the thing being forecast got harder, and equally with neither changing. Nothing in these data separates the two.",
+    "Vintage convention: the actual is the INITIAL (first) release, measure (1) of the five real-time measures the Philadelphia Fed publishes alongside each other (initial release; one, five and nine quarters after initial release; latest vintage). The Fed states it 'takes no strong position' on which is right. The choice matters: for real GDP at H=5 over the Fed's own 1985:Q1-2023:Q1 window, MAE is 1.93 against the initial release and 2.15 against the latest vintage, a 11% difference. Initial release was chosen because it is the only measure available on a consistent basis back to 1968 for all four variables, and because it is least contaminated by later benchmark revisions and definitional changes.",
+    "Shorter span than the rest of the group: the Fed's initial-release CPI realizations begin 1994:Q2, so the annual series starts at target year 1995 and has 30 rows against 51-55 for the other series. SPF CPI projections themselves go back to 1981:Q3 and could be scored against later vintages, but that would change the metric mid-series and was not done.",
+    "CPI is revised only for seasonal factors, so the vintage choice matters much less here than for real GDP - but the available SAMPLE differs sharply by measure (116 quarters on the initial release against 153 on the latest vintage over the Fed's window), so published MAEs across measures are not like-for-like.",
+    "Each annual point is the mean of only four quarterly absolute errors, so year-to-year movement is noisy even when nothing structural changes. Read eras, not single years.",
+    "The SPF was run by the American Statistical Association and NBER from 1968:Q4 and taken over by the Federal Reserve Bank of Philadelphia in 1990:Q2. Panel composition and size change throughout (roughly 9 to 50 respondents); the forecast scored here is the cross-sectional MEDIAN, so the series measures consensus accuracy, not any individual's.",
+    "The Philadelphia Fed paused updates to the SPF Error Statistics files after the 22 August 2025 release, citing the 2025 federal government shutdown, so the underlying file ends with realised data for 2025:Q2 and the annual series stops at target year 2024.",
+    "Verification: recomputing the Fed's own Table 1A from this data file reproduces its published MAE and RMSE to the published two decimal places for every horizon and every one of the five realization measures (e.g. real GDP H=5, initial release, 1985:Q1-2023:Q1: MAE 1.93, RMSE 4.31, N=152)."
+  ],
+  "n_rows": 30
+}

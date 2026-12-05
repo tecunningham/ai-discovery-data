@@ -1,0 +1,27 @@
+{
+  "slug": "sport-spi-brier",
+  "title": "FiveThirtyEight SPI football forecasts: Brier score",
+  "subtitle": "Three-outcome Brier score, sum_k (p_k - o_k)^2 averaged over matches (range 0-2), of FiveThirtyEight's published pre-match SPI win/draw/loss probabilities, over every match in the five big European leagues (England, Germany, Italy, Spain, France) in the season. Computed by me from the raw spi_matches.csv; lower is better.",
+  "unit": "Brier score (three-outcome, 0-2)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "sport",
+  "group": "sport-forecast",
+  "lead": "pre-match",
+  "kind": "level",
+  "pre_trend": "No improvement: OLS slope +0.042 Brier per decade (SE 0.013) over 2016-17 to 2022-23, i.e. error rose about 7% per decade, driven mostly by 2016-17 being an unusually predictable season (0.557) and everything after settling at 0.578-0.589.",
+  "bend": "Rises over the first three seasons then flat; with seven points no bend can be established.",
+  "ai_exposure": "low; SPI is a published statistical rating model and FiveThirtyEight never credited machine learning for it.",
+  "upstream": [
+    "https://github.com/fivethirtyeight/data/tree/master/soccer-spi",
+    "https://projects.fivethirtyeight.com/soccer-api/club/spi_matches.csv"
+  ],
+  "caveats": [
+    "Every row is a genuine prospective forecast: SPI probabilities were posted before kick-off. This is the cleanest 'published sports forecaster' series available, and it shows no improvement.",
+    "Only seven seasons. FiveThirtyEight retired the SPI club predictions, and the archived file stops on 2023-12-03, so the 2023-24 season is incomplete and is excluded.",
+    "FiveThirtyEight revised the SPI model during the period (notably the move to non-shot expected goals), so this is not one frozen model.",
+    "SPI is worse than the bookmakers over the same seasons (2016-17: 0.557 SPI vs 0.551 Bet365; 2021-22: 0.586 vs 0.581), as expected.",
+    "The source file is no longer served; values come from a Wayback Machine copy."
+  ],
+  "n_rows": 7
+}

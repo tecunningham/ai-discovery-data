@@ -1,0 +1,26 @@
+date,value,label,credit,confidence,source_url,note
+2001,19.0,2001 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=97 verifying forecasts. 96/120-h forecasts began in 2001 but were not publicly released until 2003.
+2002,23.8,2002 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=119 verifying forecasts. 96/120-h forecasts began in 2001 but were not publicly released until 2003.
+2003,20.6,2003 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=125 verifying forecasts.
+2004,22.6,2004 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=194 verifying forecasts.
+2005,21.8,2005 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=207 verifying forecasts.
+2006,19.0,2006 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=78 verifying forecasts.
+2007,30.0,2007 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=23 verifying forecasts.
+2008,17.2,2008 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=149 verifying forecasts.
+2009,16.6,2009 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=22 verifying forecasts.
+2010,18.6,2010 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=115 verifying forecasts.
+2011,16.5,2011 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=113 verifying forecasts.
+2012,12.7,2012 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=148 verifying forecasts.
+2013,12.6,2013 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=19 verifying forecasts.
+2014,6.6,2014 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=32 verifying forecasts.
+2015,20.4,2015 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=49 verifying forecasts.
+2016,16.1,2016 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=131 verifying forecasts.
+2017,14.4,2017 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=156 verifying forecasts.
+2018,12.2,2018 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=127 verifying forecasts.
+2019,25.6,2019 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=78 verifying forecasts.
+2020,13.1,2020 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=131 verifying forecasts.
+2021,12.1,2021 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=115 verifying forecasts.
+2022,21.2,2022 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=56 verifying forecasts.
+2023,12.7,2023 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=150 verifying forecasts.
+2024,12.8,2024 Atlantic hurricane season,human,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,n=79 verifying forecasts.
+2025,20.4,2025 Atlantic hurricane season,unknown,high,https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf,"n=64 verifying forecasts. NHC 2025 verification report: ""The 2025 season marked the first time that NHC incorporated AI-based models into real-time operations."" The official forecast is still issued by human forecasters; the Google DeepMind ensemble mean (GDMI) was the best-performing guidance at 12-72 h, so credit for this row is ambiguous."

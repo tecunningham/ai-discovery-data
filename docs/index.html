@@ -60,6 +60,25 @@ the PNGs in the table below remain the static record.</p>
 <p>A companion <a href="cumulative.html">cumulative index</a> redraws every series in one
 shared format — a single step function of progress to date, declining toward
 zero where the series has a known denominator.</p>
+<p>Three cross-series dashboards sit alongside the problem folders and ask a
+different question of a different selection of series — not <em>is this
+accelerating?</em> but <em>was it on trend, and what was the trend worth?</em> They are
+built from <a href="https://github.com/tecunningham/ai-discovery-data/blob/main/trends/"><code>trends/</code></a>, which holds series chosen because a long
+stretch of each is close to straight on a linear or a log axis.</p>
+<ul>
+<li><a href="bending.html"><strong>Curve bending</strong></a> — fit a pre-trend up to a break year you
+  choose, extrapolate it, and see every later observation against it, in native
+  units and in years ahead of schedule.</li>
+<li><a href="forecast-skill.html"><strong>Has forecast error fallen?</strong></a> — realised
+  verification statistics from the domains that forecast repeatedly and score
+  themselves: weather, elections, macroeconomics, actuarial projection, sport,
+  epidemics.</li>
+<li><a href="forecast-error.html"><strong>How wrong were the forecasts?</strong></a> — backtests of
+  those extrapolations against what happened, beside published institutional
+  projections of the same shape.</li>
+</ul>
+<p><a href="https://github.com/tecunningham/ai-discovery-data/blob/main/trends/README.md"><code>trends/README.md</code></a> documents the schema, the curation layer
+and the series that were investigated and rejected.</p>
 <h2 id="series">Series</h2>
 <!-- BEGIN GENERATED: series-index -->
 <h3 id="vulnerabilities">Vulnerabilities</h3>

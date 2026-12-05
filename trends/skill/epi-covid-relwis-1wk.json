@@ -1,0 +1,30 @@
+{
+  "slug": "epi-covid-relwis-1wk",
+  "title": "COVID-19 Forecast Hub ensemble: WIS relative to baseline, 1 week ahead",
+  "subtitle": "Ratio of the COVIDhub-ensemble's mean weighted interval score to the COVIDhub-baseline's mean weighted interval score, by calendar quarter, for 1-week-ahead forecasts of US NATIONAL weekly incident COVID-19 deaths. Computed by me from the published per-forecast WIS values in the Delphi/Reich Lab forecast-eval score cards; a raw WIS in units of deaths is not comparable across quarters, the ratio is. Lower is better; below 1 means better than the baseline.",
+  "unit": "ensemble mean WIS / baseline mean WIS",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "epidemiology",
+  "group": "epi-forecast",
+  "lead": "1 week ahead",
+  "kind": "level",
+  "pre_trend": "No trend. At 1 week ahead the ratio bounces between 0.53 and 0.85 with no drift; at 4 weeks ahead between 0.36 and 0.63, again with no drift. The variation tracks the phase of the epidemic, not the calendar.",
+  "bend": "None visible. Eleven to twelve quarters is far too short to see one even if it existed.",
+  "ai_exposure": "medium; many of the ~30 contributing teams used machine-learning or statistical-learning models, but no source credits the ensemble to a machine-learning method.",
+  "upstream": [
+    "https://delphi.cmu.edu/forecast-eval/",
+    "https://github.com/cmu-delphi/forecast-eval",
+    "https://github.com/reichlab/covid19-forecast-hub",
+    "https://www.pnas.org/doi/10.1073/pnas.2113561119"
+  ],
+  "caveats": [
+    "This is a quantity I computed, not one anybody published. The INPUTS (per-forecast WIS for both models) are published; the quarterly ratio is mine. Cramer et al. 2022 PNAS publish only a single pooled relative WIS of 0.61 for the ensemble over the whole 2020-2021 window, and their companion repo publishes three coarse 'phase' values (summer 0.68, winter 0.57, delta 0.61) computed with a different, pairwise relative-WIS definition. Do not splice those into this series.",
+    "The ratio of mean WIS is not the same statistic as scoringutils' pairwise relative WIS used by FluSight, so the COVID and FluSight series in this group are NOT on the same scale and should not be compared point for point.",
+    "The hub only ran from 2020 to 2023, and the ensemble has paired scores from 2020-06-13 to 2023-03-04, so the series is at most 12 quarters long. No trend could be detected over three years even if one existed.",
+    "National-level only, incident deaths only. The hub's state-level and case/hospitalisation scores are separate populations.",
+    "Ground truth is the Delphi/JHU revised series; COVID death counts were revised, and the score cards reflect the data as of the September 2023 build.",
+    "The first and last quarters have fewer than 13 forecast weeks and are marked confidence low."
+  ],
+  "n_rows": 12
+}

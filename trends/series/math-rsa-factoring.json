@@ -1,0 +1,31 @@
+{
+  "slug": "math-rsa-factoring",
+  "title": "Largest integer factored by a general-purpose algorithm",
+  "subtitle": "Bit length of the largest hard semiprime factored without exploiting special form, by date of announcement",
+  "unit": "bits",
+  "direction": "higher_better",
+  "scale": "linear",
+  "domain": "mathematics",
+  "kind": "record",
+  "pre_trend": "Linear in bits, as expected: 1991-2020 the record grows 17.0 bits/year, R2 = 0.94 over 15 records, from RSA-100 (330 bits) to RSA-250 (829 bits). The rate is decelerating within that window - 20.4 bits/year to 2010, then roughly 4 bits/year over 2009-2020 as the gaps between records stretched to a decade.",
+  "bend": "Yes, and it is an AI bend. After 6.5 years with no movement at RSA-250 (829 bits, 2020-02-28), two records landed sixteen days apart in September 2026: RSA-260 (862 bits, 2026-09-03, Eric Lu at Cognition) and RSA-896 (896 bits, 2026-09-19, Stephen A. Weis). Both are GPU ports of CADO-NFS whose implementation work the announcers explicitly attribute to coding agents - Devin and Claude respectively - and both state that the underlying algorithm (GNFS) is unimproved. Eric Lu added RSA-270 (895 bits) on 2026-11-12, which is below RSA-896 and so is not a record row.",
+  "ai_exposure": "high, contrary to the brief - the two most recent records, and the only movement since 2020, are explicitly AI-credited. The algorithm is unchanged; what the agents supplied was the engineering (porting and operating CADO-NFS across thousands of GPUs). This series is therefore NOT a clean no-AI reference pre-trend any more; its value is that the pre-2020 trend is clean enough to measure the 2026 step against.",
+  "upstream": [
+    "https://en.wikipedia.org/wiki/RSA_Factoring_Challenge",
+    "https://en.wikipedia.org/wiki/Integer_factorization_records",
+    "https://members.loria.fr/PZimmermann/records/factor.html",
+    "https://members.loria.fr/PZimmermann/records/factor-previous.html",
+    "https://cognition.com/blog/factoring-rsa-260",
+    "https://saweis.net/posts/rsa-896.html"
+  ],
+  "caveats": [
+    "This mixes algorithmic progress with hardware. GNFS has been the state of the art since the mid-1990s and its asymptotic complexity has not improved; almost all of the 1991-2026 movement is more and cheaper compute plus better engineering. The 2026 jump is hardware (datacentre GPUs) plus agent-written code, not new mathematics - both announcements say so explicitly.",
+    "The RSA Factoring Challenge was withdrawn by RSA Laboratories in 2007, so every record from RSA-768 (2009) onward is unprized. The absence of prize money is a plausible part of the 2009-2026 slowdown, which weakens the series as a pure difficulty measure.",
+    "The series tracks only general-purpose factoring. Special-form numbers go much further - the special number field sieve record is 2^1277-1 (1277 bits, September 2026) - and those are excluded.",
+    "Records are not evenly spaced because the targets are a fixed published list of RSA numbers; a record only appears when someone chooses to attack the next one. Gaps measure interest as much as difficulty.",
+    "Two rows (cofactor of 2^953+1, 2002; cofactor of 11^281+1, 2005) are non-RSA records from Zimmermann's compendium whose sources give decimal digits only. Their bit lengths are derived from the digit count and are uncertain by about 3 bits; both are marked low confidence.",
+    "Paul Zimmermann's records page, the usual authoritative compendium, had not been updated for the 2026 results as of 2026-12-04 and still names RSA-250 as the record. The 2026 rows rest on the announcers' own posts (which publish the prime factors, so they are checkable by multiplication) plus Wikipedia; at least one commentator has noted that no independent reproduction has been published.",
+    "RSA-640 (640 bits, 2005-11) and RSA-270 (895 bits, 2026-11-12) were factored after larger numbers and are correctly excluded from the monotone staircase."
+  ],
+  "n_rows": 17
+}

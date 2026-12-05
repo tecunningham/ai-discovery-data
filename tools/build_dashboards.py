@@ -1,0 +1,641 @@
+#!/usr/bin/env python3
+"""Generate docs/bending.html, docs/forecast-skill.html and docs/forecast-error.html.
+
+    python3 tools/build_dashboards.py
+
+Three cross-series pages built from `trends/`, which holds reference trends —
+series chosen because a long stretch of each is close to straight on a linear
+or a log axis. The problem folders answer "what happened?"; these two pages
+answer "was it off trend, and by how much?", which needs a different selection
+rule and so lives in a different directory.
+
+`bending.html` fits a pre-trend up to a break year the reader chooses,
+extrapolates it, and shows every later observation against that extrapolation —
+in native units in the small multiples, and in years ahead of schedule in the
+overlay, which is the one axis a marathon record and an atomic clock share.
+
+`forecast-skill.html` asks a different question with the same arithmetic:
+in the domains that forecast the same thing over and over and publish their own
+scores — weather, elections, macroeconomics, actuarial projection, sport,
+epidemics — has the realised error actually fallen, and how fast? Those series
+live in `trends/skill/` and are verification statistics, not records.
+
+`forecast-error.html` asks what that extrapolation was worth. It refits at every
+vintage in each series' own history, scores the forecast against what happened,
+and puts the result beside published institutional forecasts of the same shape
+— the IEA's solar projections, the EIA's oil price, the IPCC's temperature
+paths, forecasters' AI benchmark predictions.
+
+No fitting happens in the browser. lib/bending.py is evaluated here over the
+whole grid of control settings the pages offer and the coefficients are inlined,
+so moving a slider evaluates a stored line rather than running a second
+implementation of the regression. The pages are self-contained apart from the
+Vega-Lite CDN, matching the model tools/build_docs.py already uses.
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import math
+import sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from lib.bending import (  # noqa: E402
+    MIN_POINTS,
+    MIN_SPAN_YEARS,
+    THIN_POINTS,
+    Series,
+    backtest,
+    chow_scan,
+    load_all,
+    year_fraction,
+)
+
+DOCS = ROOT / "docs"
+TRENDS = ROOT / "trends"
+REPO_BASE = "https://github.com/tecunningham/ai-discovery-data"
+BLOB_BASE = f"{REPO_BASE}/blob/main"
+
+AS_OF = date(2026, 12, 4)
+
+# The fit windows the pages offer. "declared" starts at the series' own
+# fit_from, the beginning of the straight stretch its source describes, and is
+# the default; "all" takes every observation up to the break, which for a series
+# with a pre-machine era is a different and usually worse question; the numbered
+# windows cut the fit to the last N years before the break, which is how a
+# reader asks whether a series' recent behaviour alone predicted what came next.
+WINDOWS: list[tuple[str, object]] = [
+    ("declared", "declared"), ("all", None), ("20", 20.0), ("30", 30.0),
+    ("50", 50.0),
+]
+HORIZONS = [1, 2, 3, 5, 10, 15, 20]
+
+# lib/chart.py's palette, restated so the dashboards read as the same
+# collection as the committed PNGs and the per-series pages.
+AI = "#c1442f"
+HUMAN = "#2f6cc1"
+NEUTRAL = "#aaaaaa"
+INK = "#1f2328"
+MUTED = "#57606a"
+
+DOMAIN_COLOURS = {
+    "astronomy": "#4c6ef5",
+    "computing": "#c1442f",
+    "mathematics": "#0b7285",
+    "materials": "#c98a00",
+    "energy": "#e8590c",
+    "biology": "#2b8a3e",
+    "physics": "#7048e8",
+    "human-performance": "#868e96",
+    "climate": "#1098ad",
+    "ai": "#c1442f",
+    # the forecast-skill page's own domains
+    "weather": "#1098ad",
+    "elections": "#7048e8",
+    "macroeconomics": "#c98a00",
+    "actuarial": "#2b8a3e",
+    "sport": "#868e96",
+    "epidemiology": "#c1442f",
+    "other": "#777777",
+}
+
+
+def _round(value, digits: int = 7):
+    """Trim float noise so the inlined JSON stays small and stable.
+
+    Significant digits rather than decimal places: the payload carries both
+    0.0000000012 (a clock uncertainty) and 41024320 (a prime's digit count), and
+    rounding either to a fixed number of places throws away one or the other.
+    """
+    if value is None:
+        return None
+    if isinstance(value, float):
+        if not math.isfinite(value):
+            return None
+        if value == 0:
+            return 0
+        exponent = math.floor(math.log10(abs(value)))
+        rounded = round(value, digits - 1 - exponent)
+        return int(rounded) if rounded.is_integer() and abs(rounded) < 1e15 else rounded
+    return value
+
+
+def _clean(obj):
+    if isinstance(obj, dict):
+        return {key: _clean(value) for key, value in obj.items()}
+    if isinstance(obj, list):
+        return [_clean(item) for item in obj]
+    return _round(obj)
+
+
+# ---------------------------------------------------------------- series ----
+
+_CURATION: dict = {}
+
+
+def series_meta(series: Series) -> dict:
+    """The curation entry for a series, for the reasons shown on its card."""
+    return _CURATION.get(series.slug, {})
+
+
+def break_candidates(series: Series) -> list[int]:
+    """Integer break years a fit could actually be made at.
+
+    A break needs MIN_POINTS observations and MIN_SPAN_YEARS of span behind it,
+    so the slider should not offer years where every panel would go blank.
+    Older than sixty years back the grid thins to one year in five: a series
+    running from 1801 would otherwise carry two hundred stored fits per window
+    for a stretch nobody sets a break in, and the page has to ship all of them.
+    The series' own declared break and best split are always kept, whenever they
+    fall, so the two default modes are never snapped to a coarse grid.
+    """
+    if len(series.t) < MIN_POINTS:
+        return []
+    last = series.valid_through if series.valid_through is not None else series.t[-1]
+    earliest = max(series.t[MIN_POINTS - 1], series.t[0] + MIN_SPAN_YEARS)
+    first_year, last_year = math.ceil(earliest), math.floor(last)
+    dense_from = max(first_year, last_year - 60)
+    years = {year for year in range(first_year, dense_from) if year % 5 == 0}
+    years.update(range(dense_from, last_year + 1))
+    for pinned in (series.break_at, (chow_scan(series) or {}).get("break")):
+        if pinned is not None and first_year <= math.floor(pinned) <= last_year:
+            years.add(math.floor(pinned))
+    return sorted(years)
+
+
+def series_payload(series: Series) -> dict:
+    fits: dict[str, dict] = {}
+    for year in break_candidates(series):
+        for name, span in WINDOWS:
+            if span == "declared":
+                start = series.fit_from
+            elif span is None:
+                start = None
+            else:
+                start = year - span
+            fit = series.fit(start, float(year))
+            if fit is not None:
+                fits[f"{name}|{year}"] = fit.as_dict()
+    chow = chow_scan(series)
+    vintages = []
+    for origin in series.t:
+        if series.valid_through is not None and origin > series.valid_through:
+            continue
+        fit = series.fit(series.fit_from, origin)
+        if fit is not None:
+            vintages.append({"origin": origin, **fit.as_dict()})
+    points = [
+        {
+            "t": t, "y": y, "label": label, "credit": credit,
+            "confidence": confidence, "url": url, "note": note[:160],
+            "fitted": series.valid_through is None or t <= series.valid_through,
+        }
+        for t, y, label, credit, confidence, url, note in zip(
+            series.t, series.y, series.labels, series.credits,
+            series.confidences, series.sources, series.notes)
+    ]
+    return _clean({
+        "slug": series.slug,
+        "title": series.title,
+        "subtitle": series.subtitle,
+        "unit": series.unit,
+        "direction": series.direction,
+        "scale": series.scale,
+        "domain": series.domain,
+        "kind": series.kind,
+        "preTrend": series.pre_trend,
+        "bend": series.bend,
+        "aiExposure": series.ai_exposure,
+        "trendQuality": series.trend_quality,
+        "validThrough": series.valid_through,
+        "fitFrom": series.fit_from,
+        "breakAt": series.break_at,
+        "curation": {key: value for key, value in [
+            ("fitFromReason", series_meta(series).get("fit_from_reason")),
+            ("breakAtReason", series_meta(series).get("break_at_reason")),
+            ("validThroughReason", series_meta(series).get("valid_through_reason")),
+            ("trendQualityReason", series_meta(series).get("trend_quality_reason")),
+            ("kindReason", series_meta(series).get("kind_reason")),
+        ] if value},
+        "upstream": series.upstream,
+        "caveats": series.caveats,
+        "points": points,
+        "annual": [{"t": t, "v": v} for t, v in series.annual],
+        "breaks": break_candidates(series),
+        "fits": fits,
+        "chow": chow,
+        "vintages": vintages,
+        "backtest": [
+            {"o": row["origin"], "h": row["horizon"], "p": row["predicted"],
+             "a": row["actual"], "y": row["yearsAhead"], "s": row["sigmas"],
+             "n": row["fitN"]}
+            for row in backtest(series, HORIZONS, window=None)
+        ],
+    })
+
+
+# -------------------------------------------------------------- forecasts ----
+
+def load_forecast_topics() -> list[dict]:
+    """Read trends/forecasts/: a JSON header, a forecast CSV, an actuals CSV."""
+    import csv
+
+    directory = TRENDS / "forecasts"
+    if not directory.exists():
+        return []
+    from lib.bending import load_curation
+    import json as _json
+    path = TRENDS / "curation.json"
+    curation = (_json.loads(path.read_text(encoding="utf-8")).get("forecasts", {})
+                if path.exists() else {})
+    del load_curation
+    topics = []
+    for meta_path in sorted(directory.glob("*.json")):
+        slug = meta_path.stem
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        meta.update(curation.get(slug, {}))
+        forecasts_path = directory / f"{slug}-forecasts.csv"
+        actual_path = directory / f"{slug}-actual.csv"
+        if not forecasts_path.exists() or not actual_path.exists():
+            print(f"  skipping {slug}: missing a CSV")
+            continue
+        with forecasts_path.open(encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        # Notes and source URLs repeat almost verbatim down a transcribed
+        # table — one sentence of provenance per row, the same sentence for a
+        # whole edition. Stored inline they are most of the page's bytes, so
+        # they go into a table the rows index into.
+        strings: list[str] = []
+        index: dict[str, int] = {}
+
+        def intern(text: str) -> int | None:
+            text = (text or "").strip()
+            if not text:
+                return None
+            if text not in index:
+                index[text] = len(strings)
+                strings.append(text)
+            return index[text]
+
+        forecasts = [
+            {
+                "vintage": year_fraction(row["vintage"]),
+                "vintageLabel": row["vintage"],
+                "target": year_fraction(row["target"]),
+                "value": float(str(row["forecast_value"]).replace(",", "")),
+                "scenario": (row.get("scenario") or "central").strip(),
+                "forecaster": (row.get("forecaster") or "").strip(),
+                "confidence": (row.get("confidence") or "medium").strip(),
+                "u": intern(row.get("source_url")),
+                "n": intern((row.get("note") or "")[:300]),
+            }
+            for row in rows
+        ]
+        with actual_path.open(encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        actual = [
+            {
+                "t": year_fraction(row["date"]),
+                "v": float(str(row["value"]).replace(",", "")),
+                "u": intern(row.get("source_url")),
+                "n": intern((row.get("note") or "")[:300]),
+            }
+            for row in rows
+        ]
+        actual.sort(key=lambda item: item["t"])
+        topics.append(_clean({
+            "slug": slug,
+            "title": meta.get("title", slug),
+            "subtitle": meta.get("subtitle", ""),
+            "unit": meta.get("unit", ""),
+            "scale": meta.get("scale", "linear"),
+            "errorMetric": meta.get("error_metric", "ratio"),
+            "chart": meta.get("chart", "fan"),
+            "chartReason": meta.get("chart_reason", ""),
+            "domain": meta.get("domain", "other"),
+            "bias": meta.get("direction_of_bias", ""),
+            # Some topics have an "actual" series that is only independent of
+            # the forecaster over part of its span. Scoring the rest would
+            # measure the forecaster against its own nowcast.
+            "scoreFrom": (year_fraction(str(meta["score_from"]))
+                          if meta.get("score_from") else None),
+            "scoreFromReason": meta.get("score_from_reason", ""),
+            "upstream": meta.get("upstream", []),
+            "caveats": meta.get("caveats", []),
+            "forecasts": forecasts,
+            "actual": actual,
+            "strings": strings,
+        }))
+    return topics
+
+
+# ------------------------------------------------------------------ page ----
+
+STYLE = """
+:root { --ink:#1f2328; --muted:#57606a; --rule:#d8dee4; --panel:#f6f8fa; }
+* { box-sizing: border-box; }
+body { font: 15px/1.55 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+       color: var(--ink); margin: 0 auto; max-width: 1180px;
+       padding: 24px 18px 80px; }
+h1 { font-size: 1.6em; margin: 0 0 0.15em; }
+h2 { font-size: 1.18em; margin: 2.2em 0 0.5em; border-bottom: 1px solid
+     var(--rule); padding-bottom: 0.25em; }
+h3 { font-size: 1.0em; margin: 1.5em 0 0.3em; }
+p.lede { color: var(--muted); margin: 0 0 1.2em; max-width: 72ch; }
+p, li { max-width: 78ch; }
+a { color: #0969da; }
+code { background: var(--panel); padding: 0.1em 0.3em; border-radius: 4px;
+       font-size: 0.88em; }
+.links a { margin-right: 1.2em; }
+.note { color: var(--muted); font-size: 0.88em; margin: 0.3em 0 0; max-width: 78ch; }
+.controls { position: sticky; top: 0; z-index: 20; background: #fff;
+            border: 1px solid var(--rule); border-radius: 8px;
+            padding: 10px 14px; margin: 1.2em 0 1.6em;
+            display: flex; flex-wrap: wrap; gap: 18px; align-items: center;
+            box-shadow: 0 1px 0 rgba(0,0,0,0.04); }
+.control { display: flex; align-items: center; gap: 7px; font-size: 0.9em; }
+.control[hidden] { display: none; }
+.control label { color: var(--muted); white-space: nowrap; }
+.control input[type=range] { width: 190px; }
+.control output { font-variant-numeric: tabular-nums; font-weight: 600;
+                  min-width: 3.4em; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 1em; }
+.chip { font-size: 0.82em; border: 1px solid var(--rule); border-radius: 999px;
+        padding: 2px 10px; cursor: pointer; background: #fff; color: var(--muted); }
+.chip[aria-pressed=true] { background: var(--ink); border-color: var(--ink);
+                           color: #fff; }
+table { border-collapse: collapse; margin: 0.8em 0; font-size: 0.88em;
+        width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--rule); padding: 4px 9px; text-align: right;
+         white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; white-space: normal;
+                                 min-width: 16em; }
+th { background: var(--panel); cursor: pointer; position: sticky; top: 0; }
+tbody tr:hover { background: #fbfcfd; }
+td.num { font-variant-numeric: tabular-nums; }
+.pos { color: #1a7f37; } .neg { color: #b42318; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 18px; margin: 1em 0; }
+.card { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px 6px; }
+.card h4 { margin: 0 0 2px; font-size: 0.95em; }
+.card .meta { color: var(--muted); font-size: 0.8em; margin: 0 0 6px; }
+.card .stat { font-size: 0.82em; margin: 4px 0 0; color: var(--muted); }
+/* vega-embed adds its own class to the element it is handed, and that class is
+   display:inline-block. A chart asked to size itself to its container then
+   measures a shrink-to-fit box and draws about forty pixels wide. Every host
+   element therefore declares its own width. */
+.chartbox, .fanbox, .errbox, .revbox { width: 100%; display: block; }
+.badge { display: inline-block; font-size: 0.72em; border-radius: 3px;
+         padding: 1px 5px; margin-left: 5px; vertical-align: 1px; }
+.wide { width: 100%; }
+details { margin: 0.6em 0; }
+summary { cursor: pointer; color: var(--muted); font-size: 0.9em; }
+footer { margin-top: 3.5em; color: var(--muted); font-size: 0.85em;
+         border-top: 1px solid var(--rule); padding-top: 0.8em; }
+.empty { color: var(--muted); font-style: italic; padding: 1em 0; }
+"""
+
+VEGA_CDN = (
+    '<script src="https://cdn.jsdelivr.net/npm/vega@5"></script>\n'
+    '<script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>\n'
+    '<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>'
+)
+
+PAGE = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__ — ai-discovery-data</title>
+<base target="_blank">
+__VEGA__
+<style>__STYLE__</style>
+</head>
+<body>
+<p class="links"><a href="index.html" target="_self">← all series</a>
+<a href="cumulative.html" target="_self">cumulative index</a>
+__SIBLINGS__</p>
+__BODY__
+<footer>__FOOTER__</footer>
+<script>
+const DATA = __DATA__;
+__SCRIPT__
+</script>
+</body>
+</html>
+"""
+
+
+def load_skill_series() -> list[dict]:
+    """Read trends/skill/: realised forecast-error series, one JSON per CSV.
+
+    Deliberately not routed through lib.bending.Series. Those are records, and
+    Series asserts monotonicity and carries a fit grid this page does not use;
+    these are levels that move both ways, and the only fit the page wants is one
+    line through all of them, which it draws in the browser. What this does
+    instead is validate the fields the page reads, apply the same curation
+    overrides the other two pages get, and refuse a series whose direction it
+    cannot honestly turn into an error.
+    """
+    import csv
+
+    directory = TRENDS / "skill"
+    if not directory.is_dir():
+        return []
+    # lib.bending.load_curation returns only the "series" section, which is all
+    # it needs; the skill section is read here, the same way the forecast
+    # topics read theirs.
+    path = TRENDS / "curation.json"
+    curation = (json.loads(path.read_text(encoding="utf-8")).get("skill", {})
+                if path.exists() else {})
+    out: list[dict] = []
+    for meta_path in sorted(directory.glob("*.json")):
+        if meta_path.name.startswith("_"):
+            continue
+        meta = json.loads(meta_path.read_text())
+        slug = meta.get("slug") or meta_path.stem
+        meta.update(curation.get(slug, {}))
+        if meta.get("skip"):
+            print(f"  skipping {slug}: {meta.get('skip')}")
+            continue
+        direction = meta.get("direction", "lower_better")
+        if direction != "lower_better":
+            # The page's whole vocabulary — "error fell", "halves every N
+            # years", the indexed chart — assumes lower is better. Rather than
+            # guess at a conversion (one over? one minus? one minus what?), stop
+            # and make the conversion an explicit curated decision.
+            raise ValueError(
+                f"{slug}: direction={direction!r}. Convert it to an error in "
+                "the series itself, or add a trends/curation.json skill entry "
+                "that says how, or skip it with a reason."
+            )
+        rows = list(csv.DictReader(
+            (directory / f"{slug}.csv").read_text().splitlines()))
+        fit_from = meta.get("fit_from")
+        valid_through = meta.get("valid_through")
+        points = []
+        for row in rows:
+            t = year_fraction(row["date"])
+            value = float(row["value"])
+            fitted = True
+            if fit_from and t < year_fraction(str(fit_from)):
+                fitted = False
+            if valid_through and t > year_fraction(str(valid_through)) + 0.999:
+                fitted = False
+            points.append({
+                "t": _round(t, 8), "y": _round(value, 8),
+                "label": row.get("label", ""),
+                "credit": row.get("credit", "unknown"),
+                "url": row.get("source_url", ""),
+                "fitted": fitted,
+            })
+        points.sort(key=lambda row: row["t"])
+        if len(points) < MIN_POINTS:
+            print(f"  skipping {slug}: only {len(points)} rows")
+            continue
+        out.append({
+            "slug": slug,
+            "title": meta.get("title", slug),
+            "subtitle": meta.get("subtitle", ""),
+            "unit": meta.get("unit", ""),
+            "scale": meta.get("scale", "linear"),
+            "domain": meta.get("domain", "other"),
+            "group": meta.get("group", ""),
+            "lead": meta.get("lead", ""),
+            "trendQuality": meta.get("trend_quality", "regular"),
+            "preTrend": meta.get("pre_trend", ""),
+            "bend": meta.get("bend", ""),
+            "aiExposure": meta.get("ai_exposure", ""),
+            "caveats": meta.get("caveats", []),
+            "upstream": meta.get("upstream", []),
+            "points": points,
+        })
+    return out
+
+
+def render(path: Path, *, title: str, body: str, script: str, data: dict,
+           siblings: list[tuple[str, str]], footer: str) -> None:
+    page = (PAGE
+            .replace("__TITLE__", html.escape(title))
+            .replace("__VEGA__", VEGA_CDN)
+            .replace("__STYLE__", STYLE)
+            .replace("__SIBLINGS__", "\n".join(
+                f'<a href="{href}" target="_self">{html.escape(text)}</a>'
+                for href, text in siblings))
+            .replace("__BODY__", body)
+            .replace("__FOOTER__", footer)
+            .replace("__DATA__", json.dumps(data, separators=(",", ":"),
+                                            sort_keys=True))
+            .replace("__SCRIPT__", script))
+    path.write_text(page, encoding="utf-8")
+    size = len(page.encode()) / 1024
+    print(f"wrote docs/{path.name} ({size:.0f} KB)")
+
+
+def main() -> int:
+    global _CURATION
+    from lib.bending import load_curation
+    _CURATION = load_curation()
+    series = load_all()
+    if not series:
+        print("trends/series/ is empty; nothing to build")
+        return 1
+    print(f"loading {len(series)} reference trends")
+    payload = [series_payload(item) for item in series]
+    topics = load_forecast_topics()
+    print(f"loading {len(topics)} forecast topics")
+    skill = load_skill_series()
+    print(f"loading {len(skill)} realised-error series")
+
+    shared = {
+        "asOf": AS_OF.isoformat(),
+        "horizons": HORIZONS,
+        "windows": [name for name, _ in WINDOWS],
+        "domainColours": DOMAIN_COLOURS,
+        "minPoints": MIN_POINTS,
+        "thinPoints": THIN_POINTS,
+        "minSpan": MIN_SPAN_YEARS,
+        "blobBase": BLOB_BASE,
+    }
+
+    DOCS.mkdir(exist_ok=True)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import dashboard_bending
+    import dashboard_forecast
+    import dashboard_skill
+    BENDING_BODY, BENDING_SCRIPT = dashboard_bending.BODY, dashboard_bending.SCRIPT
+    FORECAST_BODY = dashboard_forecast.BODY
+    FORECAST_SCRIPT = dashboard_forecast.SCRIPT
+
+    # Each page carries only what it draws. The fit grid is half the bending
+    # payload and the forecast page never reads it; the backtest is most of the
+    # forecast payload and the bending page never reads it.
+    bending_series = [{k: v for k, v in item.items()
+                       if k not in ("backtest", "vintages", "annual")}
+                      for item in payload]
+    forecast_series = [{k: v for k, v in item.items()
+                        if k not in ("fits", "breaks", "chow", "annual")}
+                       for item in payload]
+
+    render(
+        DOCS / "bending.html",
+        title="Curve bending",
+        body=BENDING_BODY,
+        script=BENDING_SCRIPT,
+        data={**shared, "series": bending_series},
+        siblings=[("forecast-skill.html", "has forecast error fallen? →"),
+                  ("forecast-error.html", "how wrong were the forecasts? →")],
+        footer=(
+            'Built by <code>tools/build_dashboards.py</code> from '
+            f'<a href="{BLOB_BASE}/trends/series/">trends/series/</a>; the fits '
+            f'are <a href="{BLOB_BASE}/lib/bending.py">lib/bending.py</a>, '
+            "evaluated once here rather than in the browser. The repository is "
+            "the archival record."
+        ),
+    )
+    render(
+        DOCS / "forecast-error.html",
+        title="Forecast error",
+        body=FORECAST_BODY,
+        script=FORECAST_SCRIPT,
+        data={**shared, "series": forecast_series, "topics": topics},
+        siblings=[("bending.html", "← curve bending"),
+                  ("forecast-skill.html", "← has forecast error fallen?")],
+        footer=(
+            'Built by <code>tools/build_dashboards.py</code> from '
+            f'<a href="{BLOB_BASE}/trends/">trends/</a>. Backtests refit '
+            f'<a href="{BLOB_BASE}/lib/bending.py">lib/bending.py</a> at every '
+            "vintage; published forecasts are transcribed with a source URL per "
+            "row. The repository is the archival record."
+        ),
+    )
+    if skill:
+        render(
+            DOCS / "forecast-skill.html",
+            title="Has forecast error fallen?",
+            body=dashboard_skill.BODY,
+            script=dashboard_skill.SCRIPT,
+            data={**shared, "series": skill},
+            siblings=[("bending.html", "← curve bending"),
+                      ("forecast-error.html", "how wrong were the forecasts? →")],
+            footer=(
+                'Built by <code>tools/build_dashboards.py</code> from '
+                f'<a href="{BLOB_BASE}/trends/skill/">trends/skill/</a>. Every '
+                "row is a published verification statistic with its own source "
+                "URL; the fits are ordinary least squares, computed in the page "
+                "because there is one per series rather than a grid. The "
+                "repository is the archival record."
+            ),
+        )
+    else:
+        print("trends/skill/ is empty; forecast-skill.html not written")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,34 @@
+{
+  "slug": "astro-nearest-bh",
+  "title": "Distance to the nearest known black hole",
+  "subtitle": "Distance in parsecs to the closest black hole known to exist at that date (dynamically confirmed stellar-mass black holes only)",
+  "unit": "pc",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "astronomy",
+  "kind": "record",
+  "pre_trend": "Only three pre-2023 points, so the trend is weakly constrained: log-linear at about -0.0125 dex/yr (halving roughly every 24 years) from Cygnus X-1 in 1972 to Gaia BH1 in 2022, r^2 = 0.95 on three points, but the two segments differ by a factor of 2.4 in rate (-0.023 dex/yr in 1972-1986 versus -0.0095 dex/yr in 1986-2022).",
+  "bend": "Yes, a sharp downward bend in December 2026: the Gaia DR4 release put Gaia BH21 at 200 pc on 2 December and Gaia BH27 at 129 pc the next day, 2x and 3x below an extrapolation of the 1972-2022 line, a 3.7x cut in the record inside 48 hours. Cause is ESA's Gaia astrometric survey (DR3 for Gaia BH1, DR4 for BH21 and BH27), which finds dormant non-accreting black holes by orbital wobble rather than by X-rays.",
+  "ai_exposure": "none - the discoveries come from space astrometry and conventional orbit fitting; no source credits an AI system.",
+  "upstream": [
+    "https://arxiv.org/abs/2612.05617",
+    "https://arxiv.org/abs/2612.04279",
+    "https://www.cosmos.esa.int/web/gaia/dr4-black-holes",
+    "https://arxiv.org/abs/2209.06833",
+    "https://arxiv.org/abs/1001.0261",
+    "https://arxiv.org/abs/2102.09091",
+    "https://en.wikipedia.org/wiki/List_of_nearest_known_black_holes"
+  ],
+  "caveats": [
+    "Distances are the best modern determinations for each object, not the value quoted at the moment the record was set. Cygnus X-1 was placed near 2 kpc in 1972 and 2.22 kpc by VLBA parallax in 2021; A0620-00 was roughly 1 kpc in 1986 and 1.06 kpc in 2010. Mixing era-specific estimates would create spurious steps.",
+    "Retracted or disputed claims are deliberately excluded. HR 6819 was announced in 2020 at about 1000 ly (~310 pc) as the closest black hole; a 2022 paper including the original authors (arXiv:2203.01359) concluded it is a stripped-star binary with no black hole.",
+    "V723 Mon ('The Unicorn', Jayasinghe et al. 2021) was reported as a ~3 Msun dark companion at d ~ 460 pc, which would have been a record; El-Badry (2022) argued it is a stripped-subgiant mass-transfer binary, and the status is still contested. Excluded.",
+    "V4641 Sgr was initially placed at ~500 pc in 1999 on a jet proper-motion argument, which would have been a record; Orosz et al. 2001 revised it to 7.4-12.3 kpc. Excluded.",
+    "BE Lyncis was claimed in 2026 to host the nearest known black hole; arXiv:2601.22071 disputes this from Gaia and Hipparcos astrometry. Excluded.",
+    "The name 'Gaia BH21' for the 200 pc DR4 object comes from ESA's Gaia DR4 black holes page and from the Gaia BH27 paper's discussion ('The next-nearest ... is Gaia BH21 ... at a distance of ~200 pc'); the discovery paper's abstract gives only '200 pc' without a name, and no more precise parallax distance was located.",
+    "Dates are the arXiv v1 posting date for the 2022 and 2026 rows and the journal year for the 1972 and 1986 rows, so the time axis is slightly inhomogeneous.",
+    "The series counts only black holes whose existence is established; isolated microlensing black holes and supermassive Sgr A* are all farther and never held the record.",
+    "Gaia BH21 and Gaia BH27 were announced one day apart, so on an annual axis the last two steps collapse into one point."
+  ],
+  "n_rows": 5
+}

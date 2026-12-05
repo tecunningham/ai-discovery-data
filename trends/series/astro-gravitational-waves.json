@@ -1,0 +1,27 @@
+{
+  "slug": "astro-gravitational-waves",
+  "title": "Gravitational-wave detections per year",
+  "subtitle": "Count of confident compact-binary merger detections in the public GWOSC event catalogs, binned by the calendar year of the event's GPS time",
+  "unit": "detections",
+  "direction": "higher_better",
+  "scale": "linear",
+  "domain": "physics",
+  "kind": "count",
+  "pre_trend": "No regular pre-trend. The series is a step function tracking observing runs and detector upgrades: 3 detections in O1 (2015), 8 in O2 (2017), 82 across O3 (60 in 2019 and 22 in 2020), and roughly 150 per year once O4 reached full sensitivity. Rates rise roughly as the cube of binary-neutron-star inspiral range, so each sensitivity upgrade produces a jump rather than a smooth trend.",
+  "bend": "Two step changes rather than a bend: O3 (April 2019) multiplies the annual rate roughly tenfold when Advanced LIGO reached about 110-130 Mpc range and Advanced Virgo joined, and O4 (May 2023) roughly doubles it again to about 150 per year. Calendar years 2016, 2018, 2021 and 2022 are structural zeros because the detectors were shut down for upgrades, not because nothing was there to detect.",
+  "ai_exposure": "none - detections come from matched-filter pipelines against analytic waveform templates; machine learning is used in glitch classification and some low-latency searches but has not driven the detection count, making this an instrument-limited control series",
+  "upstream": [
+    "https://gwosc.org/eventapi/json/allevents/",
+    "https://gwosc.org/eventapi/html/allevents/"
+  ],
+  "caveats": [
+    "Detector-sensitivity-limited and duty-cycle-limited: a per-calendar-year count mixes how much of the year the detectors were observing with how far they could see, and tells you almost nothing about astrophysics. Years 2016, 2018, 2021 and 2022 are zero because the interferometers were offline for upgrades.",
+    "Observing runs do not align with calendar years. O3 straddles 2019-2020 and O4 began in May 2023, so the 2019/2020 and 2023 splits are artefacts of the calendar boundary.",
+    "2025 is severely incomplete and 2026 is omitted entirely: the latest event in the public catalog as fetched is 2025-02-07, because GWOSC releases O4 data in catalog batches that lag the observations by one to two years. The low 2025 value is a data-release lag, not a drop in detections.",
+    "'Confident' here means a GWTC confident/discovery catalog with p_astro greater than 0.5 (or FAR below 1 per year where p_astro is absent); marginal, auxiliary and low-significance candidate lists are excluded, as are the independent IAS reanalyses of O3a. A looser threshold would add roughly a hundred more candidates.",
+    "Events appearing in several catalog versions are deduplicated by common name, keeping the highest version; two events (GW230528_145129 and GW190426_152155) sit just below the significance cut and are excluded.",
+    "GPS times are converted to UTC with 18 leap seconds after 2017-01-01 and 17 before; this affects only events within seconds of a year boundary, of which there are none.",
+    "Run labels (O1, O2, O3a, O3b, O4a, O4) are assigned from the event dates against published run boundaries, not read from the catalog records; the 2025 row is left as plain 'O4' because the O4b/O4c boundary falls inside that year."
+  ],
+  "n_rows": 11
+}

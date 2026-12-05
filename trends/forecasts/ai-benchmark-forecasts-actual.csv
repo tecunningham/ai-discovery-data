@@ -1,0 +1,6 @@
+date,value,confidence,source_url,note
+2021-08-18,6.9,high,https://bounded-regret.ghost.io/ai-forecasting/,"SOTA at the time the forecasts were made, stated in the 2021-08-18 post (""Current performance on this dataset is quite low--6.9%"")."
+2022-06-30,50.3,high,https://bounded-regret.ghost.io/ai-forecasting-one-year-in/,"Minerva (Google). Stated in the 2022-07-03 post; the post notes the result ""was released on the exact day that the forecasts resolved""."
+2023-06-30,69.6,high,https://bounded-regret.ghost.io/scoring-ml-forecasts-for-2023/,"Lightman et al. 2023 (""Let's Verify Step by Step""), GPT-4 fine-tuned. Stated in the 2023-08-19 post and matching the resolution of Metaculus question 11721."
+2024-06-30,91.1,high,https://www.metaculus.com/questions/11675/math-sota-in-2023-2025/,"Resolution of Metaculus question 11722, read from an archived copy of the question page (web.archive.org snapshot 2026-02-21). Resolved by Metaculus on 2025-07-18."
+2025-06-30,96.4,medium,https://www.metaculus.com/questions/11675/math-sota-in-2023-2025/,"Resolution of Metaculus question 11723, read from an archived copy of the question page (web.archive.org snapshot 2026-02-21). Resolved by Metaculus on 2025-12-16. No model/paper is named on the archived page."

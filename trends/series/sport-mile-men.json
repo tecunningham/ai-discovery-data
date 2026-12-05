@@ -1,0 +1,29 @@
+{
+  "slug": "sport-mile-men",
+  "title": "Men's one mile world record",
+  "subtitle": "Fastest ratified men's outdoor mile, IAAF/World Athletics progression, 1913-2026",
+  "unit": "s",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "human-performance",
+  "kind": "record",
+  "pre_trend": "Strikingly regular on a linear axis over the whole century: 4:14.4 (1913) to 3:43.13 (1999) is 31.3 s in 86 years, about 0.36 s/year or 0.15%/year, and a straight line fits the 1913-1999 points closely with only a WWII-era bulge (1942-45) and a 1945-54 pause at the four-minute barrier.",
+  "bend": "Clear deceleration after 1985: the record improved about 0.42 s/year on average 1954-1985 and then only three times in the next 41 years (1993, 1999, 2026), with El Guerrouj's 3:43.13 standing 27 years - the longest reign in the event's history - before Josh Kerr took 0.47 s off it in July 2026. The curve visibly flattens from about 1985 onward.",
+  "ai_exposure": "none - included as a no-AI control series; middle-distance records have no plausible AI input.",
+  "upstream": [
+    "https://en.wikipedia.org/wiki/Mile_run_world_record_progression#IAAF_/_World_Athletics_era",
+    "https://worldathletics.org/records/by-category/world-records",
+    "https://worldathletics.org/news/press-releases/ratified-world-records-dos-santos-kejelcha-kerr-russell",
+    "https://en.wikipedia.org/wiki/List_of_world_records_in_athletics"
+  ],
+  "caveats": [
+    "Timing precision changed: marks were rounded up to the nearest 1/5 s before 1 January 1957, to the nearest 1/10 s from 1957, and are given to 1/100 s only from Coe's 3:48.53 in 1981. Early values therefore carry rounding of up to 0.2 s.",
+    "Hand timing was used for official records until fully automatic timing became mandatory; where an electronic time also exists it is noted (Snell 1964 at 3:54.04, Coe 1979 at 3:48.95).",
+    "The mile is a non-metric event; the IAAF has recognised it as an exception alongside metric distances throughout.",
+    "Shoe technology: carbon-plated 'super spikes' arrived on the track around 2020 and are credited with a 1-2% economy gain in middle-distance events; Kerr's 2026 record was set in them, while every earlier record was not. World Athletics' 2020 shoe rules cap track-spike sole stack height (20 mm for events of 800 m and above).",
+    "Modern mile records are set in paced Diamond League races, often with wavelight pacing lights, which earlier record-setters did not have; the IAAF banned in-race pacing by non-competitors long ago but permits competitors to pace.",
+    "Hagg and Andersson's wartime records (1942-45) were set in a period when the two Swedes raced each other repeatedly, which compresses that part of the staircase.",
+    "Indoor mile records are a separate progression and are excluded."
+  ],
+  "n_rows": 33
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "act-ssa-cost-4y",
+  "title": "Social Security Trustees cost projection error, 4 years ahead",
+  "subtitle": "Absolute percentage error of the projected total cost of the combined OASI and DI Trust Funds for a calendar year, as projected 4 years earlier in that year's Trustees Report under intermediate assumptions, scored against the actual reported in the verifying report; plotted against the year the projection was made. Taken from Table III.A4, 'Comparison of Actual Calendar Year Trust Fund Operations With Estimates Made in Prior Reports', in the Trustees Reports for 2011 to 2026.",
+  "unit": "percent of actual total cost",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "actuarial",
+  "group": "ssa-trustees",
+  "lead": "4 y",
+  "kind": "level",
+  "pre_trend": "No decline. Mean absolute error is 1.25% for the 2006-2011 projection years and 7.04% for the 2012-2021 projection years, so measured error rose roughly fivefold rather than falling.",
+  "bend": "Yes, and it is a sign flip. Projections made in 2012-2018 over-projected cost (by up to 9.8% for the 2013 report's view of 2017), reflecting disability incidence and benefit growth that came in below assumption; projections made in 2019-2021 under-project cost (by 4.6% to 9.3%), reflecting the 2021-2023 inflation surge feeding into cost-of-living increases and the Social Security Fairness Act of 2023, which SSA cites as a reason 2025 benefit payments rose 9.3%.",
+  "ai_exposure": "none, SSA's short-range model is a conventional actuarial projection model",
+  "upstream": [
+    "https://www.ssa.gov/OACT/TR/2026/III_A_cyoper.html",
+    "https://www.ssa.gov/OACT/"
+  ],
+  "caveats": [
+    "16 realised observations, projection years 2006-2021.",
+    "Metric break: this series uses the measure SSA labels 'Total expenditures' (2011-2016 reports) and 'Total cost' (2017-2026 reports); these are the same concept. The earlier benefit-payments measure used in the 2003-2010 reports is carried separately as act-ssa-benefits-4y and is NOT spliced on.",
+    "The 2009 projection year's error is published only as a footnote reading 'between -0.05 and 0.05 percent'; it is recorded as 0.0 and flagged confidence low.",
+    "Target years 2020-2022 span COVID-19 and the inflation surge that followed it.",
+    "Lead time is fixed at 4 years because SSA's Table III.A4 only ever shows the five most recent reports, so the oldest estimate it verifies was made 4 years before the target calendar year. No longer lead time is available from this table, and SSA publishes no equivalent verification of its 10-, 25- or 75-year projections.",
+    "The 'actual' is the actual as stated in the verifying report, i.e. the first published outturn for that calendar year, not a later revision; SSA notes that income actuals reflect adjustments for prior years made on an estimated basis.",
+    "SSA computes the percentage differences before rounding; the published values are given to one decimal place.",
+    "SSA's own note: differences arise both from assumptions that turned out wrong and from legislation enacted after the Trustees completed their estimates, so this is forecast error under a current-law assumption that legislation sometimes broke.",
+    "Intermediate (alternative II) assumptions only."
+  ],
+  "n_rows": 16
+}

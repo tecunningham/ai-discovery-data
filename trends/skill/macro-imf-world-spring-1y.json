@@ -1,0 +1,31 @@
+{
+  "slug": "macro-imf-world-spring-1y",
+  "title": "IMF spring WEO error on next-year world GDP growth",
+  "subtitle": "Absolute error, in percentage points, of the SPRING (April) World Economic Outlook's projection of WORLD real GDP growth (PPP-weighted, NGDP_RPCH) for the following calendar year, by target year. Forecast read from the April WEO of year T-1, about six months earlier than the autumn series; actual read from the April WEO of year T+1. Target years 2009-2024. Long-horizon contrast to macro-imf-world-1y.",
+  "unit": "percentage points",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "macroeconomics",
+  "group": "imf-weo",
+  "lead": "about 20 months (April of T-1 for calendar year T)",
+  "kind": "level",
+  "pre_trend": "Negative but not distinguishable from flat over the full span: -0.091 pp per year (se 0.101, t = -0.90) over 2009-2024. Dropping 2009 and 2020 it becomes -0.094 pp per year (t = -2.32) off a 0.81 pp mean, the only nominally significant improvement anywhere in this group - but on 14 points, after discarding the two hardest years, and driven mostly by 2010 and 2012 being early and bad. Treat as suggestive at best.",
+  "bend": "Same two-state shape as the autumn series and uniformly worse, as a six-month-longer lead should be: era means 3.75 pp over 2009-2010, 0.70 pp over 2011-2019, 6.88 pp in 2020, 0.48 pp over 2021-2024. The gap between the spring and autumn views (0.70 vs 0.45 pp in 2011-2019) is the value of six more months of data in a calm decade - about a third of the error. In 2020 the gap is only 6.88 against 6.68: six extra months of watching the world in 2019 bought essentially nothing, because the thing that mattered had not happened yet. After 2020 the ordering reverses (0.48 spring against 0.84 autumn), which on four points is more likely luck than signal.",
+  "ai_exposure": "none - WEO projections are built up from IMF country desks' judgement and country-team models and signed off through the IMF's internal review process. No machine-learning entrant is credited anywhere in the WEO or its database, and the WEO records nothing about method, so an AI contribution would be invisible here rather than demonstrably absent.",
+  "upstream": [
+    "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+    "https://db.nomics.world/IMF",
+    "https://ideas.repec.org/p/imf/imfwpa/2018-039.html"
+  ],
+  "caveats": [
+    "Forecast error measures how predictable the world was at least as much as how skilful the forecaster was. The two values that dominate this series, 2009 and 2020, are a global financial crisis and a pandemic; the quiet 2011-2019 stretch is a quiet decade for world output. A series that does not improve is therefore NOT evidence that forecasters have learned nothing, and a series that does improve would not be evidence that they had. Nothing here separates the predictability of the world from the skill of the forecaster, and this is the single most important caveat on this dashboard.",
+    "2009 and 2020 are present and were deliberately NOT trimmed. They are the point: the autumn 2008 WEO projected world growth of 3.0% for 2009 and the autumn 2019 WEO projected 3.4% for 2020, against outturns of -0.6% and -3.3%. Each is roughly 8x and 15x the 2011-2019 mean error. Any average over this series is a statement about how often a global shock happened in the window, so compare medians and era means, not the mean of the whole series.",
+    "Short series. The machine-readable WEO vintage archive begins with the April 2008 edition, so the earliest target year is 2009 and there are only 15-16 points. This series therefore CANNOT speak to the Great Moderation (roughly 1984-2007) at all - for that, see the SPF series in the 'spf' group, which run from 1969. A 15-point regression has very wide confidence intervals; treat the slopes below as weak evidence.",
+    "Vintage convention: the actual for target year T is the value for T printed in the APRIL WEO of year T+1 - the IMF's first full-year estimate after the year has ended. This matters because world real GDP growth is a PPP-weighted aggregate whose weights are rebased at each ICP round, so the 'actual' for an old year keeps moving in later vintages for reasons that have nothing to do with the economy. Scoring against the OCTOBER T+1 vintage instead moves individual years by up to 0.27 pp (2013: 0.34 against 0.62) and changes none of the conclusions.",
+    "Provenance: imf.org refuses programmatic download of the archived WEO database files, so the vintages were read from DBnomics' mirror of them (datasets IMF/WEOAGG:<yyyy-mm> for the World aggregate and IMF/WEO:<yyyy-mm> for countries, indicator NGDP_RPCH). DBnomics is a redistribution, not the IMF itself. Spot checks against widely published WEO headlines agree exactly: October 2008 projected 3.0% world growth for 2009 (file: 3.028), October 2019 projected 3.4% for 2020 (file: 3.410), April 2021 reported -3.3% for 2020 (file: -3.267).",
+    "The spring and autumn series are NOT the same lead time and must not be pooled: this one is read from the April WEO of T-1 (about 20 months before the end of the target year), the other from the October WEO of T-1 (about 14 months).",
+    "The actual is taken from an April vintage in both series, so the spring series uses April-published numbers at both ends; this is a coincidence of the convention, not a methodological link.",
+    "A single absolute error per year, not a mean over a population."
+  ],
+  "n_rows": 16
+}

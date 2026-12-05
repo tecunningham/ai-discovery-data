@@ -1,0 +1,28 @@
+{
+ "slug": "elec-us-pres-aapor",
+ "title": "AAPOR: national presidential poll error",
+ "subtitle": "Mean absolute error on the Democrat-minus-Republican margin across every public national presidential poll fielded in the final two weeks, as computed by the AAPOR task force; signed error (positive = overstated the Democrat) is in each row's note",
+ "unit": "percentage points",
+ "direction": "lower_better",
+ "scale": "linear",
+ "domain": "elections",
+ "group": "us-presidential",
+ "lead": "final two weeks",
+ "kind": "level",
+ "pre_trend": "No improvement. Over the six consistently computed cycles 2000-2020 OLS gives +0.071 pp per year (+0.71 pp per decade) - the sign is upward, i.e. getting slightly worse, on six points, which is not a meaningful trend either way. The level sits between 1.8 and 2.9 pp in every cycle except 2020.",
+ "bend": "2020 (4.5 absolute, +3.9 signed) is the largest error in the consistently computed window and the task force calls it the worst national performance in 40 years - but it is NOT outside the historical range: the report puts 1980 at 6.0 points, and 1996 at a similar level to 2020. 2016, by contrast, was an ordinary year nationally (2.2 absolute, +1.3 signed); the 2016 failure was in state polls and in how forecasts were read, not in national poll accuracy. The signed errors are the more telling series: +1.3 (2016), +3.9 (2020) are both pro-Democratic, and the task force found the 2020 miss was a systematic understatement of Republican support rather than noise.",
+ "ai_exposure": "none",
+ "upstream": [
+  "https://aapor.org/wp-content/uploads/2022/11/AAPOR-Task-Force-on-2020-Pre-Election-Polling_Report-FNL.pdf",
+  "https://doi.org/10.1093/poq/nfy001"
+ ],
+ "caveats": [
+  "Only 7 rows, and 1980 comes from a sentence in the text describing a chart rather than from the table, so it is flagged confidence low; the years between 1980 and 2000 appear only in Figure 3, which has no printed table, and were not read off by eye.",
+  "This is the mean over individual polls, not the error of a poll average. A trailing average of the same polls was more accurate in 2020 (about 2.6 pp on the margin) because it weights late polls; the two are different statistics and should not be compared across these slugs.",
+  "The population of polls grew enormously across the window - hundreds of national polls per cycle by 2020 against dozens in 2000 - and the mix shifted from live telephone toward online opt-in panels, so the 'average poll' is a different object in each row.",
+  "Errors are strongly correlated within a cycle (a common house-effect-like miss), so six cycles is six observations, not thousands.",
+  "Response rates to live telephone polls fell from roughly 36% in the late 1990s to single digits by 2020; the flat error line across 2000-2016 means weighting largely compensated, until it did not in 2020.",
+  "No 2024 row: AAPOR's 2020 task force report predates it, and we could not reach an AAPOR publication with the same statistic for 2024 (aapor.org blocks automated requests). See elec-us-pres-rcp for a 2024 figure on a different metric."
+ ],
+ "n_rows": 7
+}

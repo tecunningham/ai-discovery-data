@@ -1,0 +1,26 @@
+{
+  "slug": "astro-minor-planets",
+  "title": "Numbered minor planets discovered per year",
+  "subtitle": "Count of currently numbered minor planets by their year of discovery, from the IAU Minor Planet Center's discovery-circumstances list",
+  "unit": "minor planets",
+  "direction": "higher_better",
+  "scale": "log",
+  "domain": "astronomy",
+  "kind": "count",
+  "pre_trend": "Log-linear from roughly 1850 to 1990: annual numbered discoveries grow about an order of magnitude every 45-50 years (a few per year in the 1850s, tens per year by 1900, hundreds per year by the 1980s), with photographic-survey spikes in 1960 and the Palomar-Leiden Trojan surveys of 1971/1973/1977.",
+  "bend": "Sharp upward bend in 1998, when LINEAR at Socorro began automated CCD sweeps: annual counts jump from about 5,300 in 1997 to 16,006 in 1998 and 50,854 by 2000, roughly a 10x step above the old trend in three years, sustained by Spacewatch at Kitt Peak and the Catalina Sky Survey at Mount Lemmon to a peak of 72,775 in 2005 and taken over by Pan-STARRS at Haleakala from 2013; the post-2010 decline is a numbering-lag artefact, not a real fall in discovery.",
+  "ai_exposure": "none - the entire series is driven by telescope aperture, CCD detector area and survey cadence, with linking and orbit determination done by classical algorithms rather than machine learning",
+  "upstream": [
+    "https://www.minorplanetcenter.net/iau/lists/NumberedMPs.txt",
+    "https://www.minorplanetcenter.net/mpc/summary"
+  ],
+  "caveats": [
+    "This counts objects that are numbered TODAY, binned by discovery year. Numbering requires a secure multi-opposition orbit, which typically takes several years, so every year from about 2011 onward is a severe undercount that will be revised upward; the apparent post-2005 decline is mostly this lag, not a change in discovery rate.",
+    "Discovery year is the year of the discovery observation credited by the MPC, which can be earlier than the year the object was first recognised - precovery observations routinely reassign credit to an earlier year.",
+    "Years with zero numbered discoveries (most of 1803-1844 and scattered later gaps) are omitted rather than written as zero rows, so that the log axis is usable; they contribute nothing to a cumulative total.",
+    "2026 is partial, and the MPC's published data as fetched reflects a publication batch dated 2026-04-14, so late-2026 numberings are absent.",
+    "'Minor planets' here excludes comets and natural satellites but includes near-Earth asteroids, main-belt asteroids, Trojans, Centaurs and trans-Neptunian objects, which have very different discovery histories.",
+    "The label is the single most productive discovery SITE that year, not the only one; site names are mapped to the dominant survey operating there, which is approximate for sites shared by several programmes."
+  ],
+  "n_rows": 184
+}

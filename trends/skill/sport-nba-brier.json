@@ -1,0 +1,27 @@
+{
+  "slug": "sport-nba-brier",
+  "title": "NBA: Brier score of FiveThirtyEight's Elo pre-game win probability",
+  "subtitle": "Two-outcome Brier score, 2*(p - outcome)^2 averaged over all regular-season and playoff games in the season (same 0-2 scale as the football series), of the home team's pre-game Elo win probability (elo_prob1). Computed by me from FiveThirtyEight's nba_elo.csv; lower is better.",
+  "unit": "Brier score (two-outcome, scaled to 0-2)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "sport",
+  "group": "sport-forecast",
+  "lead": "pre-game",
+  "kind": "level",
+  "pre_trend": "Flat over the whole span: OLS slope +0.0006 Brier per decade (SE 0.0013) over 1946-47 to 2022-23, i.e. +0.2% per decade, indistinguishable from zero. Since 1970 the slope is +0.005 per decade (SE 0.002), a slow WORSENING.",
+  "bend": "A shallow dip through the 1980s-1990s (down to about 0.365 in 1988-1990, the era of a few dominant teams) and a clear rise after 2019 to 0.45-0.47, the highest sustained level in the series.",
+  "ai_exposure": "none; Elo is a fixed arithmetic rating system and FiveThirtyEight never credited a machine-learning model for it.",
+  "upstream": [
+    "https://github.com/fivethirtyeight/data/tree/master/nba-elo",
+    "https://projects.fivethirtyeight.com/nba-model/nba_elo.csv"
+  ],
+  "caveats": [
+    "ONLY THE 2015-16 TO 2022-23 ROWS ARE FORECASTS. The Elo back-history was generated in 2015 for 'The Complete History of the NBA'; earlier rows are retrodictions and are marked confidence low. On the eight prospective seasons the slope is +0.070 per decade (SE 0.015), i.e. the published forecasts got clearly WORSE, because the league got more balanced.",
+    "One fixed model applied to every season means this series measures season predictability, not forecasting progress.",
+    "elo_prob1 is used rather than the later carm-elo or raptor probabilities, which exist only for recent seasons.",
+    "The source file is no longer served (FiveThirtyEight closed in March 2025); values come from a Wayback Machine copy captured in 2023, ending with the 2022-23 season.",
+    "Ties are impossible in the NBA, so no tie handling is needed; playoff games are included."
+  ],
+  "n_rows": 77
+}

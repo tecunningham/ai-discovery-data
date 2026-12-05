@@ -1,0 +1,12 @@
+date,value,label,credit,confidence,source_url,note
+2015,3,O1,human,high,https://gwosc.org/eventapi/json/allevents/,deduplicated across GWTC catalogs keeping the latest version; p_astro > 0.5
+2016,0,O1 (no detections),human,high,https://gwosc.org/eventapi/json/allevents/,no confident detections; detectors not observing for most or all of this year
+2017,8,O2,human,high,https://gwosc.org/eventapi/json/allevents/,deduplicated across GWTC catalogs keeping the latest version; p_astro > 0.5
+2018,0,between O2 and O3,human,high,https://gwosc.org/eventapi/json/allevents/,no confident detections; detectors not observing for most or all of this year
+2019,60,O3a + O3b,human,high,https://gwosc.org/eventapi/json/allevents/,deduplicated across GWTC catalogs keeping the latest version; p_astro > 0.5
+2020,22,O3b,human,high,https://gwosc.org/eventapi/json/allevents/,deduplicated across GWTC catalogs keeping the latest version; p_astro > 0.5
+2021,0,between O3 and O4,human,high,https://gwosc.org/eventapi/json/allevents/,no confident detections; detectors not observing for most or all of this year
+2022,0,between O3 and O4,human,high,https://gwosc.org/eventapi/json/allevents/,no confident detections; detectors not observing for most or all of this year
+2023,135,O4a,human,high,https://gwosc.org/eventapi/json/allevents/,deduplicated across GWTC catalogs keeping the latest version; p_astro > 0.5
+2024,149,O4a + O4b,human,high,https://gwosc.org/eventapi/json/allevents/,deduplicated across GWTC catalogs keeping the latest version; p_astro > 0.5
+2025,17,O4 (partial release),human,low,https://gwosc.org/eventapi/json/allevents/,deduplicated across GWTC catalogs keeping the latest version; p_astro > 0.5; PARTIAL - latest event in the public catalog is 2025-02-07

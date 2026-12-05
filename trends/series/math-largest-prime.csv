@@ -1,0 +1,44 @@
+date,value,label,credit,confidence,source_url,note
+1588,6,2^19-1,human,medium,https://t5k.org/notes/by_year.html,Pietro Cataldi by trial division; he proved 2^17-1 prime the same year
+1772,10,2^31-1,human,medium,https://t5k.org/notes/by_year.html,Leonhard Euler
+1867,13,(2^59-1)/179951,human,medium,https://t5k.org/notes/by_year.html,Fortune Landry; not a Mersenne prime itself but a prime factor
+1876-01-10,39,2^127-1,human,high,https://www.mersenne.org/primes/,Edouard Lucas using Lucas sequences; largest prime found by hand
+1951,44,(2^148+1)/17,human,medium,https://t5k.org/notes/by_year.html,Ferrier using a desk calculator; t5k notes the ordering of the two 1951 records is doubtful
+1951,79,180*(2^127-1)^2+1,human,medium,https://t5k.org/notes/by_year.html,Miller & Wheeler on the EDSAC; first record found by an electronic computer
+1952-01-30,157,2^521-1,human,high,https://www.mersenne.org/primes/,Raphael M. Robinson Lucas-Lehmer on the SWAC
+1952-01-30,183,2^607-1,human,high,https://www.mersenne.org/primes/,Robinson SWAC; found the same day as M521
+1952-06-25,386,2^1279-1,human,high,https://www.mersenne.org/primes/,Robinson SWAC
+1952-10-07,664,2^2203-1,human,high,https://www.mersenne.org/primes/,Robinson SWAC
+1952-10-09,687,2^2281-1,human,high,https://www.mersenne.org/primes/,Robinson SWAC
+1957-09-08,969,2^3217-1,human,high,https://www.mersenne.org/primes/,Hans Riesel on the BESK
+1961-11-03,1332,2^4423-1,human,high,https://www.mersenne.org/primes/,Alexander Hurwitz IBM 7090; M4253 (1281 digits) found the same day is not a record
+1963-05-11,2917,2^9689-1,human,high,https://www.mersenne.org/primes/,Donald B. Gillies ILLIAC II
+1963-05-16,2993,2^9941-1,human,high,https://www.mersenne.org/primes/,Gillies ILLIAC II
+1963-06-02,3376,2^11213-1,human,high,https://www.mersenne.org/primes/,Gillies ILLIAC II
+1971-03-04,6002,2^19937-1,human,high,https://www.mersenne.org/primes/,Bryant Tuckerman IBM 360/91
+1978-10-30,6533,2^21701-1,human,high,https://www.mersenne.org/primes/,Landon Curt Noll & Laura Nickel CDC Cyber 174
+1979-02-09,6987,2^23209-1,human,high,https://www.mersenne.org/primes/,Landon Curt Noll CDC Cyber 174
+1979-04-08,13395,2^44497-1,human,high,https://www.mersenne.org/primes/,Harry Nelson & David Slowinski Cray 1
+1982-09-25,25962,2^86243-1,human,high,https://www.mersenne.org/primes/,David Slowinski Cray 1
+1983-09-19,39751,2^132049-1,human,high,https://www.mersenne.org/primes/,David Slowinski Cray X-MP
+1985-09-01,65050,2^216091-1,human,high,https://www.mersenne.org/primes/,David Slowinski Cray X-MP/24
+1989,65087,391581*2^216193-1,human,medium,https://t5k.org/notes/by_year.html,"Amdahl Six; only non-Mersenne record of the modern era, year only"
+1992-02-19,227832,2^756839-1,human,high,https://www.mersenne.org/primes/,Slowinski & Gage Cray-2 at Harwell
+1994-01-04,258716,2^859433-1,human,high,https://www.mersenne.org/primes/,Slowinski & Gage Cray C90
+1996-09-03,378632,2^1257787-1,human,high,https://www.mersenne.org/primes/,Slowinski & Gage Cray T94; last record before GIMPS
+1996-11-13,420921,2^1398269-1,human,high,https://www.mersenne.org/primes/,GIMPS / Joel Armengaud Prime95 on a 90 MHz Pentium; first GIMPS record
+1997-08-24,895932,2^2976221-1,human,high,https://www.mersenne.org/primes/,GIMPS / Gordon Spence
+1998-01-27,909526,2^3021377-1,human,high,https://www.mersenne.org/primes/,GIMPS / Roland Clarkson
+1999-06-01,2098960,2^6972593-1,human,high,https://www.mersenne.org/primes/,GIMPS / Nayan Hajratwala; first million-digit prime
+2001-11-14,4053946,2^13466917-1,human,high,https://www.mersenne.org/primes/,GIMPS / Michael Cameron
+2003-11-17,6320430,2^20996011-1,human,high,https://www.mersenne.org/primes/,GIMPS / Michael Shafer
+2004-05-15,7235733,2^24036583-1,human,high,https://www.mersenne.org/primes/,GIMPS / Josh Findley
+2005-02-18,7816230,2^25964951-1,human,high,https://www.mersenne.org/primes/,GIMPS / Martin Nowak
+2005-12-15,9152052,2^30402457-1,human,high,https://www.mersenne.org/primes/,GIMPS / Curtis Cooper & Steven Boone
+2006-09-04,9808358,2^32582657-1,human,high,https://www.mersenne.org/primes/,GIMPS / Curtis Cooper & Steven Boone
+2008-08-23,12978189,2^43112609-1,human,high,https://www.mersenne.org/primes/,"GIMPS / Edson Smith at UCLA; first ten-million-digit prime, won the EFF $100000 prize"
+2013-01-25,17425170,2^57885161-1,human,high,https://www.mersenne.org/primes/,GIMPS / Curtis Cooper
+2016-01-07,22338618,2^74207281-1,human,high,https://www.mersenne.org/primes/,GIMPS / Curtis Cooper
+2017-12-26,23249425,2^77232917-1,human,high,https://www.mersenne.org/primes/,GIMPS / Jon Pace
+2018-12-07,24862048,2^82589933-1,human,high,https://www.mersenne.org/primes/,GIMPS / Patrick Laroche
+2024-10-12,41024320,2^136279841-1,human,high,https://www.mersenne.org/primes/,"GIMPS / Luke Durant; PRP test with Gpuowl on an NVIDIA A100, first GPU-found record; still the record as of 2026-12-04"

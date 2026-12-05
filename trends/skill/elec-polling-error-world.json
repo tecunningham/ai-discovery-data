@@ -1,0 +1,31 @@
+{
+ "slug": "elec-polling-error-world",
+ "title": "Final-week poll error, 45 countries",
+ "subtitle": "Mean absolute error of final-week polls (1-7 days before election day) on each party's/candidate's vote share, averaged within party-election then across all party-elections held that year; 351 general elections in 45 countries, 1942-2017 (Japan excluded, as in the authors' own code)",
+ "unit": "percentage points",
+ "direction": "lower_better",
+ "scale": "linear",
+ "domain": "elections",
+ "group": "polling-error",
+ "lead": "1-7 days",
+ "kind": "level",
+ "pre_trend": "There is essentially no trend: OLS on the 61 annual means gives -0.0056 pp per year (-0.056 pp per decade, about -0.28% a year off a mean of 2.04 pp), and at the party-election level -0.0068 pp per year with r = -0.064 over 763 observations; a log scale does not straighten it because there is no decline to straighten.",
+ "bend": "None visible. Decade means are 2.57 (1940s), 2.07 (1950s), 2.58 (1960s), 1.58 (1970s), 2.41 (1980s), 1.99 (1990s), 2.05 (2000s), 1.93 (2010s) - the 1970s dip and 1980s rise are composition effects (3-5 countries then, 9-12 now), not a change in accuracy. Eighty years of methodological change leaves the average final-week poll error at about 2 points throughout.",
+ "ai_exposure": "none - every poll in this window is a conventional human-run survey; no machine-learning entrant is credited anywhere in the source",
+ "upstream": [
+  "https://doi.org/10.7910/DVN/8421DX",
+  "https://doi.org/10.1038/s41562-018-0315-6",
+  "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/8421DX"
+ ],
+ "caveats": [
+  "Values are computed by us from the authors' public replication data using their own published Figure 2 do-file; they are not transcribed from a printed table, because the paper reports the over-time result as a scatter plot and a correlation rather than a year-by-year table.",
+  "The verification population changes enormously across the series: 1-2 elections in 1-2 countries in the 1940s-1950s against 9-12 elections in 8-11 countries per year in the 2010s. Early years are therefore dominated by one or two national poll industries (chiefly the US and UK) and are flagged confidence low.",
+  "The number of polls per election grew by orders of magnitude, so the 'average poll' of 1950 and of 2015 are not the same object; an average over 3 polls and an average over 300 have very different sampling properties even if the underlying method is unchanged.",
+  "Errors are correlated within an election - a single election is effectively one observation, not one per poll - so the effective sample size for any trend test is roughly the 351 elections, not the 30,000+ polls.",
+  "Japan is dropped because the authors drop it in their own replication code (its party system makes the party-share comparison unreliable).",
+  "The series mixes presidential and legislative elections and first and later rounds; the authors show presidential polls are somewhat less accurate than parliamentary ones, so year-to-year wobble partly reflects which election types happened that year.",
+  "Response rates collapsed from the 1990s and the industry moved from face-to-face to telephone to online panels inside this window; the flat error line means those changes roughly cancelled, not that nothing changed.",
+  "The series stops in 2017 because the replication data stop there; it does not contain 2016 US state polls, 2020 or 2024."
+ ],
+ "n_rows": 61
+}

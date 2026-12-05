@@ -1,0 +1,28 @@
+{
+  "slug": "sport-100m-men",
+  "title": "Men's 100 m world record",
+  "subtitle": "Fastest ratified men's 100 m, fully automatic electronic timing only, 1968-present",
+  "unit": "s",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "human-performance",
+  "kind": "record",
+  "pre_trend": "Regular and almost perfectly linear on a linear axis: 9.95 (1968) to 9.58 (2009) is 0.37 s in 41 years, about 0.009 s/year or 0.09%/year, with the steepest stretch 1991-2009 (0.28 s in 18 years, about 0.016 s/year).",
+  "bend": "Decelerating at the end, and sharply: after Bolt's 9.58 on 16 August 2009 the record has not moved in over 17 years - by far the longest plateau of the electronic era, against a previous maximum gap of 15 years (1968-1983). The series is a straight line to 2009 and then flat.",
+  "ai_exposure": "none - included as a no-AI control series; AI has no plausible causal role in sprint records.",
+  "upstream": [
+    "https://en.wikipedia.org/wiki/Men%27s_100_metres_world_record_progression#Records_since_1977",
+    "https://worldathletics.org/records/by-category/world-records",
+    "https://en.wikipedia.org/wiki/List_of_world_records_in_athletics"
+  ],
+  "caveats": [
+    "Electronic-timing era only. Hand-timed records before 1977 (the IAAF required fully automatic timing to 1/100 s from 1 January 1977) are deliberately excluded: hand times run roughly 0.2-0.25 s fast, so splicing them on would create a spurious step at the join and a fake bend. The 1912-1976 hand-timed progression runs 10.6 (Lippincott 1912) to 9.9.",
+    "Altitude: the 1968 (Mexico City, 2240 m) and 1983 (Colorado Springs, 1839 m) records were set above 1000 m, where thinner air is worth roughly 0.03-0.05 s over 100 m. World Athletics marks them with an 'A' but ratifies them normally.",
+    "Wind: a record needs a following wind of no more than +2.0 m/s. Several records sit close to the limit (Burrell 1991 at +1.9, Powell 2005 at +1.6, Bolt 2008 at +1.7), so legal marks are not strictly comparable to each other.",
+    "Three marks ratified at the time were later annulled for doping and are excluded: Ben Johnson 9.83 (1987) and 9.79 (1988), Tim Montgomery 9.78 (2002), Justin Gatlin 9.766 (2006). Including them would make the apparent progression faster and non-monotone.",
+    "Powell's 9.77 appears three times (2005, 2006, 2006) because equalling performances were also ratified; these are flat steps, not improvements.",
+    "Track surface, starting blocks and spike technology changed substantially over the period and are not controlled for.",
+    "Usain Bolt's 9.63 at the 2012 Olympics was faster than everyone else's but not a world record and is not in the series."
+  ],
+  "n_rows": 15
+}

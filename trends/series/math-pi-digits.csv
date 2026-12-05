@@ -1,0 +1,51 @@
+date,value,label,credit,confidence,source_url,note
+1949-09,2037,ENIAC (Reitwiesner et al.),human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,First electronic-computer computation of pi; took about 70 hours
+1954,3093,NORC (Nicholson & Jeenel),human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,
+1957,7480,George E. Felton,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,Pegasus computer
+1958-01,10000,Francois Genuys,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,IBM 704
+1958-05,10021,George E. Felton,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,Pegasus computer
+1959,16167,Francois Genuys,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,IBM 704
+1961,100265,Shanks & Wrench,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,IBM 7090; J.M. Gerard's 20000-digit 1961 run was not a record
+1966-02,250000,Guilloud & Filliatre,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,IBM 7030
+1967,500000,Guilloud & Dichampt,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,CDC 6600
+1973,1001250,Guilloud & Bouyer,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,CDC 7600; first million digits
+1981,2000036,Miyoshi & Kanada,human,medium,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,FACOM M-200; ordering of the two 1981 records within the year is uncertain
+1981,2000050,Jean Guilloud,human,medium,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,Beats the preceding row by 14 digits; within-year ordering uncertain
+1982,2097144,Yoshiaki Tamura,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,MELCOM 900II
+1982,4194288,Tamura & Kanada,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,HITAC M-280H
+1982,8388576,Tamura & Kanada,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,HITAC M-280H
+1983-05,16777206,Kanada Yoshino & Tamura,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,HITAC M-280H; the Oct 1983 Ushiro & Kanada run (10013395 digits) was not a record
+1985-10,17526200,Bill Gosper,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,Symbolics 3670 using a Ramanujan-type series
+1986-01-09,29360111,David H. Bailey,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,Cray-2
+1986-09-02,33554414,Kanada & Tamura,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,HITAC S-810/20
+1986-10-10,67108839,Kanada & Tamura,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,HITAC S-810/20
+1987-01-13,134217700,Kanada Tamura & Kubo,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,NEC SX-2
+1988-01-27,201326551,Kanada & Tamura,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,HITAC S-820/80
+1989-05,480000000,Chudnovsky brothers,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,
+1989-06,535339270,Chudnovsky brothers,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,
+1989-07-13,536870898,Kanada & Tamura,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,HITAC S-820/80
+1989-07,1011196691,Chudnovsky brothers,human,medium,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,"Wikipedia lists this after the 13 July Kanada run, so the within-July order is assumed; first billion digits"
+1989-11-19,1073740799,Kanada & Tamura,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,HITAC S-820/80
+1991-08,2260000000,Chudnovsky brothers,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,Home-built m zero machine
+1994-05-18,4044000000,Chudnovsky brothers,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,The June 1995 Kanada run (3221220000 digits) was not a record
+1995-08-28,4294960000,Kanada & Takahashi,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,HITAC S-3800/480
+1995-10-11,6442450000,Kanada & Takahashi,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,HITAC S-3800/480
+1997-07-06,51539600000,Kanada & Takahashi,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,HITACHI SR2201
+1999-04-05,68719470000,Kanada & Takahashi,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,HITACHI SR8000
+1999-09-20,206158430000,Kanada & Takahashi,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,HITACHI SR8000
+2002-11-24,1241100000000,Kanada and a nine-person team,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,HITACHI SR8000/MPP; first trillion digits
+2009-04-29,2576980377524,Daisuke Takahashi et al.,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,T2K Open Supercomputer; last supercomputer record
+2009-12-31,2699999990000,Fabrice Bellard,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,First record on a single commodity desktop PC
+2010-08-02,5000000000000,Shigeru Kondo,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,y-cruncher by Alexander Yee on a home-built PC
+2011-10-17,10000000000050,Shigeru Kondo,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,y-cruncher
+2013-12-28,12100000000050,Shigeru Kondo,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,y-cruncher
+2014-10-08,13300000000000,Sandon Van Ness (houkouonchi),human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,y-cruncher
+2016-11-11,22459157718361,Peter Trueb,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,y-cruncher
+2019-03-14,31415926535897,Emma Haruka Iwao,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,Google Compute Engine; pi trillion digits
+2020-01-29,50000000000000,Timothy Mullican,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,y-cruncher
+2021-08-14,62831853071796,Team DAViS,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,University of Applied Sciences of the Grisons
+2022-03-21,100000000000000,Emma Haruka Iwao,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,Google Cloud; the April 2023 StorageReview run tied this and is omitted
+2024-03-14,105000000000000,StorageReview (Ranous et al.),human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,Ranous O'Brien & Beeler
+2024-06-28,202112290000000,StorageReview (Ranous et al.),human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,Ranous O'Brien & Beeler
+2025-04-02,300000000000000,Linus Media Group & Kioxia,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,
+2025-11-23,314000000000000,StorageReview & Micron,human,high,https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi,"O'Brien Jain & Beeler; about 110 days on a single server, recognised by Guinness World Records in June 2026; still the record as of 2026-12-04"

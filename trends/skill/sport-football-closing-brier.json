@@ -1,0 +1,26 @@
+{
+  "slug": "sport-football-closing-brier",
+  "title": "Football closing odds: Brier score of the closing 1X2 line",
+  "subtitle": "Three-outcome Brier score, sum_k (p_k - o_k)^2 averaged over matches (range 0-2), of Pinnacle's CLOSING 1X2 decimal odds with the overround removed proportionally, over every match in the five big European leagues (England, Germany, Italy, Spain, France) in the season. The closing line is the strongest publicly available forecast of a football match. Computed by me from the raw football-data.co.uk match files; lower is better.",
+  "unit": "Brier score (three-outcome, 0-2)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "sport",
+  "group": "sport-forecast",
+  "lead": "at kick-off (closing line)",
+  "kind": "level",
+  "pre_trend": "No improvement at all: OLS slope +0.004 Brier per decade (SE 0.008), t=+0.5, over 2012-13 to 2024-25. The best season (2016-17, 0.549) and the worst (2015-16, 0.585) differ by more than any trend.",
+  "bend": "None visible; the series is flat within noise for its whole thirteen-season span.",
+  "ai_exposure": "low-to-medium; the closing line aggregates bettors and syndicates, many of whom use machine-learning models, but no source credits any particular method and the Brier score does not move when they arrive.",
+  "upstream": [
+    "https://www.football-data.co.uk/data.php",
+    "https://www.football-data.co.uk/notes.txt"
+  ],
+  "caveats": [
+    "Same confound as the pre-match series: a season's Brier score depends on how predictable that season's matches were, not only on forecast skill. The Brier skill score against each season's own home/draw/away base rates is likewise flat (+0.006 per decade, SE 0.010).",
+    "Pinnacle closing odds (PSCH/PSCD/PSCA) first appear in the 2012-13 files, so the series cannot start earlier. 2025-26 is omitted because Pinnacle columns are missing or sparse for part of the big five that season.",
+    "The closing line is, as expected, slightly better than the pre-match line in every overlapping season (e.g. 2012-13: 0.5764 closing vs 0.5793 Bet365 pre-match), which is a sanity check that the two series are measuring what they claim.",
+    "Match population varies 1725-1826 per season for the same league-size reasons as the pre-match series."
+  ],
+  "n_rows": 13
+}

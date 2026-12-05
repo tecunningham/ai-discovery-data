@@ -1,0 +1,29 @@
+{
+  "slug": "energy-battery-price",
+  "title": "Lithium-ion battery pack price",
+  "subtitle": "BloombergNEF annual Battery Price Survey: volume-weighted average lithium-ion battery PACK price across all applications, in real 2026 US dollars per kWh",
+  "unit": "real 2026 USD per kWh",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "energy",
+  "kind": "record",
+  "pre_trend": "Log-linear and fairly regular: fitting 2013-2021 gives about -20% per year (halving every 3.1 years, R2 = 0.96) on BNEF's real-2026-dollar restatement; over the whole 2013-2026 span the fit is -14% per year (halving every 4.6 years, R2 = 0.91).",
+  "bend": "Two upward bends against the log-linear trend: a spike in 2022 (175 from 164 in 2021) when lithium and other battery-metal prices surged, and a second rise in 2026 (117 from 111) that BNEF attributes to stationary-storage demand plus tariff and policy changes rather than to higher cell costs. 2024-2025 fell back sharply, so the 2022 bend was a blip; whether the 2026 one is a blip is not yet determinable.",
+  "ai_exposure": "low, BNEF attributes the price path to manufacturing scale, chemistry mix (LFP and now sodium-ion), metal prices and overcapacity; no AI contribution is claimed in any survey release",
+  "upstream": [
+    "https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/",
+    "https://assets.bbhub.io/professional/sites/44/batteries-fig.png",
+    "https://about.bnef.com/insights/clean-transport/lithium-ion-battery-pack-prices-fall-to-108-per-kilowatt-hour-despite-rising-metal-prices-bloombergnef/",
+    "https://about.bnef.com/blog/race-to-net-zero-the-pressures-of-the-battery-boom-in-five-charts/"
+  ],
+  "caveats": [
+    "BNEF restates the ENTIRE history in a new constant-dollar base every year, so a value read from an old press release is not the same number as that year's value in the current survey. 2018 was first published as $176/kWh (real 2018 $) and is $231/kWh in the 2026 restatement; 2021 was first published at $132 and is now $164; 2024 was first published at $115 and is now $122. Every row here is on BNEF's current real-2026-dollar basis, taken from a single chart, so the series is internally consistent - but it will not match year-by-year headlines. That revision behaviour is itself the interesting thing: the apparent 'record low' of any given December is partly an artefact of the base year.",
+    "The series starts in 2013, not 2010, because BNEF's currently published chart starts in 2013 and it has not published 2010-2012 in a recent base. Those years exist only in older bases: in real 2021 dollars BNEF published 2010 = $1,220, 2011 = $946, 2012 = $744 (https://about.bnef.com/blog/race-to-net-zero-the-pressures-of-the-battery-boom-in-five-charts/), and the 2025 survey's chart alt text gives 2010 = $1,474 in real 2025 dollars. Rebasing those to 2026 dollars would be arithmetic of my own rather than a published figure, so they are not included as rows.",
+    "The survey's SCOPE has widened over time, which is a second reason old and new values differ: the sample grew from 178 data points to 426, two- and three-wheelers entered from the 2025 survey and an 'other applications' category from the 2026 survey. So this is not a pure like-for-like price index.",
+    "This is a PACK price (cells plus pack hardware), not a cell price. BNEF's cell-only numbers are substantially lower - $58/kWh for LFP cells in the 2026 survey. Do not compare these values with cell-price series such as Our World in Data's.",
+    "It is a volume-weighted average of surveyed transaction prices, not a frontier or a best-in-class number, so it is a 'record' only in the loose sense of successive annual lows. The lowest observed prices BNEF reports are far below the average ($36/kWh for cells in the 2025 survey).",
+    "Regional averages diverge widely and the gap is growing: in 2026 China was $88/kWh against $145 in North America. A single global average hides a factor of 1.6.",
+    "The 2013-2026 values were read off BNEF's published chart image (the numerals are printed above each bar); BNEF does not release the underlying table publicly. Year alignment was checked against the chart's x-axis ticks."
+  ],
+  "n_rows": 14
+}

@@ -1,0 +1,32 @@
+{
+ "slug": "elec-us-pres-rcp",
+ "title": "RCP final national average: error on the margin",
+ "subtitle": "Absolute error of the RealClearPolitics final national polling average on the Democrat-minus-Republican margin, US presidential elections 2008-2024; signed error (positive = overstated the Democrat) in each row's note",
+ "unit": "percentage points",
+ "direction": "lower_better",
+ "scale": "linear",
+ "domain": "elections",
+ "group": "us-presidential",
+ "lead": "final national average on election eve",
+ "kind": "level",
+ "pre_trend": "Five points, no trend: OLS gives +0.053 pp per year. Values are 0.4 (2008), 2.9 (2012), 1.2 (2016), 2.6 (2020), 1.6 (2024), mean 1.74 pp. With five observations and this scatter no rate of improvement can be claimed; linear and log scales are equally uninformative.",
+ "bend": "None. The point of this slug is that the 2016 and 2020 misses are not outside the range: the largest error in the window is 2012 (2.9 pp, and in the Republicans' favour), with 2020 (2.6 pp) next and 2016 (1.2 pp) among the best. Four of the five misses overstated the Democrat; 2012 is the exception. 2024 (1.6 pp) was better than 2020 but worse than 2016 - a poll average, not a mean over polls, which is why these numbers are smaller than the AAPOR series for the same years.",
+ "ai_exposure": "none",
+ "upstream": [
+  "https://www.presidency.ucsb.edu/statistics/data/election-year-presidential-preferences",
+  "https://en.wikipedia.org/wiki/Opinion_polling_for_United_States_presidential_elections",
+  "https://www.realclearpolitics.com/epolls/2020/president/us/general_election_trump_vs_biden-6247.html"
+ ],
+ "caveats": [
+  "Only five elections, and the series starts in 2008 because RCP's averages are the earliest consistently published national poll average; a longer poll-average series does not exist.",
+  "The two secondary compilations of RCP's own numbers disagree for 2020 (see that row's note), and realclearpolling.com refused automated fetches, so the 2020 row could not be verified at source and is flagged low.",
+  "RCP figures for 2008 and 2012 are printed to the whole percentage point, so those margins carry up to about +/-1 pp of rounding - the same size as the errors being measured.",
+  "RCP's average is an unweighted trailing average of recent polls with a house-selection rule that has changed over time; 'the RCP final average' is not a fixed estimator across 2008-2024.",
+  "This measures an aggregate, not the polls: it is systematically smaller than the mean error over individual polls (the AAPOR slug) for the same cycles. Do not read the two as the same quantity.",
+  "A national popular-vote average says nothing about the state-level and Electoral College errors that caused the 2016 and 2020 reputational damage; state polls were worse in both years (AAPOR: 5.1 pp absolute in each).",
+  "No model-brier series was built. FiveThirtyEight was the only party that ever published a consistently computed, downloadable cross-cycle scoring series (the Checking Our Work calibration/Brier data covering its forecasts from 2008); ABC shut FiveThirtyEight down in March 2025 and projects.fivethirtyeight.com/checking-our-work-data/ now returns an ABC News HTML page for every file path, so the data are no longer retrievable. The github.com/fivethirtyeight/data repository retains only forecast-review/forecast_results_2018.csv (one cycle) plus raw forecast outputs for 2020 and 2022, with no scores.",
+  "The remaining published election Brier/log scores were each computed by a different party with a different method, different race universe and different scoring window (FiveThirtyEight, The Economist, Silver Bulletin, academic forecasters). Splicing them would produce a score series that is not comparable across cycles and would answer the accuracy question falsely, so it was not built.",
+  "The 538 pollster-ratings file github.com/fivethirtyeight/data/pollster-ratings/raw_polls.csv is still live and holds per-poll errors for 1998-2023, but it was never updated with 2024, so it cannot extend any US series past 2020."
+ ],
+ "n_rows": 5
+}

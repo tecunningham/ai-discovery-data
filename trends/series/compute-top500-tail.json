@@ -1,0 +1,27 @@
+{
+  "slug": "compute-top500-tail",
+  "title": "Entry level to the TOP500 (the #500 system)",
+  "subtitle": "Rmax (HPL LINPACK, 64-bit) of the 500th-ranked system on each TOP500 list, TFlop/s, June 1993 to November 2026",
+  "unit": "TFlop/s",
+  "direction": "higher_better",
+  "scale": "log",
+  "domain": "computing",
+  "kind": "record",
+  "pre_trend": "Log-linear and exceptionally regular from June 1993 to June 2013: the #500 entry level rises from 0.000422 TFlop/s (a Fujitsu VP-200) to 96.6 TFlop/s, a factor of 10 every 3.64 years (doubling every 1.10 years), OLS R2 = 0.9975 across 41 lists - straighter than the #1 line over the same span.",
+  "bend": "Yes, and harder than the #1 line. From June 2013 to November 2026 the entry level gains a factor of 10 only every 8.92 years (doubling every 2.69 years, R2 = 0.929). The growth rate falls by a factor of 2.45 at the bend, against 1.77 for the #1 system over the same break - the slowdown shows up first and most sharply in the body of the list, not at the top.",
+  "ai_exposure": "none - a dense 64-bit LINPACK result from conventional HPC clusters; no entry is credited to an AI system. Included as a reference case for a real bend.",
+  "upstream": [
+    "https://www.top500.org/lists/top500/",
+    "https://www.top500.org/statistics/perfdevel/"
+  ],
+  "caveats": [
+    "Values are read from each list's own downloadable spreadsheet (TOP500_YYYYMM.xls / .xlsx, linked from that list's page), rank 500, column RMax, converted to TFlop/s. These are the per-list published figures and they match TOP500's contemporaneous press highlights (e.g. 245.1 GFlop/s entry level for June 2003).",
+    "TOP500's Performance Development page gives a slightly different #500 value on 8 of the 68 lists (1994-06, 1994-11, 2003-06, 2003-11, 2004-06, 2004-11, 2007-06, 2017-06), differing by 0.6% to 6.3%. Those 8 rows are marked confidence medium and the alternative figure is given in the note. Rank-1 Rmax agrees exactly between the two sources on all 68 lists.",
+    "The #500 entry level is a censored statistic, not a record: it is the threshold for making the list at all, so it depends on how many organisations bother to submit as well as on how fast machines get. Voluntary participation has thinned at the bottom of the list as commodity clusters became uninteresting to benchmark, which is part of why the post-2013 slope is flatter and noisier.",
+    "Rmax is High Performance Linpack: dense 64-bit floating-point. It is an increasingly poor proxy for either real scientific workloads or AI throughput.",
+    "The value never decreases across the 68 lists, so the series is monotone, but it is one row per list rather than a record staircase.",
+    "The 'label' is the system's Computer/model string as the spreadsheet gives it, truncated to 40 characters; commas in it were replaced with semicolons.",
+    "Dates are the list month (June and November), coded YYYY-MM."
+  ],
+  "n_rows": 68
+}

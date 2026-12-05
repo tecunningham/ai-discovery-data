@@ -1,0 +1,34 @@
+{
+  "slug": "wx-ecmwf-acc-d5",
+  "title": "ECMWF 500 hPa height forecast error, day 5",
+  "subtitle": "Annual mean anomaly correlation of ECMWF 500 hPa geopotential height forecasts at day 5 (T+120 h), Northern Hemisphere extratropics, verified against ECMWF's own analysis, CONVERTED TO AN ERROR as (1 - ACC) with ACC expressed as a fraction: an annual mean ACC of 98.63% is recorded as 0.01370. Zero is a perfect forecast; 1 is no skill. The annual value is the unweighted mean of the twelve published monthly ACC values for the 00 UTC run.",
+  "unit": "1 - anomaly correlation (dimensionless; 0 = perfect)",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "weather",
+  "group": "ecmwf-acc",
+  "lead": "5 days",
+  "kind": "level",
+  "pre_trend": "Day-5 ACC error falls about 2.5% a year over 2012-2025 (1 - ACC from 0.0968 to 0.0716), a log-linear fit with R2 = 0.89.",
+  "bend": "Yes, and it is a SLOWDOWN, not an acceleration: the fitted rate is -3.6% a year 2012-2019 and only -0.9% a year 2019-2025. The last six years (2020-2025) are close to flat. Nothing in ECMWF's own operational verification shows the 2023-2025 arrival of machine-learning models bending this curve upward - but note the window is only 14 points and some of the flattening may be saturation of the score at the short leads.",
+  "ai_exposure": "high - ECMWF says its own AI model \"outperforms state-of-the-art physics-based models for many measures\" and is 12-24 h ahead of the IFS in the medium range, and AIFS Single became operational in February 2025; but the AI models are not in this series and no published dated AI-vs-IFS series exists.",
+  "upstream": [
+    "https://wmolcdnv.ecmwf.int/",
+    "https://wmolcdnv.ecmwf.int/api/plot-data/?field=z500&score=ccaf&domain=n.hem&reference=an&plotType=timeseries&steps=72&runningMean=1",
+    "https://www.ecmwf.int/en/forecasts/quality-our-forecasts",
+    "https://charts.ecmwf.int/products/plwww_m_hr_ccafreach_ts_hs",
+    "https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ai-forecasts-become-operational"
+  ],
+  "caveats": [
+    "SPAN. This series starts in 2012, not 1980. ECMWF's famous 1981-to-present 'evolution of forecast skill' chart (the day-3/5/7/10 anomaly-correlation curves) is published ONLY as a picture. I checked the full charts.ecmwf.int product catalogue via the opencharts API, the 2024 and 2026 'Evaluation of ECMWF forecasts' Technical Memoranda (neither contains a single numbered table), the ECMWF Annual Report 2025, github.com/ecmwf, Zenodo and Our World in Data: no public source gives the pre-2012 values as numbers. The numbers here are from the WMO Lead Centre for Deterministic NWP Verification, whose ECMWF record begins 2011-08.",
+    "I deliberately did NOT digitise the chart. The best available image (Our World in Data's redraw, https://ourworldindata.org/weather-forecasts , itself a redraw of Alley, Emanuel & Zhang 2019 Science 363, covering 1981-2018) has gridlines whose pixel spacing is irregular by up to ~0.4 percentage points of ACC. At day 3, where 1-ACC is only ~0.02, that is a ~20% error per point, so a digitised pre-2012 series would not have supported the (1 - ACC) log metric used here.",
+    "ECMWF's own long headline series is a DIFFERENT metric: the forecast lead time at which NH-extratropics 500 hPa ACC falls to 80%, plotted monthly since 1981 at https://charts.ecmwf.int/products/plwww_m_hr_ccafreach_ts_hs . It rises from about 4.2 days in the late 1980s to about 7.0 days now. It is the inverse of this series, and it too is picture-only.",
+    "Verification is against ECMWF's own operational analysis, not an independent truth. The analysis has improved over the period as well, so part of the measured gain is a better verifying field.",
+    "The 'ECMWF' entry is whichever single forecast ECMWF submits to the WMO deterministic exchange, and the underlying model is upgraded one to two times a year (resolution, data assimilation, and in recent cycles a changed relationship between the standalone high-resolution forecast and the ensemble control). This is a series for an evolving operational system, not a fixed model.",
+    "2026 is omitted: the WMO Lead Centre had only January-October 2026 at the time of collection, and ACC is strongly seasonal, so a 10-month mean is not comparable with the 12-month means. The 10-month 2026 figures are 98.66 / 92.99 / 79.08 / 50.39 % at days 3/5/7/10, i.e. no break from 2025.",
+    "AI MODELS - no series exists, and this is a deliberate omission. Machine-learning models have matched or beaten the physics model on headline scores since 2023, but every published like-for-like comparison I could find is a ONE-OFF fixed test period, never a dated annual series: GraphCast (Lam et al., Science 2023, https://www.science.org/doi/10.1126/science.adi2336 ) is scored on the single year 2018 - \"GraphCast significantly outperforms the most accurate operational deterministic systems on 90% of 1380 verification targets\"; Pangu-Weather (Bi et al., Nature 2023, https://www.nature.com/articles/s41586-023-06185-3 , preprint https://arxiv.org/abs/2211.02556 ) is also 2018 only - \"for the first time, an AI-based method outperforms state-of-the-art numerical weather prediction (NWP) methods\"; GenCast (Price et al., Nature 2024, https://www.nature.com/articles/s41586-024-08252-9 ) is 2019 only; WeatherBench 2 ( https://sites.research.google/weatherbench/ ) publishes fixed-period scorecards for 2020 and 2022 only.",
+    "ECMWF's own AIFS: \"The AIFS outperforms state-of-the-art physics-based models for many measures, including tropical cyclone tracks, with gains of up to 20%\" (ECMWF, 25 February 2025, https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ai-forecasts-become-operational ). The AIFS paper (Lang et al. 2024, https://arxiv.org/abs/2406.01465 ) reports \"a forecast advantage of more than 12 h for longer lead-times\" on this very score, and the AIFS Single 1.1.0 paper ( https://gmd.copernicus.org/articles/19/4703/2026/ , 1 June 2026) says \"In the medium range (3-10 d), AIFS outperforms the IFS by 12 to 24 h in skill\" - but on the single year 2023. ECMWF's live AI-vs-IFS chart ( https://charts.ecmwf.int/products/plwww_3m_fc_aimodels_wp_mean ) plots score against FORECAST DAY for one rolling season with no archive, so no series can be built from it either.",
+    "Crucially, the AI models are NOT in this series: the WMO Lead Centre exchange carries only physics-based centres (ECMWF, UKMO, NCEP, DWD, JMA, Meteo-France, CMC, KMA, BOM, CMA, NCMRWF, RUMS), and ECMWF's own 1981-present headline chart is its physics/ENS-control forecast only. So this series measures the physics model's own trajectory, and through 2025 it shows no acceleration after the AI models arrived."
+  ],
+  "n_rows": 14
+}

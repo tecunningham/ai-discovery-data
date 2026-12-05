@@ -1,0 +1,27 @@
+{
+  "slug": "sport-football-odds-brier",
+  "title": "Football betting odds: Brier score of pre-match win/draw/loss probabilities",
+  "subtitle": "Three-outcome Brier score, sum_k (p_k - o_k)^2 averaged over matches (range 0-2), of Bet365's pre-match 1X2 decimal odds with the overround removed proportionally, over every match in the five big European leagues (England, Germany, Italy, Spain, France) in the season. Computed by me from the raw football-data.co.uk match files; lower is better.",
+  "unit": "Brier score (three-outcome, 0-2)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "sport",
+  "group": "sport-forecast",
+  "lead": "pre-match (odds posted hours to days before kick-off)",
+  "kind": "level",
+  "pre_trend": "Essentially flat: OLS slope -0.011 Brier per decade (SE 0.003), i.e. about -2.0% per decade over 2002-03 to 2025-26, and almost all of that fall happens before 2012-13 (2002-2011 slope -0.015/decade, SE 0.008; 2012-2025 slope +0.005/decade, SE 0.007).",
+  "bend": "The small improvement stops around 2012-13; there is no detectable trend in the last fourteen seasons. Season-to-season scatter (SD about 0.013) is larger than the whole 24-season drift.",
+  "ai_exposure": "low; odds are set by bookmakers using in-house statistical models and market feedback, and no source credits a machine-learning system for any particular season.",
+  "upstream": [
+    "https://www.football-data.co.uk/data.php",
+    "https://www.football-data.co.uk/notes.txt"
+  ],
+  "caveats": [
+    "A Brier score of a betting line measures forecast skill AND how predictable the season happened to be. The naive within-season climatological Brier (using that season's own home/draw/away base rates) ROSE over the same period, from about 0.635 in 2002-03 to about 0.648 in 2025-26, mainly because home advantage fell (home-win share 0.479 -> 0.440). The Brier skill score of the odds against that benchmark therefore rose from about 0.05-0.07 in 2002-2004 to 0.10-0.13 in 2016-2024 (+0.026 per decade, SE 0.004), i.e. relative skill improved markedly while raw error barely moved. Which of the two you call 'forecast accuracy' changes the answer.",
+    "Bet365 is one bookmaker, chosen because it is the only one present in every season from 2002-03 to 2025-26; the William Hill column (2000-01 to 2024-25) gives a nearly identical series.",
+    "These are pre-match, not closing, odds; football-data.co.uk collects them on the Friday or the day before the match. See sport-football-closing-brier for the closing line.",
+    "The match population is not perfectly constant: Serie A had 18 teams (306 matches) until 2003-04, Ligue 1 moved from 20 to 18 teams in 2023-24, and 2019-20 is short because Ligue 1 was abandoned at the Covid break. Matches per season range from 1723 to 1826.",
+    "2000-01 and 2001-02 are omitted because Bet365 odds are not in the files."
+  ],
+  "n_rows": 24
+}

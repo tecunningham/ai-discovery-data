@@ -1,0 +1,41 @@
+{
+  "slug": "itrs-roadmap",
+  "title": "Semiconductor roadmaps vs. what shipped",
+  "subtitle": "For each (roadmap vintage, target year), the predicted leading-edge DRAM half-pitch in nm, against the realised DRAM half-pitch",
+  "unit": "nm",
+  "scale": "log",
+  "error_metric": "ratio",
+  "domain": "computing",
+  "kind": "forecast",
+  "n_vintages": 10,
+  "vintage_span": "1999-2021",
+  "direction_of_bias": "The bias flips sign: the 1999-2007 ITRS editions ran pessimistic (forecast/actual ratio about 1.1-1.4 at long horizons - the industry scaled faster than the roadmap predicted and the roadmap kept pulling its own targets in), whereas the 2009 and especially the 2011 editions ran optimistic at long horizons (ratio 0.78-0.90 for 2019-2021 targets, as DRAM half-pitch stalled near 14-16 nm), and the 2013 edition and the IRDS 2020/2021 editions came back close to flat.",
+  "upstream": [
+    "http://cva.stanford.edu/classes/cs99s/papers/roadmap1999.pdf",
+    "https://www.semiconductors.org/wp-content/uploads/2018/08/2001-Executive-Summary.pdf",
+    "https://www.semiconductors.org/wp-content/uploads/2018/08/20031_ExecSum.pdf",
+    "https://www.semiconductors.org/wp-content/uploads/2018/08/20051_Executive-Summary.pdf",
+    "https://www.semiconductors.org/wp-content/uploads/2018/08/20071_Executive-Summary-.pdf",
+    "https://www.semiconductors.org/wp-content/uploads/2018/09/1_Executive-Summary.pdf",
+    "https://www.semiconductors.org/wp-content/uploads/2018/08/2011ExecSum.pdf",
+    "https://www.semiconductors.org/wp-content/uploads/2018/08/2013Overview-1.pdf",
+    "https://irds.ieee.org/images/files/pdf/2020/2020IRDS_Litho.pdf",
+    "https://irds.ieee.org/images/files/pdf/2021/2021IRDS_Litho.pdf",
+    "https://www.techinsights.com/about-techinsights/overview/blog/samsung-18-nm-dram-cell-integration-qpt-and-higher-uniformed-capacitor-high-k-dielectrics/",
+    "https://www.techinsights.com/blog/samsung-d1z-lpddr5-dram-euv-lithography-euvl-memory-techstream-blog",
+    "https://semiengineering.com/micron-d1%CE%B1-the-most-advanced-node-yet-on-dram/"
+  ],
+  "caveats": [
+    "THE ACTUALS ARE THE WEAK HALF OF THIS DATASET. There is no public, year-by-year series of measured leading-edge DRAM half-pitch. The actual series here is a two-regime composite and every row is flagged confidence:low. Read the note column on each row before using it.",
+    "REGIME A (1999-2013, every other year): the 'actual' is the roadmap's own horizon-0 nowcast - the value the ITRS edition published in year Y assigns to year Y, which ITRS anchors to its PIDS/FEP manufacturer surveys and SICAS wafer-capacity data. It is NOT an independent measurement. Consequence: error at horizon 0 is zero by construction, and the apparent pessimism of the 1999-2007 editions is really a measure of how far the roadmap repeatedly revised its own targets inward. Directionally that still means the roadmap under-predicted scaling, but it is self-referential and should not be read as a clean forecast-vs-reality error.",
+    "REGIME B (2016-2021): independent TechInsights teardown measurements. Only the 2016 value (Samsung D1x) is stated as a half-pitch ('the technology node is 18 nm which we believe is the smallest half pitch used to design active pattern', measured active pitch 36 nm). The 2017/2019/2020/2021 values are TechInsights 'design rule' (D/R) figures, which track half-pitch closely but are not identical to it - on Samsung D1b, TechInsights reports D/R 12.5 nm against a measured active pitch of 23.5 nm, i.e. a literal half-pitch of 11.75 nm, roughly a 6 percent gap. Treat Regime B values as half-pitch to within about 5-10 percent.",
+    "Year assignment in Regime B is a judgement call: the measured value comes from a teardown, the year from the maker's mass-production press release for that generation. Different makers reached the same generation in different years, so 'the' leading edge in a given year is not unique (e.g. in 2021 Samsung measured 13.8 nm and SK hynix 14.7 nm; the 14.4 nm Micron figure is used here).",
+    "NO ACTUALS AFTER 2021. No public measured half-pitch or design rule exists for the 1c/1-gamma generation at any maker, so the 2022-2034 forecast rows - which is where the IRDS editions and the long tails of the 2009/2011 ITRS editions mostly live - cannot yet be scored.",
+    "NODE NAMES ARE NOT USED ANYWHERE IN THIS DATASET, which is the deliberate resolution of the 'node name stopped being physical' problem. DRAM half-pitch is a physical dimension throughout. The ITRS itself warns (2011 edition, ORTC chapter) that company 'node' press announcements may not align with its definitions - during the 2003 ITRS it found that devices marketed as '90 nm' had an actual contacted M1 half-pitch of 110-120 nm. For the same reason, no DRAM marketing label (90nm, 30nm-class, 1x, 1y, 1z, 1a, 1b, 1c) was treated as a half-pitch.",
+    "The metric's definition drifts slightly across editions: 'DRAM 1/2 Pitch' (1999-2003), 'DRAM 1/2 Pitch (contacted)' (2005, 2011), 'DRAM stagger-contacted Metal 1 (M1) 1/2 Pitch' (2007, 2009), 'DRAM 1/2 Pitch' (2013), 'DRAM minimum 1/2 pitch' (IRDS 2020/2021). These are the same quantity with a progressively tightened definition, but they are not guaranteed identical.",
+    "IRDS 2020 and 2021 publish identical values in Table LITH-1, so they are not two independent forecasts. Their past-year columns (2018=18, and 2020=17.5 for the 2021 edition) were dropped so that every forecast row has target >= vintage. IRDS 2022/2023/2024 lithography tables are raster images in the PDFs and could not be read; no IRDS edition after 2021 is included.",
+    "The ITRS 2000, 2002, 2004, 2006, 2008, 2010, 2012 Updates and the 1994/1997 NTRS editions are not included. The 1994/1997 editions were not obtainable as primary documents, and the 2000 Update's revised (Scenario 2) numbers are rendered in a custom-encoded font that strips digits on text extraction. Only full editions are used, so the vintage grid is roughly biennial.",
+    "The 1999 edition is read from a copy hosted at cva.stanford.edu rather than from the SIA; the document itself is the original 1999 ITRS ORTC and its numbers match the 1999 row reproduced in the 2000 Update.",
+    "ITRS's 'year of production' means the year product shipment first exceeds thousands of units per month from a site using production tooling, with a second company in production within three months. That is a stricter bar than a single maker's first mass-production press release, which is what dates the Regime B rows - a further reason those year assignments may be optimistic by up to a year."
+  ]
+}

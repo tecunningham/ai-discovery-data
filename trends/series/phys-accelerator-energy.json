@@ -1,0 +1,31 @@
+{
+  "slug": "phys-accelerator-energy",
+  "title": "Highest collision energy reached by a particle accelerator",
+  "subtitle": "True centre-of-mass energy sqrt(s) for every machine: collider energies are the sum of the two beam energies, and fixed-target beam energies are CONVERTED to sqrt(s) for protons on protons at rest using sqrt(s)=sqrt(2*m_p*c^2*T+4*(m_p*c^2)^2) with m_p*c^2=0.938272 GeV. This is NOT the 'equivalent fixed-target beam energy' axis on which the Livingston plot is usually drawn.",
+  "unit": "GeV",
+  "direction": "higher_better",
+  "scale": "log",
+  "domain": "physics",
+  "kind": "record",
+  "pre_trend": "Log-linear from the Cosmotron (1953) to the Tevatron (1987): 0.85 orders of magnitude per decade, i.e. 1.18 decades per order of magnitude, on an OLS fit to log10(sqrt(s)) over those 34 years.",
+  "bend": "Yes, and it is severe. The trend flattens abruptly after the Tevatron reached 1.8 TeV in 1987: from 1987 to 2022 the frontier rose only from 1800 to 13600 GeV, 0.29 orders of magnitude per decade, roughly a threefold reduction in slope. Since 5 July 2022 it has been exactly flat at 13.6 TeV; LHC Run 3 proton physics ended on 14 June 2026 at that same energy and the next scheduled increase is the High-Luminosity LHC at 14 TeV with physics start in 2030, so the record will stand unbeaten for at least 8 years and the flat stretch will reach at least 43 years from the 1987 inflection.",
+  "ai_exposure": "low - the binding constraints are superconducting magnet fields, synchrotron radiation and civil-engineering cost, and no source credits an AI system with any energy record here. Machine learning is used in LHC operations and analysis but not for setting the energy frontier.",
+  "upstream": [
+    "https://pdg.lbl.gov/2026/reviews/rpp2026-rev-hep-collider-params.pdf",
+    "https://pdg.lbl.gov/2002/collidersrpp.pdf",
+    "https://arxiv.org/abs/1106.0909",
+    "https://www.bnl.gov/about/history/accelerators.php",
+    "https://home.cern/science/accelerators/intersecting-storage-rings",
+    "https://home.cern/final-collisions-new-horizons"
+  ],
+  "caveats": [
+    "The 1993 cancellation of the Superconducting Super Collider is part of why the frontier stalled. The SSC was designed for 20 TeV per proton, 40 TeV in the centre of mass, in an 87 km ring; the House rejected funding on 19 October 1993, a conference committee terminated the project on 21 October 1993 and the cancelling bill was signed on 30 October 1993 after about $2bn had been spent and ~24 km of tunnel dug. Had it been built it would have delivered 40 TeV in the late 1990s against the LHC's 13 TeV from 2015. NOTE: no source found actually attributes the flattening to the SSC. The CERN Accelerator School text (arXiv:2103.10843) dates the levelling-off to 'since the 1980s', i.e. before the cancellation, and attributes it to technical limits - maximum superconducting magnet fields for hadron machines and synchrotron radiation losses for lepton machines. The SSC is best read as a lost decade on top of a slowdown that had already begun, not as its cause.",
+    "The 1930s and 1940s part of the famous Livingston plot CANNOT be drawn in this convention and is deliberately omitted. Under the exact formula sqrt(s) is floored at the sum of the rest masses (2*m_p*c^2 = 1.8765 GeV), so Cockcroft and Walton's 1932 700 keV protons give sqrt(s)=1.8769 GeV and Lawrence's 1932 11-inch cyclotron 1.8772 GeV - a flat line, not an exponential rise. Worse, sqrt(s) for a fixed-target machine depends on the target nucleus: Cockcroft and Walton's protons on lithium-7 give sqrt(s)=7.47 GeV rather than 1.88 GeV. The series therefore starts with the Cosmotron (1953), the first machine whose sqrt(s) is well clear of the rest-mass floor and unambiguously a proton-on-nucleon comparison.",
+    "The Livingston plot is conventionally drawn with the OPPOSITE conversion: collider energies are converted UP into the equivalent fixed-target beam energy that would give the same sqrt(s), which preserves an exponential over the whole 1930-2010 period. Palmer and Gallardo (arXiv:physics/9702016) report that axis rising by a factor of about 33 per decade (1.5 orders of magnitude per decade) over six decades. That is roughly twice the log-slope reported here because the equivalent lab energy scales as sqrt(s)^2 at high energy; the two statements are consistent, but the numbers are NOT comparable and must not be mixed.",
+    "Only machines that held the overall sqrt(s) record are included. Several famous machines never did: LEP peaked at 209 GeV in 2000 (the highest-energy e+e- collider ever) while the Tevatron was already at 1.8 TeV; HERA reached 318 GeV in ep; RHIC reached 200 GeV per nucleon pair in Au-Au and 510 GeV in polarised pp. Fermilab's Main Ring at 500 GeV (1976, sqrt(s)=30.7 GeV) and the Tevatron in fixed-target mode at 800 GeV (1984, sqrt(s)=38.8 GeV) also fall far below the ISR's 62 GeV.",
+    "Heavy-ion collisions are excluded. Per-nucleon-pair energies for Pb-Pb at the LHC are lower than pp, but total beam energy is much higher, so including them would require a third convention.",
+    "The 1957 Dubna Synchrophasotron row rests on an uncited Wikipedia figure and is marked low confidence. The 1981 SppbarS row is dated to the start of collider operations rather than to the date 630 GeV was first reached (other accounts put the machine at 546 GeV until 1984), so that row may be up to three years early.",
+    "SppbarS also ran occasionally in a pulsed mode at 900 GeV centre of mass after 1985. That was not a sustained physics energy and is excluded; including it would put a 900 GeV point between the Tevatron's 1.6 and 1.8 TeV steps."
+  ],
+  "n_rows": 16
+}

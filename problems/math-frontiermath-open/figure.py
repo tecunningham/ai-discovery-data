@@ -72,7 +72,7 @@ OFFSETS = {
     "hadamard": (-4, 12),
     "elliptic-curve-rank": (30, -30),
     "committee-election": (-10, 12),
-    "apery-irrationality": (0, -30),
+    "apery-irrationality": (-62, -8),
     "large-mahler-measure": (0, 12),
 }
 ANNOUNCED = "2026-02-26"
@@ -128,7 +128,7 @@ def main() -> None:
     ax.set_ylim(-0.75, 3.55)
     ax.set_yticks(range(len(TIERS)))
     ax.set_yticklabels(TIERS, fontsize=8.5)
-    months = [f"2026-{month:02d}" for month in range(2, 13, 2)]
+    months = [f"2026-{month:02d}" for month in range(2, 11, 2)]
     ax.set_xticks([year_fraction(month) for month in months])
     ax.set_xticklabels(months, fontsize=8.5)
     shade_era(ax, right)
@@ -137,8 +137,10 @@ def main() -> None:
             f"{len(dated) + len(undated)} recorded solves.\nNot drawn: "
             f"{len(undated)} undated solve{'' if len(undated) == 1 else 's'}"
             "\n(withdrawn from the pool, or pending detail).")
-    ax.text(0.03, 0.03, note, transform=ax.transAxes, fontsize=8.2,
-            color="#333333", va="bottom", linespacing=1.4)
+    # Top left: the breakthrough and major-advance lanes are empty before
+    # 2026-08, while the bottom lane is crowded with labels.
+    ax.text(0.09, 0.84, note, transform=ax.transAxes, fontsize=8.2,
+            color="#333333", va="top", linespacing=1.4)
 
     # The denominator panel: the whole pool as one stacked bar per tier, so
     # every event on the left is read against what still stands. Open rows

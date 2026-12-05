@@ -1,0 +1,33 @@
+{
+  "slug": "macro-imf-country-rank-spring-1y",
+  "title": "IMF spring WEO ordering failure on next-year GDP growth across ~190 countries",
+  "subtitle": "As macro-imf-country-rank-1y but from the SPRING (April) WEO of year T-1. One minus the Spearman rank correlation across countries between forecast and realised growth. Target years 2009-2024, complete.",
+  "unit": "1 - Spearman rank correlation",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "macroeconomics",
+  "group": "imf-weo-country-rank",
+  "lead": "about 20 months (April of T-1 for calendar year T)",
+  "kind": "level",
+  "pre_trend": "Weakly up. OLS over 2009-2024 gives +0.0083 units per year (se 0.0057, t = +1.46). On the balanced panel of countries present in every year: +0.0073 per year (t = +1.11). Overall median 0.448.",
+  "bend": "Era means: 0.468 over 2009-2010, 0.417 over 2011-2019, 0.654 in 2020, 0.512 over 2021-2024. The shock years stand at 1.2x (2009) and 1.6x (2020) the 2011-2019 mean. As calm in the shock years as the autumn rank series (1.2x and 1.6x). The level of ordering failure is consistently about 0.08 higher than at the autumn horizon, which is a clean measure of what six months of information is worth for ranking: the median Spearman correlation improves from roughly 0.55 at the spring horizon to roughly 0.62 at the autumn one. The series begins in 2009 and says nothing about the Great Moderation; for that see the 'spf' group, which runs from 1969.",
+  "ai_exposure": "none - WEO projections are built up from IMF country desks' judgement and country-team models and signed off through the IMF's internal review process. No machine-learning entrant is credited anywhere in the WEO, and the WEO records nothing about method.",
+  "forecaster": "evolving",
+  "forecaster_note": "The forecaster is the IMF's WEO process, which evolves across the span in staff, models and review; the fixed control is the naive five-year-mean rule, which is held constant by construction and appears as the denominator of macro-imf-country-skill-1y.",
+  "upstream": [
+    "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+    "https://db.nomics.world/IMF"
+  ],
+  "caveats": [
+    "Forecast error measures how predictable the world was at least as much as how skilful the forecaster was. That is exactly why this family of series exists: the level series still carry the common global shock, the RELATIVE and RANK series strip it out, and the SKILL series divides it out against a fixed naive rule. Read across the family - the shock multiples fall monotonically from 14.9x on the world aggregate to 1.8x on the rank statistic - rather than reading any one series as 'the' answer.",
+    "Conventions, identical to the macro-imf-world-1y series: forecast = the October (or for the spring variants April) WEO of year T-1; actual = the value for T printed in the April WEO of year T+1, the IMF's first full-year estimate after the year ends.",
+    "Panel: ALL countries carried in both the forecast vintage and the actual vintage with a value for the target year - 180 in 2009 rising to 193 by 2020, n recorded in every row's note. The panel is not fixed; 173 countries are present in all 15 autumn years. Recomputing every series on that balanced panel changes the slopes in the third decimal place and no conclusion (balanced-panel slope and t are quoted in pre_trend for each series).",
+    "Provenance: imf.org refuses programmatic download of the archived WEO database files, so the vintages were read from DBnomics' mirror of them (dataset IMF/WEO:<yyyy-mm>, indicator NGDP_RPCH, 34 vintages April 2008 to April 2025). DBnomics is a redistribution, not the IMF. Spot checks against published WEO headlines match exactly (October 2019 projected 3.4% world growth for 2020; April 2021 reported -3.3%).",
+    "Attempt to extend before 2009, and its result: the IMF's April 2025 WEO database page does advertise a 'Historical WEO Forecasts Database (XLSX)' at https://www.imf.org/-/media/files/publications/weo/weo-database/2025/april/weohistorical.xlsx, which would carry country-level forecasts by vintage back to about 1990. That URL, and every variant of it tried, returns HTTP 404 with the body {\"error\":\"Blob not found\"} - a broken link on the IMF's side rather than an access block. No workaround was attempted. The series therefore stops at what the mirror carries, which begins with the April 2008 vintage and so with target year 2009.",
+    "Second source checked and rejected: the OECD Economic Outlook archive on the public OECD SDMX endpoint (sdmx.oecd.org, no key required) carries only editions No 114 to No 120, i.e. November 2023 onward - at most two usable target years, not the 1990s. The legacy stats.oecd.org SDMX service that held the older EO vintages now returns 301 and is retired. No macro-oecd-* series was built.",
+    "A rank correlation discards all magnitude information; read with the level and relative series.",
+    "Average ranks used for ties; sampling standard error on rho is roughly 0.07 at n ~ 190.",
+    "Different lead time from macro-imf-country-rank-1y; do not pool."
+  ],
+  "n_rows": 16
+}

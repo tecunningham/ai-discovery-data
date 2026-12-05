@@ -1,0 +1,33 @@
+{
+  "slug": "macro-imf-country-skill-spring-1y",
+  "title": "IMF spring WEO error relative to a naive five-year-mean rule, across ~190 countries",
+  "subtitle": "As macro-imf-country-skill-1y but from the SPRING (April) WEO of year T-1. Median absolute IMF error over median absolute error of the fixed naive rule (each country's own mean growth over T-6 to T-2 as recorded in the April T-1 vintage) on the identical panel. Below 1 means the IMF beats the rule. Target years 2009-2024, complete.",
+  "unit": "ratio (IMF error / naive error)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "macroeconomics",
+  "group": "imf-weo-country-skill",
+  "lead": "about 20 months (April of T-1 for calendar year T)",
+  "kind": "level",
+  "pre_trend": "Weakly down. OLS over 2009-2024 gives -0.0202 ratio points per year (se 0.0079, t = -2.57). On the balanced panel of countries present in every year: -0.0215 per year (t = -2.58). Overall median 0.778. This is the only nominally significant improvement anywhere in the macroeconomics dashboard. It rests on 16 points, it is a ratio whose denominator also moves, and the autumn version of the same statistic reaches only t = -1.41, so it should be treated as suggestive rather than established.",
+  "bend": "Era means: 1.020 over 2009-2010, 0.759 over 2011-2019, 1.031 in 2020, 0.672 over 2021-2024. The shock years stand at 1.2x (2009) and 1.4x (2020) the 2011-2019 mean. At the longer lead the IMF fails to beat the naive rule in two years: 2010 (1.10) and 2020 (1.03). Both are years when the naive five-year average happened to be close to right and the IMF was not - in 2010 because the rule still carried pre-crisis growth and the rebound was strong, in 2020 for obvious reasons. Outside 2020 and 2021 the ratio has sat between 0.53 and 0.79 since 2014, and the four most recent years average 0.67, which is the clearest sign in these data of a forecaster adding value. The series begins in 2009 and says nothing about the Great Moderation; for that see the 'spf' group, which runs from 1969.",
+  "ai_exposure": "none - WEO projections are built up from IMF country desks' judgement and country-team models and signed off through the IMF's internal review process. No machine-learning entrant is credited anywhere in the WEO, and the WEO records nothing about method.",
+  "forecaster": "evolving",
+  "forecaster_note": "The numerator is the IMF's WEO process, which evolves; the denominator is a naive rule fixed by construction (each country's own mean growth over the five completed years before the forecast), so this ratio is the closest thing here to skill net of how hard the year was.",
+  "upstream": [
+    "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+    "https://db.nomics.world/IMF"
+  ],
+  "caveats": [
+    "Forecast error measures how predictable the world was at least as much as how skilful the forecaster was. That is exactly why this family of series exists: the level series still carry the common global shock, the RELATIVE and RANK series strip it out, and the SKILL series divides it out against a fixed naive rule. Read across the family - the shock multiples fall monotonically from 14.9x on the world aggregate to 1.8x on the rank statistic - rather than reading any one series as 'the' answer.",
+    "The naive rule uses the five COMPLETED years T-6 to T-2, excluding the IMF's own estimate for T-1.",
+    "Ratio of medians, not median of ratios.",
+    "Conventions, identical to the macro-imf-world-1y series: forecast = the October (or for the spring variants April) WEO of year T-1; actual = the value for T printed in the April WEO of year T+1, the IMF's first full-year estimate after the year ends.",
+    "Panel: ALL countries carried in both the forecast vintage and the actual vintage with a value for the target year - 180 in 2009 rising to 193 by 2020, n recorded in every row's note. The panel is not fixed; 173 countries are present in all 15 autumn years. Recomputing every series on that balanced panel changes the slopes in the third decimal place and no conclusion (balanced-panel slope and t are quoted in pre_trend for each series).",
+    "Provenance: imf.org refuses programmatic download of the archived WEO database files, so the vintages were read from DBnomics' mirror of them (dataset IMF/WEO:<yyyy-mm>, indicator NGDP_RPCH, 34 vintages April 2008 to April 2025). DBnomics is a redistribution, not the IMF. Spot checks against published WEO headlines match exactly (October 2019 projected 3.4% world growth for 2020; April 2021 reported -3.3%).",
+    "Attempt to extend before 2009, and its result: the IMF's April 2025 WEO database page does advertise a 'Historical WEO Forecasts Database (XLSX)' at https://www.imf.org/-/media/files/publications/weo/weo-database/2025/april/weohistorical.xlsx, which would carry country-level forecasts by vintage back to about 1990. That URL, and every variant of it tried, returns HTTP 404 with the body {\"error\":\"Blob not found\"} - a broken link on the IMF's side rather than an access block. No workaround was attempted. The series therefore stops at what the mirror carries, which begins with the April 2008 vintage and so with target year 2009.",
+    "Second source checked and rejected: the OECD Economic Outlook archive on the public OECD SDMX endpoint (sdmx.oecd.org, no key required) carries only editions No 114 to No 120, i.e. November 2023 onward - at most two usable target years, not the 1990s. The legacy stats.oecd.org SDMX service that held the older EO vintages now returns 301 and is retired. No macro-oecd-* series was built.",
+    "Different lead time from macro-imf-country-skill-1y; do not pool."
+  ],
+  "n_rows": 16
+}

@@ -12,6 +12,8 @@
   "pre_trend": "Positive, i.e. getting WORSE, though not significantly so: +0.041 pp per year (se 0.026, t = +1.59) over 1995-2024 off a 1.61 pp mean. Over the subset that overlaps the Great Moderation, 1995-2007, the upward trend is significant (+0.100 pp per year, t = +3.71), but that is 13 points and is driven by the oil-price years at its end.",
   "bend": "The quiet stretch is at the start: mean 1.22 pp over 1995-2007 with a maximum of 2.10 pp. Error then rises to 1.55 pp over 2008-2019, 3.53 pp in 2020-2021 and 2.20 pp over 2022-2024, with four of the five worst years in the record being 2008, 2020, 2021 and 2022 - the oil shock and the post-pandemic inflation. Medians tell a gentler story (1.19 pp before 2008, 1.17 pp 2008-2019, 0.90 pp 2022-2024), so the deterioration is concentrated in a few years rather than spread across the distribution. Excluding 2008, 2009, 2020 and 2021 the trend is +0.024 pp per year (t = +1.18): still no improvement.",
   "ai_exposure": "none - human panel, no credited machine-learning entrant.",
+  "forecaster": "evolving",
+  "forecaster_note": "The forecaster is the SPF consensus, an evolving panel whose membership and methods change across the span.",
   "upstream": [
     "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
     "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters",

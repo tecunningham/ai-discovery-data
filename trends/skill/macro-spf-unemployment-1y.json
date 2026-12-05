@@ -12,6 +12,8 @@
   "pre_trend": "Slightly positive and not distinguishable from flat: +0.007 pp per year (se 0.007, t = +0.98) over 1972-2024 off a 0.68 pp mean. No measurable improvement in 53 years.",
   "bend": "The Great Moderation shows clearly and is the only stretch with a significant trend: within 1984-2007 the error falls at -0.015 pp per year (t = -1.83) to a mean of 0.51 pp, against 0.68 pp before 1984. It then rises - 0.64 pp over 2008-2019 (2009 alone 3.14 pp), 3.42 pp in 2020-2021 (2020 alone 4.43 pp) - before falling back to 0.41 pp over 2022-2024, the lowest era mean in the record. Excluding 2008, 2009, 2020 and 2021 the trend is -0.007 pp per year (t = -1.97), about 1.4% a year off the 0.51 pp non-crisis mean. Unemployment is the most forecastable of the four series in normal times and the least forecastable in a recession, because it is a persistent level that only moves sharply when the labour market breaks.",
   "ai_exposure": "none - human panel, no credited machine-learning entrant. The Fed notes that for the unemployment rate a simple autoregressive benchmark augmented with monthly data \"rivals\" the SPF, which says more about how predictable the series is than about the panel.",
+  "forecaster": "evolving",
+  "forecaster_note": "The forecaster is the SPF consensus, an evolving panel; the Fed's DARM benchmark (an autoregression augmented with monthly data) is the fixed control and is reported in the same files to rival the panel on this variable.",
   "upstream": [
     "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
     "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters",

@@ -12,6 +12,8 @@
   "pre_trend": "Weakly negative and not distinguishable from flat over the full span: -0.009 pp per year (se 0.008, t = -1.13) over 1969-2024 off a 1.46 pp mean, i.e. about 0.6% a year. The nowcast is roughly a third more accurate than the four-quarter-ahead forecast (mean 1.46 vs 2.25 pp) but has improved no faster.",
   "bend": "Same shape as the one-year-ahead series, more muted. Era means: 1.95 pp 1969-1983, 1.20 pp during the Great Moderation 1984-2007, 0.86 pp 2008-2019 - the best stretch in the record, and clearly better than the Great Moderation - then 4.10 pp in 2020-2021 and 1.55 pp 2022-2024. Excluding 2008, 2009, 2020 and 2021 the trend is -0.019 pp per year (t = -3.21), about 1.4% a year. The nowcast improving faster than the one-year forecast is what you would expect if better high-frequency data, not better models of the economy, is what has actually improved.",
   "ai_exposure": "none - same human panel and same absence of any credited machine-learning entrant as the four-quarter series. If anything in macro forecasting is now machine-assisted it is nowcasting, but the SPF records no method information, so that cannot be read off here.",
+  "forecaster": "evolving",
+  "forecaster_note": "The forecaster is the SPF consensus, an evolving panel whose membership and tools change across the span; the Philadelphia Fed's no-change and autoregressive benchmarks, reported alongside in the same files, are the fixed controls.",
   "upstream": [
     "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
     "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters",

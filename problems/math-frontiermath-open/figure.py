@@ -133,10 +133,10 @@ def main() -> None:
     ax.set_xticklabels(months, fontsize=8.5)
     shade_era(ax, right)
     style(ax, "", xlabel="Month")
-    note = (f"{len(problems)} problem pages; "
+    note = (f"{len(problems)} problem pages;\n"
             f"{len(dated) + len(undated)} recorded solves.\nNot drawn: "
             f"{len(undated)} undated solve{'' if len(undated) == 1 else 's'}"
-            "\n(withdrawn from the pool, or pending detail).")
+            "\n(withdrawn, or pending detail).")
     # Top left: the breakthrough and major-advance lanes are empty before
     # 2026-08, while the bottom lane is crowded with labels.
     ax.text(0.09, 0.84, note, transform=ax.transAxes, fontsize=8.2,

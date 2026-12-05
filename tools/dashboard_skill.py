@@ -42,8 +42,9 @@ published.</p>
 1942 declines at 0.3% a year, which is indistinguishable from flat. The Survey
 of Professional Forecasters' one-year-ahead real GDP error declines at 0.3% a
 year over fifty-three years; its unemployment and CPI errors have got
-<em>worse</em>. Three independent sport-forecasting series are flat or
-deteriorating. UK population projections at a twenty-year lead are worse by 4% a
+<em>worse</em>. Bookmakers' closing odds on European football, the sharpest
+public forecast of a match there is, score no better than they did a decade
+ago. UK population projections at a twenty-year lead are worse by 4% a
 year, and the Social Security Trustees' four-year cost projection worse by 9%.
 These are not obscure backwaters: they are domains with enormous data, enormous
 computing and strong incentives, and their published error looks much as it did
@@ -67,6 +68,16 @@ A domain whose error is flat may be facing a target that got harder at the same
 rate it improved. Nothing here separates the two, and the places where that
 matters most are called out on each panel.</p>
 
+<p>What the page is after is whether forecasting <em>methods</em> are getting
+better, and that rules some series out as evidence. A single fixed formula
+scored over a century — an Elo rating replayed over every NFL season since 1920
+— cannot improve, so its error over time records only how predictable the
+league was. Series like that are marked as fixed-formula controls and are off
+by default. They are worth keeping for the opposite purpose: where a fixed
+formula and a real forecaster are scored on the same events, the gap between
+them is the forecaster's contribution with the target's predictability taken
+out.</p>
+
 <div class="controls" id="controls"></div>
 <p class="note" id="controls-note"></p>
 
@@ -77,10 +88,16 @@ standard error of the slope, so a bar whose whisker crosses zero is a series
 with no trend worth claiming.</p>
 <div id="rates" class="wide"></div>
 
-<h2>Error over time, each series against its own starting point</h2>
-<p>Every series divided by its own first observation and drawn on a log axis, so
-a constant percentage improvement is a straight line and the slopes can be
-compared directly whatever the units.</p>
+<h2>Error over time, series by series</h2>
+<p>One panel per series. Each is drawn as a multiple of its own median on the
+same log axis in every panel, so a constant percentage improvement is a straight
+line and the same slope means the same rate wherever it appears. The dark line
+is the fitted trend: solid where its rate is more than two standard errors from
+zero, dashed where it is not. The second line of each heading is that rate.</p>
+<div class="control"><label><input type="checkbox" id="fullhistory"> show each
+domain's full history</label><span class="note">By default every panel runs
+from 1970 so that slopes compare across domains as well as within them; with
+this on, each domain uses its own span.</span></div>
 <div id="indexed" class="wide"></div>
 <p class="note" id="indexed-note"></p>
 
@@ -210,6 +227,12 @@ const state = {
   // are curated "short" in trends/curation.json and are off by default rather
   // than dropped, because "no trend inside this window" is still a finding.
   short: false,
+  // One fixed formula replayed over history (an Elo rating) cannot get better,
+  // so its error over time says how predictable the target was and nothing
+  // about forecasting. Curated "forecaster": "fixed"; kept as controls, off by
+  // default, because the page asks whether forecasting improves.
+  fixed: false,
+  fullHistory: false,
 };
 
 const fmt = (x, d = 2) => (x === null || x === undefined || !isFinite(x))
@@ -291,7 +314,8 @@ function percentSe(s, fit) {
 
 function visible() {
   return S.filter(s => state.domains.has(s.domain)
-    && (state.short || s.trendQuality !== "short"));
+    && (state.short || s.trendQuality !== "short")
+    && (state.fixed || s.forecaster !== "fixed"));
 }
 
 function fitted() {
@@ -311,6 +335,9 @@ function controls() {
   const domains = Array.from(new Set(S.map(s => s.domain))).sort();
   const el = document.getElementById("controls");
   const nShort = S.filter(s => s.trendQuality === "short").length;
+  const fixedSeries = S.filter(s => s.forecaster === "fixed");
+  const nFixed = fixedSeries.length;
+  const fixedNames = fixedSeries.map(s => s.short || s.title).join(", ");
   el.innerHTML = `<div class="control"><label>Domains</label>
       <div class="chips">${domains.map(d =>
         `<button class="chip" data-domain="${esc(d)}" aria-pressed="true"
@@ -321,6 +348,12 @@ function controls() {
       <span class="note">${nShort} series span only a few years; a percentage
         rate from one of those can top the ranking without meaning anything
         about decades.</span>
+    </div>
+    <div class="control"${nFixed ? "" : " hidden"}>
+      <label><input type="checkbox" id="fixed"> include fixed-formula controls</label>
+      <span class="note">${nFixed} series score one unchanging formula over
+        history (${esc(fixedNames)}). Their error tracks how predictable the
+        target was, not whether forecasting improved.</span>
     </div>`;
   el.addEventListener("click", ev => {
     const chip = ev.target.closest(".chip");
@@ -335,6 +368,23 @@ function controls() {
   if (box) box.addEventListener("change", () => {
     state.short = box.checked;
     render();
+  });
+  const fixedBox = document.getElementById("fixed");
+  if (fixedBox) fixedBox.addEventListener("change", () => {
+    state.fixed = fixedBox.checked;
+    render();
+  });
+  const full = document.getElementById("fullhistory");
+  if (full) full.addEventListener("change", () => {
+    state.fullHistory = full.checked;
+    indexed();
+  });
+  // The grid sizes its cells from the container, so it has to be redrawn when
+  // the container changes width.
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(indexed, 200);
   });
 }
 
@@ -397,73 +447,159 @@ function rates() {
   }, EMBED);
 }
 
+/* One panel per series. This replaced a single chart with every series on it,
+   which was unreadable: forty lines, the noisiest of them swinging fiftyfold
+   from one year to the next across the rest. Splitting the series up costs
+   nothing as long as every panel keeps the same axes, because the point of the
+   chart is to compare slopes and a slope survives being moved to its own
+   panel.
+
+   Each series is divided by its own median rather than by its first
+   observation: a series whose first year happened to be a good or a bad one
+   was drawn wholly above or below the others for no reason to do with its
+   trend. */
+const DOMAIN_ORDER = ["weather", "energy", "judgmental", "elections",
+                      "macroeconomics", "finance", "actuarial", "sport",
+                      "epidemiology", "other"];
+const Y_LO = 0.1, Y_HI = 10;
+
+function median(xs) {
+  const v = xs.slice().sort((a, b) => a - b);
+  const m = Math.floor(v.length / 2);
+  return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+}
+
 function indexed() {
-  const values = [];
-  // A log axis has no zero. One observation of exactly zero puts zero in the
-  // scale's domain, and the whole chart collapses onto its top edge - which is
-  // what a single SSA row published as "between -0.05 and 0.05 percent" and
-  // recorded as 0.0 did to this panel. Those points are left out of this chart
-  // only, counted, and named in the note under it; the base is the first
-  // observation that can be drawn.
-  const omitted = [];
-  for (const {s, pts} of fitted()) {
-    const drawable = pts.filter(p => p.y > 0);
-    if (!drawable.length) continue;
-    for (const p of pts) {
-      if (!(p.y > 0)) omitted.push(`${s.title} (${yr(p.t)})`);
-    }
-    const base = drawable[0].y;
-    for (const p of drawable) {
-      values.push({series: s.title, slug: s.slug, domain: s.domain,
-                   t: p.t, rel: p.y / base, y: p.y, label: p.label,
-                   unit: s.unit});
-    }
-  }
+  const host = document.getElementById("indexed");
   const note = document.getElementById("indexed-note");
-  if (note) {
-    note.textContent = omitted.length
-      ? `Not drawn here, because a log axis has no zero: ${omitted.join("; ")}. `
-        + `${omitted.length === 1 ? "That observation is" : "Those observations are"} `
-        + "an error of zero at the precision the source publishes, and "
-        + `${omitted.length === 1 ? "it appears" : "they appear"} in the series' own card and in the table below.`
-      : "";
+  host.innerHTML = "";
+  const list = fitted();
+  if (!list.length) {
+    host.innerHTML = '<p class="empty">Nothing selected.</p>';
+    if (note) note.textContent = "";
+    return;
   }
-  const node = document.getElementById("indexed");
-  if (!values.length) { node.innerHTML = '<p class="empty">Nothing selected.</p>'; return; }
-  const ds = Array.from(new Set(values.map(v => v.domain)));
-  vegaEmbed(node, {
-    $schema: "https://vega.github.io/schema/vega-lite/v5.json",
-    data: {values},
-    width: "container",
-    height: 400,
-    layer: [
-      {mark: {type: "rule", color: "#999", strokeDash: [3, 3]},
-       encoding: {y: {datum: 1}}},
-      {mark: {type: "line", strokeWidth: 1.6, opacity: 0.9,
-              point: {size: 16, filled: true}},
-       encoding: {
-         x: {field: "t", type: "quantitative", title: "Year",
-             scale: {nice: false, zero: false}, axis: {format: "d"}},
-         y: {field: "rel", type: "quantitative",
-             title: "Error, as a fraction of this series' own first observation",
-             scale: {type: "log", nice: false}},
-         color: {field: "domain", type: "nominal",
-                 scale: {domain: ds, range: ds.map(d => C[d] || "#777")},
-                 legend: {orient: "bottom", title: null}},
-         detail: {field: "slug", type: "nominal"},
-         tooltip: [
-           {field: "series", type: "nominal", title: "series"},
-           {field: "label", type: "nominal", title: "period"},
-           {field: "t", type: "quantitative", format: "d", title: "year"},
-           {field: "y", type: "quantitative", format: ".4~g", title: "error"},
-           {field: "unit", type: "nominal", title: "unit"},
-           {field: "rel", type: "quantitative", format: ".3f",
-            title: "× its first value"},
-         ],
-       }},
-    ],
-    config: {view: {stroke: null}, axis: {labelFontSize: 11, titleFontSize: 11}},
-  }, EMBED);
+  const cw = host.clientWidth || 1000;
+  const cols = Math.max(2, Math.min(6, Math.floor(cw / 190)));
+  const cellW = Math.max(110, Math.floor((cw - 46) / cols) - 12);
+  const omitted = [], clamped = [];
+
+  const domains = Array.from(new Set(list.map(x => x.s.domain))).sort((a, b) => {
+    const ia = DOMAIN_ORDER.indexOf(a), ib = DOMAIN_ORDER.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
+  });
+
+  for (const d of domains) {
+    const members = list.filter(x => x.s.domain === d).sort((a, b) =>
+      (a.s.group || "").localeCompare(b.s.group || "")
+      || a.s.slug.localeCompare(b.s.slug, undefined, {numeric: true}));
+    const values = [];
+    let tMin = Infinity, tMax = -Infinity;
+    members.forEach(({s, pts, fit, rate}, ord) => {
+      const drawable = pts.filter(p => p.y > 0);
+      for (const p of pts) {
+        if (!(p.y > 0)) omitted.push(`${s.short || s.title} (${yr(p.t)})`);
+      }
+      if (!drawable.length) return;
+      const base = median(drawable.map(p => p.y));
+      const se = percentSe(s, fit);
+      const sure = se !== null && Math.abs(rate) > 2 * se;
+      const panel = `${s.short || s.title}`
+        + `${s.forecaster === "fixed" ? " (fixed formula)" : ""}`
+        + `|${rate > 0 ? "+" : rate < 0 ? "−" : ""}${Math.abs(rate).toFixed(1)}% a year`
+        + `${se === null ? "" : ` ± ${se.toFixed(1)}`}`;
+      let out = 0;
+      for (const p of drawable) {
+        const rel = p.y / base;
+        if (rel < Y_LO || rel > Y_HI) out++;
+        values.push({panel, ord, kind: "obs", t: p.t, rel, y: p.y,
+                     label: p.label, unit: s.unit, series: s.title});
+        tMin = Math.min(tMin, p.t); tMax = Math.max(tMax, p.t);
+      }
+      if (out) clamped.push(`${s.short || s.title} (${out})`);
+      for (let i = 0; i <= 40; i++) {
+        const t = fit.tFirst + (fit.tLast - fit.tFirst) * i / 40;
+        const y = fromZ(s, fit.intercept + fit.slope * t);
+        if (y > 0) values.push({panel, ord, kind: "fit", t, rel: y / base,
+                                sure: sure ? "yes" : "no"});
+      }
+    });
+    if (!values.length) continue;
+
+    const x0 = state.fullHistory ? Math.floor(tMin) - 1 : 1969;
+    const x1 = state.fullHistory ? Math.ceil(tMax) + 1 : 2027;
+    const block = document.createElement("div");
+    block.innerHTML = `<h3 style="margin:1.1em 0 0.2em;font-size:1em">
+      <span style="display:inline-block;width:0.7em;height:0.7em;border-radius:50%;
+        background:${C[d] || "#777"};margin-right:0.4em"></span>${esc(d)}</h3>
+      <div class="facets"></div>`;
+    host.appendChild(block);
+    const x = {field: "t", type: "quantitative",
+               scale: {domain: [x0, x1], nice: false, zero: false},
+               axis: {format: "d", title: null, tickCount: 4, labelFontSize: 9,
+                      grid: false}};
+    const y = {field: "rel", type: "quantitative",
+               scale: {type: "log", domain: [Y_LO, Y_HI], clamp: true},
+               axis: {values: [0.1, 0.3, 1, 3, 10], format: "~g", title: null,
+                      labelFontSize: 9, gridColor: "#eceff2"}};
+    vegaEmbed(block.querySelector(".facets"), {
+      $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+      data: {values},
+      facet: {field: "panel", type: "nominal", title: null,
+              sort: {field: "ord", op: "min"},
+              header: {labelExpr: "split(datum.value, '|')", labelFontSize: 11,
+                       labelAnchor: "start", labelPadding: 4,
+                       labelLimit: cellW + 30}},
+      columns: cols,
+      spacing: {row: 16, column: 12},
+      spec: {
+        width: cellW, height: 92,
+        layer: [
+          {mark: {type: "rule", color: "#b9bfc7", strokeDash: [3, 3]},
+           encoding: {y: {datum: 1, type: "quantitative",
+                          scale: {type: "log", domain: [Y_LO, Y_HI]}}}},
+          {transform: [{filter: "datum.kind === 'obs'"}],
+           mark: {type: "line", strokeWidth: 1, opacity: 0.8, clip: true,
+                  color: C[d] || "#777",
+                  point: {size: 10, filled: true, color: C[d] || "#777"}},
+           encoding: {
+             x, y,
+             tooltip: [
+               {field: "series", type: "nominal", title: "series"},
+               {field: "label", type: "nominal", title: "period"},
+               {field: "y", type: "quantitative", format: ".4~g", title: "error"},
+               {field: "unit", type: "nominal", title: "unit"},
+               {field: "rel", type: "quantitative", format: ".2f",
+                title: "× its own median"},
+             ]}},
+          {transform: [{filter: "datum.kind === 'fit'"}],
+           mark: {type: "line", strokeWidth: 2, color: "#1f2328", clip: true},
+           encoding: {
+             x, y,
+             strokeDash: {field: "sure", type: "nominal",
+                          scale: {domain: ["yes", "no"], range: [[1, 0], [4, 3]]},
+                          legend: null}}},
+        ],
+      },
+      config: {view: {stroke: "#d8dde3"},
+               axis: {domain: false, tickSize: 3}},
+    }, EMBED);
+  }
+
+  if (note) {
+    const parts = [];
+    if (clamped.length) {
+      parts.push("The axis runs from a tenth of the median to ten times it; "
+        + "observations beyond that are drawn at the edge: "
+        + `${clamped.join("; ")}.`);
+    }
+    if (omitted.length) {
+      parts.push("Not drawn, because a log axis has no zero: "
+        + `${omitted.join("; ")} - an error of zero at the precision the source `
+        + "publishes, shown in the series' own card and in the table below.");
+    }
+    note.textContent = parts.join(" ");
+  }
 }
 
 function eras() {

@@ -1,0 +1,34 @@
+{
+  "unit": "percent",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "energy",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "upstream": [
+    "https://www.neso.energy/data-portal/day-ahead-half-hourly-demand-forecast-performance",
+    "https://api.neso.energy/dataset/5281b494-5566-42dd-bf1a-9ce38642fabf/resource/08e41551-80f8-4e28-a416-ea473a695db9/download/1b-incentive.csv",
+    "https://www.neso.energy/data-portal/1-day-ahead-demand-forecast"
+  ],
+  "slug": "energy-load-naive7-gb-m",
+  "title": "Great Britain national demand: seven-day persistence error (monthly MAPE, fixed control)",
+  "subtitle": "Monthly mean absolute percentage error of a fixed naive forecast - outturn in the same half-hour seven days earlier - against TRIAD-avoidance-corrected national demand outturn, Great Britain, on exactly the half-hours used for energy-load-da-gb-m. Computed here from NESO's 'Day Ahead Half Hourly Demand Forecast Performance' file. It measures how changeable demand was week to week, not anyone's skill.",
+  "group": "energy-load-da",
+  "lead": "7 days (same half-hour one week earlier)",
+  "forecaster": "fixed",
+  "forecaster_note": "Same-half-hour-last-week persistence: one arithmetic rule applied identically in every month, so its error measures only how volatile demand was.",
+  "pre_trend": "Log-linear OLS trend of the monthly MAPE over 2022-2025: +2.3% a year (full-year means 2022: 7.62, 2025: 8.44).",
+  "bend": "A fixed rule; movements reflect weather and embedded-generation volatility, not forecasting practice.",
+  "change_2026": "Months 01-11 of 2026: mean naive MAPE 8.40% against 7.67% for the same months averaged over 2022-2025 (yearly same-month means range 7.05% in 2022 to 8.52% in 2025; 2026 ranks 4 of 5 from lowest, +1.2 sd of the yearly means from their average). 4 of 11 months are below their 2022-2025 same-month mean and 7 above; 0 below the previous same-month minimum, 5 above the previous maximum.",
+  "ai_exposure": "none - an arithmetic rule.",
+  "caveats": [
+    "Control series: it cannot improve. Use it only to difference against the operator series in the same group.",
+    "The file starts in April 2021, so the same-month baseline for January-November 2026 is the four full years 2022-2025 (2021 has no January-March), not 2019-2025, and April 2021 lacks its first week (no outturn seven days earlier for the control).",
+    "National demand is net of embedded (distribution-connected) wind and solar, so the forecast error includes error in forecasting embedded generation; embedded solar capacity roughly rises every year, which makes the target harder over time independently of forecasting practice.",
+    "Half-hours dropped over 2021-04 to 2026-11: 350 of 99346 (0 broken value, 0 publish time outside 6-42 h ahead, 350 no outturn 7 days earlier, which is mainly the first week of April 2021). Duplicate timestamps in the file: 14.",
+    "Last period 2026-11: the latest complete month in the file downloaded 2026-12-05 (the file runs to 5 Dec 2026)."
+  ],
+  "n_rows": 68,
+  "last_period": "2026-11"
+}

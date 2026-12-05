@@ -1,0 +1,33 @@
+{
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "energy",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "slug": "energy-load-da-be-rel-m",
+  "title": "Belgium day-ahead total load forecast error relative to 7 days persistence (monthly)",
+  "subtitle": "Elia's day-ahead total load forecast error (energy-load-da-be-m) divided by the error of a same-quarter-hour-7 days-earlier persistence forecast (energy-load-naive7-be-m), month by month on identical quarter-hours. Below 1 means the operator beat the naive rule; dividing by a fixed rule removes most of how variable load was that month and leaves the forecaster. Computed here from Elia open data.",
+  "unit": "ratio (operator error / persistence error)",
+  "group": "energy-load-da-rel",
+  "lead": "day-ahead (published 18:00 the day before; 6-30 h)",
+  "forecaster": "evolving",
+  "forecaster_note": "Ratio of an evolving forecaster (Elia's published day-ahead forecast) to a fixed persistence rule on identical quarter-hours.",
+  "pre_trend": "Log-linear OLS trend of the monthly ratio over 2015-2025: -0.2% a year (full-year means 2015: 0.68, 2025: 0.63).",
+  "bend": "See the operator series.",
+  "change_2026": "Months 01-11 of 2026: mean ratio 0.665 against 0.640 for the same months averaged over 2019-2025 (yearly same-month means range 0.574 in 2024 to 0.816 in 2020; 2026 ranks 7 of 8 from lowest, +0.3 sd of the yearly means from their average). 3 of 11 months are below their 2019-2025 same-month mean and 8 above; 2 below the previous same-month minimum, 0 above the previous maximum.",
+  "ai_exposure": "medium - see the operator series; no row is AI-credited.",
+  "upstream": [
+    "https://opendata.elia.be/explore/dataset/ods001/",
+    "https://opendata.elia.be/api/explore/v2.1/catalog/datasets/ods001/exports/csv"
+  ],
+  "caveats": [
+    "'Total load' is itself an estimate (measured Elia-grid load plus upscaled estimates of distribution-connected generation and losses) that Elia revises; the growth of rooftop solar makes both the target and its measurement harder over the span.",
+    "Forecast and outturn come from the same publisher and the same dataset, so there is no footprint mismatch, but Elia does not document changes to its forecasting model in the dataset.",
+    "Months are assigned by UTC timestamp (Belgian local time is UTC+1 or +2), which moves one or two hours of each month into its neighbour.",
+    "Quarter-hours not used over 2015-01 to 2026-11: 682 of 417792 (7 missing value, 0 flagged curtailment, 675 no measurement 7 days earlier).",
+    "Last period 2026-11: the latest complete month in the export downloaded 2026-12-05."
+  ],
+  "n_rows": 143,
+  "last_period": "2026-11"
+}

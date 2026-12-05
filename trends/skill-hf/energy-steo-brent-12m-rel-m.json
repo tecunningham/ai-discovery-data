@@ -1,0 +1,35 @@
+{
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "energy",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": false,
+  "upstream": [
+    "https://www.eia.gov/outlooks/steo/outlook.php",
+    "https://www.eia.gov/outlooks/steo/archives/",
+    "https://www.eia.gov/outlooks/steo/archives/nov26_base.xlsx"
+  ],
+  "slug": "energy-steo-brent-12m-rel-m",
+  "title": "EIA STEO 12-month-ahead Brent crude oil spot price error relative to no-change (trailing 12 months)",
+  "subtitle": "Mean absolute percentage error of the STEO 12-month-ahead forecast of the Brent crude oil spot price divided by that of a no-change forecast on the same target months, over the trailing 12 target months ending at each date. Below 1 means EIA beat the naive rule. Computed here from energy-steo-brent-12m-m and energy-nochange-brent-12m-m.",
+  "unit": "ratio (STEO MAPE / no-change MAPE)",
+  "group": "energy-steo-price-12m-rel",
+  "lead": "12 months (target month is 12 months after the STEO issue month)",
+  "forecaster": "evolving",
+  "forecaster_note": "Ratio of an evolving forecaster (EIA's outlook) to a fixed no-change rule on identical target months.",
+  "pre_trend": "No trend; OLS log trend -0.1% a year over the whole span (overlapping windows).",
+  "bend": "None visible.",
+  "change_2026": "Trailing-12-month ratio at 2026-10: 1.22; at the same month of 2019-2025: 2019 0.82, 2020 0.93, 2021 0.77, 2022 1.07, 2023 0.74, 2024 1.03, 2025 1.13. Each value pools 12 overlapping target months, so this is one observation per year, not eleven.",
+  "ai_exposure": "low - see the STEO series.",
+  "caveats": [
+    "Each row pools 12 target months (n=12 in the note) and shares 11 with its neighbour.",
+    "Twelve-month-ahead forecasts made a month apart share eleven months of the same price path, so consecutive monthly errors are strongly autocorrelated: a single price shock (2014-2015, 2020, 2022) fills a year of rows. Treat about one row in twelve as independent.",
+    "Forecast error for a commodity price measures how surprising the market was at least as much as how skilful the forecaster was; EIA's crude forecast leans on the futures curve. Read the series against the no-change control in the same group.",
+    "Outturns are the monthly averages printed as history in the latest archived STEO that still shows the month (each workbook carries about four years of history; the 2026-11 issue for 2022 onward, history through 2026-10); the December 2026 STEO was not yet out on 2026-12-05. The no-change control uses the last complete month as printed in each issue (real time).",
+    "Only issues archived as .xlsx are used (July 2013 onward), so the first target month is July 2014; earlier issues exist as .xls and were not parsed.",
+    "Last period 2026-10: the last month with a published monthly average in the latest archived STEO."
+  ],
+  "n_rows": 137,
+  "last_period": "2026-10"
+}

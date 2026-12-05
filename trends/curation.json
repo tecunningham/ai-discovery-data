@@ -245,6 +245,125 @@
     "elec-us-pres-rcp": {
       "trend_quality": "short",
       "reason": "five elections, 2008-2024, and the 2020 row is confidence: low because the American Presidency Project's printed RCP final average implies an error of 0.1 pp, which contradicts AAPOR and every other account of 2020. Shown, but the five points set no rate."
+    },
+    "elec-generic-ballot": {
+      "valid_through": "2022",
+      "reason": "the 2026 row is a splice: a different estimator and compiler from 1998-2022 (a published aggregator average against an unofficial count, where the earlier rows are a simple mean of polls computed here from one FiveThirtyEight file that stops at 2022), and it is marked confidence: low. It is drawn, because 2026 is the point of interest, but the fitted line stops at 2022 so that the trend is not moved by a change of method."
+    },
+    "elec-sengov-polling-avg": {
+      "valid_through": "2022",
+      "reason": "the 2026 row is a splice: a different estimator and compiler from 1998-2022 (a published aggregator average against an unofficial count, where the earlier rows are a simple mean of polls computed here from one FiveThirtyEight file that stops at 2022), and it is marked confidence: low. It is drawn, because 2026 is the point of interest, but the fitted line stops at 2022 so that the trend is not moved by a change of method."
+    },
+    "act-europop-qx-5y": {
+      "trend_quality": "short",
+      "reason": "three Eurostat rounds (EUROPOP2015, 2018, 2019): enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+    },
+    "act-europop-qx-naive-5y": {
+      "trend_quality": "short",
+      "reason": "three Eurostat rounds (EUROPOP2015, 2018, 2019): enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+    },
+    "act-europop-qx-rank-5y": {
+      "trend_quality": "short",
+      "reason": "three Eurostat rounds (EUROPOP2015, 2018, 2019): enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+    },
+    "act-europop-qx-rel-5y": {
+      "trend_quality": "short",
+      "reason": "three Eurostat rounds (EUROPOP2015, 2018, 2019): enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+    },
+    "act-europop-qx-skill-5y": {
+      "trend_quality": "short",
+      "reason": "three Eurostat rounds (EUROPOP2015, 2018, 2019): enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+    },
+    "act-onsuk-qx-10y": {
+      "trend_quality": "short",
+      "reason": "4 ONS projection vintages: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+    },
+    "act-onsuk-qx-5y": {
+      "trend_quality": "short",
+      "reason": "6 ONS projection vintages: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+    },
+    "act-onsuk-qx-naive-10y": {
+      "trend_quality": "short",
+      "reason": "4 ONS projection vintages: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+    },
+    "act-onsuk-qx-naive-5y": {
+      "trend_quality": "short",
+      "reason": "6 ONS projection vintages: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+    },
+    "act-onsuk-qx-rank-10y": {
+      "trend_quality": "short",
+      "reason": "4 ONS projection vintages: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+    },
+    "act-onsuk-qx-rank-5y": {
+      "trend_quality": "short",
+      "reason": "6 ONS projection vintages: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+    },
+    "act-onsuk-qx-rel-10y": {
+      "trend_quality": "short",
+      "reason": "4 ONS projection vintages: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+    },
+    "act-onsuk-qx-rel-5y": {
+      "trend_quality": "short",
+      "reason": "6 ONS projection vintages: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+    },
+    "act-onsuk-qx-skill-10y": {
+      "trend_quality": "short",
+      "reason": "4 ONS projection vintages: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+    },
+    "act-onsuk-qx-skill-5y": {
+      "trend_quality": "short",
+      "reason": "6 ONS projection vintages: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+    },
+    "act-wpp-e0-20y": {
+      "trend_quality": "short",
+      "reason": "6 UN revisions with a realised 20-year lead: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+    },
+    "act-wpp-e0-chgskill-20y": {
+      "trend_quality": "short",
+      "reason": "6 UN revisions with a realised 20-year lead: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+    },
+    "act-wpp-e0-naive-20y": {
+      "trend_quality": "short",
+      "reason": "6 UN revisions with a realised 20-year lead: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+    },
+    "act-wpp-e0-rank-20y": {
+      "trend_quality": "short",
+      "reason": "6 UN revisions with a realised 20-year lead: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+    },
+    "act-wpp-e0-rel-20y": {
+      "trend_quality": "short",
+      "reason": "6 UN revisions with a realised 20-year lead: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+    },
+    "act-wpp-e0-skill-20y": {
+      "trend_quality": "short",
+      "reason": "6 UN revisions with a realised 20-year lead: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+    },
+    "med-mimic3-ihm-best": {
+      "skip": "the running best of med-mimic3-ihm-all, which is already drawn with every dated result. A running best can only fall, so a line fitted through it measures the order results were published in as much as progress."
+    },
+    "med-physionet2012-auc-best": {
+      "skip": "the running best of med-physionet2012-auc-all, which is already drawn with every dated result. A running best can only fall, so a line fitted through it measures the order results were published in as much as progress."
+    }
+  },
+  "skill_hf": {
+    "_comment": "Overrides for trends/skill-hf/, the sub-annual series behind docs/forecast-2026.html. Same contract as `skill`: every entry carries the reason it exists.",
+    "wx-nws-torwarn-leadtime-m": {
+      "skip": "higher is better, and it is a lead time rather than an error, so it has no place on a page whose every axis is 'error, lower is better'. One over the lead time would be an invented statistic. The same warnings are already on the page as two honest errors: the false-alarm ratio (wx-nws-torwarn-far-m) and the share of tornado reports not warned (wx-nws-torwarn-miss-m). The file is kept for anyone who wants the lead time itself."
+    },
+    "wx-ncmrwf-acc-d5-m": {
+      "skip": "the April-June 2026 values in the WMO lead-centre record are two to three times the centre's normal error while no other centre moves in those months, and the series' compiler marked them confidence: low. Drawn, they produce a '+25%, three standard errors worse' reading for 2026 that is far more likely a reporting fault than a forecasting one. The file is kept; the series is left off the page until the source corrects or explains the rows."
+    },
+    "judg-polymarket-brier-1d-m": {
+      "skip": "not like-for-like over time: recurring ladders (crypto price levels, daily weather, mention counts) went from about 1% of the eligible sample in early 2024 to about 80% in 2026, so the rise in this series is a change in what is listed, not in how well it is priced. The one-off series (judg-polymarket-oneoff-brier-*) hold the mix fixed and are the ones drawn."
+    },
+    "judg-polymarket-brier-7d-m": {
+      "skip": "not like-for-like over time: recurring ladders (crypto price levels, daily weather, mention counts) went from about 1% of the eligible sample in early 2024 to about 80% in 2026, so the rise in this series is a change in what is listed, not in how well it is priced. The one-off series (judg-polymarket-oneoff-brier-*) hold the mix fixed and are the ones drawn."
+    },
+    "judg-kalshi-econ-brier-1d-q": {
+      "skip": "the 2026 fall is mechanical: Kalshi listed wider ladders (about 11 priced strikes an event against 7.5), and a per-market Brier score falls when more far-from-the-money strikes are added. The ranked probability score per event (judg-kalshi-econ-rps-1d-q) does not depend on how many strikes are listed and is the one drawn."
+    },
+    "judg-metaculus-pro-lead-over-bots-q": {
+      "skip": "a lead, not an error: zero is parity and it can go negative, so the page's log comparison does not apply to it (11 to 1 would read as a 90% fall in 'error'). Five tournaments, and the only one in 2026 has no same-season counterpart in 2025. Reported in the page's text instead, with its published interval."
     }
   }
 }

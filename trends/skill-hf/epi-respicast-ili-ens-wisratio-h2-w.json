@@ -1,0 +1,36 @@
+{
+ "slug": "epi-respicast-ili-ens-wisratio-h2-w",
+ "title": "European RespiCast ensemble (ILI): WIS relative to baseline, hub horizon 2",
+ "subtitle": "Weekly median, over the European countries and regions scored that week, of the respicast-hubEnsemble's weighted interval score divided by the respicast-quantileBaseline's, for forecasts of weekly influenza-like-illness incidence at hub horizon 2. Built from the hub's own published per-forecast WIS file; only the per-week pooling is done here. Date is the TARGET week's end date (Sunday); the forecast origin date (Wednesday) is 4 days earlier. Lower is better; below 1 beats the baseline.",
+ "unit": "median over countries of ensemble WIS / baseline WIS",
+ "direction": "lower_better",
+ "scale": "linear",
+ "domain": "epidemiology",
+ "group": "epi-respicast-wisratio",
+ "lead": "hub horizon 2: the week ending 4 days after the Wednesday origin date",
+ "kind": "level",
+ "frequency": "weekly",
+ "seasonal": true,
+ "last_period": "2026-11-22",
+ "forecaster": "evolving",
+ "forecaster_note": "The ensemble is the median of whatever models teams submit each week, and membership changes over the span; it is divided by the hub's fixed quantile baseline on the same country and week.",
+ "pre_trend": "Mean weekly value by ISO year: 2024 0.76 (10 weeks); 2025 0.71 (52 weeks); 2026 0.69 (40 weeks).",
+ "bend": "Not assessable as a trend: two years of weekly data.",
+ "change_2026": "Over the 40 ISO weeks present in both years (weeks 1-47): mean weekly value 0.69 in 2026 against 0.71 in 2025. Weeks 1-13: 0.77 against 0.80 (13 weeks). Weeks 14-26: 0.65 against 0.53 (12 weeks). Weeks 27-39: 0.56 against 0.69 (7 weeks). Weeks 40-47: 0.73 against 0.86 (8 weeks).",
+ "ai_exposure": "low to medium; a few members are machine-learned (N-BEATS, N-HiTS, TiDE, LSTM, LightGBM, Chronos-2 foundation-model entries in 2026) but most are statistical or mechanistic, and none has a long enough record for its own series.",
+ "upstream": [
+  "https://github.com/european-modelling-hubs/RespiCast-SyndromicIndicators",
+  "https://github.com/european-modelling-hubs/RespiCast-SyndromicIndicators/blob/main/model-evaluation/latest-forecast_scores.csv",
+  "https://respicast.ecdc.europa.eu/"
+ ],
+ "caveats": [
+  "Pooling differs from the US hub series: countries report ILI on incompatible scales (consultation rates per 100,000 from different sentinel systems), so a ratio of summed WIS would be dominated by two or three countries. Each country's ratio is formed first and the MEDIAN across countries is taken. Do not compare levels point for point with the epi-flusight/covidhub ratio-of-means series.",
+  "The inputs (per-forecast WIS for ensemble and baseline) are published by the hub; the hub's own value_relative column is a different quantity and is not used.",
+  "The set of countries scored varies by week (about 22 in season, fewer in summer); weeks with fewer than 10 are dropped. n is in each row's note.",
+  "Horizon convention: hub horizon 1 is the week that ended three days BEFORE the origin date (a nowcast). Horizons 2 and 4 are emitted as the shortest true forecast and the longest horizon the hub scores: their target weeks end 4 and 18 days after the origin date, against 10 and 24 days for horizons 1 and 3 in the US hub series, so the leads are shorter than the US ones and not interchangeable.",
+  "ILI incidence only. The hub also scores ARI incidence (about 17 countries); it is not emitted.",
+  "Hub score file as downloaded 2026-12-05 covers origin dates 2024-10-23 to 2026-11-25 with no missing week; last target week here ends 2026-11-22. Earlier RespiCast seasons (2023-24) are in a different repository and format and were not joined.",
+  "Scores are against the surveillance data as they stood when the hub last rebuilt the file; ILI series are revised."
+ ],
+ "n_rows": 102
+}

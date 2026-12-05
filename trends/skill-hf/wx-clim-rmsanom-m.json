@@ -1,0 +1,33 @@
+{
+  "slug": "wx-clim-rmsanom-m",
+  "title": "500 hPa height anomaly amplitude (climatology-forecast error proxy), monthly",
+  "subtitle": "CONTROL SERIES. Monthly mean root-mean-square ANOMALY, in metres, of 500 hPa geopotential height over the Northern Hemisphere extratropics (20-90N), taken from ECMWF's T+24 h forecasts as published by the WMO Lead Centre for Deterministic NWP Verification. At T+24 h the forecast and analysis anomalies are nearly identical (ACC 99.8-99.9%), so this is, to within about 1%, the RMSE that a forecast of the fixed climatological mean would have scored that month.",
+  "unit": "metres (RMS anomaly from climatology)",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "weather",
+  "group": "ecmwf-rmse-m",
+  "lead": "climatology (no lead time)",
+  "kind": "level",
+  "pre_trend": "Not a forecast, so no improvement is expected; the fitted drift is +0.44% a year over 2011-08 to 2026-10 (183 months, log-linear fit with month-of-year dummies), i.e. anomalies from the fixed climatology have grown slightly.",
+  "bend": "none visible",
+  "ai_exposure": "none - a fixed climatology reference.",
+  "upstream": [
+    "https://wmolcdnv.ecmwf.int/",
+    "https://wmolcdnv.ecmwf.int/api/plot-data/?field=z500&score=rmsaf&domain=n.hem&reference=an&plotType=timeseries&steps=24&runningMean=1",
+    "https://wmolcdnv.ecmwf.int/plot?field=z500&score=rmsaf&domain=n.hem&reference=an&plotType=timeseries&steps=24&runningMean=1"
+  ],
+  "caveats": [
+    "PROXY. The Lead Centre publishes the RMS anomaly of the forecast, not of the verifying analysis; the T+24 h forecast is used as a stand-in. The other centres' T+24 values differ from ECMWF's by 1-3% (different analyses and climatologies).",
+    "The climatology the anomalies are taken from is fixed by the WMO standard, so in a warming atmosphere 500 hPa heights drift above it and the RMS anomaly can creep up for reasons unrelated to weather variability.",
+    "No persistence reference is published by the Lead Centre; a persistence control on identical targets is computed from ECMWF open data in wx-persist-rmse-d5-m (group ecmwf-opendata-rmse-m), 2024-03 onward.",
+    "LAST PERIOD 2026-10. Collected 2026-12-05; the Lead Centre's record for ECMWF ended at 2026-10 on that date (centres submit monthly, typically one to two months in arrears). The source does not mark recent months provisional."
+  ],
+  "n_rows": 183,
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2026-10",
+  "change_2026": "Jan-Oct 2026 mean 95.42 against 91.66 for the same months of 2021-2025 (+4.1%); the single-year values for those months in 2021-2025 range 87.19-93.82. 0 of 10 months are below every one of the prior five years and 3 above every one. A higher value means larger anomalies to forecast, i.e. a harder month for RMSE in metres.",
+  "forecaster": "fixed",
+  "forecaster_note": "The error of a constant climatology forecast: same formula and same reference climate throughout, so it measures the atmosphere's variability, not forecasting skill."
+}

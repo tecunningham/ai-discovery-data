@@ -1,0 +1,29 @@
+{
+  "slug": "med-ehrshot-mean14-best",
+  "title": "EHRSHOT mean AUROC over 14 tasks: stated state of the art",
+  "subtitle": "1 - mean AUROC across the 14 binary EHRSHOT clinical prediction tasks (full training set, fixed test split), for the model each paper names as the best to date; two points only.",
+  "unit": "1 - AUROC",
+  "group": "ehrshot",
+  "lead": "mixed: hospital outcomes, lab results within the stay, new diagnoses within a year",
+  "kind": "record",
+  "series_kind": "A: best algorithm on a fixed benchmark (running best)",
+  "pre_trend": "0.223 (CLMBR-T-base, July 2023) to 0.193 (Mamba with a 16k-token context, December 2024): a 13% fall in error in 17 months, from two points.",
+  "bend": "Cannot be judged from two points; no later paper was found reporting this same 14-task mean with official pretraining data.",
+  "ai_exposure": "high, both entries are EHR foundation models; neither is a general-purpose LLM",
+  "upstream": [
+    "https://arxiv.org/abs/2412.16178v1",
+    "https://arxiv.org/abs/2307.02028"
+  ],
+  "caveats": [
+    "Both numbers are read from one sentence and figure caption of the December 2024 paper (Context Clues), which states the prior best as 0.777; the 2023 value is that paper's citation of EHRSHOT, not read from EHRSHOT's own table (its results are figures only).",
+    "The 14-task mean mixes prognosis with diagnosis-like tasks (11 of 14 are lab-result or new-diagnosis tasks); the prognosis-only group is the separate series med-ehrshot-operational-all.",
+    "A different average from the 'macro average across task groups' used by Hegselmann et al. (15 tasks, four groups), so the two EHRSHOT series cannot be spliced.",
+    "Test-set sizes vary by task and are not stated with the numbers; no n recorded."
+  ],
+  "forecaster": "evolving",
+  "forecaster_note": "Fixed benchmark; successive best models.",
+  "domain": "medicine",
+  "direction": "lower_better",
+  "scale": "linear",
+  "n_rows": 2
+}

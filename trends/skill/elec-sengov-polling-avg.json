@@ -1,0 +1,35 @@
+{
+ "slug": "elec-sengov-polling-avg",
+ "title": "Senate and governor races: mean absolute error of final poll averages",
+ "subtitle": "Mean, over US Senate and governor general-election races, of the absolute difference between the Democrat-minus-Republican margin in the race's final polling average and in the result, one row per even-year cycle. 1998-2022: races with at least three polls in the last 21 days in FiveThirtyEight's pollster-ratings database, race average = simple mean of those polls, computed here. 2026: 27 races from Pew Research Center's table of the mean of three published aggregators' final averages against unofficial results as of 2026-11-11 (a different estimator and source; see caveats). Mean signed error is in each row's note.",
+ "unit": "percentage points",
+ "direction": "lower_better",
+ "scale": "linear",
+ "domain": "elections",
+ "group": "us-sengov-polling",
+ "lead": "final poll average (polls of the last three weeks before election day)",
+ "kind": "level",
+ "frequency": "per-cycle (every two years)",
+ "seasonal": false,
+ "last_period": "2026",
+ "forecaster": "evolving",
+ "forecaster_note": "Polls and poll averages are produced by a changing set of pollsters and aggregators whose methods are revised every cycle.",
+ "pre_trend": "No trend. 1998-2022, 13 cycles: mean 4.15 pp (midterms 4.17, range 3.05-6.57); OLS slope +0.025 pp per year. The largest values are 2020 (6.89) and 1998 (6.57).",
+ "bend": "None visible.",
+ "change_2026": "2026: 4.37 pp over 27 races, inside the 1998-2022 range and close to the midterm mean of 4.17 (2022: 4.12; 2018: 3.24). What stands out in 2026 is not the size but the one-sidedness: mean signed error -4.21 (polls understated the Democrats in 26 of 27 races), the mirror image of 2020 (+6.88) and 2016 (+4.86).",
+ "ai_exposure": "none; conventional surveys and averages of them.",
+ "upstream": [
+  "https://github.com/fivethirtyeight/data/tree/master/pollster-ratings",
+  "https://www.pewresearch.org/short-reads/2026/11/12/a-first-look-at-polling-performance-in-2026/"
+ ],
+ "caveats": [
+  "SPLICE AT 2026. The 1998-2022 rows are computed here from FiveThirtyEight's pollster-ratings raw_polls.csv (Democrat-versus-Republican November general elections only, at least three polls with median field date in the last 21 days, simple unweighted mean per race). The 2026 row is from Pew Research Center's 2026-11-12 analysis: 27 races chosen by Pew, averages from three aggregators (which weight and adjust polls), and vote counts as of 2026-11-11. It is marked confidence low.",
+  "Pew's 2026 results are unofficial and early. Spot checks against Wikipedia's later counts (2026-12-05): Texas Senate is unchanged (aggregator mean D+3.2, result D+12.1, error 8.9), but the Pennsylvania governor error shrinks from -2.2 to about -1.2 as the Democratic margin grew in late counting. Democratic margins generally grew after 2026-11-11, so the final 2026 figure is probably a little HIGHER than the value here.",
+  "Pew's 27 races are the well-polled, mostly competitive ones; the 1998-2022 rows include every race with three or more late polls (22 to 53 races a cycle), some of them lopsided. Lopsided races can have larger margin errors, which may make the earlier rows a slightly harder test.",
+  "2024 is missing: the FiveThirtyEight file stops at the 2022 cycle and no source on a matching definition was reachable. Not filled from memory.",
+  "Errors within a cycle are strongly correlated (they share a national polling miss), so the number of races overstates the independent evidence in each row.",
+  "Not comparable with the presidential series in this domain: these are state-level margins in down-ballot races, which have fewer polls and larger errors than the national presidential average; midterm cycles have far more governor races than presidential years.",
+  "Error is on the two-candidate margin (Democrat minus Republican), about twice the size of an error on one candidate's share."
+ ],
+ "n_rows": 14
+}

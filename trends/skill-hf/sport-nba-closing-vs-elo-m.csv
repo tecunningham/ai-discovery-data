@@ -1,0 +1,28 @@
+date,value,label,credit,confidence,source_url,note
+2022-10,1.05936,Oct 2022,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=101; se=0.0613; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2022-11,0.93794,Nov 2022,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=222; se=0.0338; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2022-12,0.98172,Dec 2022,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=221; se=0.0304; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2023-01,0.93480,Jan 2023,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=220; se=0.0339; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2023-02,0.94644,Feb 2023,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=162; se=0.0359; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2023-03,0.90960,Mar 2023,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=227; se=0.0306; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2023-04,0.80911,Apr 2023,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=70; se=0.0810; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2023-10,0.79129,Oct 2023,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=54; se=0.0511; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2023-11,0.95288,Nov 2023,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=218; se=0.0306; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2023-12,0.93848,Dec 2023,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=208; se=0.0301; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2024-01,0.98325,Jan 2024,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=230; se=0.0296; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2024-02,0.83633,Feb 2024,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=173; se=0.0352; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2024-03,0.88645,Mar 2024,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=229; se=0.0292; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2024-04,0.85257,Apr 2024,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=115; se=0.0453; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2024-10,0.98375,Oct 2024,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=71; se=0.0631; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2024-11,0.95733,Nov 2024,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=222; se=0.0354; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2024-12,0.87373,Dec 2024,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=191; se=0.0304; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2025-01,0.87951,Jan 2025,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=227; se=0.0304; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2025-02,0.99955,Feb 2025,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=174; se=0.0445; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2025-03,0.92036,Mar 2025,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=236; se=0.0321; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2025-04,0.78914,Apr 2025,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=105; se=0.0590; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2025-10,1.01380,Oct 2025,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=78; se=0.0777; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2025-11,0.94456,Nov 2025,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=218; se=0.0363; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2025-12,0.95462,Dec 2025,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=198; se=0.0273; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2026-01,0.93313,Jan 2026,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=233; se=0.0345; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2026-02,0.83944,Feb 2026,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,n=165; se=0.0376; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here
+2026-03,0.94097,Mar 2026,human,medium,https://data.mendeley.com/datasets/5mygfmbjsj/1,"n=102; se=0.0514; ratio = sum Brier(no-vig closing) / sum Brier(fixed Elo) on the same games; computed here; PARTIAL MONTH, games to 2026-03-13 only"

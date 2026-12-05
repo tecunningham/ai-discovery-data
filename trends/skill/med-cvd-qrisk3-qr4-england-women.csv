@@ -1,0 +1,3 @@
+date,value,label,credit,confidence,source_url,note
+2017,0.138,QRISK3,human,high,https://pmc.ncbi.nlm.nih.gov/articles/PMC11108771/,"n=1682057; C statistic 0.862 (0.860-0.864), women, England; Table 2; calibration slope 1.00; date is the year the score was published, assigned here"
+2024,0.136,QR4,human,high,https://pmc.ncbi.nlm.nih.gov/articles/PMC11108771/,"n=1682057; C statistic 0.864 (0.862-0.866), women, England; Table 2; calibration slope 0.870; date is the year the score was published, assigned here"

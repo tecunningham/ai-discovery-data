@@ -1,0 +1,34 @@
+{
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "energy",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "slug": "energy-wind-naive48-be-m",
+  "title": "Belgium wind power: 2 days persistence error (monthly, fixed control)",
+  "subtitle": "Fixed naive forecast - the measured value in the same quarter-hour 2 days earlier - scored exactly like energy-wind-da-be-m (percent of monitored capacity) on exactly the same quarter-hours. Computed here from Elia open data. It measures how changeable wind output was, not anyone's skill.",
+  "unit": "percent of monitored capacity",
+  "group": "energy-wind-da",
+  "lead": "2 days (same quarter-hour 2 days earlier)",
+  "forecaster": "fixed",
+  "forecaster_note": "Same-quarter-hour persistence: one arithmetic rule applied identically in every month, so its error measures only how variable the target was.",
+  "pre_trend": "Log-linear OLS trend of the monthly error over 2016-2025: +0.2% a year (full-year means 2016: 21.12, 2025: 19.56).",
+  "bend": "A fixed rule; movements reflect the weather, not forecasting practice.",
+  "change_2026": "Months 01-11 of 2026: mean naive error 20.50% against 20.65% for the same months averaged over 2019-2025 (yearly same-month means range 18.80% in 2025 to 22.54% in 2023; 2026 ranks 4 of 8 from lowest, -0.1 sd of the yearly means from their average). 6 of 11 months are below their 2019-2025 same-month mean and 5 above; 0 below the previous same-month minimum, 0 above the previous maximum.",
+  "ai_exposure": "none - an arithmetic rule.",
+  "upstream": [
+    "https://opendata.elia.be/explore/dataset/ods031/",
+    "https://opendata.elia.be/api/explore/v2.1/catalog/datasets/ods031/exports/csv"
+  ],
+  "caveats": [
+    "Control series: it cannot improve. Use it only to difference against the operator series in the same group.",
+    "'Measured' is measured-and-upscaled (an estimate for unmetered farms), and 'monitored capacity' is Elia's running figure; both are revised.",
+    "Offshore monitored capacity grew from 0.7 GW in 2016 to 2.3 GW by 2021, concentrating the fleet in one sea area; a geographically concentrated fleet is harder to forecast per MW, which is a change in the target, not in forecasting skill.",
+    "Months are assigned by UTC timestamp. The 11:00 forecast is missing before August 2015; months with under half their quarter-hours usable are omitted.",
+    "Quarter-hours not used over 2015-08 to 2026-11: 11184 of 397440 (1632 missing value, 4954 flagged curtailment, 4598 no measurement 2 days earlier).",
+    "Last period 2026-11: the latest complete month in the export downloaded 2026-12-05."
+  ],
+  "n_rows": 136,
+  "last_period": "2026-11"
+}

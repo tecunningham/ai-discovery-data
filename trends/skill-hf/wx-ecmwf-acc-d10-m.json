@@ -1,0 +1,38 @@
+{
+  "slug": "wx-ecmwf-acc-d10-m",
+  "title": "ECMWF 500 hPa height forecast error, day 10 (monthly)",
+  "subtitle": "Monthly mean anomaly correlation (ACC) of ECMWF's operational IFS deterministic forecast, 500 hPa geopotential height at day 10 (T+240 h, 00 UTC run), Northern Hemisphere extratropics (20-90N), verified against the centre's own analysis, as published by the WMO Lead Centre for Deterministic NWP Verification; CONVERTED TO AN ERROR as 1 - ACC with ACC as a fraction (an ACC of 92.93% is recorded as 0.0707). Zero is a perfect forecast, 1 is no skill. Date is the calendar month as labelled by the source.",
+  "unit": "1 - anomaly correlation (dimensionless; 0 = perfect)",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "weather",
+  "group": "ecmwf-acc-m",
+  "lead": "10 days",
+  "kind": "level",
+  "pre_trend": "Day-10 1 - ACC falls about 1.0% a year over 2011-08 to 2026-10 (log-linear fit with month-of-year dummies, 183 months).",
+  "bend": "The fitted rate is -1.3% a year up to 2018 and -0.5% a year over 2019-2025 (-0.6% with 2026 included). The post-50r1 months (Jun-Oct 2026) are the lowest June-October values in the record at this lead, a modest gain rather than a break.",
+  "ai_exposure": "high - ECMWF runs its machine-learned AIFS operationally beside this physics model (AIFS Single v1 from 25 Feb 2025, v2 from 12 May 2026), but this series is the physics IFS only; the AIFS is not submitted to the WMO exchange.",
+  "upstream": [
+    "https://wmolcdnv.ecmwf.int/",
+    "https://wmolcdnv.ecmwf.int/api/plot-data/?field=z500&score=ccaf&domain=n.hem&reference=an&plotType=timeseries&steps=240&runningMean=1",
+    "https://wmolcdnv.ecmwf.int/plot?field=z500&score=ccaf&domain=n.hem&reference=an&plotType=timeseries&steps=240&runningMean=1"
+  ],
+  "caveats": [
+    "SOURCE AND MONTH DEFINITION. Values are the monthly means published by the WMO Lead Centre for Deterministic NWP Verification (LC-DNV, hosted by ECMWF), which collects scores each centre computes for itself to the WMO standard (WMO-No. 485: 1.5-degree grid, extratropics 20-90N, verification against the centre's OWN analysis). The plot page does not say how a month is defined, but an independent recomputation from ECMWF open data (wx-ifs-rmse-d5-m in this batch) reproduces the Lead Centre's ECMWF day-5 RMSE to within 0.3% in every one of 31 common months (mean ratio 1.0004) when forecasts are assigned to the month of their VERIFICATION date and pooled as the square root of the mean daily squared error, so that is the convention.",
+    "SAMPLE SIZE IS NOMINAL. The leading 'n=' in each note is the number of calendar days in the month (one forecast per day from the stated run), because the Lead Centre does not publish the count of forecasts averaged. Daily scores are strongly autocorrelated (a blocking episode lasts a week or more), so the effective sample is several times smaller than n.",
+    "OWN-ANALYSIS VERIFICATION. Each centre is scored against its own analysis, so centres are not strictly comparable in level, and an analysis that changes at an upgrade changes the truth as well as the forecast.",
+    "PREDICTABILITY CONFOUND. Month-to-month and year-to-year swings in how predictable the flow was move every centre together; compare the centres in this group with each other (the other centres' day-5 series are in the same group) before reading a single month as a model change. NCEP's GFS had no model upgrade between v16.3 (29 Nov 2022) and the end of this record (https://www.nco.ncep.noaa.gov/pmb/changes/), so it is the nearest thing to a frozen-model control in the group.",
+    "MODEL CYCLES (a step at one of these dates is what to look for). IFS cycle implementation dates as listed at https://confluence.ecmwf.int/display/FCST/Changes+to+the+forecasting+system : 41r2 8 Mar 2016 (horizontal resolution increase); 43r1 22 Nov 2016; 43r3 11 Jul 2017; 45r1 5 Jun 2018; 46r1 11 Jun 2019; 47r1 30 Jun 2020; 47r2 11 May 2021; 47r3 12 Oct 2021; 48r1 27 Jun 2023; 49r1 12 Nov 2024; 50r1 12 May 2026. (The four or five cycle changes of 2011-2015 are on ECMWF's 'IFS cycle upgrades pre 2023' page and were not transcribed.) The AI system is separate: AIFS Single v1 became operational 25 Feb 2025, AIFS ENS v1 1 Jul 2025, and AIFS Single v2 / AIFS ENS v2 went live with IFS 50r1 on 12 May 2026 (https://www.ecmwf.int/en/about/media-centre/news/2026/ifs-cycle-50r1-aifsv2-live). With 50r1 ECMWF also 'removed the duplication between the old HRES single forecast and the Ensemble control'.",
+    "AI MODELS ARE NOT IN THIS RECORD AS SEPARATE ENTRIES. The LC-DNV exchange carries one deterministic submission per national centre (ECMWF, UKMO, NCEP, DWD, JMA, Meteo-France, CMC, KMA, BOM, CMA, NCMRWF, RUMS); ECMWF's AIFS and NOAA's AIGFS are not listed. The one place AI shows up is CMC: ECCC announced on 27 May 2026 that its hybrid system - the physics model spectrally nudged toward its GraphCast-derived AI model GEML - 'is now operational' (https://www.canada.ca/en/environment-climate-change/news/2026/05/environment-and-climate-change-canada-launches-ai-weather-model-to-strengthen-forecasting-for-severe-weather.html), and the CMC series steps down from June 2026 (see wx-cmc-acc-d5-m).",
+    "LIKE-FOR-LIKE AI SERIES ELSEWHERE IN THIS BATCH. wx-ifs-rmse-d5-m and wx-aifs-rmse-d5-m (group ecmwf-opendata-rmse-m) score ECMWF's IFS and its machine-learned AIFS on identical targets from ECMWF open data, monthly from 2024-03; wx-emc-gfs-acc-d5-q / wx-emc-aigfs-acc-d5-q carry the two 90-day means NOAA EMC has published for GFS against its AI counterpart AIGFS.",
+    "LAST PERIOD 2026-10. Collected 2026-12-05; the Lead Centre's record for ECMWF ended at 2026-10 on that date (centres submit monthly, typically one to two months in arrears). The source does not mark recent months provisional.",
+    "Monthly counterpart of the annual series wx-ecmwf-acc-d10 (same source, run and conversion); the twelve values of a calendar year average to that series' annual value."
+  ],
+  "n_rows": 183,
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2026-10",
+  "change_2026": "Jan-Oct 2026 mean 0.4961 against 0.5109 for the same months of 2021-2025 (-2.9%); the single-year values for those months in 2021-2025 range 0.5015-0.5176. 2 of 10 months are below every one of the prior five years and 2 above every one. Split at the 12 May 2026 upgrade (IFS 50r1): Jan-Apr 2026 0.4444 vs 0.4316-0.4554 in Jan-Apr 2021-2025; Jun-Oct 2026 0.5192 vs 0.5412-0.5644 in Jun-Oct 2021-2025. Relative to NCEP's GFS (no model upgrade since Nov 2022) the ECMWF/NCEP error ratio is 0.847 in Jan-Apr 2026 (2021-2025: 0.819-0.962) and 0.830 in Jun-Oct 2026 (2021-2025: 0.933-0.952; 2025 alone: 0.935).",
+  "forecaster": "evolving",
+  "forecaster_note": "ECMWF's operational IFS, upgraded roughly once a year (cycle dates in caveats); the score is against its own analysis, which evolves too."
+}

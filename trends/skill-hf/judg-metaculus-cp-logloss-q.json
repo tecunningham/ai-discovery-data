@@ -1,0 +1,36 @@
+{
+  "slug": "judg-metaculus-cp-logloss-q",
+  "title": "Metaculus community prediction: log loss on binary questions",
+  "subtitle": "Mean log loss, in bits, of the Metaculus community prediction on resolved binary questions, by the quarter the score was recorded (resolution). Value = 1 - (mean score)/100, where the score is the one Metaculus's track-record endpoint serves per question (a Baseline score, 100 x (1 + log2 p(outcome)), averaged over the time the question was open): 0 = perfect, 1 = no better than always saying 50%. Human-forecast questions only: bot-tournament, MiniBench and bot-inclusive questions are removed here using project metadata. Computed here from per-question published scores.",
+  "unit": "bits (time-averaged log loss)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "judgmental",
+  "group": "metaculus-cp",
+  "lead": "whole question lifetime (time-averaged), not a fixed lead",
+  "kind": "level",
+  "pre_trend": "Stepwise rather than steady: 0.76-1.11 in 2016-17 (under 40 questions a quarter), 0.58-0.90 in 2018-21, 0.46-0.65 in 2022-24, i.e. roughly 0.03 bits a year lower over 2018-2024 with quarter-to-quarter noise of 0.05-0.15.",
+  "bend": "Reverses in 2025: 0.77-0.82 in 2025Q2-Q4 after 0.46-0.61 through 2024; the first quarter of each year stays near 0.50. Most plausibly a change in question mix (more short-horizon tournament questions) rather than in forecaster skill.",
+  "ai_exposure": "medium: human crowd aggregate, but forecasters increasingly use LLM tools and bots forecast on some main-site questions",
+  "upstream": [
+    "https://www.metaculus.com/api/metaculus_track_record/",
+    "https://www.metaculus.com/questions/track-record/",
+    "https://www.metaculus.com/api/posts/",
+    "https://www.metaculus.com/help/scores-faq/#baseline-score"
+  ],
+  "caveats": [
+    "THE LEVEL REFLECTS QUESTION DIFFICULTY AND MIX AS MUCH AS SKILL. This is a raw score, not relative to any baseline on the same questions; a quarter full of near-certain questions looks like good forecasting. Do not read a level change as a skill change.",
+    "Not a fixed lead time: the score averages over each question's whole open period, so short questions and long questions are pooled.",
+    "The endpoint does not name the score; it is taken to be Metaculus's Baseline score of the default (recency-weighted) community aggregate because binary scores are bounded above by 100 and the page reports an 'average score'. Some tournament questions are scored at a single spot time rather than time-averaged. The unauthenticated API withholds resolutions and prediction histories, so the scores could not be recomputed.",
+    "Bot contamination removed by rule: 2,873 scores from questions whose project is a bot tournament, a MiniBench series, or flags bots as included in the aggregate were dropped, and 108 scores whose post could not be matched to project metadata (mostly conditional questions) were dropped. On bot-tournament questions the 'community prediction' is an aggregate of bots, which the raw endpoint mixes in from 2024Q3.",
+    "Possibly seasonal: first quarters are steady at 0.50-0.59 every year since 2022 (annual questions and contests resolve then) while other quarters range from 0.46 to 0.82; the pattern is clear only in 2025-26.",
+    "Quarter is the quarter of the score's timestamp, which is at or shortly after resolution. Last period 2026Q4 is incomplete (to 5 Dec 2026)."
+  ],
+  "n_rows": 44,
+  "frequency": "quarterly",
+  "seasonal": true,
+  "last_period": "2026-11",
+  "change_2026": "No clear change against 2025: 2026Q1-Q3 read 0.54, 0.80, 0.68 against 0.50, 0.77, 0.81 in 2025Q1-Q3 (s.e. about 0.03-0.06); both years are worse than 2024 (0.50, 0.50, 0.61). 2026Q4 so far 0.73 on 90 questions.",
+  "forecaster": "evolving",
+  "forecaster_note": "A live human crowd aggregate whose membership, tools and aggregation weights change over time."
+}

@@ -1,0 +1,35 @@
+{
+ "slug": "epi-rsvhub-ens-cov95-h3-w",
+ "title": "CDC RSV Forecast Hub ensemble: 95% interval coverage error, 3 weeks ahead",
+ "subtitle": "Weekly absolute difference between 0.95 and the share of the 52 state-level jurisdictions whose observed weekly RSV hospital admissions (NHSN) fell inside the RSVHub-ensemble's central 95% prediction interval (0.025 to 0.975 quantiles) at hub horizon 3. Date is the TARGET week's end date (Saturday). Computed here from the hub's forecast and target-data files. Lower is better; 0 is perfect calibration; the direction of the miss is in each row's note.",
+ "unit": "|coverage - 0.95| (proportion)",
+ "direction": "lower_better",
+ "scale": "linear",
+ "domain": "epidemiology",
+ "group": "epi-rsvhub-cov95",
+ "lead": "3 weeks ahead (hub horizon 3: the week ending 24 days after the Wednesday submission deadline, 4 weeks past the last observed week)",
+ "kind": "level",
+ "frequency": "weekly",
+ "seasonal": true,
+ "last_period": "2026-11-28",
+ "forecaster": "evolving",
+ "forecaster_note": "The ensemble is the median of whatever models teams submit each week; membership and methods change over the span.",
+ "pre_trend": "Mean weekly |coverage - 0.95| by season: 2025-26 0.127 (29 weeks); 2026-27 0.033 (7 weeks). The interval under-covered (coverage below 0.95) in 58% of weeks.",
+ "bend": "Not assessable as a trend; misses are concentrated in a few weeks around rapid rises and peaks.",
+ "change_2026": "January-June 2026 (second half of 2025-26, 24 weeks): mean weekly |coverage - 0.95| 0.137. September-November 2026 (start of 2026-27, 7 weeks): 0.033. The only 2025 rows are 5 weeks (one in early October, the rest late November-December 2025; mean 0.078), because the hub opened in 2025-09 and paused until 2025-11-22, so there is no like-for-like earlier year to compare 2026 with.",
+ "ai_exposure": "medium to high; see the WIS-ratio series for the same hub.",
+ "upstream": [
+  "https://github.com/CDCgov/rsv-forecast-hub",
+  "https://github.com/CDCgov/rsv-forecast-hub"
+ ],
+ "caveats": [
+  "With about 52 jurisdictions a week, coverage moves in steps of 0.019, and 0.95 itself is not attainable; the smallest possible value is 0.008. A week with every interval covering scores 0.05.",
+  "Jurisdictions in one week share the same epidemic wave, so the n forecasts in a row are strongly correlated; a binomial standard error from n understates the uncertainty.",
+  "Absolute deviation hides the sign: over-wide intervals (coverage 1.00) and too-narrow ones both raise the value. The sign is in each row's note.",
+  "Computed here, not published at this granularity. The hub dashboard publishes WIS and coverage by reference date pooled over horizons 0-3, or by horizon pooled over the season, never by week at one horizon. The recomputation reproduces the dashboard's published by-reference-date ensemble and baseline WIS and 95% coverage to machine precision; for the RSV hub no published dashboard scores were checked - same script as the flu and COVID hubs.",
+  "Season start (first reference date): 2025-26 2025-09-27 (then a gap to 2025-11-22); 2026-27 2026-09-26. The hub has only these two seasons.",
+  "Target data are the hub's latest version (downloaded 2026-12-05, last week ending 2026-11-28); forecasts are scored against revised data, as the hub dashboard does. The last two target weeks are marked confidence medium because NHSN counts are still revised.",
+  "Last period is the week ending 2026-11-28: forecasts for later weeks exist but their target weeks have not been observed yet."
+ ],
+ "n_rows": 36
+}

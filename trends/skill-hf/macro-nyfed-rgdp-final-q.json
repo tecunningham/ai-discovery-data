@@ -1,0 +1,34 @@
+{
+  "slug": "macro-nyfed-rgdp-final-q",
+  "title": "New York Fed Staff Nowcast: error of the final nowcast of US real GDP growth (quarterly)",
+  "subtitle": "Absolute error of the New York Fed Staff Nowcast's last weekly nowcast of annualised quarter-over-quarter US real GDP growth dated before the BEA's first estimate, scored against that first estimate (Philadelphia Fed real-time data set, first monthly vintage). One row per target quarter, 2023Q1-2026Q3. Computed here from the New York Fed's published weekly history; the New York Fed does not publish the error.",
+  "unit": "percentage points",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "macroeconomics",
+  "group": "nowcast-rgdp",
+  "lead": "final weekly nowcast, the last Friday update before the first GDP release",
+  "kind": "level",
+  "frequency": "quarterly",
+  "seasonal": false,
+  "last_period": "2026-08",
+  "forecaster": "fixed",
+  "forecaster_note": "A dynamic factor model with no judgment. NOT fixed over a long span: the New York Fed suspended its original (2016) nowcast in September 2021 and relaunched a redesigned model in September 2023, publishing history for the new model from 2023Q1 only; this series is the new model alone. The download also records a data correction to the 1 March 2024 update.",
+  "pre_trend": "Too short for a trend: n=15, mean 1.13 pp.",
+  "bend": "Not assessable (15 quarters).",
+  "change_2026": "2026 so far (2026Q1 0.37, 2026Q2 1.32, 2026Q3 0.70) averages 0.80 pp (n=3), against 1.21 (median 1.08, n=12) for 2023-2025. There is no 2011-2019 baseline: the published history of the current model starts 2023Q1. No visible change, on very few points.",
+  "ai_exposure": "none - a dynamic factor model.",
+  "upstream": [
+    "https://www.newyorkfed.org/research/policy/nowcast",
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/NowCast/Downloads/New-York-Fed-Staff-Nowcast_download_data.xlsx",
+    "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/real-time-data-set-for-macroeconomists"
+  ],
+  "caveats": [
+    "Forecast error measures how predictable the world was at least as much as how skilful the forecaster was. A quarter with a large error is usually a quarter in which the economy did something unusual; nothing in a single error series separates 'forecasters got worse' from 'the target got harder'. Compare with the fixed-formula control in the same group, or use the relative series.",
+    "WEAK SERIES for the 2026 question: only 2023Q1 onward, so 2026 can be compared only with 2023-2025. The earlier model's history (2016-2021) is not in the published download and would not be the same forecaster.",
+    "Weekly updates, so the final nowcast is up to seven days before the release; for 2025Q3 the model stopped updating on 28 Nov 2025, 25 days before the delayed release.",
+    "Shutdown: 2025Q3 GDP was first published on 23 Dec 2025 and 2025Q4 on 20 Feb 2026; the actual for those quarters is the first monthly real-time vintage carrying them, and the final nowcast is correspondingly later (or, where the model stopped updating, staler) than usual.",
+    "Last period 2026Q3; 2026Q4 is still being nowcast."
+  ],
+  "n_rows": 15
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "act-europop-qx-naive-5y",
+  "title": "Naive own-trend rule: error on the same country-age-sex groups and targets as the Eurostat projection, 5 years ahead",
+  "subtitle": "FIXED CONTROL. Median across country-age-sex groups of the absolute percentage error of a mechanical extrapolation - each group's own average rate of change over the previous ten years, fitted to the outturn up to the year before the base year - for probability of dying by single year of age, sex and country at the same target year as the Eurostat 5-year projection, scored against the Eurostat life-table outturn for that year (put on the projection's period-cohort age basis). Computed here. n = about 4,200-4,400 country-age-sex groups per row, unweighted. Projection base years 2015-2019; one row per projection base, plotted against the projection base year.",
+  "unit": "percent (median absolute percentage error of the probability of dying)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "actuarial",
+  "group": "europop-qx-country-age-sex",
+  "lead": "5 y",
+  "kind": "level",
+  "pre_trend": "Only 3 rows - no trend can be assessed and the fitted slope is descriptive only. OLS of the statistic on projection base year over 2015-2019 (3 rows): -1.2670 percentage points per year (se 0.1184, t = -10.70). Too few rows remain to fit a slope without the COVID-target rows. Balanced panel of 4091 country-age-sex groups present in every vintage: -1.2470 per year (t = -8.80). First row 17.74, last 12.53, median 14.28. Three rows: the slope is arithmetic, not evidence.",
+  "bend": "Fixed control: 17.7%, 14.3%, 12.5% - it falls in step with the official error, which is the target getting easier as the pandemic recedes. Values by projection base year: 2015: 17.74; 2018: 14.28; 2019: 12.53. COVID-target rows (target year 2020-2022): 2015 vintage -> 2020: 17.74; their mean is 1.32x the mean of the other 2 rows (13.41).",
+  "ai_exposure": "none - deterministic cohort-component projections with convergence assumptions; no ML component.",
+  "forecaster": "fixed",
+  "forecaster_note": "Fixed by construction: the same mechanical own-trend extrapolation applied at every vintage to the outturn history up to the year before the base year. Its error over time measures how predictable the target was, not any change in method; it is the denominator of the -skill- series in this family.",
+  "pooling": "One observation per country, single year of age (1-84) and sex; the statistic is taken across country-age-sex groups within each vintage, one row per vintage.",
+  "weighting": "Unweighted across groups.",
+  "panel": "Unbalanced (4,196 to 4,372 groups, 28 to 31 countries); a balanced panel of 4,091 groups gives indistinguishable values (see caveats).",
+  "covid": "COVID-target rows (target year 2020-2022) are kept and flagged in each row's note; slopes with and without them are in pre_trend and the shock multiple is in bend.",
+  "upstream": [
+    "https://ec.europa.eu/eurostat/databrowser/view/proj_19naasmr/default/table",
+    "https://db.nomics.world/Eurostat/proj_15naasmr",
+    "https://db.nomics.world/Eurostat/proj_18naasmr",
+    "https://ec.europa.eu/eurostat/databrowser/view/demo_mlifetable/default/table",
+    "https://ec.europa.eu/eurostat/cache/metadata/en/proj_19n_esms.htm"
+  ],
+  "caveats": [
+    "NAIVE RULE (the fixed control): each country-age-sex group's death probability keeps falling at its own average rate of the previous ten years - an ordinary least-squares line through the log of the (period-cohort-adjusted) outturn for the eleven years ending the year before the base year, extrapolated to the target year. Unlike the UN and UK families the history fed to the rule is today's Eurostat life table, not the round's own input file (which Eurostat does not publish); revisions to European death rates are small.",
+    "THREE ROWS ONLY - this is a cross-check on the UK and UN families with a very large cross-section, not a trend series. EUROPOP2013 and earlier rounds' age-specific assumptions are no longer served by Eurostat and are not in the DBnomics mirror; EUROPOP2023 (base 2022) and EUROPOP2025 have no realised 5-year target. A slope fitted to three points is arithmetic, not evidence.",
+    "Computed here, not published by Eurostat. Sources: the baseline assumed probabilities of dying by single year of age, sex and country of EUROPOP2015 (table proj_15naasmr) and EUROPOP2018 (proj_18naasmr), which Eurostat has retired from its API (HTTP 404) and which were read from DBnomics' mirror of them (a redistribution, indexed 2022-04-14, cited as a mirror); EUROPOP2019 (proj_19naasmr) from Eurostat directly; outturn from Eurostat's life table demo_mlifetable (probability of dying by age, sex and country, to 2024). Scripts: skill-hf-work/mortality/scripts/eurostat_build.py, xsec.py, summarise.py, emit.py.",
+    "POOLING: one observation per single year of age (1-84), sex and country: n = 4,196 (EUROPOP2015, 28 countries: the EU members of the time less the UK, which has no outturn after 2019, plus Norway), 4,372 (EUROPOP2018, 30 countries, adding Switzerland and Iceland) and 4,363 (EUROPOP2019, 31, adding Liechtenstein). WEIGHTING: unweighted - Malta at age 12 counts as much as Germany at age 80; the statistic is a median across groups. Groups with zero recorded deaths in any year needed (young ages in small countries) have no log rate and are dropped.",
+    "PANEL: unbalanced. On the balanced panel of 4,091 groups present in all three rounds the skill ratio is 0.708, 0.650, 0.637 and the level error 12.1%, 9.0%, 7.7% - indistinguishable from the full panel.",
+    "LEAD: 5 years after the round's base year, which is the first year of the published assumptions; the last observed data in each round are for the year before the base year, so the effective horizon is about 6 years.",
+    "AGE DEFINITION: EUROPOP assumptions are on a period-cohort basis ('age reached during the year', per Eurostat's projection metadata), centred half a year younger than the life table's age in completed years. The outturn is put on the same footing here by taking the geometric mean of the life-table probabilities at completed ages x-1 and x; age 0 has no counterpart and is dropped. Without the adjustment the projections sit 3-6% below the outturn at ages 60-84 in their own base year; with it the median base-year gap is under 2.5%. This is a construction, hence confidence 'medium'. Scoring instead against the unadjusted life table raises every level (17.2%, 13.3%, 11.1%) and the ratio (0.85, 0.81, 0.77) without changing the ordering of the rounds.",
+    "NOISE: single-year-of-age rates in small countries rest on a handful of deaths, which inflates both the official and the naive error and hurts the naive rule more (it extrapolates a trend fitted to eleven noisy points). On ages 50-84 the ratio is 0.77, 0.72, 0.69; on ages 50-84 in the 14 largest countries it is 0.85, 0.80, 0.72. The official projection beats the naive rule in every variant and the margin widens across the three rounds in every variant.",
+    "COVID: not dropped. The EUROPOP2015 row's target year is 2020 and is flagged; the 2018 and 2019 rounds' targets (2023, 2024) are after the acute phase. With three rows a with/without comparison is just the other two rows.",
+    "Assumptions are published rounded to five decimal places, which is up to +/-6% at ages under 15 where the probability is below 0.0001."
+  ],
+  "n_rows": 3
+}

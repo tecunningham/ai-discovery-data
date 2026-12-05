@@ -1,0 +1,38 @@
+{
+  "slug": "judg-fb-public-overall-m",
+  "title": "ForecastBench: general-public median, adjusted Brier",
+  "subtitle": "Difficulty-adjusted Brier score (overall) of the general-public median forecast on ForecastBench's tournament leaderboard, as published at each month-end snapshot. One human survey (July 2024); re-estimated, not re-forecast.",
+  "unit": "Brier score (difficulty-adjusted)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "judgmental",
+  "group": "forecastbench-leaderboard",
+  "lead": "mixed horizons (dataset questions 7-365 days; market questions to resolution)",
+  "kind": "level",
+  "pre_trend": "Not applicable: a single July 2024 survey re-scored at each snapshot.",
+  "bend": "Tracks the superforecaster re-estimates: 0.129-0.130 (late 2025), 0.121-0.123 (early 2026), 0.139 (Dec 2026).",
+  "ai_exposure": "none, human baseline",
+  "upstream": [
+    "https://github.com/forecastingresearch/forecastbench-datasets/tree/main/leaderboards/csv",
+    "https://www.forecastbench.org/leaderboards/",
+    "https://github.com/forecastingresearch/forecastbench/wiki/Changelog",
+    "https://www.forecastbench.org/assets/pdfs/forecastbench_technical_report.pdf"
+  ],
+  "caveats": [
+    "Scores are ForecastBench's difficulty-adjusted Brier scores (two-way fixed effects on forecaster and question), re-estimated nightly on all questions resolved to date; every value, including the human baselines', is the estimate as published on the snapshot date, so the series is a sequence of re-estimates, not of fresh forecasts.",
+    "Superforecasters and the public were surveyed once (question set of 21 July 2024; a second human question set dated 25 Oct 2026 exists but no human scores from it are published yet). They answered different questions from every model evaluated since; comparability rests entirely on the fixed-effects adjustment.",
+    "The human baselines' adjusted scores drift with no new human forecasts: superforecaster overall 0.093 (Oct-Dec 2025), 0.085-0.086 (Jan-Apr 2026), then rising to 0.104 by Dec 2026, almost all from the market component (0.039 in Mar 2026 to 0.073 in Dec 2026). Levels are therefore not stable across snapshots; compare forecasters within a snapshot.",
+    "Discontinuity between the Dec 2025 and Jan 2026 snapshots: the superforecaster dataset score moved from 0.152 to 0.131 and the best LLM's from 0.153 to 0.142 on re-estimation.",
+    "The 'top LLM' is the best of a growing field (184 LLM entries in Oct 2025, about 500 by Nov 2026), each scored on about 600-1,800 questions with a 95% interval of roughly +/-1.5 Brier-Index points: the maximum of many noisy entries is biased upward (winner's curse). ForecastBench's own test does not reject superforecasters >= top entry from June 2026 on (p 0.41-0.92).",
+    "Entry rules changed: tournament opened to external tool-using submissions in Oct 2025; submissions limited to 3 per round from 19 Nov 2025; from 3 Dec 2026 anonymous teams are unranked and only the latest 3 submissions per team are kept (the top entry of Oct-Nov 2026, an anonymous team's, drops out of the Dec file).",
+    "Question mix changed during 2026 (market sampling changed 19 Feb; INFER removed Aug; Kalshi added Aug; Manifold and old yfinance questions dropped Sep; SerpApi questions added Oct).",
+    "Last period is Dec 2026 (snapshot of 5 Dec, month incomplete). Series starts Oct 2025 because the difficulty-adjusted method and the tournament leaderboard were introduced on 7 Oct 2025; earlier leaderboards used raw Brier with imputation and are not comparable."
+  ],
+  "n_rows": 15,
+  "frequency": "monthly",
+  "seasonal": false,
+  "last_period": "2026-12",
+  "change_2026": "Estimate rose from 0.122 (Jan 2026) to 0.138 (Nov 2026) through re-estimation only; the top LLM entry has been below it at every snapshot since Oct 2025.",
+  "forecaster": "fixed",
+  "forecaster_note": "One set of human forecasts from July 2024, re-scored each month."
+}

@@ -1,0 +1,37 @@
+{
+  "unit": "ratio (operator MAPE / seven-day-persistence MAPE)",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "energy",
+  "lead": "day-ahead (as filed on Form EIA-930)",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "upstream": [
+    "https://www.eia.gov/electricity/gridmonitor/dashboard/electric_overview/US48/US48",
+    "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/",
+    "https://www.eia.gov/electricity/gridmonitor/about"
+  ],
+  "slug": "energy-load-da-ciso-rel-m",
+  "title": "CAISO day-ahead demand forecast error relative to seven-day persistence (monthly)",
+  "subtitle": "Operator MAPE divided by naive MAPE, month by month, on identical hours: the day-ahead demand forecast California ISO files with EIA (energy-load-da-ciso-m) over a same-hour-seven-days-earlier persistence forecast (energy-load-naive7-ciso-m). Below 1 means the operator beat the naive rule; dividing by a fixed rule on the same hours removes most of how volatile demand was that month and leaves the forecaster. Computed here from the EIA-930 six-month BALANCE files. Hours used: forecast present and positive; raw 'Demand (MW)' present and positive and NOT replaced by EIA (the 'Demand (MW) (Imputed)' column is empty, i.e. EIA's anomaly screen did not flag the hour); |forecast/demand - 1| <= 50% (drops obviously broken forecast values, which EIA does not screen); and a valid demand value 168 hours earlier (so the naive control and the ratio use exactly the same hours). The raw demand column is used, not the 'Adjusted' one, so no imputed value enters as an outturn.",
+  "group": "energy-load-da-rel",
+  "forecaster": "evolving",
+  "forecaster_note": "Ratio of an evolving forecaster (the operator's day-ahead load forecast) to a fixed persistence rule on identical hours; movement in the ratio is movement in the operator relative to a constant yardstick.",
+  "pre_trend": "Log-linear OLS trend of the monthly ratio over 2017-2021: -2.4% a year (full-year means 2017: 0.38, 2021: 0.39).",
+  "bend": "See the operator series; the ratio has the same breaks and caveats, with the weather-driven month-to-month swings damped.",
+  "change_2026": "No 2026 observation (series ends 2022-05).",
+  "ai_exposure": "medium - see the operator series; no row is AI-credited.",
+  "caveats": [
+    "A level offset between the forecast quantity and EIA demand inflates the numerator but not the denominator, so the ratio's LEVEL is not comparable across operators; compare each ratio with its own history.",
+    "Seven-day persistence is a weak benchmark in volatile-weather months (the ratio falls when the weather swings), so the ratio still has some seasonality.",
+    "STOPPED at 2022-05 and started at 2016-10 on purpose. Before 13 Sep 2016 and again from 16 Jun 2022 the forecast CAISO files with EIA is stamped one hour early (the one-hour-shifted MAPE is about half the as-filed one in 2015-2016 and markedly lower in 2022-2023). From 2022 a midday gap also opens between the forecast and EIA demand: mean signed error at the worst midday hour is about -2.5% in 2021, -10% in 2023, -22% in 2025 and -27% in 2026, the signature of battery charging being counted in EIA demand but not in the load forecast. As filed, the MAPE would read 5.5% in 2023, 7.0% in 2024, 8.1% in 2025 and 9.1% in 2026; that is a definitional drift, not forecast error, so those rows are not emitted. No like-for-like 2026 reading is available for CAISO from EIA-930.",
+    "February-April 2019 rows are confidence low: the forecast sits 7-15% above demand for weeks (an apparent submission fault), giving MAPEs of 8% and 15%.",
+    "Computed here from EIA's hourly file, not a statistic EIA or the operator publishes. EIA-930 'demand' is net generation minus interchange as filed by the balancing authority, which need not be the quantity the operator's load forecast targets; a constant gap between the two shows up as error. The monthly mean signed error is in every row's note so the offset can be seen.",
+    "EIA does not record when each forecast was made. Form EIA-930 asks for the day-ahead forecast, but the file cannot confirm that every operator's submission was made a day ahead, or that the vintage stayed the same over the years.",
+    "Hours dropped over 2016-10 to 2022-05: 567 of 49656 (24 no forecast, 262 no or zero demand, 0 EIA-imputed demand, 24 |error|>50%, 257 no valid demand 168 h earlier).",
+    "Last period 2022-05: stopped deliberately, see the first caveat."
+  ],
+  "n_rows": 68,
+  "last_period": "2022-05"
+}

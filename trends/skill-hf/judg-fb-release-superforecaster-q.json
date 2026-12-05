@@ -1,0 +1,31 @@
+{
+  "slug": "judg-fb-release-superforecaster-q",
+  "title": "ForecastBench: superforecaster median (reference)",
+  "subtitle": "Difficulty-adjusted Brier score (overall) of the superforecaster median forecast from ForecastBench's single human survey (July 2024), on the same scale and from the same early-Dec-2026 leaderboard file as the release-quarter LLM series. One row: the reference level. Brier Index converted here as (1 - BI/100)^2.",
+  "unit": "Brier score (difficulty-adjusted)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "judgmental",
+  "group": "forecastbench-release",
+  "lead": "mixed horizons",
+  "kind": "level",
+  "pre_trend": "Not applicable: one observation.",
+  "bend": "Not applicable: one observation.",
+  "ai_exposure": "none, human baseline",
+  "upstream": [
+    "https://www.forecastbench.org/assets/data/sota_graph_tournament.csv",
+    "https://www.forecastbench.org/explore/"
+  ],
+  "caveats": [
+    "A single observation: humans were surveyed once, in July 2024, on about 200 questions (578 question-horizon pairs scored by late 2026). A second human question set (25 Oct 2026) has been issued but no scores are published.",
+    "The estimate is re-computed nightly and has ranged from 0.085 to 0.104 across snapshots between Oct 2025 and Dec 2026; see judg-fb-superforecaster-overall-m.",
+    "Humans answered different questions from the models; comparability rests on the two-way fixed-effects adjustment."
+  ],
+  "n_rows": 1,
+  "frequency": "quarterly",
+  "seasonal": false,
+  "last_period": "2024-08",
+  "change_2026": "Not applicable: no human survey results dated 2026 are published yet; the LLM series crosses this level (0.104) with entries released in 2026Q2.",
+  "forecaster": "fixed",
+  "forecaster_note": "One human forecast set from July 2024."
+}

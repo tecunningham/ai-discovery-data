@@ -1,0 +1,4 @@
+date,value,label,credit,confidence,source_url,note
+2013,0.259,Pooled cohort equations,human,high,https://pmc.ncbi.nlm.nih.gov/articles/PMC12074788/,"n=559241; Harrell C 0.741 (95% CI 0.736-0.746); abstract of Zhou et al. 2025; PCEs over-predicted (mean calibration 1.80-2.18); date is the year the score was published, assigned here"
+2023,0.259,PREVENT Base,human,high,https://pmc.ncbi.nlm.nih.gov/articles/PMC12074788/,"n=559241; Harrell C 0.741 (0.736-0.745); same abstract; mean calibration 0.85-1.36 for the PREVENT equations; date is the year the score was published, assigned here"
+2023,0.257,PREVENT Full,human,high,https://pmc.ncbi.nlm.nih.gov/articles/PMC12074788/,"n=559241; Harrell C 0.743 (0.738-0.748); same abstract; adds UACR, HbA1c and social deprivation index; date is the year the score was published, assigned here"

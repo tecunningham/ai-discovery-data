@@ -1,0 +1,32 @@
+{
+  "unit": "percent",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "energy",
+  "lead": "7 days (same hour one week earlier)",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "upstream": [
+    "https://www.eia.gov/electricity/gridmonitor/dashboard/electric_overview/US48/US48",
+    "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/",
+    "https://www.eia.gov/electricity/gridmonitor/about"
+  ],
+  "slug": "energy-load-naive7-nyis-m",
+  "title": "NYISO demand: seven-day persistence error (monthly MAPE, fixed control)",
+  "subtitle": "Monthly mean absolute percentage error of a fixed naive forecast - demand in the same hour seven days (168 h) earlier - against hourly demand for the NYIS balancing authority, on exactly the hours used for energy-load-da-nyis-m. Computed here from the EIA-930 six-month BALANCE files ('Demand (MW)'). It measures how changeable demand was week to week, not anyone's skill. Hours used: forecast present and positive; raw 'Demand (MW)' present and positive and NOT replaced by EIA (the 'Demand (MW) (Imputed)' column is empty, i.e. EIA's anomaly screen did not flag the hour); |forecast/demand - 1| <= 50% (drops obviously broken forecast values, which EIA does not screen); and a valid demand value 168 hours earlier (so the naive control and the ratio use exactly the same hours). The raw demand column is used, not the 'Adjusted' one, so no imputed value enters as an outturn.",
+  "group": "energy-load-da",
+  "forecaster": "fixed",
+  "forecaster_note": "Same-hour-last-week persistence: one arithmetic rule applied identically in every month, so its error measures only how volatile demand was.",
+  "pre_trend": "Log-linear OLS trend of the monthly MAPE over 2016-2025: +1.7% a year (full-year means 2016: 7.50, 2025: 8.65).",
+  "bend": "A fixed rule; movements reflect weather volatility and load changes, not forecasting practice.",
+  "change_2026": "Months 01-11 of 2026: mean naive MAPE 9.49% against 7.89% for the same months averaged over 2019-2025 (yearly same-month means range 6.61% in 2019 to 8.77% in 2025; 2026 ranks 8 of 8 from lowest, +2.0 sd of the yearly means from their average). 2 of 11 months are below their 2019-2025 same-month mean and 9 above; 1 below the previous same-month minimum, 5 above the previous maximum.",
+  "ai_exposure": "none - an arithmetic rule.",
+  "caveats": [
+    "Control series: it cannot improve. Use it only to difference against the operator series in the same group.",
+    "Hours dropped over 2015-07 to 2026-11: 474 of 100105 (299 no forecast, 15 no or zero demand, 0 EIA-imputed demand, 0 |error|>50%, 160 no valid demand 168 h earlier).",
+    "Last period 2026-11: the latest complete month in the EIA file downloaded 2026-12-05 (the file runs to 3 Dec 2026)."
+  ],
+  "n_rows": 137,
+  "last_period": "2026-11"
+}

@@ -1,0 +1,4 @@
+date,value,label,credit,confidence,source_url,note
+1999,3.333,EuroSCORE I,human,medium,https://doi.org/10.1016/j.athoracsur.2016.01.105,"n=11788; predicted 7.8% vs observed 1.8% (abstract of Ad et al. 2016); ratio computed here; date is the year the score was published, assigned here"
+2008,0.5,STS risk score,human,medium,https://doi.org/10.1016/j.athoracsur.2016.01.105,"n=11788; predicted 2.7% vs observed 1.8%; ratio computed here; date is the year the score was published, assigned here"
+2012,0.833,EuroSCORE II,human,medium,https://doi.org/10.1016/j.athoracsur.2016.01.105,"n=11788; predicted 3.3% vs observed 1.8%; ratio computed here; date is the year the score was published, assigned here"

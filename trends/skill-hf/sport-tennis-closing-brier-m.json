@@ -1,0 +1,36 @@
+{
+  "slug": "sport-tennis-closing-brier-m",
+  "title": "Tennis closing odds, monthly: Brier score of the market's no-vig match-winner probability (ATP + WTA, big events only)",
+  "subtitle": "Two-outcome Brier score, 2*(p - outcome)^2 (0-2 scale), of the first-listed player's closing win probability, taken from the per-game no-vig closing probability published in the Bet Better open dataset on Mendeley Data (DOI 10.17632/5mygfmbjsj.1, CC BY 4.0): closing moneylines from The Odds API, each sportsbook's prices converted to probabilities and scaled to sum to 1, then averaged over the 3 or more books quoting the game, pooled over the ATP and WTA main-draw matches in the file played in the calendar month (date = UTC date of the match). The file covers only the Grand Slams, most 1000-level events and a few 500s, January 2024 to October 2026, with gaps, and is a sample rather than a census of each event. The Brier score is computed here from the per-match file, not published; lower is better.",
+  "unit": "Brier score (two-outcome, scaled to 0-2)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "sport",
+  "group": "sport-tennis-m",
+  "lead": "at match start (closing line)",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2026-10",
+  "forecaster": "evolving",
+  "forecaster_note": "A betting-market closing price averaged over sportsbooks; no fixed-formula control could be built on these matches (the file has no rankings and too sparse a match history for an Elo).",
+  "change_2026": "Only August-October 2026 is covered, against two prior years with a different mix of tournaments and rounds, so this is a rough reading. No visible change: pooled over the 2026 months with data (Aug, Sep, Oct; n=815) the Brier score is 0.392 (SE 0.011), against a mean of 0.380 for the same months of 2024-2025 (year-to-year SD 0.027; 2024 0.360; 2025 0.399), i.e. +0.5 SD from the prior-year mean (prediction t=+0.4 on 1 df; beyond +/-12.7 would be notable). Month by month, 0 of 3 2026 months are below their 2024-2025 same-month mean.",
+  "pre_trend": "Not measurable: 20 usable months over under three years, with a different tournament mix each month.",
+  "bend": "Not measurable.",
+  "ai_exposure": "low-to-medium; nothing is credited.",
+  "upstream": [
+    "https://data.mendeley.com/datasets/5mygfmbjsj/1",
+    "https://doi.org/10.17632/5mygfmbjsj.1",
+    "https://betbetter.world/studies/"
+  ],
+  "caveats": [
+    "WEAK SERIES. The intended source, tennis-data.co.uk (per-match ATP/WTA odds since 2001), refused automated access (HTTP 403 from its Cloudflare front end, including for robots.txt) and was not used. This substitute has under three years of history and only big events.",
+    "The file has NO matches between November 2025 and July 2026, so the first seven months of 2026 are missing entirely; 2026 is represented only by August, September and October (Canadian Open, Cincinnati, US Open, China Open, Shanghai, Wuhan and some smaller autumn events).",
+    "The file is not a census: the number of matches captured per tournament varies a lot between years (men's US Open: 108 matches in 2024, 31 in 2025, 96 in 2026; men's Wimbledon 106, 28, 5), so each month mixes different rounds in different years. All rows are therefore confidence low.",
+    "The month's value depends heavily on which tournaments and rounds fall in it: early Grand Slam rounds are lopsided (low Brier), late rounds of 1000s are close (high Brier). Best-of-five men's Slam matches are also more predictable than best-of-three. A like-for-like 2026 comparison is therefore only rough.",
+    "Last period is 2026-10 (file published 1 November 2026, last match 28 October 2026). Months with fewer than 30 matches are omitted.",
+    "Third-party derived probabilities (the publisher's own de-margining and book-averaging).",
+    "Seasonality: the tennis calendar puts different tournaments, surfaces and formats in each month (best-of-five Grand Slams in January, May-June, July and August-September), so months are not comparable with each other, only with the same month of other years."
+  ],
+  "n_rows": 20
+}

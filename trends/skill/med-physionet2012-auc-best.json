@@ -1,0 +1,29 @@
+{
+  "slug": "med-physionet2012-auc-best",
+  "title": "PhysioNet 2012 ICU mortality: running best (mirror)",
+  "subtitle": "Running-best 1 - AUROC among dated entries of the archived Papers with Code leaderboard for in-hospital mortality on the PhysioNet/CinC 2012 dataset; a row appears only when an entry beats all earlier ones.",
+  "unit": "1 - AUROC",
+  "group": "physionet2012",
+  "lead": "in-hospital death, predicted at 48 h of ICU stay",
+  "kind": "record",
+  "series_kind": "A: best algorithm on a fixed benchmark (running best)",
+  "pre_trend": "0.1576 (June 2016) to 0.1358 and 0.1301 (both September 2019); no later entry improves on it through the last entry in July 2021.",
+  "bend": "None visible beyond the 2019 step; the record-holder is a 2019 rerun of the 2016 GRU-D model.",
+  "ai_exposure": "high, all entries are neural networks; none is an LLM or foundation model",
+  "upstream": [
+    "https://huggingface.co/datasets/pwc-archive/evaluation-tables"
+  ],
+  "caveats": [
+    "Source is a MIRROR: paperswithcode.com was shut down in 2025; rows come from the pwc-archive/evaluation-tables dataset on Hugging Face (last public snapshot, 28 July 2025), not from the original site.",
+    "Not one fixed test split: the PhysioNet/CinC 2012 data (ICU stays, in-hospital mortality from the first 48 hours) is fixed, but papers use different subsets (4,000-stay set A versus all 12,000) and different train/test splits or cross-validation, so rows are comparable only loosely.",
+    "Leaderboard entries were crowd-entered and can differ from a paper's final version: the final version of Horn et al. reports GRU-D at 86.3 on P12 where the leaderboard has 86.99 from an earlier version.",
+    "Entries listed only with AUPRC, the undated 'RNN delta-t' row, and four AUROC rows that restate other papers' numbers inside a 2021 paper are excluded.",
+    "The leaderboard has no entry after July 2021; it stopped being updated long before the site closed. The official 2012 Challenge scored min(sensitivity, PPV) and a calibration statistic, not AUROC, so the Challenge's own results are not in this series."
+  ],
+  "forecaster": "evolving",
+  "forecaster_note": "Same dataset, changing methods; record series, monotone by construction.",
+  "domain": "medicine",
+  "direction": "lower_better",
+  "scale": "linear",
+  "n_rows": 3
+}

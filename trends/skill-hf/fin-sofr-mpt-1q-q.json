@@ -1,0 +1,34 @@
+{
+  "unit": "basis points",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "finance",
+  "group": "sofr-mpt-1q",
+  "lead": "1 quarter (about 91 days before the 3-month window opens)",
+  "kind": "level",
+  "frequency": "quarterly",
+  "seasonal": false,
+  "ai_exposure": "low; an options-market price",
+  "upstream": [
+    "https://www.atlantafed.org/research-and-data/data/market-probability-tracker",
+    "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/data/market-probability-tracker/mpt_histdata.xlsx",
+    "https://fred.stlouisfed.org/series/SOFRINDEX",
+    "https://fred.stlouisfed.org/series/SOFR"
+  ],
+  "slug": "fin-sofr-mpt-1q-q",
+  "title": "Options-implied SOFR path (Atlanta Fed tracker): error one quarter ahead",
+  "subtitle": "Absolute error (basis points) of the Atlanta Fed Market Probability Tracker mean for 3-month average SOFR, read about 91 days before the reference window opens, against compounded SOFR realised over that window; computed here from the MPT history file and the FRED SOFR index; dated by the quarter in which the window mostly falls",
+  "forecaster": "evolving",
+  "forecaster_note": "A market-implied forecast extracted from CME SOFR option prices; the market participants change continuously.",
+  "pre_trend": "Too short to fit: 2023Q4-2025Q4 errors range from about 1 to 40 bp.",
+  "bend": "not measurable (12 quarters)",
+  "caveats": [
+    "Short history: the tracker's public file starts 2023-03-29, so the first scorable window opens September 2023.",
+    "Last period is the window that opened 2026-06-17 and closed 2026-09-16 (labelled 2026Q3); the window opening 2026-09-16 does not close until 2026-12-16.",
+    "One forecast per quarter (n=1). Reference windows run between IMM dates (third Wednesdays), so the quarter label is the calendar quarter holding most of the window.",
+    "The MPT mean is a risk-neutral, model-estimated mean from CME 3-month SOFR options, not a survey expectation. Computed here, not a published verification statistic."
+  ],
+  "change_2026": "Absolute error by quarter (bp): 2023Q4 1; 2024Q1 12; 2024Q2 33; 2024Q3 28; 2024Q4 39; 2025Q1 36; 2025Q2 12; 2025Q3 26; 2025Q4 5; 2026Q1 5; 2026Q2 12; 2026Q3 1.",
+  "n_rows": 12,
+  "last_period": "2026-08"
+}

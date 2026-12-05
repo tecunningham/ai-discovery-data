@@ -1,0 +1,26 @@
+{
+  "slug": "med-af-stroke-friberg2012",
+  "title": "Stroke risk in atrial fibrillation: CHADS2 versus CHA2DS2-VASc",
+  "subtitle": "1 - C statistic for the composite thromboembolic endpoint (stroke, TIA or systemic embolism) in the Swedish Atrial Fibrillation cohort, CHADS2 (2001) against CHA2DS2-VASc (2010) on the same patients.",
+  "unit": "1 - AUROC",
+  "group": "af-stroke",
+  "lead": "mean 1.5 years of follow-up",
+  "pre_trend": "0.34 (CHADS2, 2001) to 0.33 (CHA2DS2-VASc, 2010): 3% lower in nine years.",
+  "bend": "Two points; the change is 0.01 on values published to two decimals.",
+  "ai_exposure": "none, all versions are regression-derived point scores or equations built by clinical epidemiologists",
+  "upstream": [
+    "https://doi.org/10.1093/eurheartj/ehr488"
+  ],
+  "caveats": [
+    "Read from the abstract of Friberg, Rosenqvist & Lip, Eur Heart J 2012 (via Europe PMC; tables not read). The abstract says most analyses used the 90,490 patients never on anticoagulants out of 182,678; n is that subset and it is assumed, not stated, that the C statistics refer to it.",
+    "Both scores are simple bedside point counts; CHA2DS2-VASc was designed to identify truly low-risk patients better, not chiefly to raise the C statistic."
+  ],
+  "series_kind": "B: successive generations of a score, head-to-head on one cohort",
+  "forecaster": "evolving",
+  "forecaster_note": "Each row is a different, later-published version of the scoring formula applied to the same patients; the patients are fixed and the algorithm changes.",
+  "domain": "medicine",
+  "direction": "lower_better",
+  "scale": "linear",
+  "kind": "level",
+  "n_rows": 2
+}

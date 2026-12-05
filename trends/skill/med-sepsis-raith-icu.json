@@ -1,0 +1,27 @@
+{
+  "slug": "med-sepsis-raith-icu",
+  "title": "Sepsis criteria and in-hospital death, ANZ ICUs: SIRS, SOFA, qSOFA",
+  "subtitle": "1 - crude AUROC for in-hospital mortality among 184,875 adults admitted to 182 Australian and New Zealand ICUs with an infection-related diagnosis (2000-2015), for SIRS, SOFA and qSOFA on the same patients; each plotted at the year it was published.",
+  "unit": "1 - AUROC",
+  "group": "sepsis-mortality",
+  "lead": "in-hospital death, from the first 24 h in ICU",
+  "pre_trend": "0.411 (SIRS, 1992), 0.247 (SOFA, 1996), 0.393 (qSOFA, 2016).",
+  "bend": "The 2016 criterion is far worse than the 1996 score in ICU patients; newer is not better here.",
+  "ai_exposure": "none, all versions are regression-derived point scores or equations built by clinical epidemiologists",
+  "upstream": [
+    "https://doi.org/10.1001/jama.2016.20328"
+  ],
+  "caveats": [
+    "Read from the abstract of Raith et al., JAMA 2017 (via Europe PMC; article not open access, tables not read). Crude (unadjusted) AUROCs with 99% confidence intervals of about +/-0.004.",
+    "External validation: none of the three criteria was derived on these data.",
+    "qSOFA was designed for use outside the ICU, where Seymour et al. found it did better (see med-sepsis-seymour-nonicu)."
+  ],
+  "series_kind": "B: successive generations of a score, head-to-head on one cohort",
+  "forecaster": "evolving",
+  "forecaster_note": "Each row is a different, later-published version of the scoring formula applied to the same patients; the patients are fixed and the algorithm changes.",
+  "domain": "medicine",
+  "direction": "lower_better",
+  "scale": "linear",
+  "kind": "level",
+  "n_rows": 3
+}

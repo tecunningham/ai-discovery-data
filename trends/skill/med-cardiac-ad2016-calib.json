@@ -1,0 +1,29 @@
+{
+  "slug": "med-cardiac-ad2016-calib",
+  "title": "Cardiac surgery operative mortality, calibration-in-the-large: EuroSCORE I, STS, EuroSCORE II",
+  "subtitle": "|mean predicted mortality / observed mortality - 1| in the same 11,788 patients as med-cardiac-ad2016-auroc; computed here from the published mean predicted mortality of each score and the observed 1.8%, not published as a ratio.",
+  "unit": "|predicted/observed - 1|",
+  "group": "cardiac-surgery",
+  "lead": "operative (30-day / in-hospital) death",
+  "pre_trend": "Over-prediction falls from 4.3 times observed (EuroSCORE I, 1999) to 1.5 times (STS, 2008) and 1.8 times (EuroSCORE II, 2012).",
+  "bend": "The large gain is re-estimation on contemporary data; the two later models differ little.",
+  "ai_exposure": "none, all versions are regression-derived point scores or equations built by clinical epidemiologists",
+  "upstream": [
+    "https://doi.org/10.1016/j.athoracsur.2016.01.105"
+  ],
+  "caveats": [
+    "Read from the abstract of Ad et al., Ann Thorac Surg 2016 (via Europe PMC; article not open access, tables not read). Single US centre, all cardiac surgery since 2001, observed operative mortality 1.8%.",
+    "The abstract says 'EuroSCORE I' without stating additive or logistic; its mean predicted mortality of 7.8% indicates the logistic version. It is dated 1999 (original EuroSCORE); the STS score is dated 2008 (the STS 2008 models).",
+    "The three-way comparison covers only procedures the STS model accommodates; in the 5,880 procedures it does not cover, EuroSCORE II had AUC 0.754 against 0.688 for EuroSCORE I.",
+    "Computed here: 7.8/1.8 = 4.33, 2.7/1.8 = 1.50, 3.3/1.8 = 1.83, each from percentages published to one decimal, so the ratios carry rounding error of several percent.",
+    "All three models over-predict in this cohort; much of EuroSCORE I's miscalibration is the fall in surgical mortality since it was derived, i.e. drift of a fixed formula (see med-euroscore-drift-calib)."
+  ],
+  "series_kind": "B: successive generations of a score, head-to-head on one cohort",
+  "forecaster": "evolving",
+  "forecaster_note": "Each row is a different, later-published version of the scoring formula applied to the same patients; the patients are fixed and the algorithm changes.",
+  "scale": "log",
+  "domain": "medicine",
+  "direction": "lower_better",
+  "kind": "level",
+  "n_rows": 3
+}

@@ -1,0 +1,36 @@
+{
+ "slug": "epi-flusight-ens-wisratio-h3-w",
+ "title": "CDC FluSight ensemble: WIS relative to baseline, 3 weeks ahead",
+ "subtitle": "Weekly ratio of the FluSight-ensemble's mean weighted interval score to the FluSight-baseline's mean weighted interval score for forecasts of weekly laboratory-confirmed influenza hospital admissions (NHSN) at hub horizon 3, pooled over the 52 state-level jurisdictions (50 states, DC, Puerto Rico; Puerto Rico excluded in 2024-25, as in the hub dashboard's evaluation set), US national excluded. Date is the TARGET week's end date (Saturday); the forecast was submitted 24 days earlier. Computed here from the hub's forecast and target-data files, not published at this granularity. Lower is better; below 1 beats the baseline.",
+ "unit": "ensemble mean WIS / baseline mean WIS",
+ "direction": "lower_better",
+ "scale": "linear",
+ "domain": "epidemiology",
+ "group": "epi-flusight-wisratio",
+ "lead": "3 weeks ahead (hub horizon 3: the week ending 24 days after the Wednesday submission deadline, 4 weeks past the last observed week)",
+ "kind": "level",
+ "frequency": "weekly",
+ "seasonal": true,
+ "last_period": "2026-11-28",
+ "forecaster": "evolving",
+ "forecaster_note": "The ensemble is the median of whatever models teams submit each week, and the set of teams and their methods changes from week to week and season to season; it is divided by the hub's fixed flat-line baseline on the same locations and dates.",
+ "pre_trend": "Mean weekly ratio by season: 2023-24 0.72 (30 weeks); 2024-25 0.51 (27 weeks); 2025-26 0.55 (28 weeks); 2026-27 0.48 (5 weeks).",
+ "bend": "Not assessable as a trend: four seasons, the last only begun, and week-to-week variation driven by epidemic phase is as large as any difference between years.",
+ "change_2026": "January-May 2026 (MMWR weeks 2-21, 20 weeks): mean weekly ratio 0.55, against 0.48 for the same weeks of 2025 (19 weeks) and 0.70 of 2024 (20 weeks). October-November 2026 (start of the 2026-27 season, MMWR weeks 44-47, 4 weeks): 0.46, against 0.84 for the same weeks of 2023, the only earlier season with October forecasts. All 2026-27 weeks so far are weeks of fast national growth (admissions up 17-34% a week), when a flat baseline is easiest to beat; restricted to weeks when national admissions rose more than 10% on the week before, the mean weekly ratio is 2023-24 0.79 (9 weeks); 2024-25 0.84 (6 weeks); 2025-26 0.78 (4 weeks); 2026-27 0.48 (5 weeks).",
+ "ai_exposure": "medium to high; the ensemble is a median over member models and a growing share of members describe machine-learned or LLM-generated methods in their hub metadata (several new ones in 2026-27), but the ensemble itself is not credited to a machine-learning method.",
+ "upstream": [
+  "https://github.com/cdcepi/FluSight-forecast-hub",
+  "https://reichlab.io/flusight-dashboard/",
+  "https://github.com/reichlab/flusight-dashboard/tree/predevals/data"
+ ],
+ "caveats": [
+  "Computed here, not published at this granularity. The hub dashboard publishes WIS and coverage by reference date pooled over horizons 0-3, or by horizon pooled over the season, never by week at one horizon. The recomputation reproduces the dashboard's published by-reference-date ensemble and baseline WIS and 95% coverage to machine precision for every scored week in 2023-24, 2025-26 and 2026-27 and, once Puerto Rico is excluded as the dashboard does, in 2024-25.",
+  "Pooling: for each week, mean WIS over the 52 state-level jurisdictions (50 states, DC, Puerto Rico; Puerto Rico excluded in 2024-25, as in the hub dashboard's evaluation set), US national excluded, then ensemble mean divided by baseline mean. Because WIS is in admissions, large states dominate. The US national forecast is not pooled (it is the sum of the states and would carry about half the weight); its own ratio is in each row's note.",
+  "The baseline is a flat-line forecast with intervals from past week-to-week changes. Its method is fixed, but how badly it does depends on the epidemic phase: it is worst during steady growth or decline and hard to beat at a plateau or turning point. A low ratio in a rising phase is partly the phase, not the forecasters. Weeks are not independent.",
+  "Season start (first reference date): 2023-24 2023-10-14; 2024-25 2024-11-23; 2025-26 2025-11-22; 2026-27 2026-10-10. Seasons end late May. Only 2023-24 and 2026-27 have October-November forecasts, so the opening weeks of 2026-27 can be matched by calendar week to 2023-24 only.",
+  "Target data are the hub's latest version (downloaded 2026-12-05, last week ending 2026-11-28); forecasts are scored against revised data, as the hub dashboard does. The last two target weeks are marked confidence medium because NHSN counts are still revised.",
+  "Last period is the week ending 2026-11-28: forecasts for later weeks exist but their target weeks have not been observed yet.",
+  "Reference dates 2024-11-23, 2026-11-07, 2026-11-14 are scored here but are not in the hub dashboard's evaluation set; those rows are marked confidence medium."
+ ],
+ "n_rows": 90
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "sport-nba-closing-brier-m",
+  "title": "NBA closing moneyline, monthly: Brier score of the market's no-vig win probability",
+  "subtitle": "Two-outcome Brier score, 2*(p - outcome)^2 (same 0-2 scale as the football series), of the home team's closing win probability, taken from the per-game no-vig closing probability published in the Bet Better open dataset on Mendeley Data (DOI 10.17632/5mygfmbjsj.1, CC BY 4.0): closing moneylines from The Odds API, each sportsbook's prices converted to probabilities and scaled to sum to 1, then averaged over the 3 or more books quoting the game, over every regular-season game in the file played in the calendar month (date = UTC date of the game), October 2021 to March 2026. The Brier score is computed here from the per-game file, not published; lower is better.",
+  "unit": "Brier score (two-outcome, scaled to 0-2)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "sport",
+  "group": "sport-nba-m",
+  "lead": "at tip-off (closing line)",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2026-03",
+  "forecaster": "evolving",
+  "forecaster_note": "A betting-market closing price averaged over sportsbooks, whose models and bettors change continuously; replaces the fixed-Elo sport-nba-brier, which stopped in 2023.",
+  "change_2026": "Only January to 13 March 2026 is covered (the file stops there). No visible change: pooled over the 2026 months with data (Jan, Feb, Mar; n=500) the Brier score is 0.393 (SE 0.015), against a mean of 0.410 for the same months of 2022-2025 (year-to-year SD 0.009; 2022 0.413; 2023 0.421; 2024 0.403; 2025 0.403), i.e. -2.0 SD from the prior-year mean (prediction t=-1.8 on 3 df; beyond +/-3.2 would be notable). Month by month, 2 of 3 2026 months are below their 2022-2025 same-month mean.",
+  "pre_trend": "Too short for a trend (five seasons): season means run 0.40-0.43 with no direction.",
+  "bend": "None visible.",
+  "ai_exposure": "low-to-medium; nothing is credited.",
+  "upstream": [
+    "https://data.mendeley.com/datasets/5mygfmbjsj/1",
+    "https://doi.org/10.17632/5mygfmbjsj.1",
+    "https://betbetter.world/studies/"
+  ],
+  "caveats": [
+    "Last period is 2026-03 and it is PARTIAL: the file (published 1 November 2026) stops at 2026-03-13, with 994 of the 2025-26 season's roughly 1,230 games and nothing from 2026-27, although the dataset's own description advertises NBA 2021-2026. There is therefore no NBA reading for April-November 2026.",
+    "Third-party derived data: the probabilities are the publisher's (a betting-analysis site), not raw odds, so the de-margining and book-averaging cannot be re-done here; all rows are confidence medium. An independent check on the same publisher's NFL file against nflverse moneylines gave a correlation of 0.999.",
+    "Raw monthly Brier depends on how lopsided that month's games were (SE about 0.02-0.04 a month); use sport-nba-closing-vs-elo-m.",
+    "Regular season only (1,223-1,227 games in each of 2021-22 to 2024-25); no playoffs.",
+    "Seasonality: the file covers regular seasons only, so rows exist for October-April and never for May-September. October and April are part-months (about 55-115 games against 160-235 in a full month); late-season months contain tanking and rested starters."
+  ],
+  "n_rows": 34
+}

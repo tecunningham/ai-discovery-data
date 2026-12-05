@@ -1,0 +1,35 @@
+{
+  "unit": "annualised volatility points",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "finance",
+  "group": "vix-rv-1m",
+  "lead": "1 month",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": false,
+  "ai_exposure": "low; an options-market price",
+  "upstream": [
+    "https://fred.stlouisfed.org/series/VIXCLS",
+    "https://fred.stlouisfed.org/series/SP500",
+    "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+    "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500"
+  ],
+  "slug": "fin-vix-naive-1m-m",
+  "title": "Naive benchmark: last month's realised volatility as the forecast",
+  "subtitle": "Control series: absolute difference (annualised volatility points) between the previous calendar month's S&P 500 realised volatility and this month's, on the same months as fin-vix-rv-1m-m; computed here from FRED SP500; dated by the outcome month",
+  "forecaster": "fixed",
+  "forecaster_note": "A fixed persistence rule (last month's realised volatility) replayed over history.",
+  "pre_trend": "None expected (fixed rule).",
+  "bend": "none (control series)",
+  "caveats": [
+    "Last period is 2026-11, the last complete month (FRED data run to 2026-12-03).",
+    "Starts 2017-02 because FRED carries only the most recent 10 years of S&P 500 closes; the window will roll.",
+    "VIX includes a variance risk premium and so sits above realised volatility on average: it is a biased forecast, and part of the error is that premium.",
+    "One forecast per month (n=1), so single months are very noisy; volatility spikes (2018-02, 2020-03) dominate.",
+    "VIX measures 30 calendar days of expected volatility in variance terms; the outcome here is calendar-month close-to-close realised volatility - a standard but not exact match. Computed here, not a published verification statistic."
+  ],
+  "change_2026": "Jan-Nov mean absolute error (vol points): 2026 4.62, 2025 8.56, 2024 3.41, 2023 2.28, 2022 3.11, 2021 3.58, 2019 7.49.",
+  "n_rows": 118,
+  "last_period": "2026-11"
+}

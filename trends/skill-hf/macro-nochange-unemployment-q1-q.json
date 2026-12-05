@@ -1,0 +1,37 @@
+{
+  "slug": "macro-nochange-unemployment-q1-q",
+  "title": "No-change benchmark error for the US unemployment rate, current quarter (quarterly control)",
+  "subtitle": "CONTROL for macro-spf-unemployment-q1-q. Absolute error of a no-change forecast of the quarterly-average US civilian unemployment rate (a level, not a growth rate) on the same target quarters: the forecast for quarter T is the initial-release value of quarter T-1, the last value known when the corresponding SPF was taken (the Philadelphia Fed's 'NC' benchmark). Scored against the initial release. Computed here from the Real-Time Data Set; reproduces the Fed's published no-change column exactly through 2025Q2.",
+  "unit": "percentage points",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "macroeconomics",
+  "group": "spf-unemployment-q1",
+  "lead": "0 quarters, nowcast (H=1)",
+  "kind": "level",
+  "frequency": "quarterly",
+  "seasonal": false,
+  "last_period": "2026-08",
+  "forecaster": "fixed",
+  "forecaster_note": "A no-change (random-walk) rule applied to real-time first releases; the formula is identical in every quarter, so its error measures only how much the target moved.",
+  "pre_trend": "Quarterly OLS trend +0.0029 pp per year (t = +1.03) off a 0.31 pp mean (n=231); excluding 2008, 2009, 2020 and 2021, -0.0039 pp per year (t = -4.13).",
+  "bend": "A fixed rule cannot improve; movement here is the changing volatility of the target (Great Moderation, 2008-09, 2020-21).",
+  "change_2026": "2026 so far (2026Q1 0.12, 2026Q2 0.07, 2026Q3 0.13) averages 0.11 pp over n=3, against 0.19 (median 0.17, n=36) for 2011-2019 and 0.13 (median 0.08, n=16) for 2022-2025; 0 of 3 2026 quarters are above the 2011-2019 median and 0 above its 75th percentile (0.23). The shock years stay in the data but are left out of both baselines: 2008-2009 mean 0.65, 2020-2021 mean 2.29.",
+  "ai_exposure": "none - a fixed arithmetic rule.",
+  "upstream": [
+    "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
+    "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/real-time-data-set-for-macroeconomists",
+    "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/spf-release-dates.txt",
+    "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/RUCQvMd.xlsx"
+  ],
+  "caveats": [
+    "Forecast error measures how predictable the world was at least as much as how skilful the forecaster was. A quarter with a large error is usually a quarter in which the economy did something unusual; nothing in a single error series separates 'forecasters got worse' from 'the target got harder'. Compare with the fixed-formula control in the same group, or use the relative series.",
+    "2025 shutdown (1 Oct - 12 Nov 2025) effects, quarter by quarter. Real GDP: the 2025Q3 advance estimate due 30 Oct 2025 was cancelled and replaced by an initial estimate on 23 Dec 2025 (first real-time vintage 2026M1); the 2025Q4 advance slipped to 20 Feb 2026 (first vintage 2026M3; the usual mid-quarter vintage is empty for both, and the Philadelphia Fed's own quarterly-vintage rule would drop them). Unemployment: September 2025 was published late (20 Nov 2025) and October 2025 was never collected, so 2025Q3 is taken from a later vintage and 2025Q4 is a two-month average. CPI: October 2025 was never published, so 2025Q4 and 2026Q1 quarterly growth rates rest on the Philadelphia Fed's own history values. Surveys: the 2025Q4 survey (deadline 11 Nov 2025) had no 2025Q3 jump-off values except CPI and interest rates - panelists supplied their own; the 2026Q1 survey was delayed to a 2 Mar 2026 deadline (normally about 10 Feb), so its nowcast had about three more weeks of data than usual.",
+    "The Philadelphia Fed's own Error Statistics files were last released 22 Aug 2025 and end with realised data for 2025Q2; every row after 2025Q2 is computed here from the Median Forecast files and the Real-Time Data Set, by code that reproduces the Fed's forecast, initial-release and no-change columns exactly (max difference 0.000000) on every overlapping quarter.",
+    "For 2025Q4 at H=1 (real GDP and unemployment) the previous quarter was unpublished at the survey deadline, so the rule carries forward 2025Q2 instead - the only departure from the Fed's formula.",
+    "One observation per quarter (n=1). A single quarter's absolute error is very noisy; a common shock moves every forecaster the same way. Compare era means or medians, not single quarters. Quarterly data are seasonally adjusted, so no within-year cycle is expected and none is assumed.",
+    "Last period 2026Q3: the 2026Q3 first releases came out in October-November 2026; 2026Q4 cannot be scored until its first releases in January-February 2027.",
+    "11 rows are exactly 0 (the target did not move); kept as 0."
+  ],
+  "n_rows": 231
+}

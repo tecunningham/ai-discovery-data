@@ -1,0 +1,28 @@
+{
+  "slug": "med-euroscore-drift-calib",
+  "title": "Logistic EuroSCORE calibration drift, England and Wales 2001-2011",
+  "subtitle": "|observed / expected in-hospital mortality - 1| for the unchanged logistic EuroSCORE applied to all adult cardiac surgery in England and Wales, at the start and the end of April 2001 - March 2011 (317,292 procedures in all); two endpoints only.",
+  "unit": "|observed/expected - 1|",
+  "group": "cardiac-surgery",
+  "lead": "in-hospital death after cardiac surgery",
+  "scale": "linear",
+  "series_kind": "C: deployed model monitored over time on fresh patients (control)",
+  "pre_trend": "Miscalibration grows from 0.24 to 0.63 over ten years (observed/expected 0.76 to 0.37) while discrimination stays in the range AUROC 0.79-0.85.",
+  "bend": "Cannot be judged from two endpoints.",
+  "ai_exposure": "none, a fixed logistic regression published in 2003",
+  "upstream": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3655624/",
+    "https://doi.org/10.1093/ejcts/ezs584"
+  ],
+  "caveats": [
+    "Read from the abstract of Hickey et al., Eur J Cardiothorac Surg 2013 (via Europe PMC; the publisher does not allow the PMC full text to be downloaded as XML, so the year-by-year figures were not read). The abstract gives only 'fell from 0.76 to 0.37' over the study period; assigning 0.76 to the first year and 0.37 to the last is an inference, hence medium confidence.",
+    "No per-year n in the abstract (317,292 procedures over the ten years), so no n is recorded.",
+    "A fixed formula: the error rises because surgical mortality fell (4.1% to 2.8%) while the case-mix got riskier (mean predicted 5.6% to 7.6%), not because the formula changed. This is the control for the EuroSCORE I to EuroSCORE II step in med-cardiac-ad2016-calib."
+  ],
+  "forecaster": "fixed",
+  "forecaster_note": "One unchanged published equation applied to each year's patients; never recalibrated within the span.",
+  "domain": "medicine",
+  "direction": "lower_better",
+  "kind": "level",
+  "n_rows": 2
+}

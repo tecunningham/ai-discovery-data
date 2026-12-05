@@ -1,0 +1,35 @@
+{
+  "slug": "sport-football-closing-vs-elo-m",
+  "title": "Football closing odds relative to a fixed Elo, monthly (Brier ratio)",
+  "subtitle": "HEADLINE relative-skill series. Sum of three-outcome Brier scores of the market-average CLOSING 1X2 odds (overround removed proportionally) divided by the sum of Brier scores of a FIXED Elo rating computed here on the same matches (ratings start at 1500 in 1993-94, promoted teams enter at 1425, K=10 with the World-Football-Elo goal-margin multiplier, home advantage 120 points, Davidson draw parameter 0.85; the four constants were grid-searched once on seasons 2000-01 to 2011-12 and never refit), over the identical set of matches played in the calendar month in the five big European leagues (England Premier League, Germany Bundesliga, Italy Serie A, Spain La Liga, France Ligue 1; football-data.co.uk files E0, D1, I1, SP1, F1). Equals 1 minus the market's Brier skill score against the fixed Elo; a value of 0.97 means the closing line's Brier is 3% below the frozen formula's. Dividing by the fixed baseline removes most of the month's fixture mix and luck. Computed here, not published; lower is better.",
+  "unit": "ratio of Brier scores (market / fixed Elo; below 1 = market better)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "sport",
+  "group": "sport-football-m",
+  "lead": "at kick-off (closing line)",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2026-11",
+  "forecaster": "evolving",
+  "forecaster_note": "The numerator is an operating betting market; the denominator is a frozen formula on the same matches, so movement in the ratio is movement in the market's skill (plus the fixed baseline ageing).",
+  "change_2026": "No visible change: pooled over the 2026 months with data (Jan, Feb, Mar, Apr, May, Aug, Sep, Oct, Nov; n=1546) the Brier ratio (closing / fixed Elo) is 0.9717 (SE 0.0063), against a mean of 0.9669 for the same months of 2020-2025 (year-to-year SD 0.0080; 2020 0.9568 (7 of 9 months); 2021 0.9639; 2022 0.9759; 2023 0.9725; 2024 0.9733; 2025 0.9592), i.e. +0.6 SD from the prior-year mean (prediction t=+0.5 on 5 df; beyond +/-2.6 would be notable). Month by month, 3 of 9 2026 months are below their 2020-2025 same-month mean.",
+  "pre_trend": "Flat. OLS slope of the monthly value +0.0069 per decade (SE 0.0157) over 66 months to end-2025 (2019-2025); the closing line's Brier has been 2-4.5% below the fixed Elo's in every full season from 2019-20 to 2025-26 (season ratios 0.956-0.977).",
+  "bend": "None visible; no month or run of months in 2019-2026 stands outside the scatter.",
+  "ai_exposure": "low-to-medium, as for the closing line itself.",
+  "upstream": [
+    "https://www.football-data.co.uk/data.php",
+    "https://www.football-data.co.uk/notes.txt"
+  ],
+  "caveats": [
+    "The ratio's monthly standard error is about 0.015-0.025 (given in each row's note as se=, delta method on the paired per-match scores), which is the same size as the whole edge of the market over the Elo; only multi-month pooling is informative. Pooled over a season the SE is about 0.006.",
+    "Starts August 2019 because market-average closing odds are not in the files before then. For a longer baseline at the same definition but with pre-match odds, see sport-football-odds-vs-elo-m (from 2002).",
+    "The fixed Elo's home-advantage constant dates from 2000-2011 and is now too large, which flatters the market slightly in recent years; this biases the ratio DOWN over time, so a flat ratio is, if anything, evidence against improvement.",
+    "Checked against a second fixed baseline, constant probabilities 0.471/0.268/0.261 (the 2000-2011 home/draw/away shares): the conclusion is the same (closing/base-rate Brier ratio 0.889 over the 2026 months against a 2020-2025 same-month mean of 0.877, year-to-year SD 0.014), but that baseline does not adjust for fixture mix.",
+    "Months with fewer than 30 matches are omitted: June and July have no or almost no matches in every year except 2020 (the Covid restart); April 2020 had none; August 2020 (26 matches) and June 2024 (1) fall below 30.",
+    "Last period is 2026-11. The 2026-27 season file was downloaded on 2026-12-05 and already holds matches to 3 December 2026; December 2026 is a partial month and is not emitted. Results and closing odds for played matches are final, so recent rows are not provisional.",
+    "Seasonality: through the league calendar rather than through skill: June and July have almost no matches and are omitted (except the Covid restart in June-July 2020), August has about half the usual matches and is the start of the season when squads are least known, December 2022 is thin (World Cup break), and May has end-of-season dead rubbers."
+  ],
+  "n_rows": 75
+}

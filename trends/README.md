@@ -1,13 +1,38 @@
 # trends/ — reference trends and forecast records
 
-Three cross-series dashboards are built from this directory by
-[`tools/build_dashboards.py`](../tools/build_dashboards.py):
+Four cross-series dashboards are built from this directory by
+[`tools/build_dashboards.py`](../tools/build_dashboards.py). They come as two
+pairs, each pair one question.
 
-| Page | Question |
-| --- | --- |
-| [`docs/bending.html`](../docs/bending.html) | Fit a pre-trend, extrapolate it, and ask whether anything recent is off it. |
-| [`docs/forecast-skill.html`](../docs/forecast-skill.html) | In domains that forecast repeatedly and score themselves, has the error actually fallen? |
-| [`docs/forecast-error.html`](../docs/forecast-error.html) | How wrong were extrapolations and published institutional projections? |
+**Forecast accuracy** — *how has forecast accuracy improved over time, across
+every domain that publishes scores for its own forecasts, and is there a bend
+in that curve in 2026?*
+
+| Page | Half of the question | Data | Page source |
+| --- | --- | --- | --- |
+| [`docs/forecast-skill.html`](../docs/forecast-skill.html) | The long run: has realised error fallen over decades, and how fast? | `skill/` (annual) | [`tools/dashboard_skill.py`](../tools/dashboard_skill.py) |
+| [`docs/forecast-2026.html`](../docs/forecast-2026.html) | The bend: is error in 2026 different from the same months, quarters or weeks of earlier years? | `skill-hf/` (sub-annual) | [`tools/dashboard_2026.py`](../tools/dashboard_2026.py) |
+
+Both pages open with the same three sections — the question, how it is
+measured, the main findings — written once in
+[`tools/dashboard_question.py`](../tools/dashboard_question.py). The headline
+figures there are a dated reading of what the pages compute; each page prints
+a by-domain table beneath them that is recomputed from the data, so after a
+data change compare the two and restate the text if they have parted.
+
+**Discovery records** — *is a record off its own pre-trend, and what was
+extrapolating that trend worth?*
+
+| Page | Half of the question | Data | Page source |
+| --- | --- | --- | --- |
+| [`docs/bending.html`](../docs/bending.html) | Fit a pre-trend, extrapolate it, and ask whether anything recent is off it. | `series/` | [`tools/dashboard_bending.py`](../tools/dashboard_bending.py) |
+| [`docs/forecast-error.html`](../docs/forecast-error.html) | How wrong were those extrapolations, and published institutional projections of the same shape? | `series/`, `forecasts/` | [`tools/dashboard_forecast.py`](../tools/dashboard_forecast.py) |
+
+The two forecast pages are ordered the same way: the question, how it is
+measured, the main findings, findings by domain, the charts, the numbers
+behind them, the method, what the method cannot tell you, and the per-series
+sources. `curation.json` holds every editorial override for all four pages,
+each with its reason.
 
 This directory is **not** `problems/`. A problem folder answers *what happened
 in this domain, and is it accelerating?*, and its inclusion rule is a consistent
@@ -49,6 +74,8 @@ trends/
   series/<slug>.json      its metadata (unit, scale, domain, fit_from, pre_trend, caveats)
   skill/<slug>.csv        a realised forecast-error series, same CSV schema
   skill/<slug>.json       its metadata (unit, lead, group, direction, caveats)
+  skill-hf/<slug>.csv     the same, at monthly, quarterly or weekly frequency
+  skill-hf/<slug>.json    its metadata, plus frequency, seasonal, last_period, change_2026
   forecasts/<slug>-forecasts.csv   published projections: vintage,target,forecast_value,…
   forecasts/<slug>-actual.csv      what actually happened
   forecasts/<slug>.json            its metadata
@@ -73,6 +100,59 @@ single point.
 
 `credit` is `human`, `ai` or `unknown`, and is `ai` only where the source itself
 credits a machine-learned method, with the crediting sentence quoted in `note`.
+
+## skill-hf/: the sub-annual series
+
+`skill/` holds one number a year, which is the right grain for asking whether a
+forecasting enterprise has improved over decades and the wrong one for asking
+whether anything changed *this* year. `skill-hf/` holds the same kind of series
+at the frequency the source publishes — about three hundred of them — and
+feeds only `docs/forecast-2026.html`.
+
+Conventions, on top of the shared CSV schema:
+
+- **`date`** is `YYYY-MM` for a month, the *middle* month of the quarter for a
+  quarter (`2026-08` is 2026Q3), and a full `YYYY-MM-DD` for a week (the target
+  week's end date). The loader turns these into a (year, period) pair so that
+  March is compared with March and ISO week 40 with ISO week 40.
+- **`note`** begins `n=<int>; ` — how many forecasts the row averages. Where
+  every row of a series declares it, the page weights periods by it and refuses
+  a 2026 reading that rests on fewer than a third as many forecasts as a
+  typical baseline year.
+- **slug suffix** `-m`, `-q` or `-w` for the frequency, so a sub-annual series
+  never collides with its annual twin in `skill/`. Filenames are unique across
+  the whole repository.
+- **Triples.** Wherever the source allows, an operational forecaster comes with
+  a fixed naive rule scored on the same events (`forecaster: "fixed"` — a
+  seven-day persistence forecast of electricity demand, a no-change forecast of
+  GDP growth, CLIPER5 for hurricane tracks, a frozen Elo for football) and with
+  the ratio of the two, whose slug carries `-rel` or `-vs-`. The ratio is the
+  series to read: it moves when the forecaster changes and stays put when only
+  the predictability of the period does.
+- **`change_2026`** in the JSON is what the series' compiler read off the data
+  when it was built. The page recomputes its own reading from the rows and
+  prints this alongside, in the caveats, as a second opinion.
+
+Short panel titles for these come from the slug
+(`_short_from_slug` in `tools/build_dashboards.py`); a `short` in the series'
+own metadata overrides it.
+
+Two provenance notes specific to this folder. The football series are built
+from football-data.co.uk's per-season CSV files, whose `robots.txt` names AI
+crawlers; the files were fetched once by a script for this dataset, not
+crawled, and the repository owner decided on 2026-12-05 to keep the series.
+The two NHS hospital-mortality series (`med-shmi-*`) were downloaded from NHS
+England's own file host after digital.nhs.uk's landing page returned 403; the
+file links were found through the OpenPrescribing mirror, which refused
+Python's default client and served plain curl with no headers changed. The
+data is openly published, and the repository owner decided on 2026-12-05 to
+include the series. The Polymarket series were fetched the same way from
+Polymarket's documented public price-history API (403 to Python's default
+client, 200 to unmodified curl) and are kept on the same reasoning.
+Sites that refused programmatic access outright (RealClearPolitics, the Cook
+Political Report, tennis-data.co.uk) were not worked around: the series either
+cites a third party that transcribed the figure, says so in the row, and is
+marked `confidence: low`, or does not exist.
 
 ## curation.json
 
@@ -111,6 +191,12 @@ The overrides that change what a page says:
   fixed formula earns its place when a real forecaster is scored on the same
   events: the gap between them is the forecaster with the target's
   predictability taken out.
+
+`curation.json` has one section per folder: `series`, `skill`, `skill_hf` and
+`forecasts`. A `skip` in `skill_hf` is how a file stays in the repository
+without being drawn — the tornado-warning lead time is higher-is-better and not
+an error, so it is kept and skipped rather than inverted into an invented
+statistic.
 
 ## Method, and its limits
 
@@ -186,3 +272,21 @@ Kept so the same ground is not covered twice.
 | UN World Population Prospects error by vintage | No tabulated error-by-vintage source located; not fabricated. |
 | ECMWF anomaly correlation before 2012 | The famous 1981-present chart is published only as a picture; the numeric WMO Lead Centre record starts in 2011-08. Digitising was rejected: at day three `1 - ACC` is about 0.02 and the best available image's gridlines are irregular by up to 0.4 percentage points, a ±20% error per point. |
 | AI weather models as a time series | Every published ML-versus-physics comparison is a one-off fixed test period (GraphCast 2018, Pangu 2018, GenCast 2019, WeatherBench 2 2020 and 2022, AIFS 2023). No dated like-for-like series exists; recorded in the `wx-ecmwf-acc-*` caveats with the crediting quotes. |
+| Monthly consensus surprises (payrolls, CPI, unemployment) | The consensus histories are licensed (LSEG/Reuters, Bloomberg, Econoday) and no Fed or academic file redistributes one that reaches 2026. |
+| GB day-ahead wind forecast (NESO) | The forecast has run 3–7% of capacity above metered output since mid-2023, and from May 2026 the file's forecast timestamps fall on the delivery day, so a day-ahead lead cannot be verified. |
+| CAISO demand forecast after May 2022, SPP after April 2025 (EIA-930) | Filing practice changed: CAISO's forecast is stamped an hour early again from June 2022 and a midday gap of up to 27% opens between forecast and reported demand, consistent with storage charging being counted in demand; SPP's forecast sits 4.5–16% above demand in every hour from 7 May 2025. Both series stop at the break rather than record it as forecast error. |
+| 2024 in the generic-ballot and Senate/governor polling series | FiveThirtyEight's `raw_polls.csv` stops at 2022 and no source on the same definition was reachable for 2024. Left as a gap; not filled from memory. |
+| RealClearPolitics, Cook Political Report, Crystal Ball as primary sources for 2026 | All returned HTTP 403. Not worked around. The 2026 rows cite Wikipedia's transcription and Pew Research's race table and are `confidence: low`. |
+| tennis-data.co.uk (per-match ATP/WTA odds since 2001) | HTTP 403 from its front end, including for `robots.txt`. `sport-tennis-closing-brier-m` is a weak substitute with under three years of big events only. |
+| Pinnacle closing odds for football in 2026 | The column stops after 14 January 2026 in the source files; the monthly football series use the market-average closing line throughout instead. |
+| Human crowd (Metaculus) entry in the COVID-19 Forecast Hub | Twenty-three weeks in 2024-25, national target only: too short and not comparable with the state-level pooling the other entrants are scored on. |
+| US Social Security Administration death-probability projections by age and sex | `ssa.gov` returned 403 on every page tried, including the death-probability files and the Actuarial Studies. Not worked around, so the group-level mortality series are UN, ONS and Eurostat only. |
+| Eurostat projections before EUROPOP2015; ONS age-specific rates before the 2008-based projections | The older Eurostat tables are retired from its API and only 2015 and 2018 survive on a mirror; no open spreadsheet of the earlier ONS rates was found. Hence three and six vintages. |
+| A US daily-temperature forecast series (NWS National Blend of Models) | Started from the Iowa Environmental Mesonet archive and stopped part-way; nothing emitted. WPC's verification is charts only and frozen at March 2025; the NWS Performance Management site did not respond. |
+| JTWC and JMA tropical-cyclone forecast verification for 2026 | Neither publishes a 2026 table; the public West Pacific forecast files do not contain JTWC's official forecast, and JMA publishes best tracks but not its forecasts. |
+| AI weather models other than ECMWF's AIFS and DeepMind's GDMI as dated series | The WMO lead-centre record carries no AI model as a separate entry; ECMWF stopped running GraphCast, Pangu, FourCastNet and Aurora on 12 May 2026; the 2026 hurricane forecast files contain only GDMI among the AI models. NOAA's AIGFS has two published 90-day windows and no baseline (`wx-emc-*`, kept, too short to draw). |
+| Per-company analyst earnings errors, pooled | Not public without a licence, so the cross-section could not be built; the S&P 500 aggregate is scored against a same-as-last-year rule instead. FactSet's public archive starts in December 2016. |
+| USDA WASDE, Eurocontrol traffic forecasts, fed funds futures | WASDE's reliability table is one pooled figure with no per-year breakdown; Eurocontrol's monthly forecast-versus-actual PDFs exist but have no index; no public history file for fed funds futures (the T-bill forward and the Atlanta Fed tracker stand in). |
+| Large-language-model forecasts against APACHE, SOFA or NEWS2 on the same patients | No usable study found; the one candidate has 70 patients and reports no AUROC. |
+| ICNARC, STS/NSQIP, HSMR and other deployed-model audits; GRACE 2.0 versus 3.0 | Not reached, or (GRACE) the two published AUCs are on different cohorts and so are not a series. |
+| Manifold, Good Judgment Open, INFER, PredictIt accuracy over time; Metaculus's model leaderboard | No public dated accuracy data obtained; Metaculus's leaderboard pages returned 403 and were not worked around, so its series use the published per-question scores and tournament write-ups. |

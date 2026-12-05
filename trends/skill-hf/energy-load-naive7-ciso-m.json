@@ -1,0 +1,32 @@
+{
+  "unit": "percent",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "energy",
+  "lead": "7 days (same hour one week earlier)",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "upstream": [
+    "https://www.eia.gov/electricity/gridmonitor/dashboard/electric_overview/US48/US48",
+    "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/",
+    "https://www.eia.gov/electricity/gridmonitor/about"
+  ],
+  "slug": "energy-load-naive7-ciso-m",
+  "title": "CAISO demand: seven-day persistence error (monthly MAPE, fixed control)",
+  "subtitle": "Monthly mean absolute percentage error of a fixed naive forecast - demand in the same hour seven days (168 h) earlier - against hourly demand for the CISO balancing authority, on exactly the hours used for energy-load-da-ciso-m. Computed here from the EIA-930 six-month BALANCE files ('Demand (MW)'). It measures how changeable demand was week to week, not anyone's skill. Hours used: forecast present and positive; raw 'Demand (MW)' present and positive and NOT replaced by EIA (the 'Demand (MW) (Imputed)' column is empty, i.e. EIA's anomaly screen did not flag the hour); |forecast/demand - 1| <= 50% (drops obviously broken forecast values, which EIA does not screen); and a valid demand value 168 hours earlier (so the naive control and the ratio use exactly the same hours). The raw demand column is used, not the 'Adjusted' one, so no imputed value enters as an outturn.",
+  "group": "energy-load-da",
+  "forecaster": "fixed",
+  "forecaster_note": "Same-hour-last-week persistence: one arithmetic rule applied identically in every month, so its error measures only how volatile demand was.",
+  "pre_trend": "Log-linear OLS trend of the monthly MAPE over 2017-2021: +4.8% a year (full-year means 2017: 6.35, 2021: 6.20).",
+  "bend": "A fixed rule; movements reflect weather volatility and load changes, not forecasting practice.",
+  "change_2026": "No 2026 observation (series ends 2022-05).",
+  "ai_exposure": "none - an arithmetic rule.",
+  "caveats": [
+    "Control series: it cannot improve. Use it only to difference against the operator series in the same group.",
+    "Hours dropped over 2016-10 to 2022-05: 567 of 49656 (24 no forecast, 262 no or zero demand, 0 EIA-imputed demand, 24 |error|>50%, 257 no valid demand 168 h earlier).",
+    "Last period 2022-05: stopped deliberately, see the first caveat."
+  ],
+  "n_rows": 68,
+  "last_period": "2022-05"
+}

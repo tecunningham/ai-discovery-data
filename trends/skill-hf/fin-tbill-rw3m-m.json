@@ -1,0 +1,35 @@
+{
+  "unit": "percentage points",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "finance",
+  "group": "tbill-fwd-3m",
+  "lead": "3 months",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": false,
+  "ai_exposure": "low; a market price, though trading is increasingly algorithmic",
+  "upstream": [
+    "https://fred.stlouisfed.org/series/DGS3MO",
+    "https://fred.stlouisfed.org/series/DGS6MO",
+    "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO",
+    "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS6MO"
+  ],
+  "slug": "fin-tbill-rw3m-m",
+  "title": "No-change benchmark: error forecasting the 3-month yield, 3 months ahead",
+  "subtitle": "Control series: mean absolute error (percentage points) of a no-change (random-walk) forecast of the 3-month Treasury constant-maturity yield 3 months ahead, on exactly the same forecast dates as fin-tbill-fwd3m-m; computed here from FRED DGS3MO, averaged by the month of the TARGET date",
+  "forecaster": "fixed",
+  "forecaster_note": "A fixed no-change rule (today's 3-month yield) replayed over history; its error measures only how much the rate moved.",
+  "pre_trend": "None expected: a fixed rule; error tracks rate volatility.",
+  "bend": "none (control series)",
+  "caveats": [
+    "Last period is 2026-11 (the last complete target month; FRED data run to 2026-12-03).",
+    "The forward rate embeds a term/liquidity premium, so it is a biased forecast (it sits above the realised rate on average); error mixes that premium with genuine expectation error.",
+    "Daily forecasts with overlapping 3-month horizons are pooled, so the n in each note overstates the independent sample; a month is close to one observation.",
+    "Error size scales with the level and volatility of short rates: near zero in 2009-15 and 2020-21, large around policy turning points. Compare with the no-change control in the same group, or use the ratio series.",
+    "Constant-maturity yields are interpolated by the Treasury, not traded prices; computed here, not a published verification statistic."
+  ],
+  "change_2026": "Jan-Nov mean of monthly MAE (pp): 2026 0.197, 2025 0.196, 2024 0.225, 2023 0.379, 2022 1.014, 2019 0.217.",
+  "n_rows": 539,
+  "last_period": "2026-11"
+}

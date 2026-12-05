@@ -1,0 +1,36 @@
+{
+  "unit": "percent",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "energy",
+  "lead": "day-ahead (as filed on Form EIA-930)",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "upstream": [
+    "https://www.eia.gov/electricity/gridmonitor/dashboard/electric_overview/US48/US48",
+    "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/",
+    "https://www.eia.gov/electricity/gridmonitor/about"
+  ],
+  "slug": "energy-load-da-pjm-m",
+  "title": "PJM day-ahead demand forecast error (monthly MAPE)",
+  "subtitle": "Monthly mean absolute percentage error of the day-ahead demand forecast that PJM Interconnection files with the US EIA (Form EIA-930, 'Demand Forecast (MW)') against hourly demand ('Demand (MW)') for the PJM balancing authority; date is the month of the target hours (local data date). Computed here from the EIA-930 six-month BALANCE files, not published by EIA. Hours used: forecast present and positive; raw 'Demand (MW)' present and positive and NOT replaced by EIA (the 'Demand (MW) (Imputed)' column is empty, i.e. EIA's anomaly screen did not flag the hour); |forecast/demand - 1| <= 50% (drops obviously broken forecast values, which EIA does not screen); and a valid demand value 168 hours earlier (so the naive control and the ratio use exactly the same hours). The raw demand column is used, not the 'Adjusted' one, so no imputed value enters as an outturn.",
+  "group": "energy-load-da",
+  "forecaster": "evolving",
+  "forecaster_note": "The grid operator's own operational load forecast, whose models, inputs and staff change over the span.",
+  "pre_trend": "Log-linear OLS trend of the monthly MAPE over 2016-2025: +0.5% a year (full-year means 2016: 2.36, 2025: 2.47).",
+  "bend": "Flat: annual MAPE stays between about 2.3% and 2.6% from 2016 to 2026 with no visible break once the 2019 timestamp shift is removed.",
+  "change_2026": "Months 01-11 of 2026: mean MAPE 2.59% against 2.38% for the same months averaged over 2019-2025 (yearly same-month means range 2.26% in 2019 to 2.51% in 2022; 2026 ranks 8 of 8 from lowest, +2.2 sd of the yearly means from their average). 2 of 11 months are below their 2019-2025 same-month mean and 9 above; 0 below the previous same-month minimum, 4 above the previous maximum. The two alignments disagree: with timestamps as filed (energy-load-da-pjm-asfiled-m) the same comparison is 3.51% against 3.61%, third lowest of eight years, so the 2026 rise is not robust to how the 2019 timestamp offset is handled.",
+  "ai_exposure": "medium - system operators' load forecasts are model-based and machine-learning methods are plausible inputs, but the EIA file does not identify the model behind any submission; no row is AI-credited.",
+  "caveats": [
+    "Timestamp break: from 30 Jan 2019 the forecast PJM files with EIA is stamped one hour early (comparing each hour's demand with the forecast labelled one hour earlier cuts the MAPE from about 3.5% to about 2.4% in every month since, summer and winter alike, which restores the pre-2019 level). This series uses the as-filed alignment to 29 Jan 2019 and the one-hour-shifted alignment from 30 Jan 2019; rows from 2019-02 are marked confidence medium for that reason. The unshifted version is carried as energy-load-da-pjm-asfiled-m.",
+    "July 2015 is omitted: for the first 27 days the forecast column is about a third of demand (a partial-footprint submission).",
+    "In the as-filed data to 2018 the forecast is persistently below EIA demand overnight (about -3 to -4.5% at local hours 1-5), consistent with pumped-storage pumping load being inside EIA demand but outside PJM's load forecast.",
+    "Computed here from EIA's hourly file, not a statistic EIA or the operator publishes. EIA-930 'demand' is net generation minus interchange as filed by the balancing authority, which need not be the quantity the operator's load forecast targets; a constant gap between the two shows up as error. The monthly mean signed error is in every row's note so the offset can be seen.",
+    "EIA does not record when each forecast was made. Form EIA-930 asks for the day-ahead forecast, but the file cannot confirm that every operator's submission was made a day ahead, or that the vintage stayed the same over the years.",
+    "Hours dropped over 2015-08 to 2026-11: 695 of 99361 (146 no forecast, 267 no or zero demand, 7 EIA-imputed demand, 2 |error|>50%, 273 no valid demand 168 h earlier).",
+    "Last period 2026-11: the latest complete month in the EIA file downloaded 2026-12-05 (the file runs to 3 Dec 2026)."
+  ],
+  "n_rows": 136,
+  "last_period": "2026-11"
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "med-icu-keegan2012-auroc",
+  "title": "ICU hospital mortality: APACHE III, SAPS 3, APACHE IV, MPM0-III on one cohort",
+  "subtitle": "1 - AUROC for hospital mortality in 2,596 adult ICU patients (one US tertiary centre, 2006), for four severity-of-illness models applied to the same patients; each plotted at the year the model was published.",
+  "unit": "1 - AUROC",
+  "group": "icu-severity",
+  "lead": "hospital death, predicted at or within 24 h of ICU admission",
+  "pre_trend": "0.132 (APACHE III, 1991), 0.199 (SAPS 3, 2005), 0.139 (APACHE IV, 2006), 0.279 (MPM0-III, 2007): the 1991 model has the lowest error.",
+  "bend": "No improvement with publication date; within the APACHE lineage 1991 to 2006 error is 0.132 to 0.139.",
+  "ai_exposure": "none, all versions are regression-derived point scores or equations built by clinical epidemiologists",
+  "upstream": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3465106/"
+  ],
+  "caveats": [
+    "Read from the abstract of Keegan, Gajic & Afessa, Chest 2012 (doi 10.1378/chest.11-2164; via Europe PMC; the publisher does not allow the full text to be downloaded as XML, so tables were not read).",
+    "Single tertiary referral centre (three ICUs, 2006 admissions), 283 deaths; all four models were poorly calibrated there (Hosmer-Lemeshow 21.8-36.6).",
+    "The four models are not one lineage: APACHE III to IV is a true successor pair; SAPS 3 and MPM0-III are newer but deliberately simpler (fewer variables), and the authors note 'models with more predictor variables performed better'."
+  ],
+  "series_kind": "B: successive generations of a score, head-to-head on one cohort",
+  "forecaster": "evolving",
+  "forecaster_note": "Each row is a different, later-published version of the scoring formula applied to the same patients; the patients are fixed and the algorithm changes.",
+  "domain": "medicine",
+  "direction": "lower_better",
+  "scale": "linear",
+  "kind": "level",
+  "n_rows": 4
+}

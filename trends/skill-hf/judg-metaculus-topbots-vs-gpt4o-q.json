@@ -1,0 +1,35 @@
+{
+  "slug": "judg-metaculus-topbots-vs-gpt4o-q",
+  "title": "Metaculus bot tournaments: frozen GPT-4o bot vs the top 10 bots",
+  "subtitle": "How far the frontier of forecasting bots has moved from a frozen control, per Metaculus bot tournament: exp(-(S_top10 - S_ctrl)/100), where S is the average spot peer score per question (a log score relative to the field), top10 the ten highest-ranked bots with at least 80% coverage, and ctrl Metaculus's own single-prompt GPT-4o template bot run in every season. This is approximately the geometric-mean ratio of the probability the control put on realised outcomes to the probability the top bots did, on the same questions; 1.0 = no better than the control, lower = frontier further ahead. Computed here from the public tournament leaderboards.",
+  "unit": "likelihood ratio (control / top-10 bots)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "judgmental",
+  "group": "metaculus-bots-vs-control",
+  "lead": "hours to about 3 months (scored at question close)",
+  "kind": "level",
+  "pre_trend": "Fell every season: 1.01 (2024Q3), 0.95, 0.90, 0.85 (2025Q2), 0.82 (Fall 2025), about 0.04-0.05 a season through 2025.",
+  "bend": "No clear bend through Summer 2026 (0.81 Spring, 0.78 Summer); the in-progress Fall 2026 value (0.62) is far lower but rests on 87 questions and a field that tripled to 821 bots.",
+  "ai_exposure": "high, AI forecasters measured against a frozen AI baseline",
+  "upstream": [
+    "https://www.metaculus.com/api/leaderboards/project/3349/",
+    "https://www.metaculus.com/api/projects/tournaments/",
+    "https://www.metaculus.com/notebooks/38673/",
+    "https://www.metaculus.com/notebooks/45373/"
+  ],
+  "caveats": [
+    "The ten top bots are picked on the same questions they are scored on, from a field that grew from 24 full-coverage bots (2024Q3) to 94 (Summer 2026) and 213 (Fall 2026): selection inflates their score, more so as the field grows and when few questions have resolved. Treat the level as an upper bound on the frontier's lead.",
+    "Peer-score differences between two bots on the same question equal 100 x the log-ratio of their probabilities times N/(N-1); averages here are leaderboard totals divided by coverage, so questions a bot skipped are not matched exactly. Numeric and multiple-choice questions enter from 2025Q1 (log density scores).",
+    "The control is not perfectly frozen: 'mf-bot-1' (GPT-4o) in 2024, 'metac-gpt-4o+asknews' from 2025Q1; same template prompt, but the news-search provider changed and OpenAI's GPT-4o endpoint may have been revised. Its training cutoff also ages relative to the questions, which by itself widens the gap.",
+    "Tournaments were quarterly through 2025Q2 and three seasons a year after; 2025Q3 has no value. Leaderboard totals are as served on 5 Dec 2026 (some were recalculated in Oct-Nov 2026).",
+    "Last period is the Fall 2026 season (28 Sep 2026-Jan 2027), in progress: 87 questions scored, leaderboard not finalised."
+  ],
+  "n_rows": 8,
+  "frequency": "quarterly",
+  "seasonal": false,
+  "last_period": "2026-11",
+  "change_2026": "2026 continues the prior decline rather than breaking it: 0.82 (Fall 2025), 0.81 (Spring 2026), 0.78 (Summer 2026), against 0.90 and 0.85 in the first two seasons of 2025. The provisional Fall 2026 value of 0.62 would be a break if it holds, but it is on 87 questions.",
+  "forecaster": "evolving",
+  "forecaster_note": "Each season's ten best bots (evolving models and scaffolds) relative to a fixed single-prompt GPT-4o bot on the same questions."
+}

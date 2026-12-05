@@ -1,0 +1,34 @@
+{
+  "slug": "wx-ecmwf-rmseob-d5-m",
+  "title": "ECMWF 500 hPa height RMSE against observations, day 5 (monthly)",
+  "subtitle": "Monthly mean root-mean-square error, in metres, of ECMWF's operational IFS deterministic forecast for 500 hPa geopotential height at day 5 (T+120 h, 00 UTC run), Northern Hemisphere extratropics, verified AGAINST OBSERVATIONS (radiosondes), as published by the WMO Lead Centre for Deterministic NWP Verification. Date is the calendar month as labelled by the source.",
+  "unit": "metres (geopotential height RMSE vs observations)",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "weather",
+  "group": "lcdnv-rmse-ob-m",
+  "lead": "5 days",
+  "kind": "level",
+  "pre_trend": "Day-5 RMSE against observations falls about 1.2% a year over 2011-08 to 2026-10 (log-linear fit with month-of-year dummies, 183 months).",
+  "bend": "The fitted rate is -1.6% a year up to 2018 and -1.1% a year over 2019-2025 (-1.2% with 2026 included).",
+  "ai_exposure": "high - the physics IFS that ECMWF runs beside its AIFS; AIFS is not in this record.",
+  "upstream": [
+    "https://wmolcdnv.ecmwf.int/",
+    "https://wmolcdnv.ecmwf.int/api/plot-data/?field=z500&score=rmsef&domain=n.hem&reference=ob&plotType=timeseries&steps=120&runningMean=1",
+    "https://wmolcdnv.ecmwf.int/plot?field=z500&score=rmsef&domain=n.hem&reference=ob&plotType=timeseries&steps=120&runningMean=1"
+  ],
+  "caveats": [
+    "INDEPENDENT TRUTH. Unlike the anomaly-correlation series, this is scored against observations (radiosondes, under the WMO standard), not against the centre's own analysis, so a change in a centre's analysis cannot flatter it. The price is a noisier, land-biased sample (radiosonde stations) and a floor set by observation error.",
+    "RMSE in metres is not normalised for the size of the month's anomalies; compare CMC with ECMWF in this group (same months, same station network) rather than reading levels.",
+    "SAMPLE SIZE IS NOMINAL. The leading 'n=' in each note is the number of calendar days in the month (one forecast per day from the stated run), because the Lead Centre does not publish the count of forecasts averaged. Daily scores are strongly autocorrelated (a blocking episode lasts a week or more), so the effective sample is several times smaller than n.",
+    "MODEL CYCLES (a step at one of these dates is what to look for). IFS cycle implementation dates as listed at https://confluence.ecmwf.int/display/FCST/Changes+to+the+forecasting+system : 41r2 8 Mar 2016 (horizontal resolution increase); 43r1 22 Nov 2016; 43r3 11 Jul 2017; 45r1 5 Jun 2018; 46r1 11 Jun 2019; 47r1 30 Jun 2020; 47r2 11 May 2021; 47r3 12 Oct 2021; 48r1 27 Jun 2023; 49r1 12 Nov 2024; 50r1 12 May 2026. (The four or five cycle changes of 2011-2015 are on ECMWF's 'IFS cycle upgrades pre 2023' page and were not transcribed.) The AI system is separate: AIFS Single v1 became operational 25 Feb 2025, AIFS ENS v1 1 Jul 2025, and AIFS Single v2 / AIFS ENS v2 went live with IFS 50r1 on 12 May 2026 (https://www.ecmwf.int/en/about/media-centre/news/2026/ifs-cycle-50r1-aifsv2-live). With 50r1 ECMWF also 'removed the duplication between the old HRES single forecast and the Ensemble control'.",
+    "LAST PERIOD 2026-10. Collected 2026-12-05; the Lead Centre's record for ECMWF ended at 2026-10 on that date (centres submit monthly, typically one to two months in arrears). The source does not mark recent months provisional."
+  ],
+  "n_rows": 183,
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2026-10",
+  "change_2026": "Jan-Oct 2026 mean 33.04 against 34.66 for the same months of 2021-2025 (-4.7%); the single-year values for those months in 2021-2025 range 32.95-37.44. 6 of 10 months are below every one of the prior five years and 1 above every one. Jan-Apr 2026 37.17 m vs 36.87-43.34 m in 2021-2025; Jun-Oct 2026 29.74 m vs 29.77-32.83 m. Against observations the CMC/ECMWF day-5 RMSE ratio is 1.148 in Jan-Apr 2026 (2021-2025: 1.050-1.197) and 1.001 in Jun-Oct 2026 (2021-2025: 1.087-1.150).",
+  "forecaster": "evolving",
+  "forecaster_note": "ECMWF's operational IFS, upgraded roughly once a year."
+}

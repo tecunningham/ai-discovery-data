@@ -1,0 +1,35 @@
+{
+  "slug": "sport-football-closing-brier-m",
+  "title": "Football closing odds, monthly: Brier score of the market-average closing 1X2 line",
+  "subtitle": "Three-outcome Brier score, sum_k (p_k - o_k)^2 averaged over matches (range 0-2), of the MARKET-AVERAGE CLOSING 1X2 decimal odds (football-data.co.uk AvgCH/AvgCD/AvgCA) with the overround removed proportionally, over every match played in the calendar month (date = month of the match) in the five big European leagues (England Premier League, Germany Bundesliga, Italy Serie A, Spain La Liga, France Ligue 1; football-data.co.uk files E0, D1, I1, SP1, F1). Computed here from the per-match files, not published; lower is better.",
+  "unit": "Brier score (three-outcome, 0-2)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "sport",
+  "group": "sport-football-m",
+  "lead": "at kick-off (closing line)",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2026-11",
+  "forecaster": "evolving",
+  "forecaster_note": "A betting market's closing price: the bookmakers' models and the bettors moving the line change continuously, so this is an operational forecaster, not a formula.",
+  "change_2026": "No visible change: pooled over the 2026 months with data (Jan, Feb, Mar, Apr, May, Aug, Sep, Oct, Nov; n=1546) the Brier score is 0.5817 (SE 0.0081), against a mean of 0.5756 for the same months of 2020-2025 (year-to-year SD 0.0092; 2020 0.5927 (7 of 9 months); 2021 0.5697; 2022 0.5733; 2023 0.5795; 2024 0.5687; 2025 0.5699), i.e. +0.7 SD from the prior-year mean (prediction t=+0.6 on 5 df; beyond +/-2.6 would be notable). Month by month, 4 of 9 2026 months are below their 2020-2025 same-month mean.",
+  "pre_trend": "No significant trend over a short span: OLS slope of the monthly value -0.0253 per decade (SE 0.0141) over 66 months to end-2025; the annual Pinnacle-closing series in trends/skill/ is likewise flat over 2012-2024.",
+  "bend": "None visible in 2019-2026; month-to-month scatter (SD about 0.02) is fixture luck.",
+  "ai_exposure": "low-to-medium; closing lines aggregate bookmaker models and syndicate money, some of it machine-learned, but no source credits a method.",
+  "upstream": [
+    "https://www.football-data.co.uk/data.php",
+    "https://www.football-data.co.uk/notes.txt"
+  ],
+  "caveats": [
+    "NOT the same bookmaker as the annual series sport-football-closing-brier, which uses Pinnacle closing odds (PSCH/PSCD/PSCA). Pinnacle columns stop in the football-data.co.uk files after 14 January 2026 and are absent from the 2026-27 files, so a Pinnacle series cannot reach late 2026. The market-average closing columns exist from August 2019. On the six full seasons where both exist (2019-20 to 2024-25) the two season Briers differ by at most 0.0004 (e.g. 2024-25: 0.5706 Pinnacle, 0.5707 market average). With the same code the annual Pinnacle-closing and Bet365 numbers in trends/skill/ are reproduced to 0.00001 in every season.",
+    "The set of bookmakers inside football-data.co.uk's 'market average' is not constant (it is whichever books the site tracks that season); the Bet365-only closing column gives season Briers within 0.0007 of it.",
+    "A month's raw Brier depends on how lopsided and how lucky that month's fixtures were, not only on skill; one month has 100-260 matches and a standard error of about 0.022-0.03. Use sport-football-closing-vs-elo-m for a fixture-adjusted reading.",
+    "Months with fewer than 30 matches are omitted: June and July have no or almost no matches in every year except 2020 (the Covid restart); April 2020 had none; August 2020 (26 matches) and June 2024 (1) fall below 30.",
+    "Last period is 2026-11. The 2026-27 season file was downloaded on 2026-12-05 and already holds matches to 3 December 2026; December 2026 is a partial month and is not emitted. Results and closing odds for played matches are final, so recent rows are not provisional.",
+    "League sizes changed: Ligue 1 went from 20 to 18 clubs in 2023-24; Ligue 1 2019-20 was abandoned in March 2020.",
+    "Seasonality: through the league calendar rather than through skill: June and July have almost no matches and are omitted (except the Covid restart in June-July 2020), August has about half the usual matches and is the start of the season when squads are least known, December 2022 is thin (World Cup break), and May has end-of-season dead rubbers."
+  ],
+  "n_rows": 75
+}

@@ -1,0 +1,3 @@
+date,value,label,credit,confidence,source_url,note
+2023-07,0.223,CLMBR-T-base (512-token context),ai,medium,https://arxiv.org/abs/2412.16178v1,"mean AUROC 0.777 across the 14 EHRSHOT tasks, as stated in Context Clues (arXiv v1, 9 Dec 2024), Results sec. 4.1 and Fig. 1b caption: 'the best overall prior model, CLMBR-t-base'; dated to the EHRSHOT paper (5 Jul 2023)"
+2024-12,0.193,"Mamba, 16k-token context",ai,high,https://arxiv.org/abs/2412.16178v1,"mean AUROC 0.807; Context Clues Results sec. 4.1: 'Our best performing model is Mamba at its maximum context length of 16k tokens, with a mean AUROC of 0.807'"

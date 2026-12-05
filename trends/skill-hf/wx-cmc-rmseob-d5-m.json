@@ -1,0 +1,36 @@
+{
+  "slug": "wx-cmc-rmseob-d5-m",
+  "title": "CMC 500 hPa height RMSE against observations, day 5 (monthly)",
+  "subtitle": "Monthly mean root-mean-square error, in metres, of ECCC's operational Global Deterministic Prediction System (GDPS) for 500 hPa geopotential height at day 5 (T+120 h, 00 UTC run), Northern Hemisphere extratropics, verified AGAINST OBSERVATIONS (radiosondes), as published by the WMO Lead Centre for Deterministic NWP Verification. Date is the calendar month as labelled by the source.",
+  "unit": "metres (geopotential height RMSE vs observations)",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "weather",
+  "group": "lcdnv-rmse-ob-m",
+  "lead": "5 days",
+  "kind": "level",
+  "pre_trend": "Day-5 RMSE against observations falls about 1.9% a year over 2012-01 to 2026-11 (log-linear fit with month-of-year dummies, 179 months).",
+  "bend": "The fitted rate is -1.4% a year up to 2018 and -1.1% a year over 2019-2025 (-1.7% with 2026 included). A step down relative to ECMWF appears at June 2026. Against observations the CMC/ECMWF day-5 RMSE ratio is 1.148 in Jan-Apr 2026 (2021-2025: 1.050-1.197) and 1.001 in Jun-Oct 2026 (2021-2025: 1.087-1.150).",
+  "ai_exposure": "high - from June 2026 an AI-hybrid forecast (physics model nudged toward ECCC's GraphCast-derived GEML).",
+  "upstream": [
+    "https://wmolcdnv.ecmwf.int/",
+    "https://wmolcdnv.ecmwf.int/api/plot-data/?field=z500&score=rmsef&domain=n.hem&reference=ob&plotType=timeseries&steps=120&runningMean=1",
+    "https://wmolcdnv.ecmwf.int/plot?field=z500&score=rmsef&domain=n.hem&reference=ob&plotType=timeseries&steps=120&runningMean=1",
+    "https://www.canada.ca/en/environment-climate-change/news/2026/05/environment-and-climate-change-canada-launches-ai-weather-model-to-strengthen-forecasting-for-severe-weather.html"
+  ],
+  "caveats": [
+    "INDEPENDENT TRUTH. Unlike the anomaly-correlation series, this is scored against observations (radiosondes, under the WMO standard), not against the centre's own analysis, so a change in a centre's analysis cannot flatter it. The price is a noisier, land-biased sample (radiosonde stations) and a floor set by observation error.",
+    "RMSE in metres is not normalised for the size of the month's anomalies; compare CMC with ECMWF in this group (same months, same station network) rather than reading levels.",
+    "SAMPLE SIZE IS NOMINAL. The leading 'n=' in each note is the number of calendar days in the month (one forecast per day from the stated run), because the Lead Centre does not publish the count of forecasts averaged. Daily scores are strongly autocorrelated (a blocking episode lasts a week or more), so the effective sample is several times smaller than n.",
+    "AI-HYBRID UPGRADE, 27 MAY 2026: see wx-cmc-acc-d5-m for ECCC's announcement and quotes. Against observations the CMC/ECMWF day-5 RMSE ratio is 1.148 in Jan-Apr 2026 (2021-2025: 1.050-1.197) and 1.001 in Jun-Oct 2026 (2021-2025: 1.087-1.150). So the June 2026 step in the own-analysis score is confirmed against observations.",
+    "ATTRIBUTION IS INFERRED from the date of ECCC's announcement; the Lead Centre does not label model versions. The forecast is a physics model nudged toward an AI model, not a pure AI forecast.",
+    "LAST PERIOD 2026-11. Collected 2026-12-05; the Lead Centre's record for CMC (Environment and Climate Change Canada) ended at 2026-11 on that date (centres submit monthly, typically one to two months in arrears). The source does not mark recent months provisional."
+  ],
+  "n_rows": 179,
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2026-11",
+  "change_2026": "Jan-Nov 2026 mean 35.71 against 39.35 for the same months of 2021-2025 (-9.2%); the single-year values for those months in 2021-2025 range 38.76-40.96. 8 of 11 months are below every one of the prior five years and 0 above every one. Jan-Apr 2026 42.70 m vs 41.84-47.28 m in 2021-2025; Jun-Oct 2026 29.78 m vs 34.14-35.61 m. Against observations the CMC/ECMWF day-5 RMSE ratio is 1.148 in Jan-Apr 2026 (2021-2025: 1.050-1.197) and 1.001 in Jun-Oct 2026 (2021-2025: 1.087-1.150).",
+  "forecaster": "evolving",
+  "forecaster_note": "ECCC's operational GDPS, switched to an AI-nudged hybrid in late May 2026."
+}

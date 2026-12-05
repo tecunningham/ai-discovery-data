@@ -1,0 +1,4 @@
+date,value,label,credit,confidence,source_url,note
+2013,0.233,ASCVD pooled cohort equations,human,medium,https://pmc.ncbi.nlm.nih.gov/articles/PMC11108771/,"C statistic 0.767 (95% CI 0.764-0.770), women aged 40+, QResearch English validation cohort; Results text summarising Extended Data Table 4; date is the year the score was published, assigned here"
+2021,0.233,SCORE2,human,medium,https://pmc.ncbi.nlm.nih.gov/articles/PMC11108771/,"C statistic 0.767 (0.764-0.770); same passage; date is the year the score was published, assigned here"
+2024,0.219,QR4,human,medium,https://pmc.ncbi.nlm.nih.gov/articles/PMC11108771/,"C statistic 0.781 (0.778-0.784); same passage; date is the year the score was published, assigned here"

@@ -1,0 +1,36 @@
+{
+  "direction": "lower_better",
+  "domain": "finance",
+  "kind": "level",
+  "frequency": "quarterly",
+  "seasonal": false,
+  "ai_exposure": "medium; sell-side analyst consensus, where AI tools are in growing use but no source credits a model",
+  "upstream": [
+    "https://insight.factset.com/topic/earnings",
+    "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_MMDDYY.pdf",
+    "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026.pdf"
+  ],
+  "slug": "fin-sp500-eps-eoq-error-q",
+  "title": "S&P 500 earnings: error of the quarter-end consensus (FactSet)",
+  "subtitle": "Absolute percent gap between S&P 500 aggregate earnings as reported and the analyst consensus on the last day of the quarter, derived from FactSet's published year-over-year growth rates as |(1+actual growth)/(1+quarter-end estimated growth) - 1|; computed here",
+  "unit": "percent of estimated earnings",
+  "scale": "log",
+  "group": "sp500-eps-aggregate",
+  "lead": "end of quarter (about 2-10 weeks before reports)",
+  "forecaster": "evolving",
+  "forecaster_note": "The consensus of sell-side analysts covering S&P 500 companies, fixed at the last day of the quarter.",
+  "pre_trend": "No decline: median 3.4% in 2016Q4-2019Q4, 3.8% in 2022-25, with a 2020-21 spike to 23%.",
+  "bend": "Pandemic spike 2020Q2-2021Q2; a second spike in 2026Q1-Q2.",
+  "caveats": [
+    "Last period is 2026Q3 (reporting season essentially complete by late November 2026); 2026Q4 reports begin mid-January 2027.",
+    "Starts 2016Q4 because FactSet's public PDF archive is reachable only from December 2016; earlier issues return 404.",
+    "Each quarter is read from the last weekly issue whose text still states the figure, when 93-100% of companies had reported; the share reported is in each row's note, and late reporters can move the final number by a few tenths; rows read with under 95% reported (including 2026Q3, at 93%) are marked confidence medium as provisional.",
+    "S&P 500 membership and sector weights change over time; a handful of mega-cap companies can dominate the aggregate in a given quarter (FactSet attributes much of the 2026Q3 shortfall to three companies).",
+    "Computed here from two growth rates that FactSet publishes (blended actual growth late in the season, and the estimate on the last day of the quarter); the year-ago base is common to both, so the ratio is the revision in the aggregate earnings level between quarter end and the reported result.",
+    "The blended growth rate still includes estimates for the 0-7% of companies yet to report.",
+    "FactSet restates the quarter-end estimate slightly from week to week (range shown in each note); the most frequently quoted value is used (the 4 December 2026 issue, for example, prints the Q4 figure of 27.6% against a Q3 label)."
+  ],
+  "change_2026": "By quarter since 2025 (%): 2025Q1 5.7; 2025Q2 6.7; 2025Q3 5.1; 2025Q4 5.5; 2026Q1 13.8; 2026Q2 23.5; 2026Q3 2.9; 2022-25 median 3.8.",
+  "n_rows": 40,
+  "last_period": "2026-08"
+}

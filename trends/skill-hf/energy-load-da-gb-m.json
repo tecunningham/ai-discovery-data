@@ -1,0 +1,34 @@
+{
+  "unit": "percent",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "energy",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "upstream": [
+    "https://www.neso.energy/data-portal/day-ahead-half-hourly-demand-forecast-performance",
+    "https://api.neso.energy/dataset/5281b494-5566-42dd-bf1a-9ce38642fabf/resource/08e41551-80f8-4e28-a416-ea473a695db9/download/1b-incentive.csv",
+    "https://www.neso.energy/data-portal/1-day-ahead-demand-forecast"
+  ],
+  "slug": "energy-load-da-gb-m",
+  "title": "Great Britain day-ahead national demand forecast error (monthly MAPE)",
+  "subtitle": "Monthly mean absolute percentage error of NESO's (formerly National Grid ESO) day-ahead half-hourly national demand forecast against TRIAD-avoidance-corrected demand outturn, Great Britain; date is the month of the target half-hours (settlement date). Publish time 14 to 39 h before the target half-hour, median 27 h (forecast issued about 09:00-10:00 on the day before). Computed here as the mean of |forecast - outturn| / outturn over the half-hours in NESO's 'Day Ahead Half Hourly Demand Forecast Performance' file, which publishes the forecast, the outturn and the half-hourly APE; the monthly mean itself is not published in the file.",
+  "group": "energy-load-da",
+  "lead": "day-ahead (issued about 09:00-10:00 the day before; 14-38 h)",
+  "forecaster": "evolving",
+  "forecaster_note": "The system operator's operational demand forecast, whose models and inputs change over the span (NESO's data portal notes a move to a new forecast system for its embedded wind and solar forecasts).",
+  "pre_trend": "Log-linear OLS trend of the monthly MAPE over 2022-2025: +3.2% a year (full-year means 2022: 2.36, 2025: 2.69).",
+  "bend": "Flat at about 2.3-2.4% over 2022-2024, then rising: 2.69% in 2025 and 3.10% for January-November 2026, with the rise concentrated in March-September.",
+  "change_2026": "Months 01-11 of 2026: mean MAPE 3.10% against 2.47% for the same months averaged over 2022-2025 (yearly same-month means range 2.34% in 2023 to 2.74% in 2025; 2026 ranks 5 of 5 from lowest, +3.4 sd of the yearly means from their average). 1 of 11 months are below their 2022-2025 same-month mean and 10 above; 0 below the previous same-month minimum, 8 above the previous maximum.",
+  "ai_exposure": "medium - system operators' demand forecasts are model-based and machine-learning methods are plausible inputs, but the file does not identify the model behind any forecast; no row is AI-credited.",
+  "caveats": [
+    "Outturn is NESO's 'TRIAD avoidance corrected demand outturn' (national demand with NESO's estimate of triad-avoidance demand reduction added back on winter peak half-hours), the same outturn NESO uses for its own APE column; the monthly mean of NESO's published APE on the same half-hours is in every row's note and agrees with the value here to within rounding (NESO rounds each APE to one decimal).",
+    "The file starts in April 2021, so the same-month baseline for January-November 2026 is the four full years 2022-2025 (2021 has no January-March), not 2019-2025, and April 2021 lacks its first week (no outturn seven days earlier for the control).",
+    "National demand is net of embedded (distribution-connected) wind and solar, so the forecast error includes error in forecasting embedded generation; embedded solar capacity roughly rises every year, which makes the target harder over time independently of forecasting practice.",
+    "Half-hours dropped over 2021-04 to 2026-11: 350 of 99346 (0 broken value, 0 publish time outside 6-42 h ahead, 350 no outturn 7 days earlier, which is mainly the first week of April 2021). Duplicate timestamps in the file: 14.",
+    "Last period 2026-11: the latest complete month in the file downloaded 2026-12-05 (the file runs to 5 Dec 2026)."
+  ],
+  "n_rows": 68,
+  "last_period": "2026-11"
+}

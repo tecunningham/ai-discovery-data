@@ -1,0 +1,37 @@
+{
+  "slug": "wx-nhc-intensity-epac-ocd5-72h-m",
+  "title": "Decay-SHIFOR5 baseline intensity error, East Pacific, 72 h (monthly)",
+  "subtitle": "Monthly mean absolute difference between forecast and best-track maximum sustained wind for the operational Decay-SHIFOR5 (statistical climatology and persistence with inland decay) baseline (ATCF aid OCD5) at 72 h lead, eastern North Pacific basin, all tropical and subtropical cyclones including depressions, on the same forecasts as the official forecast (cases where both verify). Month = month of forecast initial time. Computed here from ATCF a-decks and b-decks, not published at monthly resolution; this is a fixed-formula CONTROL that measures how hard the month's storms were.",
+  "unit": "knots",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "weather",
+  "group": "nhc-intensity-epac-m",
+  "lead": "72 h",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2026-10",
+  "forecaster": "fixed",
+  "forecaster_note": "OCD5 is a frozen statistical regression (CLIPER5 track, Decay-SHIFOR5 intensity) on initial position, motion, date and intensity; its formula does not change, so its error tracks forecast difficulty only.",
+  "pre_trend": "No improvement expected from a fixed formula: log-linear fit to season means over 2010-2025 gives -0.1% a year.",
+  "bend": "none visible - variation is storm-to-storm difficulty",
+  "change_2026": "2026 season mean (preliminary) 24.0 kt (n=294) against 18.4 in 2025 (n=115) and 21.0 pooled over 2021-25 (n=571); that is inside the 2016-25 range of season means (15.6 in 2017 to 27.1 in 2024). Same-month comparison, 2026 vs 2016-25 pooled: Jun 16.9 (n=9) vs 17.5 (n=108); Jul 15.2 (n=67) vs 17.3 (n=432); Aug 35.8 (n=32) vs 26.3 (n=338); Sep 28.0 (n=101) vs 20.9 (n=283); Oct 22.6 (n=85) vs 18.9 (n=177).",
+  "ai_exposure": "none - a fixed statistical baseline.",
+  "upstream": [
+    "https://ftp.nhc.noaa.gov/atcf/archive/",
+    "https://ftp.nhc.noaa.gov/atcf/aid_public/",
+    "https://ftp.nhc.noaa.gov/atcf/btk/",
+    "https://www.nhc.noaa.gov/verification/verify2.shtml",
+    "https://www.nhc.noaa.gov/modelsummary.shtml"
+  ],
+  "caveats": [
+    "Last period is the last month of 2026 with at least 5 verifying forecasts in this population for which OCD5 is also available. NHC's own error database and annual tables stop at the 2025 season (files last modified 2026-07-08). The only official 2026 statement as of 2026-12-05 is the 7-page 2026 Verification Report Preview (posted 2026-12-01), which gives percentages against 5-year means but no error table; the full report is due in spring 2027 and the 2026 rows here will shift when final best tracks are issued.",
+    "Monthly values exist only for months with at least 5 verifying forecasts; the hurricane season runs roughly June-November, so most calendar months are absent and early- and late-season months rest on few storms.",
+    "Forecasts are issued every 6 h and are serially correlated; NHC treats forecasts less than 18 h apart as not independent, so the effective sample size is roughly one third of n.",
+    "OCD5 is the operational baseline, run from the real-time initial position, motion and intensity. Season means of this series reproduce the CLIPER5 errors NHC publishes in its annual verification report (2025 Atlantic, Table 1: 190.6 n mi at 48 h published, 190.4 recomputed).",
+    "Starts in 2010 because that is as far back as a-decks were recomputed here; the method reproduces NHC's OFCL per-forecast errors for 2010-2025.",
+    "Population: all tropical and subtropical cyclones including depressions."
+  ],
+  "n_rows": 77
+}

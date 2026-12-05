@@ -1,0 +1,27 @@
+{
+  "slug": "med-icu-keegan2012-brier",
+  "title": "ICU hospital mortality, Brier score: APACHE III, SAPS 3, APACHE IV, MPM0-III",
+  "subtitle": "Brier score (mean squared error of predicted probability of hospital death) in the same 2,596 ICU patients as med-icu-keegan2012-auroc, four severity models each plotted at its publication year.",
+  "unit": "Brier score",
+  "group": "icu-severity",
+  "lead": "hospital death, predicted at or within 24 h of ICU admission",
+  "pre_trend": "0.0771 (APACHE III, 1991), 0.0890 (SAPS 3, 2005), 0.0749 (APACHE IV, 2006), 0.0932 (MPM0-III, 2007).",
+  "bend": "APACHE IV is 3% better than APACHE III on Brier score (it is worse on AUROC); the two simpler, newer models are worse on both.",
+  "ai_exposure": "none, all versions are regression-derived point scores or equations built by clinical epidemiologists",
+  "upstream": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3465106/"
+  ],
+  "caveats": [
+    "Read from the abstract of Keegan, Gajic & Afessa, Chest 2012 (doi 10.1378/chest.11-2164; via Europe PMC; the publisher does not allow the full text to be downloaded as XML, so tables were not read).",
+    "Single tertiary referral centre (three ICUs, 2006 admissions), 283 deaths; all four models were poorly calibrated there (Hosmer-Lemeshow 21.8-36.6).",
+    "The four models are not one lineage: APACHE III to IV is a true successor pair; SAPS 3 and MPM0-III are newer but deliberately simpler (fewer variables), and the authors note 'models with more predictor variables performed better'."
+  ],
+  "series_kind": "B: successive generations of a score, head-to-head on one cohort",
+  "forecaster": "evolving",
+  "forecaster_note": "Each row is a different, later-published version of the scoring formula applied to the same patients; the patients are fixed and the algorithm changes.",
+  "domain": "medicine",
+  "direction": "lower_better",
+  "scale": "linear",
+  "kind": "level",
+  "n_rows": 4
+}

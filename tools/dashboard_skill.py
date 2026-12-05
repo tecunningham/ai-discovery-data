@@ -11,90 +11,102 @@ bent?".
 
 from __future__ import annotations
 
+from dashboard_question import kicker, opening
+
 BODY = r"""
+__KICKER__
 <h1>Has forecast error fallen?</h1>
-<p class="lede">Realised forecast error, year by year, in the domains that
-forecast the same thing repeatedly and publish their own scores. Weather,
-elections, macroeconomics, actuarial and demographic projection, sport and
-epidemics — fitted the same way as the record series on the other two pages, so
-the rates are comparable.</p>
+<p class="lede">Realised forecast error, year by year and decade by decade, in
+the domains that forecast the same thing repeatedly and publish their own
+scores.</p>
+<p class="toc"><a href="#question">Question</a> · <a href="#measured">How it
+is measured</a> · <a href="#findings">Main findings</a> ·
+<a href="#detail">Findings by domain</a> · <a href="#charts">Charts</a> ·
+<a href="#numbers">Numbers</a> · <a href="#method">Method</a> ·
+<a href="#limits">Limits</a> · <a href="#missing">Missing domains</a></p>
 
-<p>This is a different question from the one the <a href="bending.html"
-target="_self">curve-bending page</a> asks, and from the one on the
-<a href="forecast-error.html" target="_self">extrapolation page</a>. Those ask
-how wrong a particular forecast turned out. This asks whether a whole
-forecasting enterprise has got better at its job — whether the error it makes
-this decade is smaller than the error it made last decade, and by how much a
-year.</p>
+__OPENING__
+<div id="by-domain"></div>
 
-<p>The answer is not the same everywhere, and the spread is the whole finding.
-<strong>One domain has improved and most of the others have not.</strong></p>
-
-<p>Weather is the one. The National Hurricane Center's official Atlantic track
-error has fallen about <strong>3.4% a year for fifty-six years</strong> at the
-48-hour lead, R² 0.89 on a log axis — from 186 nautical miles in 1970 to 53 in
-2025, which makes it one of the straightest long trends in this whole
-collection, records included. ECMWF's 500 hPa anomaly correlation improves at
-3.4% a year at day three over the window where numbers rather than pictures are
-published.</p>
-
-<p>Almost nothing else moves. Polling error across 61 national elections since
-1942 declines at 0.3% a year, which is indistinguishable from flat. The Survey
-of Professional Forecasters' one-year-ahead real GDP error declines at 0.3% a
+<h2 id="detail">Findings by domain</h2>
+<p>The answer is not the same everywhere, and the spread is the finding:
+<strong>one domain has improved steadily and most of the others have
+not.</strong></p>
+<ul>
+<li><strong>Weather is the one.</strong> The National Hurricane Center's
+official Atlantic track error has fallen about <strong>3.4% a year for
+fifty-six years</strong> at the 48-hour lead, R² 0.89 on a log axis — from 186
+nautical miles in 1970 to 53 in 2025, which makes it one of the straightest
+long trends in this whole collection, records included. ECMWF's 500 hPa
+anomaly correlation improves at 3.4% a year at day three over the window where
+numbers rather than pictures are published.</li>
+<li><strong>Weather's own improvement has slowed, and effort does not explain
+its success.</strong> ECMWF's day-three error fell 4.6% a year over 2012–19
+and 1.5% a year over 2019–25, and the break is before the machine-learned
+models arrived, not after. Inside the hurricane series, track error fell 4–5%
+a year through the 1990s and 2000s while <em>intensity</em> error over the
+same years did not move at all, and only began to fall after 2010. Two
+forecasts, one agency, one set of observations, opposite histories.</li>
+<li><strong>Polls, economies, sport and populations: almost nothing
+moves.</strong> Polling error across 61 national elections since 1942 declines
+at 0.3% a year, which is indistinguishable from flat. The Survey of
+Professional Forecasters' one-year-ahead real GDP error declines at 0.3% a
 year over fifty-three years; its unemployment and CPI errors have got
 <em>worse</em>. Bookmakers' closing odds on European football, the sharpest
 public forecast of a match there is, score no better than they did a decade
-ago. UK population projections at a twenty-year lead are worse by 4% a
-year, and the Social Security Trustees' four-year cost projection worse by 9%.
-These are not obscure backwaters: they are domains with enormous data, enormous
-computing and strong incentives, and their published error looks much as it did
-decades ago.</p>
-
-<p>Two things are worth noticing before drawing a moral from that. The first is
-that weather's own rate of improvement has <em>slowed</em>: ECMWF's day-three
-error fell 4.6% a year over 2012–19 and 1.5% a year over 2019–25, and the break
-is before the machine-learned models arrived, not after. The second is the
-contrast inside the hurricane series itself — track error fell 4–5% a year
-through the 1990s and 2000s while <em>intensity</em> error over the same years
-did not move at all, and only began to fall after 2010. Two forecasts, one
-agency, one set of observations, opposite histories. Whatever explains weather's
-success, it is not simply effort.</p>
-
-<p>Before reading any of it as a verdict on forecasters, note the caveat that
-governs the whole page: <strong>realised error measures how predictable the world
-was as much as how good the forecaster is</strong>. A macroeconomic forecast
-error that doubles in 2008 and again in 2020 is telling you about 2008 and 2020.
-A domain whose error is flat may be facing a target that got harder at the same
-rate it improved. Nothing here separates the two, and the places where that
-matters most are called out on each panel.</p>
-
-<p>How much of a forecast error is the forecaster's can be measured, where
-there is a cross-section to work with. The IMF's one-year-ahead forecast of
-<em>world</em> growth is a single number a year, and in 2020 it missed by 15
-times its 2011–19 average. Scored instead across about 190 countries, the
-median country error in 2020 is 8 times its usual size; scored on each
-country's growth <em>relative to the others</em>, which removes the shock they
-shared, 3 times; and scored on whether the IMF ranked the countries correctly,
-less than twice. Most of what reads as forecast failure in a crisis is the
-common shock nobody called. The same four statistics are flat over 2009–2024,
-so the IMF has not got better at telling countries apart either — but that is
-a finding about the forecaster, where the world series is mostly a record of
-2009 and 2020.</p>
-
-<p>What the page is after is whether forecasting <em>methods</em> are getting
-better, and that rules some series out as evidence. A single fixed formula
-scored over a century — an Elo rating replayed over every NFL season since 1920
-— cannot improve, so its error over time records only how predictable the
-league was. Series like that are marked as fixed-formula controls and are off
-by default. They are worth keeping for the opposite purpose: where a fixed
-formula and a real forecaster are scored on the same events, the gap between
-them is the forecaster's contribution with the target's predictability taken
-out.</p>
+ago. UK population projections at a twenty-year lead are worse by 4% a year,
+and the Social Security Trustees' four-year cost projection worse by 9%. These
+are not obscure backwaters: they are domains with enormous data, enormous
+computing and strong incentives, and their published error looks much as it
+did decades ago.</li>
+<li><strong>Most of a crisis-year miss is the shock, not the
+forecaster.</strong> The IMF's one-year-ahead forecast of <em>world</em>
+growth is a single number a year, and in 2020 it missed by 15 times its
+2011–19 average. Scored instead across about 190 countries, the median country
+error in 2020 is 8 times its usual size; scored on each country's growth
+<em>relative to the others</em>, which removes the shock they shared, 3 times;
+and scored on whether the IMF ranked the countries correctly, less than twice.
+The same four statistics are flat over 2009–2024, so the IMF has not got
+better at telling countries apart either — but that is a finding about the
+forecaster, where the world series is mostly a record of 2009 and 2020.</li>
+<li><strong>Mortality projection improved where a fixed rule can be divided
+out.</strong> A national life-expectancy projection is one noisy number, so
+the actuarial panels also score projections group by group and beside a fixed
+rule that simply extends each group's own ten-year trend. The United Nations'
+projection of life expectancy ten years ahead, across 154 to 200 countries,
+went from an error 91% of the trend rule's in the 1992 revision to 60–69% in
+the 2004–2012 revisions, a decline of about 1.5% a year that survives dropping
+the pandemic years; at five years the ratio is flat. The UK's projection of
+death rates by age and sex shows nothing of the kind: across six vintages its
+error is 90% to 117% of the trend rule's, because the official projection and
+the rule made the same mistake, extending the fast improvement of the 2000s.
+One caution on the UN result — the outcome it is scored against is the UN's
+own later estimate, which for countries with poor registration shares a model
+with the projections being scored.</li>
+<li><strong>Clinical risk prediction: one step, then a plateau.</strong> This
+is the other domain where an algorithm, not a person, makes the forecast. On a
+fixed test set of 3,236 intensive-care stays, the severity scores published
+between 1984 and 2013 rank who will die with an error (one minus the area
+under the ROC curve) of 0.22 to 0.28; the first models trained on the
+benchmark's own data, in 2017, cut that to about 0.14, and three more years of
+published methods stayed between 0.127 and 0.156. Where successive generations
+of a bedside score are compared on one cohort, the newer one is often no
+better: the 2023 American heart-risk equations discriminate exactly as well as
+the 2013 ones they replaced (0.259 both, on 559,241 Californian adults), the
+1991 APACHE III out-ranks its 2006 successor on one American hospital's
+patients (0.132 against 0.139), and the 2016 quick sepsis criterion is far
+worse than the 1996 one it was meant to simplify (0.393 against 0.247 in
+Australian and New Zealand intensive care). Where calibration is reported it
+improves more than ranking does. Language models have not changed this so far:
+on the EHRSHOT benchmark's operational outcomes the best language-model
+encoder published by August 2026 scores 0.203, against 0.176 for boosted trees
+on counts.</li>
+</ul>
 
 <div class="controls" id="controls"></div>
 <p class="note" id="controls-note"></p>
 
-<h2>Rate of improvement</h2>
+<h2 id="charts">Rate of improvement</h2>
 <p>The fitted trend in each error series, as a percentage change per year.
 Negative is improvement. The bar is the point estimate; the whisker is one
 standard error of the slope, so a bar whose whisker crosses zero is a series
@@ -123,13 +135,20 @@ forecasting itself.</p>
 <p class="note">Only series with at least twelve observations and enough span on
 both sides of the midpoint appear here.</p>
 
-<h2>Series by series</h2>
+<h2>Each series in full</h2>
 <div class="grid" id="cards"></div>
 
-<h2>The numbers</h2>
+<h2 id="numbers">The numbers</h2>
 <div id="table"></div>
 
-<h2>Method</h2>
+<h2 id="method">Method</h2>
+<p>This is a different question from the one the <a href="bending.html"
+target="_self">curve-bending page</a> asks of discovery records, and from the
+one on the <a href="forecast-error.html" target="_self">extrapolation
+page</a>, which asks how wrong particular forecasts turned out. This asks
+whether a whole forecasting enterprise has got better at its job. The same
+fitting is applied to all of them, so the rates are comparable.</p>
+
 <p>Each series is one published verification statistic, at one fixed lead time,
 over one fixed population, one row per year or season. Lead time is held fixed
 within a series because it dominates everything else: a 24-hour hurricane track
@@ -157,11 +176,23 @@ quoted. Where no such series exists, that is recorded in the series' caveats
 rather than approximated — and so is every domain where a usable series could
 not be assembled at all.</p>
 
-<h3>What this cannot tell you</h3>
+<h2 id="limits">What this cannot tell you</h2>
 <ul>
-<li>Error is predictability times skill. The single most important caveat, and
-it cuts both ways: an improving series may be facing an easier world, and a flat
-one may be holding its own against a harder one.</li>
+<li><strong>Realised error measures how predictable the world was as much as
+how good the forecaster is.</strong> The single most important caveat, and it
+cuts both ways: an improving series may be facing an easier world, and a flat
+one may be holding its own against a harder one. A macroeconomic forecast
+error that doubles in 2008 and again in 2020 is telling you about 2008 and
+2020. Only the series that divide by a fixed rule or score a cross-section
+separate the two, and the places where that matters most are called out on
+each panel.</li>
+<li>A fixed formula cannot improve. A single rule scored over a century — an
+Elo rating replayed over every NFL season since 1920 — records only how
+predictable the league was, so series like that are marked as controls and are
+off by default. They are kept for the opposite purpose: where a fixed formula
+and a real forecaster are scored on the same events, the gap between them is
+the forecaster's contribution with the target's predictability taken
+out.</li>
 <li>Verification populations change. Forecast evaluations get restated when the
 target, the basin, the question set or the scoring rule changes; where that
 happened the series either stops or splits, and the caveats say which.</li>
@@ -173,7 +204,7 @@ within a cycle, so a series with twenty elections in it has rather less
 information than twenty independent draws.</li>
 </ul>
 
-<h3>Domains where no usable series could be built</h3>
+<h2 id="missing">Domains where no usable annual series could be built</h2>
 <p>A domain is missing from this page either because nobody scores it publicly
 or because what is published cannot be joined into one comparable series. Both
 are findings, and leaving them out silently would make the page's selection look
@@ -191,15 +222,23 @@ than in anybody's forecast. The COVID-19 hub series shown here is quarterly over
 three years within a single pandemic, and tracks the epidemic's phase rather
 than the calendar. A real epidemiology series would require rescoring the hub's
 own model outputs with one fixed horizon set and one fixed definition, and would
-still not bridge 2021-22.</li>
+still not bridge 2021-22. The weekly hub scores since 2023, each
+against the hub's own naive baseline on the same weeks, are on the
+<a href="forecast-2026.html" target="_self">2026 page</a>, where three seasons
+is enough to compare one year with the last.</li>
 <li><strong>Machine-learned weather models, as a series.</strong> This is the
-one most relevant to why this collection exists, and it does not exist. Every
+one most relevant to why this collection exists, and as an annual series it
+does not exist. Every
 published comparison of an ML model against the physics-based models is a
 <em>one-off fixed test period</em> — GraphCast on 2018, Pangu-Weather on 2018,
 GenCast on 2019, WeatherBench 2 on 2020 and 2022, ECMWF's own AIFS on 2023 —
 so there is no dated, like-for-like, year-by-year series to put beside the
 operational ones above. ECMWF's live AI-versus-IFS chart plots score against
-forecast day for one rolling season and keeps no archive. What can be said from
+forecast day for one rolling season and keeps no archive. The nearest thing is
+monthly, short, and computed here rather than published: ECMWF's
+machine-learned model scored against its physics model on identical targets
+since March 2024, from the centre's open forecast files, on the
+<a href="forecast-2026.html" target="_self">2026 page</a>. What can be said from
 operational verification is that through 2025 the ML models have not bent
 ECMWF's own curve; the measurable change in that window is a slowdown that
 predates them. The clearest dated AI credit in this domain is not ECMWF's but
@@ -227,6 +266,9 @@ published accuracy series at all.</li>
 <div id="caveats"></div>
 </details>
 """
+
+BODY = (BODY.replace("__KICKER__", kicker("long-run"))
+            .replace("__OPENING__", opening("long-run")))
 
 SCRIPT = r"""
 const S = DATA.series;
@@ -350,7 +392,6 @@ function controls() {
   const nShort = S.filter(s => s.trendQuality === "short").length;
   const fixedSeries = S.filter(s => s.forecaster === "fixed");
   const nFixed = fixedSeries.length;
-  const fixedNames = fixedSeries.map(s => s.short || s.title).join(", ");
   el.innerHTML = `<div class="control"><label>Domains</label>
       <div class="chips">${domains.map(d =>
         `<button class="chip" data-domain="${esc(d)}" aria-pressed="true"
@@ -365,8 +406,9 @@ function controls() {
     <div class="control"${nFixed ? "" : " hidden"}>
       <label><input type="checkbox" id="fixed"> include fixed-formula controls</label>
       <span class="note">${nFixed} series score one unchanging formula over
-        history (${esc(fixedNames)}). Their error tracks how predictable the
-        target was, not whether forecasting improved.</span>
+        history — an Elo rating, or a rule that extends each group's own past
+        trend. Their error tracks how predictable the target was, not whether
+        forecasting improved.</span>
     </div>`;
   el.addEventListener("click", ev => {
     const chip = ev.target.closest(".chip");
@@ -494,8 +536,9 @@ function indexed() {
   }
   const cw = host.clientWidth || 1000;
   const cols = Math.max(2, Math.min(6, Math.floor(cw / 190)));
-  const cellW = Math.max(110, Math.floor((cw - 46) / cols) - 12);
+  const cellW = Math.max(110, Math.floor((cw - 86) / cols) - 12);
   const omitted = [], clamped = [];
+  let held = 0;
 
   const domains = Array.from(new Set(list.map(x => x.s.domain))).sort((a, b) => {
     const ia = DOMAIN_ORDER.indexOf(a), ib = DOMAIN_ORDER.indexOf(b);
@@ -522,14 +565,28 @@ function indexed() {
         + `|${rate > 0 ? "+" : rate < 0 ? "−" : ""}${Math.abs(rate).toFixed(1)}% a year`
         + `${se === null ? "" : ` ± ${se.toFixed(1)}`}`;
       let out = 0;
+      // Several results on one date (every published method on a benchmark)
+      // are a scatter, not a path: joining them would draw a zigzag.
+      const scatter = new Set(drawable.map(p => p.t)).size < drawable.length;
       for (const p of drawable) {
         const rel = p.y / base;
         if (rel < Y_LO || rel > Y_HI) out++;
-        values.push({panel, ord, kind: "obs", t: p.t, rel, y: p.y,
+        values.push({panel, ord, kind: "obs", join: scatter ? "no" : "yes",
+                     t: p.t, rel, y: p.y,
                      label: p.label, unit: s.unit, series: s.title});
         tMin = Math.min(tMin, p.t); tMax = Math.max(tMax, p.t);
       }
       if (out) clamped.push(`${s.short || s.title} (${out})`);
+      // Points the curation keeps out of the fit (a spliced or provisional
+      // row) are still drawn, hollow, so the reader sees what was left out.
+      for (const p of s.points) {
+        if (p.fitted || !(p.y > 0)) continue;
+        values.push({panel, ord, kind: "held", t: p.t, rel: p.y / base, y: p.y,
+                     label: p.label + " (not in the fit)", unit: s.unit,
+                     series: s.title});
+        tMin = Math.min(tMin, p.t); tMax = Math.max(tMax, p.t);
+        held++;
+      }
       for (let i = 0; i <= 40; i++) {
         const t = fit.tFirst + (fit.tLast - fit.tFirst) * i / 40;
         const y = fromZ(s, fit.intercept + fit.slope * t);
@@ -562,7 +619,7 @@ function indexed() {
               sort: {field: "ord", op: "min"},
               header: {labelExpr: "split(datum.value, '|')", labelFontSize: 11,
                        labelAnchor: "start", labelPadding: 4,
-                       labelLimit: cellW + 30}},
+                       labelLimit: cellW + 6}},
       columns: cols,
       spacing: {row: 16, column: 12},
       spec: {
@@ -571,10 +628,13 @@ function indexed() {
           {mark: {type: "rule", color: "#b9bfc7", strokeDash: [3, 3]},
            encoding: {y: {datum: 1, type: "quantitative",
                           scale: {type: "log", domain: [Y_LO, Y_HI]}}}},
-          {transform: [{filter: "datum.kind === 'obs'"}],
+          {transform: [{filter: "datum.kind === 'obs' && datum.join === 'yes'"}],
            mark: {type: "line", strokeWidth: 1, opacity: 0.8, clip: true,
-                  color: C[d] || "#777",
-                  point: {size: 10, filled: true, color: C[d] || "#777"}},
+                  color: C[d] || "#777"},
+           encoding: {x, y}},
+          {transform: [{filter: "datum.kind === 'obs'"}],
+           mark: {type: "point", size: 10, filled: true, opacity: 0.9,
+                  clip: true, color: C[d] || "#777"},
            encoding: {
              x, y,
              tooltip: [
@@ -584,6 +644,17 @@ function indexed() {
                {field: "unit", type: "nominal", title: "unit"},
                {field: "rel", type: "quantitative", format: ".2f",
                 title: "× its own median"},
+             ]}},
+          {transform: [{filter: "datum.kind === 'held'"}],
+           mark: {type: "point", size: 26, filled: false, strokeWidth: 1.4,
+                  clip: true, color: C[d] || "#777"},
+           encoding: {
+             x, y,
+             tooltip: [
+               {field: "series", type: "nominal", title: "series"},
+               {field: "label", type: "nominal", title: "period"},
+               {field: "y", type: "quantitative", format: ".4~g", title: "error"},
+               {field: "unit", type: "nominal", title: "unit"},
              ]}},
           {transform: [{filter: "datum.kind === 'fit'"}],
            mark: {type: "line", strokeWidth: 2, color: "#1f2328", clip: true},
@@ -610,6 +681,11 @@ function indexed() {
       parts.push("Not drawn, because a log axis has no zero: "
         + `${omitted.join("; ")} - an error of zero at the precision the source `
         + "publishes, shown in the series' own card and in the table below.");
+    }
+    if (held) {
+      parts.push(`Hollow points (${held}) are observations kept out of the `
+        + "fitted line - a provisional or spliced row, with the reason in "
+        + "trends/curation.json.");
     }
     note.textContent = parts.join(" ");
   }
@@ -787,6 +863,40 @@ function caveats() {
   }).join("") || '<p class="note">No skill series are vendored yet.</p>';
 }
 
+/* The headline table under "Main findings": each domain's fitted rates in one
+   row, so the answer across domains can be read before any chart. */
+function byDomain(f) {
+  const node = document.getElementById("by-domain");
+  if (!f.length) { node.innerHTML = ""; return; }
+  const rows = f.filter(x => x.rate !== null && isFinite(x.rate)
+                             && x.fit.se > 0)
+    .map(x => ({d: x.s.domain, rate: x.rate, z: x.fit.slope / x.fit.se,
+                span: x.fit.tLast - x.fit.tFirst}));
+  const domains = Array.from(new Set(rows.map(r => r.d))).sort((a, b) => {
+    const ia = DOMAIN_ORDER.indexOf(a), ib = DOMAIN_ORDER.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
+  });
+  const row = (label, rs, strong) => {
+    const text = strong ? `<strong>${esc(label)}</strong>` : esc(label);
+    return `<tr><td>${text}</td><td class="num">${rs.length}</td>
+      <td class="num">${signed(median(rs.map(r => r.rate)), 1)}%</td>
+      <td class="num">${rs.filter(r => r.z < -2).length}</td>
+      <td class="num">${rs.filter(r => r.z > 2).length}</td>
+      <td class="num">${Math.round(median(rs.map(r => r.span)))}</td></tr>`;
+  };
+  node.innerHTML = `<table class="compact">
+    <thead><tr><th>Domain</th><th>Series fitted</th>
+      <th>Median change in error per year</th>
+      <th>Improving by &gt;2 se</th><th>Worsening by &gt;2 se</th>
+      <th>Median span, years</th></tr></thead>
+    <tbody>${domains.map(d => row(d, rows.filter(r => r.d === d), false)).join("")}
+      ${row("All domains", rows, true)}</tbody></table>
+    <p class="note">Negative is improvement. "actuarial" is mortality and
+    population projection; "medicine" is clinical risk prediction. Series too
+    short to fit and fixed-formula controls are left out unless switched on
+    below.</p>`;
+}
+
 function render() {
   const f = fitted();
   const nd = new Set(f.map(x => x.s.domain)).size;
@@ -796,6 +906,7 @@ function render() {
     `${plural(f.length, "error series", "error series")} across `
     + `${plural(nd, "domain", "domains")} and `
     + `${plural(ng, "verification programme", "verification programmes")}.`;
+  byDomain(f);
   rates();
   indexed();
   eras();

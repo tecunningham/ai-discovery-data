@@ -1,0 +1,4 @@
+date,value,label,credit,confidence,source_url,note
+2025-08,13.7,Aug 2025 forecasts,unknown,high,https://ftp.nhc.noaa.gov/atcf/archive/,"n=23; NHC official forecast on the forecasts where GDMI also verifies; computed here from archived ATCF a-decks and final b-decks; credit ambiguous (human-issued forecast, AI guidance in operations since 2025)."
+2025-09,23.8,Sep 2025 forecasts,unknown,high,https://ftp.nhc.noaa.gov/atcf/archive/,"n=16; NHC official forecast on the forecasts where GDMI also verifies; computed here from archived ATCF a-decks and final b-decks; credit ambiguous (human-issued forecast, AI guidance in operations since 2025)."
+2025-10,25.5,Oct 2025 forecasts,unknown,high,https://ftp.nhc.noaa.gov/atcf/archive/,"n=19; NHC official forecast on the forecasts where GDMI also verifies; computed here from archived ATCF a-decks and final b-decks; credit ambiguous (human-issued forecast, AI guidance in operations since 2025)."

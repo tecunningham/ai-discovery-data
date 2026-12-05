@@ -1,0 +1,34 @@
+{
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "energy",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "slug": "energy-wind-da-be-rel-m",
+  "title": "Belgium day-ahead wind power forecast error relative to 2 days persistence (monthly)",
+  "subtitle": "Elia's day-ahead wind power forecast error (energy-wind-da-be-m) divided by the error of a same-quarter-hour-2 days-earlier persistence forecast (energy-wind-naive48-be-m), month by month on identical quarter-hours. Below 1 means the operator beat the naive rule; dividing by a fixed rule removes most of how variable wind output was that month and leaves the forecaster. Computed here from Elia open data.",
+  "unit": "ratio (operator error / persistence error)",
+  "group": "energy-wind-da-rel",
+  "lead": "day-ahead (published 11:00 the day before; 13-37 h)",
+  "forecaster": "evolving",
+  "forecaster_note": "Ratio of an evolving forecaster (Elia's published day-ahead forecast) to a fixed persistence rule on identical quarter-hours.",
+  "pre_trend": "Log-linear OLS trend of the monthly ratio over 2016-2025: -1.2% a year (full-year means 2016: 0.23, 2025: 0.21).",
+  "bend": "See the operator series.",
+  "change_2026": "Months 01-11 of 2026: mean ratio 0.207 against 0.268 for the same months averaged over 2019-2025 (yearly same-month means range 0.184 in 2024 to 0.333 in 2021; 2026 ranks 2 of 8 from lowest, -1.1 sd of the yearly means from their average). 9 of 11 months are below their 2019-2025 same-month mean and 2 above; 3 below the previous same-month minimum, 0 above the previous maximum. Against 2024-2025 only: 2026 0.207 versus 0.199.",
+  "ai_exposure": "medium - see the operator series; no row is AI-credited.",
+  "upstream": [
+    "https://opendata.elia.be/explore/dataset/ods031/",
+    "https://opendata.elia.be/api/explore/v2.1/catalog/datasets/ods031/exports/csv"
+  ],
+  "caveats": [
+    "Elia's own warning on this dataset: it has found differences of mostly 100-300 MW per quarter-hour between the offshore 'measured & upscaled' values and validated metering, about 10% of the time, during 2018-2023, and is investigating. The forecast ran 2-4.5% of capacity above the measurement in 2019-2023 and is unbiased from 2024, so part of the 2019-2023 error and of the 2024 step down may be measurement, not forecasting. The 2019-2025 baseline for 2026 therefore mixes two regimes; the comparison with 2024-2025 alone is given in change_2026.",
+    "'Measured' is measured-and-upscaled (an estimate for unmetered farms), and 'monitored capacity' is Elia's running figure; both are revised.",
+    "Offshore monitored capacity grew from 0.7 GW in 2016 to 2.3 GW by 2021, concentrating the fleet in one sea area; a geographically concentrated fleet is harder to forecast per MW, which is a change in the target, not in forecasting skill.",
+    "Months are assigned by UTC timestamp. The 11:00 forecast is missing before August 2015; months with under half their quarter-hours usable are omitted.",
+    "Quarter-hours not used over 2015-08 to 2026-11: 11184 of 397440 (1632 missing value, 4954 flagged curtailment, 4598 no measurement 2 days earlier).",
+    "Last period 2026-11: the latest complete month in the export downloaded 2026-12-05."
+  ],
+  "n_rows": 136,
+  "last_period": "2026-11"
+}

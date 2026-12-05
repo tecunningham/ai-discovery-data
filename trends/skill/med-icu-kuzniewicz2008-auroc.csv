@@ -1,0 +1,4 @@
+date,value,label,credit,confidence,source_url,note
+1993,0.127,SAPS II,human,high,https://doi.org/10.1378/chest.07-3061,"n=11300; AUC 0.873; abstract of Kuzniewicz et al. 2008; date is the year the score was published, assigned here"
+2006,0.108,APACHE IV,human,high,https://doi.org/10.1378/chest.07-3061,"n=11300; AUC 0.892; same abstract; date is the year the score was published, assigned here"
+2007,0.191,MPM0-III,human,high,https://doi.org/10.1378/chest.07-3061,"n=11300; AUC 0.809; same abstract; date is the year the score was published, assigned here"

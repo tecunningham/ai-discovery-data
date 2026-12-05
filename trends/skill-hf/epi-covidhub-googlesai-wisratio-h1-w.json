@@ -1,0 +1,38 @@
+{
+ "slug": "epi-covidhub-googlesai-wisratio-h1-w",
+ "title": "Google_SAI-Ensemble (Google Science AI model) in CDC COVID-19 Forecast Hub: WIS relative to baseline, 1 week ahead",
+ "subtitle": "Weekly ratio of Google_SAI-Ensemble's mean weighted interval score to the CovidHub-baseline's for forecasts of weekly COVID-19 hospital admissions (NHSN) at hub horizon 1, pooled over the state-level jurisdictions the model submitted that week (US national excluded). Same metric, horizon, baseline and target data as epi-covidhub-ens-wisratio-h1-w; the hub ensemble's ratio on exactly the same jurisdictions is in each row's note. Date is the TARGET week's end date (Saturday). Computed here from hub files. Lower is better.",
+ "unit": "model mean WIS / baseline mean WIS",
+ "direction": "lower_better",
+ "scale": "linear",
+ "domain": "epidemiology",
+ "group": "epi-covidhub-wisratio",
+ "lead": "1 week ahead (hub horizon 1: the week ending 10 days after the Wednesday submission deadline, 2 weeks past the last observed week)",
+ "kind": "level",
+ "frequency": "weekly",
+ "seasonal": true,
+ "last_period": "2026-11-28",
+ "forecaster": "evolving",
+ "forecaster_note": "A single team's model, retrained every week and revised between seasons (the hub metadata records version changes); divided by the hub's fixed baseline on the same locations and dates.",
+ "pre_trend": "Mean weekly ratio by season (model vs hub ensemble on the same tasks): 2024-25: 1.05 vs 0.75 (12 weeks); 2025-26: 0.68 vs 0.73 (29 weeks); 2026-27: 0.63 vs 0.57 (19 weeks).",
+ "bend": "Not assessable as a trend.",
+ "change_2026": "By MMWR year, mean weekly ratio for the model against the hub ensemble on the same tasks: 2025: 0.95 vs 0.73 over 15 weeks (model better in 33% of weeks); 2026: 0.67 vs 0.67 over 45 weeks (model better in 40% of weeks).",
+ "ai_exposure": "probably high but not stated in this hub's metadata; The COVID hub metadata says only \"An esemble of a diverse set of models; ML, mechanistic, and statistical.\" (model-metadata/Google_SAI-Ensemble.yml, methods_long; team \"Google Science AI\"). The same team's FluSight and RSV hub metadata say their models are \"generated autonomously by LLM-guided tree search (ERA)\", but the COVID hub file does not, so credit is left unknown rather than ai.",
+ "upstream": [
+  "https://github.com/CDCgov/covid19-forecast-hub",
+  "https://github.com/CDCgov/covid19-forecast-hub/blob/main/model-metadata/Google_SAI-Ensemble.yml",
+  "https://reichlab.io/covidhub-dashboard/"
+ ],
+ "caveats": [
+  "The COVID hub metadata says only \"An esemble of a diverse set of models; ML, mechanistic, and statistical.\" (model-metadata/Google_SAI-Ensemble.yml, methods_long; team \"Google Science AI\"). The same team's FluSight and RSV hub metadata say their models are \"generated autonomously by LLM-guided tree search (ERA)\", but the COVID hub file does not, so credit is left unknown rather than ai.",
+  "The model does not submit every week or every jurisdiction; each row uses only the jurisdictions it submitted, and n is in the note. Weeks it skipped are absent, not interpolated.",
+  "The model is usually a member of the hub ensemble it is compared with, so the two are not independent.",
+  "Computed here, not published at this granularity. The hub dashboard publishes WIS and coverage by reference date pooled over horizons 0-3, or by horizon pooled over the season, never by week at one horizon. The recomputation reproduces the dashboard's published by-reference-date ensemble and baseline WIS and 95% coverage to machine precision for all 97 published reference dates.",
+  "The baseline is a flat-line forecast with intervals from past week-to-week changes. Its method is fixed, but how badly it does depends on the epidemic phase: it is worst during steady growth or decline and hard to beat at a plateau or turning point. A low ratio in a rising phase is partly the phase, not the forecasters. Weeks are not independent.",
+  "The hub runs all year: reference dates 2024-11-23 to 2026-12-05 with two gaps (2025-01-25; 2025-10-04 to 2025-11-15). Compare a week with the same MMWR week of the previous year.",
+  "Target data are the hub's latest version (downloaded 2026-12-05, last week ending 2026-11-28); forecasts are scored against revised data, as the hub dashboard does. The last two target weeks are marked confidence medium because NHSN counts are still revised.",
+  "Last period is the week ending 2026-11-28: forecasts for later weeks exist but their target weeks have not been observed yet.",
+  "Reference dates 2024-11-23 are scored here but are not in the hub dashboard's evaluation set; those rows are marked confidence medium."
+ ],
+ "n_rows": 60
+}

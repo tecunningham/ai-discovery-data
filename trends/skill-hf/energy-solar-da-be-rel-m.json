@@ -1,0 +1,35 @@
+{
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "energy",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "slug": "energy-solar-da-be-rel-m",
+  "title": "Belgium day-ahead solar power forecast error relative to 2 days persistence (monthly)",
+  "subtitle": "Elia's day-ahead solar power forecast error (energy-solar-da-be-m) divided by the error of a same-quarter-hour-2 days-earlier persistence forecast (energy-solar-naive48-be-m), month by month on identical quarter-hours. Below 1 means the operator beat the naive rule; dividing by a fixed rule removes most of how variable solar output was that month and leaves the forecaster. Computed here from Elia open data.",
+  "unit": "ratio (operator error / persistence error)",
+  "group": "energy-solar-da-rel",
+  "lead": "day-ahead (published 11:00 the day before; 13-37 h)",
+  "forecaster": "evolving",
+  "forecaster_note": "Ratio of an evolving forecaster (Elia's published day-ahead forecast) to a fixed persistence rule on identical quarter-hours.",
+  "pre_trend": "Log-linear OLS trend of the monthly ratio over 2021-2025: +0.3% a year (full-year means 2021: 0.41, 2025: 0.43).",
+  "bend": "See the operator series.",
+  "change_2026": "Months 01-11 of 2026: mean ratio 0.358 against 0.392 for the same months averaged over 2021-2025 (yearly same-month means range 0.362 in 2023 to 0.418 in 2025; 2026 ranks 1 of 6 from lowest, -1.6 sd of the yearly means from their average). 8 of 11 months are below their 2021-2025 same-month mean and 3 above; 2 below the previous same-month minimum, 1 above the previous maximum.",
+  "ai_exposure": "medium - see the operator series; no row is AI-credited.",
+  "upstream": [
+    "https://opendata.elia.be/explore/dataset/ods032/",
+    "https://opendata.elia.be/explore/dataset/ods209/",
+    "https://opendata.elia.be/api/explore/v2.1/catalog/datasets/ods032/exports/csv"
+  ],
+  "caveats": [
+    "The open dataset starts on 1 October 2020 (earlier history is not in the export), so the same-month baseline for 2026 is 2021-2025.",
+    "Dataset change on 26 Oct 2026: Elia replaced ods032 by ods209 (adds a grid-connection dimension, drops the two regions, replaces the week-ahead by a 10-day forecast). The Belgium total is continued here from ods209 'Total'; November 2026 is marked confidence medium because monitored capacity steps from 12.1 GW to 12.6 GW at the switch.",
+    "PV output is not metered at most installations: 'measured' is measured-and-upscaled from a sample, and both it and the monitored capacity are revised. Capacity almost tripled over the span, so dividing by capacity is essential and any lag in Elia's capacity figure moves the series.",
+    "Daylight-only averaging means n varies by season (about 1,100 quarter-hours in December-January, about 2,000 in June-July). Months are assigned by UTC timestamp.",
+    "Quarter-hours not used over 2020-10 to 2026-11: 102211 of 216192 (1406 missing value, 0 flagged curtailment, 100707 night, 98 no measurement 2 days earlier).",
+    "Last period 2026-11: the latest complete month in the export downloaded 2026-12-05."
+  ],
+  "n_rows": 74,
+  "last_period": "2026-11"
+}

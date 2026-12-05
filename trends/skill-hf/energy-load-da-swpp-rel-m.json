@@ -1,0 +1,38 @@
+{
+  "unit": "ratio (operator MAPE / seven-day-persistence MAPE)",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "energy",
+  "lead": "day-ahead (as filed on Form EIA-930)",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "upstream": [
+    "https://www.eia.gov/electricity/gridmonitor/dashboard/electric_overview/US48/US48",
+    "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/",
+    "https://www.eia.gov/electricity/gridmonitor/about"
+  ],
+  "slug": "energy-load-da-swpp-rel-m",
+  "title": "SPP day-ahead demand forecast error relative to seven-day persistence (monthly)",
+  "subtitle": "Operator MAPE divided by naive MAPE, month by month, on identical hours: the day-ahead demand forecast Southwest Power Pool files with EIA (energy-load-da-swpp-m) over a same-hour-seven-days-earlier persistence forecast (energy-load-naive7-swpp-m). Below 1 means the operator beat the naive rule; dividing by a fixed rule on the same hours removes most of how volatile demand was that month and leaves the forecaster. Computed here from the EIA-930 six-month BALANCE files. Hours used: forecast present and positive; raw 'Demand (MW)' present and positive and NOT replaced by EIA (the 'Demand (MW) (Imputed)' column is empty, i.e. EIA's anomaly screen did not flag the hour); |forecast/demand - 1| <= 50% (drops obviously broken forecast values, which EIA does not screen); and a valid demand value 168 hours earlier (so the naive control and the ratio use exactly the same hours). The raw demand column is used, not the 'Adjusted' one, so no imputed value enters as an outturn.",
+  "group": "energy-load-da-rel",
+  "forecaster": "evolving",
+  "forecaster_note": "Ratio of an evolving forecaster (the operator's day-ahead load forecast) to a fixed persistence rule on identical hours; movement in the ratio is movement in the operator relative to a constant yardstick.",
+  "pre_trend": "Log-linear OLS trend of the monthly ratio over 2016-2024: -2.3% a year (full-year means 2016: 0.36, 2024: 0.30).",
+  "bend": "See the operator series; the ratio has the same breaks and caveats, with the weather-driven month-to-month swings damped.",
+  "change_2026": "No 2026 observation (series ends 2025-04).",
+  "ai_exposure": "medium - see the operator series; no row is AI-credited.",
+  "caveats": [
+    "A level offset between the forecast quantity and EIA demand inflates the numerator but not the denominator, so the ratio's LEVEL is not comparable across operators; compare each ratio with its own history.",
+    "Seven-day persistence is a weak benchmark in volatile-weather months (the ratio falls when the weather swings), so the ratio still has some seasonality.",
+    "STOPPED at 2025-04 on purpose. From 7 May 2025 the forecast SPP files with EIA sits about 8-16% above demand in every hour of the day on most days (monthly mean signed error +4.5% to +16% from May 2025 through November 2026), a level shift that is a change in what is submitted, not forecast error. As filed, the monthly MAPE would read 5% to 16%, typically about 10%, for May 2025 to November 2026. No like-for-like 2026 reading is available for SPP from EIA-930.",
+    "An earlier change in practice is inside the series: the forecast ran about 2-4% above demand from 2017 to August 2023 and is roughly unbiased from September 2023, when the MAPE drops from about 3.5% to about 2%.",
+    "February-June and August-November 2018 have large blocks of EIA-imputed demand; months with under half their hours usable are omitted.",
+    "Computed here from EIA's hourly file, not a statistic EIA or the operator publishes. EIA-930 'demand' is net generation minus interchange as filed by the balancing authority, which need not be the quantity the operator's load forecast targets; a constant gap between the two shows up as error. The monthly mean signed error is in every row's note so the offset can be seen.",
+    "EIA does not record when each forecast was made. Form EIA-930 asks for the day-ahead forecast, but the file cannot confirm that every operator's submission was made a day ahead, or that the vintage stayed the same over the years.",
+    "Hours dropped over 2015-07 to 2025-04: 3517 of 86208 (478 no forecast, 2460 no or zero demand, 1 EIA-imputed demand, 48 |error|>50%, 530 no valid demand 168 h earlier). Months omitted for having under half their hours usable: 2018-01 (n=349), 2018-06 (n=0), 2018-07 (n=0), 2018-08 (n=0).",
+    "Last period 2025-04: stopped deliberately, see the first caveat."
+  ],
+  "n_rows": 114,
+  "last_period": "2025-04"
+}

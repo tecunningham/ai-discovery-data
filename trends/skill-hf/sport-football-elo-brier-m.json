@@ -1,0 +1,34 @@
+{
+  "slug": "sport-football-elo-brier-m",
+  "title": "Football fixed-Elo control, monthly: Brier score of a frozen Elo formula on the same matches",
+  "subtitle": "CONTROL SERIES. Three-outcome Brier score (range 0-2) of a FIXED Elo rating computed here on the same matches (ratings start at 1500 in 1993-94, promoted teams enter at 1425, K=10 with the World-Football-Elo goal-margin multiplier, home advantage 120 points, Davidson draw parameter 0.85; the four constants were grid-searched once on seasons 2000-01 to 2011-12 and never refit), over every match played in the calendar month in the five big European leagues (England Premier League, Germany Bundesliga, Italy Serie A, Spain La Liga, France Ligue 1; football-data.co.uk files E0, D1, I1, SP1, F1) that also has Bet365 odds. Because the formula never changes, movements in this series measure how predictable the month's matches were, not forecasting progress. Computed here, not published.",
+  "unit": "Brier score (three-outcome, 0-2)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "sport",
+  "group": "sport-football-m",
+  "lead": "before kick-off (ratings as of the previous match)",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "last_period": "2026-11",
+  "forecaster": "fixed",
+  "forecaster_note": "One Elo formula with four constants frozen on 2000-2011 data and replayed unchanged over every month; it cannot improve.",
+  "change_2026": "No visible change: pooled over the 2026 months with data (Jan, Feb, Mar, Apr, May, Aug, Sep, Oct, Nov; n=1546) the Brier score is 0.5987 (SE 0.0095), against a mean of 0.5954 for the same months of 2019-2025 (year-to-year SD 0.0111; 2019 0.5967; 2020 0.6184 (7 of 9 months); 2021 0.5910; 2022 0.5876; 2023 0.5958; 2024 0.5843; 2025 0.5941), i.e. +0.3 SD from the prior-year mean (prediction t=+0.3 on 6 df; beyond +/-2.5 would be notable). Month by month, 5 of 9 2026 months are below their 2019-2025 same-month mean.",
+  "pre_trend": "Flat to slightly falling. OLS slope of the monthly value -0.0063 per decade (SE 0.0026) over 236 months to end-2025 (2002-2025); any drift here is a change in how predictable matches were.",
+  "bend": "None visible.",
+  "ai_exposure": "none; a fixed formula computed for this dashboard.",
+  "upstream": [
+    "https://www.football-data.co.uk/data.php",
+    "https://www.football-data.co.uk/notes.txt"
+  ],
+  "caveats": [
+    "This is a baseline built for differencing against the market series in the same group, not a forecaster anyone operated.",
+    "The home-advantage constant (120 Elo points) was fitted on 2000-2011, when home teams won 47.1% of matches; home advantage has since fallen (home-win share 0.44 in 2019-20 and 2025-26, 0.40 in the empty-stadium season 2020-21), so the frozen formula is slightly miscalibrated in later years. That is the intended behaviour of a fixed control but it means part of any long-run fall in market-versus-Elo ratios is the baseline ageing, not the market improving.",
+    "Ratings are league-internal (domestic matches only); promoted clubs enter at a fixed 1425.",
+    "Months with fewer than 30 matches are omitted: June and July have no or almost no matches in every year except 2020 (the Covid restart); April 2020 had none; August 2020 (26 matches) and June 2024 (1) fall below 30. In the longer series June 2003, July 2005, June 2007 and June 2013 are likewise below 30 and omitted.",
+    "Last period is 2026-11. The 2026-27 season file was downloaded on 2026-12-05 and already holds matches to 3 December 2026; December 2026 is a partial month and is not emitted. Results and closing odds for played matches are final, so recent rows are not provisional.",
+    "Seasonality: through the league calendar rather than through skill: June and July have almost no matches and are omitted (except the Covid restart in June-July 2020), August has about half the usual matches and is the start of the season when squads are least known, December 2022 is thin (World Cup break), and May has end-of-season dead rubbers."
+  ],
+  "n_rows": 245
+}

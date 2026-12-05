@@ -1,0 +1,40 @@
+{
+  "slug": "act-wpp-imr-10y",
+  "title": "UN projection error on infant mortality, 10 years ahead, median across 180 to 200 countries",
+  "subtitle": "Median across countries of the absolute percentage error of the UN World Population Prospects projection of infant mortality rate (deaths under age 1 per 1,000 live births, both sexes) for the calendar year 10 years after the revision year, scored against the WPP 2024 annual estimate for that year. The projected value for the target year is interpolated between the revision's five-year-period values. Computed here from the published projection files, not a published verification statistic. n = 180 to 200 countries per row, unweighted. Revision years 1998-2012; one row per revision, plotted against the revision year.",
+  "unit": "percent (median absolute percentage error of the infant mortality rate)",
+  "direction": "lower_better",
+  "scale": "linear",
+  "domain": "actuarial",
+  "group": "wpp-imr-country",
+  "lead": "10 y",
+  "kind": "level",
+  "pre_trend": "Down. OLS of the statistic on revision year over 1998-2012 (8 rows): -0.4142 percentage points per year (se 0.1972, t = -2.10). Excluding the 2 COVID-target row(s): -0.1198 per year (t = -0.42, 6 rows). Balanced panel of 180 countries present in every vintage: -0.4416 per year (t = -1.93). First row 34.46, last 27.58, median 33.67.",
+  "bend": "32-37% for the 1998-2010 revisions, 27.6% for 2012; the same one-signed over-projection as at 5 years (mean signed log error +0.25 to +0.31 through 2010, +0.06 for 2012). Values by revision year: 1998: 34.46; 2000: 32.89; 2002: 36.75; 2004: 37.40; 2006: 34.49; 2008: 31.69; 2010: 32.23; 2012: 27.58. COVID-target rows (target year 2020-2022): 2010 vintage -> 2020: 32.23, 2012 vintage -> 2022: 27.58; their mean is 0.86x the mean of the other 6 rows (34.61).",
+  "ai_exposure": "none - demographic-model and analyst-judgement projections; no ML entrant is credited.",
+  "forecaster": "evolving",
+  "forecaster_note": "The forecaster is the UN Population Division's World Population Prospects process, whose child-mortality inputs and method changed over the span (model life tables tied to life expectancy, later UN IGME estimates and a probabilistic model); the fixed control is the naive own-trend rule in act-wpp-imr-naive-*.",
+  "pooling": "One observation per country (both sexes combined); the statistic is taken across countries within each vintage, one row per vintage.",
+  "weighting": "Unweighted across groups.",
+  "panel": "Unbalanced (180 to 200 countries); balanced-panel slope quoted in pre_trend.",
+  "covid": "COVID-target rows (target year 2020-2022) are kept and flagged in each row's note; slopes with and without them are in pre_trend and the shock multiple is in bend.",
+  "upstream": [
+    "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+    "https://population.un.org/wpp/assets/downloads.json",
+    "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz"
+  ],
+  "caveats": [
+    "Computed here, not published by the UN. The UN publishes each past revision of World Population Prospects as an archive file but no tabulated error by vintage; every value is derived by the scripts in skill-hf-work/mortality/scripts (un_build.py, xsec.py, summarise.py, emit.py) from the archive files of the 1998-2019 revisions and the WPP 2024 estimates.",
+    "POOLING: one observation per country or area (WPP 'Country/Area' locations, matched on the UN numeric location code), both sexes combined, pooled across the whole world. WEIGHTING: unweighted - every country counts once, so Tuvalu weighs as much as China; the statistic is a median across countries, not a population-weighted mean.",
+    "PANEL: unbalanced. All countries carried by both the revision and WPP 2024 with the values needed: n = 180 (1998 Revision) rising to 200 (2012 onward), n recorded in every row's note. The 1992 file predates the break-up of the USSR, Yugoslavia and Czechoslovakia in its country list, and countries whose UN code changed (e.g. Sudan after 2011) drop out of earlier vintages. A balanced panel of 180 countries present in every vintage gives the slope and t quoted in pre_trend.",
+    "LEAD: counted from the revision's nominal year (the '2010 Revision' -> target 2015 at 5 years). The UN's actual data cut-off is typically one to three years before that, and revisions appeared between the nominal year and the year after, so the true forecast horizon is a little longer than the label and not perfectly constant.",
+    "COVID: not dropped. Rows whose target year is 2020-2022 are flagged in the note; the with- and without-COVID slopes are both in pre_trend and the shock multiple is in bend. WPP 2024 life expectancy for 2020-2022 includes pandemic mortality and other crises (e.g. the Central African Republic's 2022 value of 18.8 years is in the outturn as published); the median across countries is robust to such single values.",
+    "Medium variant only. Infant mortality rate, both sexes; errors are computed on the log rate and reported as percentages (100*(exp(median |log error|)-1)). The companion life-expectancy series are act-wpp-e0-*.",
+    "The 2019 Revision cannot yet be scored at 5 years (target 2024 is a projection, not an estimate, in WPP 2024) and the 2022 and 2024 revisions have no realised lead. The 1998 Revision's Excel archive is missing from the UN site; its CSV archive is used. Revisions before 1992 are not in the public archive.",
+    "INTERPOLATION: revisions up to 2019 publish projections only as five-year-period averages. The projected log rate for the target calendar year is a linear interpolation between the two adjacent period values placed at their midpoints - a construction, hence confidence 'medium'.",
+    "OUTTURN IS AN ESTIMATE BY THE SAME INSTITUTION and for most countries a model estimate (UN IGME-based). Revisions before 2012 projected infant mortality to fall much more slowly than it did or than WPP 2024 now estimates: the mean signed log error is +0.20 to +0.31 for every 1998-2010 revision and +0.07 or less from 2012. Part of that is revision of history (median absolute base-period gap 8-13.5%).",
+    "Infant mortality files exist in the CSV archive only from the 1998 Revision; the 1992-1996 Excel archives carry child mortality in a different layout and are not used.",
+    "NAIVE RULE (the fixed control): each country's infant mortality rate keeps falling at its own average log rate of the previous ten years, computed only from the same revision's file (jump-off = the last five-year period ending at or before the revision year; slope = change in log rate over the two preceding periods / 10), extrapolated to the target year. The jump-off lag varies by vintage (7.5 to 11.5 years before a 5-year target) and is recorded in each row's note."
+  ],
+  "n_rows": 8
+}

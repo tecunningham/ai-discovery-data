@@ -1,0 +1,37 @@
+{
+ "slug": "epi-covidhub-base-cov95-h3-w",
+ "title": "CDC COVID-19 Forecast Hub baseline (control): 95% interval coverage error, 3 weeks ahead",
+ "subtitle": "Weekly absolute difference between 0.95 and the share of the 52 state-level jurisdictions whose observed weekly COVID-19 hospital admissions (NHSN) fell inside the CovidHub-baseline's central 95% prediction interval (0.025 to 0.975 quantiles) at hub horizon 3. Date is the TARGET week's end date (Saturday). Computed here from the hub's forecast and target-data files. Lower is better; 0 is perfect calibration; the direction of the miss is in each row's note.",
+ "unit": "|coverage - 0.95| (proportion)",
+ "direction": "lower_better",
+ "scale": "linear",
+ "domain": "epidemiology",
+ "group": "epi-covidhub-cov95",
+ "lead": "3 weeks ahead (hub horizon 3: the week ending 24 days after the Wednesday submission deadline, 4 weeks past the last observed week)",
+ "kind": "level",
+ "frequency": "weekly",
+ "seasonal": true,
+ "last_period": "2026-11-28",
+ "forecaster": "fixed",
+ "forecaster_note": "The hub baseline is one fixed algorithm (flat-line median, intervals from past week-to-week changes) throughout; emitted as the control for the ensemble's coverage on the same locations and dates.",
+ "pre_trend": "Mean weekly |coverage - 0.95| by MMWR year: 2024 0.444 (3 weeks); 2025 0.086 (45 weeks); 2026 0.045 (47 weeks). The interval under-covered (coverage below 0.95) in 27% of weeks.",
+ "bend": "Not assessable as a trend; misses are concentrated in a few weeks around rapid rises and peaks.",
+ "change_2026": "Over the 41 MMWR weeks present in both years (weeks 1-42): mean weekly |coverage - 0.95| 0.045 in 2026 against 0.082 in 2025. weeks 1-13: 0.049 against 0.153. weeks 14-26: 0.050 against 0.037. weeks 27-39: 0.033 against 0.057. October-November 2026 (8 weeks): 0.050, with almost no 2025 counterpart because the hub was paused from early October to mid-November 2025.",
+ "ai_exposure": "none; fixed statistical baseline.",
+ "upstream": [
+  "https://github.com/CDCgov/covid19-forecast-hub",
+  "https://reichlab.io/covidhub-dashboard/",
+  "https://github.com/reichlab/covidhub-dashboard/tree/predevals/data"
+ ],
+ "caveats": [
+  "With about 52 jurisdictions a week, coverage moves in steps of 0.019, and 0.95 itself is not attainable; the smallest possible value is 0.008. A week with every interval covering scores 0.05.",
+  "Jurisdictions in one week share the same epidemic wave, so the n forecasts in a row are strongly correlated; a binomial standard error from n understates the uncertainty.",
+  "Absolute deviation hides the sign: over-wide intervals (coverage 1.00) and too-narrow ones both raise the value. The sign is in each row's note.",
+  "Computed here, not published at this granularity. The hub dashboard publishes WIS and coverage by reference date pooled over horizons 0-3, or by horizon pooled over the season, never by week at one horizon. The recomputation reproduces the dashboard's published by-reference-date ensemble and baseline WIS and 95% coverage to machine precision for all 97 published reference dates.",
+  "The hub runs all year: reference dates 2024-11-23 to 2026-12-05 with two gaps (2025-01-25; 2025-10-04 to 2025-11-15). Compare a week with the same MMWR week of the previous year.",
+  "Target data are the hub's latest version (downloaded 2026-12-05, last week ending 2026-11-28); forecasts are scored against revised data, as the hub dashboard does. The last two target weeks are marked confidence medium because NHSN counts are still revised.",
+  "Last period is the week ending 2026-11-28: forecasts for later weeks exist but their target weeks have not been observed yet.",
+  "Reference dates 2024-11-23 are scored here but are not in the hub dashboard's evaluation set; those rows are marked confidence medium."
+ ],
+ "n_rows": 95
+}

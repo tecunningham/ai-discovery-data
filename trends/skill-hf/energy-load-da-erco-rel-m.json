@@ -1,0 +1,37 @@
+{
+  "unit": "ratio (operator MAPE / seven-day-persistence MAPE)",
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "energy",
+  "lead": "day-ahead (as filed on Form EIA-930)",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "upstream": [
+    "https://www.eia.gov/electricity/gridmonitor/dashboard/electric_overview/US48/US48",
+    "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/",
+    "https://www.eia.gov/electricity/gridmonitor/about"
+  ],
+  "slug": "energy-load-da-erco-rel-m",
+  "title": "ERCOT day-ahead demand forecast error relative to seven-day persistence (monthly)",
+  "subtitle": "Operator MAPE divided by naive MAPE, month by month, on identical hours: the day-ahead demand forecast Electric Reliability Council of Texas files with EIA (energy-load-da-erco-m) over a same-hour-seven-days-earlier persistence forecast (energy-load-naive7-erco-m). Below 1 means the operator beat the naive rule; dividing by a fixed rule on the same hours removes most of how volatile demand was that month and leaves the forecaster. Computed here from the EIA-930 six-month BALANCE files. Hours used: forecast present and positive; raw 'Demand (MW)' present and positive and NOT replaced by EIA (the 'Demand (MW) (Imputed)' column is empty, i.e. EIA's anomaly screen did not flag the hour); |forecast/demand - 1| <= 50% (drops obviously broken forecast values, which EIA does not screen); and a valid demand value 168 hours earlier (so the naive control and the ratio use exactly the same hours). The raw demand column is used, not the 'Adjusted' one, so no imputed value enters as an outturn.",
+  "group": "energy-load-da-rel",
+  "forecaster": "evolving",
+  "forecaster_note": "Ratio of an evolving forecaster (the operator's day-ahead load forecast) to a fixed persistence rule on identical hours; movement in the ratio is movement in the operator relative to a constant yardstick.",
+  "pre_trend": "Log-linear OLS trend of the monthly ratio over 2016-2025: +1.3% a year (full-year means 2016: 0.30, 2025: 0.33).",
+  "bend": "See the operator series; the ratio has the same breaks and caveats, with the weather-driven month-to-month swings damped.",
+  "change_2026": "Months 01-11 of 2026: mean ratio 0.261 against 0.289 for the same months averaged over 2019-2025 (yearly same-month means range 0.258 in 2020 to 0.322 in 2025; 2026 ranks 2 of 8 from lowest, -1.1 sd of the yearly means from their average). 8 of 11 months are below their 2019-2025 same-month mean and 3 above; 4 below the previous same-month minimum, 2 above the previous maximum.",
+  "ai_exposure": "medium - see the operator series; no row is AI-credited.",
+  "caveats": [
+    "A level offset between the forecast quantity and EIA demand inflates the numerator but not the denominator, so the ratio's LEVEL is not comparable across operators; compare each ratio with its own history.",
+    "Seven-day persistence is a weak benchmark in volatile-weather months (the ratio falls when the weather swings), so the ratio still has some seasonality.",
+    "February 2021 (Winter Storm Uri) includes hours of forced load shedding; 24 hours with |error| > 50% are dropped by the screen and the month still has the highest MAPE of the series.",
+    "The cleanest of the seven: no timestamp shift, mean signed error within about +/-1% in almost every month.",
+    "Computed here from EIA's hourly file, not a statistic EIA or the operator publishes. EIA-930 'demand' is net generation minus interchange as filed by the balancing authority, which need not be the quantity the operator's load forecast targets; a constant gap between the two shows up as error. The monthly mean signed error is in every row's note so the offset can be seen.",
+    "EIA does not record when each forecast was made. Form EIA-930 asks for the day-ahead forecast, but the file cannot confirm that every operator's submission was made a day ahead, or that the vintage stayed the same over the years.",
+    "Hours dropped over 2015-07 to 2026-11: 840 of 100105 (72 no forecast, 288 no or zero demand, 0 EIA-imputed demand, 24 |error|>50%, 456 no valid demand 168 h earlier).",
+    "Last period 2026-11: the latest complete month in the EIA file downloaded 2026-12-05 (the file runs to 3 Dec 2026)."
+  ],
+  "n_rows": 137,
+  "last_period": "2026-11"
+}

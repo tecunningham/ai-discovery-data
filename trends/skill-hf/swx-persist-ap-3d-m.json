@@ -1,0 +1,37 @@
+{
+  "direction": "lower_better",
+  "scale": "log",
+  "domain": "other",
+  "group": "swpc-ap-3d",
+  "lead": "3 days",
+  "kind": "level",
+  "frequency": "monthly",
+  "seasonal": true,
+  "ai_exposure": "low; SWPC forecaster-issued values, no AI system is credited in the product",
+  "upstream": [
+    "ftp://ftp.swpc.noaa.gov/pub/warehouse/",
+    "https://ftp.swpc.noaa.gov/pub/warehouse/",
+    "https://kp.gfz.de/app/files/Kp_ap_Ap_SN_F107_since_1932.txt",
+    "https://www.swpc.noaa.gov/content/forecast-verification"
+  ],
+  "slug": "swx-persist-ap-3d-m",
+  "unit": "Ap index points",
+  "title": "Persistence benchmark for planetary Ap index, 3-day lead",
+  "subtitle": "Control series: mean absolute error of persistence (the issue-day value reported in the same RSGA, carried forward 3 day(s)) for the daily planetary geomagnetic Ap index, on the same target days as swx-swpc-ap-3d-m; computed here",
+  "forecaster": "fixed",
+  "forecaster_note": "A fixed persistence rule replayed over history; its error measures only how variable the Sun and geomagnetic field were.",
+  "pre_trend": "None expected (fixed rule); follows the solar cycle.",
+  "bend": "none (control series)",
+  "caveats": [
+    "Source files were fetched over anonymous FTP (ftp://ftp.swpc.noaa.gov/pub/warehouse/: yearly <YYYY>_RSGA.tar.gz for 1997-2025, daily files under 2026/RSGA/); the https mirror of the same host timed out during collection.",
+    "Last period is 2026-11, the last complete month; RSGA files run to 2026-12-04.",
+    "Computed here from the archived daily RSGA text products, not a verification statistic published by SWPC (whose own verification pages stopped updating years ago).",
+    "Error size follows the roughly 11-year solar cycle (cycle 25 peaked around 2024-25, minima near 2008-09 and 2019-20), so raw MAE cannot be read as skill; compare with the persistence control in the same group or use the ratio series.",
+    "Truth is the GFZ file (definitive Ap where available, nowcast for the latest weeks; DRAO observed F10.7); the most recent months may be revised slightly.",
+    "A few RSGA issues are missing or unparseable each year and are skipped; months with fewer than 20 scored days are dropped.",
+    "Geomagnetic activity has a semiannual (equinoctial) cycle, and Ap errors are dominated by a handful of storm days per month."
+  ],
+  "change_2026": "Jan-Nov mean of monthly MAE: 2026 11.16, 2025 12.80, 2024 11.85, 2023 9.80, 2022 7.79, 2019 5.41, 2014 5.47.",
+  "n_rows": 358,
+  "last_period": "2026-11"
+}

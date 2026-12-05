@@ -1,0 +1,3 @@
+date,value,label,credit,confidence,source_url,note
+2001,0.34,CHADS2,human,medium,https://doi.org/10.1093/eurheartj/ehr488,"n=90490; C statistic 0.66 (95% CI 0.65-0.66); abstract of Friberg et al. 2012; date is the year the score was published, assigned here"
+2010,0.33,CHA2DS2-VASc,human,medium,https://doi.org/10.1093/eurheartj/ehr488,"n=90490; C statistic 0.67 (0.67-0.68); same abstract; date is the year the score was published, assigned here"

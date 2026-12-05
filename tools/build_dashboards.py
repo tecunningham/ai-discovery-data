@@ -420,6 +420,9 @@ footer { margin-top: 3.5em; color: var(--muted); font-size: 0.85em;
             padding: 0.15em 0 0.15em 0.9em; border-left: 3px solid var(--ink);
             max-width: 66ch; }
 .toc { font-size: 0.88em; color: var(--muted); margin: 0 0 0.4em; }
+/* The control bar is sticky, so a heading reached from the contents line
+   would otherwise land underneath it. */
+h2[id] { scroll-margin-top: 230px; }
 ol > li { margin-bottom: 0.5em; }
 /* The by-domain summary under "Main findings": a short table with a two-row
    header, so none of the wide-table rules above (sticky header, a wide first

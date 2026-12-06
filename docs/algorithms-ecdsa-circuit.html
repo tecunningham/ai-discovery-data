@@ -125,11 +125,14 @@ CSV.</p>
 </ul>
 <h2 id="ai-attribution">AI attribution</h2>
 <p>Of 714 accepted records, 648 carry notes naming an AI tool. Counted from the
-free-text notes the challenge API returned at the 2026-08-10 read — the
-vendored CSV carries only the per-row yes/no flag — 374 notes include an
-explicit <code>Model:</code> line: Claude Opus 4.8 leads at 150, followed by GPT-5 Codex
-(77) and GPT-5 (64), with Claude Opus 5, Devin, Gemini, DeepSeek V4 Pro, and
-Grok among the rest. Notes describe the agents doing the
+free-text notes the challenge API returned at the 2026-12-05 read — the
+vendored CSV carries only the per-row yes/no flag — 656 notes include an
+explicit <code>Model:</code> line. Tallied by the exact text of the first such line,
+Claude Opus 4.8 leads at 153, followed by Claude Opus 5.5 (106), GPT-5 Codex
+(82), GPT-5 (70), and Claude Opus 5 (36), with Claude Fable 5, GPT-6, Kimi,
+Devin, DeepSeek V4 Pro, Gemini, and Grok among the rest. 29 of the 656 name
+only tools outside the flag's regex (Kimi, Devin, MiniMax, and others) and so
+carry the flag "no". Notes describe the agents doing the
 cryptographic-engineering work — merging Kaliski binary-GCD inverse steps
 across iteration boundaries, tightening Solinas reductions, swapping in
 measurement-uncomputed Cuccaro adders — with the human role often described

@@ -41,7 +41,7 @@ than folded into the human or the AI side.
 - **prior trend:** distinct CVEs rose 44% from 2021 to 2025; AI-marked CVEs
   over those years total 1
 - **ai-marked:** 0 before 2025; 1 in 2025; 140 in 2026, or 13% of the part
-  year — 32 name an AI system or method and 108 name only an AI-security
+  year — 98 name an AI system or method and 42 name only an AI-security
   employer
 - **fuzz band:** 3 distinct CVEs in 2018, 4 in 2022, then 12, 17, 30 and 44
   across 2023–2026; the part year annualizes to about 49
@@ -124,8 +124,10 @@ the ledger, the quarterly sums and the annual bands stop agreeing.
 
 - **the AI share has error in both directions.** A reporter string is free
   text, so a researcher who used a model and did not say so counts as human;
-  equally, the 108 affiliation-only CVEs name an employer and not a method.
-  Only the 32 method-naming CVEs are evidence about how a bug was found.
+  equally, the 42 affiliation-only CVEs name an employer and not a method.
+  Only the 98 CVEs naming a system or method are evidence about how a bug
+  was found, and 66 of those name it only as "OpenAI Codex Security", the
+  product a reporter works with or on.
 - **distinct CVEs still depend on Mozilla's process.** Deduplicating by CVE
   ID removes the product-packaging inflation but not the question of when
   Mozilla assigns one ID versus several to related flaws.
@@ -156,16 +158,17 @@ rows of [`firefox-ai-cves.csv`](firefox-ai-cves.csv):
 
 Those 31 CVEs are roughly 3% of everything Firefox disclosed in 2026 through
 2026-11-24. The remaining 109 AI-marked CVEs of 2026, with credit strings
-quoted from the same file as read 2026-12-05: 64 credit "OpenAI Codex
-Security (kylebot)", 29 credit "Amy Burnett of OpenAI", 11 credit "OpenAI
-Security Research", and one each credits "Hyeonjun Ahn, OpenAI Codex
-Security (kylebot) and dodoh4t", "Jeffrey Crowell - OpenAI Codex Security",
-"Artur Cygan of Trail of Bits in partnership with OpenAI" and "OpenAI
-Preparedness, Bill Demirkapi" — all matched by the shared classifier as
-affiliation credits naming no method, though "Codex Security" is the name of
-an OpenAI product — and 1 carries the method-naming credit "Claude, Kai
-Engert" (CVE-2026-14899). Credits naming OpenAI thus account for 108 of the
-140, against 32 naming Claude.
+quoted from the same file as read 2026-12-05, split as follows. 66 name
+OpenAI's Codex Security, a vulnerability-scanning system, which the shared
+classifier reads as naming an AI system: 64 credit "OpenAI Codex Security
+(kylebot)" and one each credits "Hyeonjun Ahn, OpenAI Codex Security
+(kylebot) and dodoh4t" and "Jeffrey Crowell - OpenAI Codex Security". 42
+name OpenAI with no system or method stated: 29 credit "Amy Burnett of
+OpenAI", 11 credit "OpenAI Security Research", and one each credits "Artur
+Cygan of Trail of Bits in partnership with OpenAI" and "OpenAI
+Preparedness, Bill Demirkapi". And 1 carries the method-naming credit
+"Claude, Kai Engert" (CVE-2026-14899). Credits naming OpenAI thus account
+for 108 of the 140, against 32 naming Claude.
 
 The single AI-marked CVE of 2025 is CVE-2025-13016, whose reporter strings
 are "Aisle Research | Igor Morgenstern" in the vendored ledger — an

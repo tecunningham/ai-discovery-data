@@ -53,7 +53,7 @@ remaining.
   September, 1,474 in October — the largest month in the series — and
   1,121 in November
 - **ai-marked:** 0 before 2025; 17 in 2025; 39 in 2026, or 0.7% of the part
-  year — 26 name an AI system or method and 13 name only an AI-security
+  year — 27 name an AI system or method and 12 name only an AI-security
   employer
 - **fuzz band:** never exceeds 2 CVEs in any year
 - **acknowledgments:** 87% of 2016's CVEs carry at least one named credit,
@@ -150,14 +150,14 @@ before 2025, as of the 2026-12-03 snapshot.
 > SEC-agent team with ENKI WhiteHat"
 > — MSRC acknowledgment strings for CVE-2025-53802, vendored in [`msrc-ai-cves.csv`](msrc-ai-cves.csv), read 2026-12-05
 
-- **Claude and Anthropic.** 15 of 2026's AI-marked CVEs credit Claude or
+- **Claude and Anthropic.** 13 of 2026's AI-marked CVEs credit Claude or
   Anthropic [@anthropicmythos2026]. One of them, CVE-2026-33096, is
   co-credited to "WARP & MORSE teams at Microsoft". Four, all dated
   2026-11-10, carry "Xinyang Ge with Anthropic", an affiliation with no
-  method stated. Two, CVE-2026-108466 and CVE-2026-119976, are matched only
-  because their credit "Nadav Claude Cohen with Glow" ("with glow" on the
-  first) contains the word Claude, which there reads as a personal name
-  rather than the model.
+  method stated. Two further CVEs, CVE-2026-108466 and CVE-2026-119976, are
+  not counted: their credit "Nadav Claude Cohen with Glow" ("with glow" on
+  the first) contains the word Claude as part of a personal name, and the
+  shared classifier excludes that string by name.
 
 > "Calif.io in collaboration with Claude and Anthropic Research"
 > — MSRC acknowledgment for CVE-2026-40380, vendored in [`msrc-ai-cves.csv`](msrc-ai-cves.csv), read 2026-12-05
@@ -165,13 +165,18 @@ before 2025, as of the 2026-12-03 snapshot.
 - **XBOW.** 4 CVEs credit "XBOW" — three by the company name alone and one,
   dated 2026-11-10, as "Brendan Dolan-Gavitt with XBOW" — affiliations with
   no method stated.
-- **OpenAI.** The remaining 5 CVEs each carry a credit naming OpenAI, all
-  affiliations with no method stated. Two, dated 2026-08-11, are credited
-  solely to "Thomas Neil James Shadwell (zemnmez) with OpenAI"; the other
-  three, dated 2026-09-08, name OpenAI in differing strings — that same
-  Shadwell credit among six credits on one CVE, "Khai Tran with OpenAI"
-  among three on another, and "Hung Nguyen (mov) of Calif.io in
-  collaboration with OpenAI Codex Security" on the third.
+- **OpenAI and Codex.** The remaining 7 CVEs each carry a credit naming
+  OpenAI or its Codex system: 3 name Codex, which the shared classifier
+  reads as naming an AI system, and 4 name OpenAI alone, an affiliation
+  with no method stated. The Codex credits are "Quang Luong of Calif.io in
+  collaboration with Codex with Calif.io" (2026-06-09), "Hung Nguyen (mov)
+  of Calif.io in collaboration with OpenAI Codex Security" (2026-09-08),
+  and two of the three credits on a third CVE dated 2026-09-08, each ending
+  "with VCSLAB of Viettel Cyber Security and Codex". Of the OpenAI-only
+  four, two dated 2026-08-11 are credited solely to "Thomas Neil James
+  Shadwell (zemnmez) with OpenAI"; the other two, dated 2026-09-08, carry
+  that same Shadwell credit among six credits on one CVE and "Khai Tran
+  with OpenAI" among three on the other.
 
 ## Sources
 

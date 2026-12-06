@@ -2378,8 +2378,8 @@ CVE-2026-117917,2026,2026-Q4,2026-10-27,High,other,Nguyen Tuan Hung
 CVE-2026-117918,2026,2026-Q4,2026-10-27,High,other,Mozilla
 CVE-2026-117919,2026,2026-Q4,2026-10-27,High,other,Mozilla
 CVE-2026-117920,2026,2026-Q4,2026-10-27,High,other,Mozilla
-CVE-2026-117921,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117922,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
+CVE-2026-117921,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117922,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
 CVE-2026-117923,2026,2026-Q4,2026-10-27,High,other,Mozilla
 CVE-2026-117924,2026,2026-Q4,2026-10-27,High,other,Mozilla
 CVE-2026-117925,2026,2026-Q4,2026-10-27,High,other,Mozilla
@@ -2387,31 +2387,31 @@ CVE-2026-117926,2026,2026-Q4,2026-10-27,High,other,Mozilla
 CVE-2026-117927,2026,2026-Q4,2026-10-27,High,other,Mozilla
 CVE-2026-117928,2026,2026-Q4,2026-10-27,High,other,Minseong Kim (mak3bread)
 CVE-2026-117929,2026,2026-Q4,2026-10-27,High,other,Mozilla
-CVE-2026-117930,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117931,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117932,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117933,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117934,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117935,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117936,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117937,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117938,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117939,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117940,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117941,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117942,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117943,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117944,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117945,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117946,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117947,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117948,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117949,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117950,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117951,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117952,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117953,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-117954,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
+CVE-2026-117930,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117931,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117932,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117933,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117934,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117935,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117936,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117937,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117938,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117939,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117940,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117941,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117942,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117943,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117944,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117945,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117946,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117947,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117948,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117949,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117950,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117951,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117952,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117953,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-117954,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
 CVE-2026-117955,2026,2026-Q4,2026-10-27,Moderate,other,Mozilla
 CVE-2026-117956,2026,2026-Q4,2026-10-27,Moderate,other,Mozilla
 CVE-2026-117957,2026,2026-Q4,2026-10-27,Moderate,other,Mozilla
@@ -2467,13 +2467,13 @@ CVE-2026-118007,2026,2026-Q4,2026-10-27,High,other,Mozilla
 CVE-2026-118008,2026,2026-Q4,2026-10-27,High,ai_affiliated,Amy Burnett of OpenAI
 CVE-2026-118009,2026,2026-Q4,2026-10-27,High,other,Nguyen Thanh Nguyen
 CVE-2026-118010,2026,2026-Q4,2026-10-27,High,other,Mozilla
-CVE-2026-118011,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-118012,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-118013,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-118014,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-118015,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-118016,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-118017,2026,2026-Q4,2026-10-27,High,ai_affiliated,OpenAI Codex Security (kylebot)
+CVE-2026-118011,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-118012,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-118013,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-118014,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-118015,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-118016,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-118017,2026,2026-Q4,2026-10-27,High,explicit_ai,OpenAI Codex Security (kylebot)
 CVE-2026-118018,2026,2026-Q4,2026-10-27,Moderate,other,haxatron1
 CVE-2026-118019,2026,2026-Q4,2026-10-27,Moderate,other,Mozilla
 CVE-2026-118020,2026,2026-Q4,2026-10-27,Moderate,other,Mozilla
@@ -2515,39 +2515,39 @@ CVE-2026-124868,2026,2026-Q4,2026-11-10,High,other,Mozilla
 CVE-2026-124869,2026,2026-Q4,2026-11-10,High,other,Mozilla
 CVE-2026-124870,2026,2026-Q4,2026-11-10,High,other,Mozilla
 CVE-2026-124871,2026,2026-Q4,2026-11-10,High,other,Mozilla
-CVE-2026-124872,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
+CVE-2026-124872,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
 CVE-2026-124873,2026,2026-Q4,2026-11-10,High,other,Mozilla
 CVE-2026-124874,2026,2026-Q4,2026-11-10,High,other,Minseong Kim (mak3bread)
 CVE-2026-124875,2026,2026-Q4,2026-11-10,High,other,Mozilla
 CVE-2026-124876,2026,2026-Q4,2026-11-10,High,other,Mozilla
-CVE-2026-124877,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-124878,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-124879,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-124880,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-124881,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-124882,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-124883,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-124884,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-124885,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-124886,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-124887,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-124888,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-124889,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-124890,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-124891,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-124892,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-124893,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-124894,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-124895,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-124896,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-124897,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-124898,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-124899,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
+CVE-2026-124877,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-124878,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-124879,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-124880,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-124881,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-124882,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-124883,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-124884,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-124885,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-124886,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-124887,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-124888,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-124889,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-124890,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-124891,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-124892,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-124893,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-124894,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-124895,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-124896,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-124897,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-124898,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-124899,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
 CVE-2026-124900,2026,2026-Q4,2026-11-10,High,other,Mozilla
 CVE-2026-124901,2026,2026-Q4,2026-11-10,High,other,dodoh4t
 CVE-2026-124902,2026,2026-Q4,2026-11-10,High,other,dodoh4t
 CVE-2026-124903,2026,2026-Q4,2026-11-10,High,other,Mozilla
-CVE-2026-124904,2026,2026-Q4,2026-11-10,High,ai_affiliated,OpenAI Codex Security (kylebot)
+CVE-2026-124904,2026,2026-Q4,2026-11-10,High,explicit_ai,OpenAI Codex Security (kylebot)
 CVE-2026-124905,2026,2026-Q4,2026-11-10,High,other,Mozilla
 CVE-2026-124906,2026,2026-Q4,2026-11-10,Moderate,other,Yendric Van Roey and Yarne Ramakers
 CVE-2026-124907,2026,2026-Q4,2026-11-10,High,other,Mozilla
@@ -2624,11 +2624,11 @@ CVE-2026-135518,2026,2026-Q4,2026-11-24,High,other,Mozilla
 CVE-2026-135519,2026,2026-Q4,2026-11-24,High,other,Mozilla
 CVE-2026-135520,2026,2026-Q4,2026-11-24,High,other,Mozilla
 CVE-2026-135521,2026,2026-Q4,2026-11-24,High,other,Mozilla
-CVE-2026-135522,2026,2026-Q4,2026-11-24,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-135523,2026,2026-Q4,2026-11-24,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-135524,2026,2026-Q4,2026-11-24,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-135525,2026,2026-Q4,2026-11-24,High,ai_affiliated,OpenAI Codex Security (kylebot)
-CVE-2026-135526,2026,2026-Q4,2026-11-24,High,ai_affiliated,OpenAI Codex Security (kylebot)
+CVE-2026-135522,2026,2026-Q4,2026-11-24,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-135523,2026,2026-Q4,2026-11-24,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-135524,2026,2026-Q4,2026-11-24,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-135525,2026,2026-Q4,2026-11-24,High,explicit_ai,OpenAI Codex Security (kylebot)
+CVE-2026-135526,2026,2026-Q4,2026-11-24,High,explicit_ai,OpenAI Codex Security (kylebot)
 CVE-2026-135527,2026,2026-Q4,2026-11-24,High,other,Yaqoub Aldurayhim
 CVE-2026-135528,2026,2026-Q4,2026-11-24,High,other,Mozilla
 CVE-2026-135529,2026,2026-Q4,2026-11-24,High,other,Tran Quac
@@ -2683,7 +2683,7 @@ CVE-2026-135577,2026,2026-Q4,2026-11-24,Moderate,other,r0keb
 CVE-2026-135578,2026,2026-Q4,2026-11-24,Moderate,other,Mozilla
 CVE-2026-135579,2026,2026-Q4,2026-11-24,Moderate,other,Mozilla
 CVE-2026-135580,2026,2026-Q4,2026-11-24,Moderate,other,Mozilla
-CVE-2026-135581,2026,2026-Q4,2026-11-24,Moderate,ai_affiliated,"Hyeonjun Ahn, OpenAI Codex Security (kylebot) and dodoh4t"
+CVE-2026-135581,2026,2026-Q4,2026-11-24,Moderate,explicit_ai,"Hyeonjun Ahn, OpenAI Codex Security (kylebot) and dodoh4t"
 CVE-2026-135582,2026,2026-Q4,2026-11-24,Moderate,other,Mozilla
 CVE-2026-135583,2026,2026-Q4,2026-11-24,Moderate,other,Mozilla
 CVE-2026-135584,2026,2026-Q4,2026-11-24,Moderate,other,juhan(TeamH4C)
@@ -2717,7 +2717,7 @@ CVE-2026-135611,2026,2026-Q4,2026-11-24,Moderate,other,Mozilla
 CVE-2026-135612,2026,2026-Q4,2026-11-24,Moderate,other,Mozilla
 CVE-2026-135613,2026,2026-Q4,2026-11-24,Moderate,other,Yaqoub Aldurayhim
 CVE-2026-136226,2026,2026-Q4,2026-11-24,Critical,other,Magnus Melin
-CVE-2026-136227,2026,2026-Q4,2026-11-24,High,ai_affiliated,Jeffrey Crowell - OpenAI Codex Security
+CVE-2026-136227,2026,2026-Q4,2026-11-24,High,explicit_ai,Jeffrey Crowell - OpenAI Codex Security
 CVE-2026-136228,2026,2026-Q4,2026-11-24,Moderate,other,007bsd
 CVE-2026-136229,2026,2026-Q4,2026-11-24,Moderate,other,007bsd
 CVE-2026-136230,2026,2026-Q4,2026-11-24,Moderate,other,YuYoung Sung

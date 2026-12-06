@@ -70,6 +70,17 @@ def legend_handles():
     ]
 
 
+def ai_note(records: list[dict[str, str]]) -> str:
+    """Name the AI-credited steps from the CSV, so a recode cannot leave the
+    panel note asserting a stale count."""
+    steps = [f"{row['year']} rank ≥ {row['rank']}" for row in records
+             if row["credit"] == "ai"]
+    if len(steps) == 1:
+        return f"The {steps[0]} step is AI-credited on the finder's own account."
+    return (f"The {', '.join(steps[:-1])} and {steps[-1]} steps are "
+            "AI-credited on the finders' own account.")
+
+
 def cumulative() -> None:
     records = read_csv(HERE / RECORDS)
     exact = read_csv(HERE / EXACT)
@@ -87,7 +98,7 @@ def cumulative() -> None:
         source_label=f"{RECORDS} and {EXACT}, from Dujella's rank tables",
         source_url=DUJELLA,
         built_by=__file__,
-        note="The 2026 step is AI-credited on the finder's own account.",
+        note=ai_note(records),
     )
 
 
@@ -132,13 +143,14 @@ def frontier() -> None:
     # annotation asserting a stale count.
     late = [year for year in years if year > 2000]
     early = [year for year in years if 1974 <= year <= 2000]
-    ai_years = [row["year"] for row in records if row["credit"] == "ai"]
+    ai_rows = [row for row in records if row["credit"] == "ai"]
+    ai_years = sorted({row["year"] for row in ai_rows})
     ax.text(
         0.98,
         0.06,
         f"{len(early)} record steps over 1974–2000, {len(late)} since;\n"
-        f"{len(ai_years)} AI-credited step ({', '.join(ai_years)}) "
-        "in the series.",
+        f"{len(ai_rows)} AI-credited step{'' if len(ai_rows) == 1 else 's'} "
+        f"({', '.join(ai_years)}) in the series.",
         transform=ax.transAxes,
         fontsize=8.5,
         color="#333333",
@@ -149,6 +161,10 @@ def frontier() -> None:
     save(fig, HERE / "discovery-math-elliptic-rank.png",
          "Record rank of an elliptic curve over Q from 1938 to 2026.",
          sorted({row["source_url"] for row in records + exact}), __file__)
+
+
+# The board curve that set each AI-credited record, by leaderboard curve id.
+AI_RECORD_CURVES = {30: "273", 31: "302"}
 
 
 def board() -> None:
@@ -172,12 +188,23 @@ def board() -> None:
                edgecolor="white", linewidth=0.6, zorder=5)
     # Which board curve carries the AI credit is decided by the record CSV, not
     # by the board: the board records who submitted a curve, never how it was
-    # found. Highlight the board's curve at each AI-credited record rank.
+    # found. Highlight the one curve that set each AI-credited record: later
+    # curves submitted at the same rank are not the record and carry no
+    # credit here, so the record curves are pinned by id (the README's
+    # register names them) rather than matched by rank.
     credited = {int(row["rank"]) for row in read_csv(HERE / RECORDS)
                 if row["credit"] == "ai"}
+    missing = credited - set(AI_RECORD_CURVES)
+    if missing:
+        raise SystemExit(f"no record curve pinned for AI-credited rank(s) "
+                         f"{sorted(missing)}; add them to AI_RECORD_CURVES")
+    pinned = {AI_RECORD_CURVES[rank] for rank in credited}
     for row in rows:
-        if int(row["rank"]) not in credited:
+        if row["curve_id"] not in pinned:
             continue
+        if AI_RECORD_CURVES.get(int(row["rank"])) != row["curve_id"]:
+            raise SystemExit(f"curve #{row['curve_id']} is no longer at its "
+                             "pinned record rank")
         rank, size = int(row["rank"]), float(row["log_conductor"])
         ax.scatter([rank], [size], s=70, color=AI_SOFT, edgecolor="white",
                    linewidth=0.8, zorder=6)

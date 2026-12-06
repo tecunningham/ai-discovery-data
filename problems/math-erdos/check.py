@@ -131,6 +131,7 @@ def main() -> int:
         failures.append(f"no spelled form for {len(rows)} snapshots; extend WORDS")
     day_month = lambda row: (  # noqa: E731
         date.fromisoformat(row["date"]).strftime("%-d %B"))
+    solved_rows = len(read_csv(HERE / "erdos-solution-years.csv"))
     claims = {
         f"**snapshots:** {WORDS.get(len(rows), len(rows))}, monthly, "
         f"{first['date']} to {last['date']}": "snapshots fact",
@@ -152,7 +153,8 @@ def main() -> int:
         "**ai-standalone stock:** about 13 full AI-standalone resolutions in "
         f"the wiki at its 2026-06-30 freeze, against {last['total_solved']} "
         "solved statuses": "AI-stock fact",
-        f"**three counts:** 556 solved rows in the solution-years read, "
+        f"**three counts:** {solved_rows} solved rows in the solution-years "
+        "read, "
         f"{last['total_solved']} in the {last['date']} statistics snapshot, "
         "565 on the site's headline of 8 August": "three-counts fact",
         f"stocks of {last['total_solved']} and "

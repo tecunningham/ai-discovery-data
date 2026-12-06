@@ -21,7 +21,7 @@ the five dated posts and reads listed in `rank30-timeline.csv`
 - **Verdict:** inconclusive — 3 record steps in 2026 against 0 in 2025 and 1
 in 2024; 5 steps over 2001–2026 against 14 over 1974–2000
 
-![Record rank of an elliptic curve over Q from 1938 to 2026; the 2026 rank 30 step is AI-credited.](discovery-math-elliptic-rank.png)
+![Record rank of an elliptic curve over Q from 1938 to 2026; the 2026 rank 30 and rank 31 steps are AI-credited.](discovery-math-elliptic-rank.png)
 
 ## Definition
 
@@ -54,7 +54,7 @@ are certified before a curve is recorded:
 
 ## Facts
 
-- **steps:** 21 recorded steps, 1938 to 2026, 20 credited human and 1 credited
+- **steps:** 21 recorded steps, 1938 to 2026, 19 credited human and 2 credited
   ai
 - **span:** rank ≥ 3 (Billing, 1938) to rank ≥ 32 (Elkies–Klagsbrun–Li, 2026)
 - **by-period:** 2 steps over 1938–1945 · 14 steps over 1974–2000 · 5 steps
@@ -65,7 +65,8 @@ are certified before a curve is recorded:
   2026) · rank ≥ 32 (Elkies–Klagsbrun–Li, 2026)
 - **exact frontier:** 10 recorded steps, rank = 10 (Kretschmer, 1986) to rank =
   22 (Li, 2026)
-- **ai-attributed:** 1 of 21 record steps, the 2026 rank ≥ 30 step
+- **ai-attributed:** 2 of 21 record steps, the 2026 rank ≥ 30 and rank ≥ 31
+  steps
 
 ![Conductor against proved rank for every curve on the ICARM leaderboard.](leaderboard-math-elliptic-rank.png)
 
@@ -111,10 +112,11 @@ of the series measures:
 The rank ≥ 30 record then stood for three days on the board: curve #302, with
 31 independent points, was submitted on 2026-08-23 under Ava Howell's name,
 and Dujella's table records the rank ≥ 31 record as Alp&ouml;ge–Howell, 2026,
-under an ordinary human credit. Dujella's table then records a rank ≥ 32
-record as Elkies–Klagsbrun–Li, 2026, also under a human credit; the board's
-first rank-32 curve, #4239, was submitted on 2026-10-15 by the account
-`zevklagsbrun`. The standing record is rank ≥ 32.
+naming no AI system. Dujella's table then records a rank ≥ 32 record as
+Elkies–Klagsbrun–Li, 2026, likewise naming no AI system; the board's first
+rank-32 curve, #4239, was submitted on 2026-10-15 by the account
+`zevklagsbrun`. The standing record is rank ≥ 32. The board commentary on
+each of these curves is quoted in the AI-attribution register below.
 
 ## Method
 
@@ -126,7 +128,9 @@ parses the table and also reads every subpage, keeping the table's author
 string where the two differ and failing if the years disagree. At the
 2026-08-20 read the rank ≥ 30 row's author column in the table was empty and
 its credit string came from its subpage; the 2026-09-14 read carries
-Alp&ouml;ge–Howell for both 2026 rows. The exact frontier has no table at all: its records are named in the
+Alp&ouml;ge–Howell for both 2026 rows, and the 2026-12-05 read adds the rank
+≥ 32 row as Elkies–Klagsbrun–Li in both the table and the subpage. The exact
+frontier has no table at all: its records are named in the
 page's prose, and the fetcher collects the `rkeq<r>.html` links and reads the
 author and year from each subpage.
 
@@ -148,14 +152,16 @@ between its challenge row and its submission row.
 Neither upstream records how a record was found, so the `credit` and
 `credit_evidence` columns are this folder's own and are set in one place, the
 `CREDITS` table in `fetch.py`. Every row defaults to `human` / `published`. The
-2026 rank ≥ 30 row is set to `ai` / `self-reported`, and the evidence for it
-is quoted in the AI-attribution register below.
+2026 rank ≥ 30 and rank ≥ 31 rows are set to `ai` / `self-reported`, and the
+evidence for each is quoted in the AI-attribution register below. The rank ≥ 32 row added at the
+2026-12-05 read keeps the default; the exact-frontier CSV has no credit
+columns.
 
 [`figure.py`](figure.py) draws three PNGs.
 `discovery-math-elliptic-rank.png` steps the lower-bound frontier against year
 in human blue, extended flat to the snapshot date, with the exact frontier as a
 grey dashed step behind it; each record is a point coloured by the pair
-(`credit`, `credit_evidence`), so the one AI-credited record takes the
+(`credit`, `credit_evidence`), so the two AI-credited records take the
 collection's soft red rather than its AI red — the same family, visibly weaker
 evidence. Five records are labelled by matching the `discoverer` column, and
 the corner note counts the period splits and the AI-credited steps at plot
@@ -182,6 +188,15 @@ both frontiers on one panel.
 - **the 2026 rank ≥ 30 credit is self-reported.** It rests on one editable commentary
   field written by a pseudonymous account, quoted below; no paper or
   named-author statement carried it as of 2026-08-20.
+- **the 2026 rank ≥ 31 credit is self-reported.** It rests on one sentence in
+  the same editable commentary field, written by the submitting account Ava
+  Howell, and on one third-party preprint that repeats it, both quoted below.
+  Dujella's table and subpage name Alp&ouml;ge–Howell only, as of 2026-12-05.
+- **the 2026-12-05 credit read covers three sources.** Dujella's page and its
+  31 record subpages, and the board commentary and commentary history of
+  curves #302, #4076, #4118 and #4239, were read. The ICARM Zulip thread
+  linked from curve #4239 requires a login and was not read, and the "ICARM
+  Research Announcement" items in Dujella's reference list carry no link.
 - **the leaderboard has no baseline.** Its first submission is dated
   2026-05-27 and its opening weeks are seeding rather than discovery, so its
   own submission counts cannot be compared against a prior-year rate.
@@ -197,12 +212,15 @@ both frontiers on one panel.
 
 ## AI attribution
 
-One of the 21 record steps carries an AI credit: the `credit` column is `ai`
-for the 2026 row and `human` for the other 20 — the credit sits on the rank
-≥ 30 step, and the rank ≥ 31 and rank ≥ 32 steps that followed it are
-credited human. No AI
-credit appears anywhere in Dujella's tables or subpages as of the 2026-09-14
-read.
+Two of the 21 record steps carry an AI credit: the `credit` column is `ai`
+for the 2026 rank ≥ 30 and rank ≥ 31 rows and `human` for the other 19,
+including the rank ≥ 32 row that followed them. Both AI credits come from the
+ICARM board's commentary field. No AI system is named in Dujella's record table, in the centred
+credit line of any of its 31 record subpages, or in the prose naming the
+exact-rank records, as of the 2026-12-05 read. The three rows new at that read
+— rank ≥ 32, rank = 21 and rank = 22 — carry no AI credit in Dujella's pages
+or in the board commentary of the matching curves (#4239, #4076, #4118) as of
+2026-12-05; each is registered below.
 
 ### 2026 — rank ≥ 30, Alp&ouml;ge–Howell
 
@@ -229,6 +247,73 @@ curve, adds a conditional statement about the exact rank:
 > Under GRH+BSD the rank is exactly 30
 > — Andrew Sutherland, elliptic-rank.icarm.cloud, curve #273 commentary, 2026-08-20
 
+### 2026 — rank ≥ 31, Alp&ouml;ge–Howell
+
+- **credit:** ai
+- **credit_evidence:** self-reported
+- **discoverer:** Alp&ouml;ge–Howell in Dujella's table and subpage, which
+  name no AI system as of 2026-12-05; curve #302 was submitted by the board
+  account Ava Howell
+- **certificate:** curve #302, 31 independent points, submitted 2026-08-23
+- **notes:** the board's commentary history dates the sentence quoted here to
+  the account Ava Howell at 2026-08-23 20:02:58 UTC; the row was coded
+  `human` / `published` until the 2026-12-05 read
+
+> BSD + GRH certified to rank 31, found by Claude, Levent Alpöge, and Ava
+> Howell.
+> — elliptic-rank.icarm.cloud, curve #302 commentary, read 2026-12-05
+
+> Elliptic curves over Q of rank ≥ 31 were first found by Levent Alpöge and
+> Ava Howell, with the help of Claude, and announced at the ICARM database
+> — Dylan T. Costa and Álvaro Lozano-Robledo, arXiv:2610.31925v2, section 2, 2026-11-04
+
+### 2026 — rank ≥ 32, Elkies–Klagsbrun–Li
+
+- **credit:** human
+- **credit_evidence:** published
+- **discoverer:** Elkies–Klagsbrun–Li in Dujella's table and subpage; curve
+  #4239 was submitted by the board account `zevklagsbrun`
+- **certificate:** curve #4239, 32 independent points, submitted 2026-10-15
+  17:27:56 UTC
+- **notes:** Dujella's reference list cites "N. Elkies, Z. Klagsbrun and S.
+  Li, Elliptic curve rank leaderboard: curve 4239, ICARM Research
+  Announcement, Oct 2026"; the commentary history shows seven edits to
+  2026-12-04, none naming an AI system
+
+> Specialization of a rank 17 fibration of the known K3 surface of
+> discriminant 1152. Discovered by Noam Elkies, Zev Klagsbrun, and Samuel Li.
+> — elliptic-rank.icarm.cloud, curve #4239 commentary, first entry by zevklagsbrun 2026-10-15, read 2026-12-05
+
+Dujella's prose and the same commentary also carry a conditional statement
+about this curve's exact rank, which is not a row of either record CSV:
+
+> The rank of the Elkies-Klagsbrun-Li curve (ICARM #4239) is equal to 32,
+> assuming only the Riemann Hypothesis for Dedekind zeta functions of totally
+> real number fields (R. Jain, rankbound, 2026; Axiom Math, The
+> Elkies-Klagsbrun-Li curve has rank 32, 27 Nov 2026).
+> — Andrej Dujella, History of elliptic curves rank records, read 2026-12-05 [@dujella2026rankhist]
+
+The page does not state how either cited determination was produced. One
+later rank-32 board curve, #6534, submitted 2026-11-04 by Lewis Combes and
+not a record step, names an AI system in its commentary:
+
+> Search performed by Claude code Opus 5.5
+> — elliptic-rank.icarm.cloud, curve #6534 commentary, read 2026-12-05
+
+### 2026 — rank = 21 and rank = 22 (exact frontier), Li
+
+- **discoverer:** Li in the centred line of Dujella's `rkeq21.html` and
+  `rkeq22.html`; the same curves are board curves #4076 and #4118, submitted
+  by the account `wgxli` on 2026-10-09
+- **notes:** `elliptic-curve-rank-exact.csv` has no credit columns; each
+  curve's commentary is a single entry by `wgxli` giving the fibration and
+  the specialization parameter, naming no AI system as of 2026-12-05
+
+> The highest rank of an elliptic curve which is (unconditionally) known
+> exactly (not only a lower bound for rank) is equal to 22, and it is found by
+> Samuel Li in September 2026.
+> — Andrej Dujella, History of elliptic curves rank records, read 2026-12-05 [@dujella2026rankhist]
+
 Levent Alpöge is named in one earlier AI-credited resolution recorded in this
 collection, the 2026 negative resolution of the Jacobian conjecture in
 dimension 3 credited to Alpöge with Claude Fable 5 (see
@@ -249,6 +334,11 @@ dimension 3 credited to Alpöge with Claude Fable 5 (see
   quoted in Definition, and the commentary quoted in the AI-attribution
   register. Its source is at <https://github.com/icarm/elliptic-rank>
   [@icarm2026ellipticrank].
+- <https://arxiv.org/abs/2610.31925> — Costa and Lozano-Robledo, "Elliptic
+  curve rank growth in multi-quadratic extensions" (v2, 2026-11-04). Supports
+  the quoted sentence on who found the rank ≥ 31 curves; the same passage
+  credits the rank ≥ 32 curve to Elkies, Klagsbrun and Li without naming an
+  AI system.
 - [@naskrecki2026rank30] — the 2026-08-05 challenge post, quoted above and
   recorded as the challenge row of `rank30-timeline.csv`.
 - [@dujella2024rank29] — the 2024-08-29 announcement of the rank ≥ 29 record,

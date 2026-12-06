@@ -16,6 +16,15 @@ from lib.table import read_csv  # noqa: E402
 
 WORDS = {8: "eight", 18: "eighteen", 19: "nineteen", 20: "twenty",
          21: "twenty-one"}
+COUNT_WORDS = {1: "One", 2: "Two", 3: "Three", 4: "Four"}
+
+
+def ranks_phrase(rows: list[dict[str, str]]) -> str:
+    """'rank ≥ 30 and rank ≥ 31' for the given record rows."""
+    parts = [f"rank ≥ {row['rank']}" for row in rows]
+    if len(parts) <= 1:
+        return "".join(parts)
+    return ", ".join(parts[:-1]) + " and " + parts[-1]
 
 
 def main() -> int:
@@ -31,10 +40,11 @@ def main() -> int:
     if len(humans) + len(ais) != len(records):
         stray = sorted({row["credit"] for row in records} - {"human", "ai"})
         failures.append(f"credit values {stray} are neither human nor ai")
-    if [row["year"] for row in ais] != ["2026"]:
-        failures.append("the page states the 2026 row is the only ai-credited "
+    if not ais or {row["year"] for row in ais} != {"2026"}:
+        failures.append("the page states every ai-credited row is a 2026 "
                         f"row; the CSV's ai rows are dated "
                         f"{[row['year'] for row in ais]}")
+    plural = len(ais) != 1
     # The page's whole reading of the frontier is that it only ever rises, and
     # a table row transcribed out of order would break that silently.
     if years != sorted(years) or [int(r["rank"]) for r in records] != sorted(
@@ -85,8 +95,11 @@ def main() -> int:
             "recent-steps fact",
         f"**exact frontier:** {len(exact)} recorded steps, "
         f"{step(exact[0], '=')} to {step(exact[-1], '=')}": "exact fact",
-        f"**ai-attributed:** {len(ais)} of {len(records)} record steps":
+        f"**ai-attributed:** {len(ais)} of {len(records)} record steps, the "
+        f"2026 {ranks_phrase(ais)} step{'s' if plural else ''}":
             "ai-attributed fact",
+        f"the 2026 {ranks_phrase(ais).replace('≥ ', '')} "
+        f"step{'s are' if plural else ' is'} AI-credited.]": "figure alt text",
         f"**board rows:** {len(board)} curves, {dates[0]} to {dates[-1]}, from "
         f"{len({row['submitter'] for row in board})} submitters, covering "
         f"ranks {min(ranks)} to {max(ranks)}": "board-rows fact",
@@ -110,8 +123,10 @@ def main() -> int:
         f"over 2001–2026 against {len(early)} over 1974–2000": "verdict clause",
         f"Coverage:** {WORDS[len(records)]} record steps, {first['year']} to "
         f"{last['year']}": "coverage field",
-        f"One of the {len(records)} record steps carries an AI credit: the "
-        "`credit` column is `ai` for the 2026 row and `human` for the other "
+        f"{COUNT_WORDS[len(ais)]} of the {len(records)} record steps "
+        f"{'carry' if plural else 'carries'} an AI credit: the `credit` "
+        f"column is `ai` for the 2026 {ranks_phrase(ais)} "
+        f"row{'s' if plural else ''} and `human` for the other "
         f"{len(humans)}": "AI-attribution lead",
     }
     return report(failures + missing(prose(HERE), claims))

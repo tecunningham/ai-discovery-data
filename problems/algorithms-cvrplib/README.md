@@ -8,7 +8,7 @@ for a fixed cohort of 100 CVRP X instances, one event per posting
 - **Data:** [`cvrplib-x-frontier.csv`](cvrplib-x-frontier.csv), one
 instance–posting-date–objective–event tuple per row
 - **Upstream:** <https://galgos.inf.puc-rio.br/cvrplib/index.php/en/updates/>
-- **Verdict:** declining — 25 events in 2026 against 3 in 2025; 264 of the 289 better-objective events were posted 2015–2021
+- **Verdict:** accelerating — 25 events in 2026 against 3 in 2025 and a 2.6/year mean over 2021–2025
 
 ![Annual better objectives and optimality proofs in the fixed CVRPLIB X cohort.](discovery-algorithms-cvrplib.png)
 
@@ -32,6 +32,7 @@ date; receipt, paper and posting dates are not mixed.
 - **objectives by-year:** 2015: 56 · 2016: 65 · 2017: 6 · 2018: 13 · 2019: 5 · 2020: 117 · 2021: 2 · 2026: 25
 - **proofs by-year:** 2015: 2 · 2016: 4 · 2019: 5 · 2021: 2 · 2022: 1 ·
   2023: 5 · 2025: 3
+- **early concentration:** 264 of the 289 better-objective events were posted 2015–2021
 - **2024:** 2024 has no event for an X instance
 - **last pre-2026 objective:** the last X-objective change before 2026 was
   posted 2021-06-30

@@ -6,7 +6,7 @@
 - **Coverage:** 2020–2026, partial through 2026-12-05
 - **Data:** quarterly [`ossfuzz-by-quarter.csv`](ossfuzz-by-quarter.csv); annual [`ossfuzz-by-year.csv`](ossfuzz-by-year.csv)
 - **Upstream:** <https://osv-vulnerabilities.storage.googleapis.com/OSS-Fuzz/all.zip> (browsable at <https://osv.dev/list?q=ecosystem%3AOSS-Fuzz>, programme at <https://google.github.io/oss-fuzz/>)
-- **Verdict:** declining — 1,041 records in 2020 to 247 in 2025; 2026 annualizes to roughly 368
+- **Verdict:** inconclusive — 2026 annualizes to roughly 368 records against 247 in 2025 and a 533/year mean over 2021–2025
 
 ![Quarterly OSS-Fuzz vulnerability records, falling from a 2020 peak to a few dozen per quarter by 2025.](discovery-cyber-oss-fuzz.png)
 

@@ -13,11 +13,13 @@ problem,rule_year,solution_year,reference,note
 94,,1995,LeTh95,LeTh95 proved stronger version; Fishburn claim undated
 95,1963,2015,GuKa15,Al63 only convex case; GuKa15 solved fully
 105,1983,,,Disproved by Xichuan in comments; undated
+108,1979,,,Er79b only poses a side question; f(5;3) infinite stated without a dated reference
 110,1995,2020,La20,La20 ZFC counterexample completed disproof
 118,2010,1999,Sc99 Da99,Independent 1999 proofs; 2010 only publication
 119,1991,,,GPT 5.6/Korsky resolved third question; undated
 125,2001,2026,2026-03-30,DeepMind completed disproof; Me01 was partial
 136,,2022,BCDP22,BCDP22 determined asymptotics
+143,1935,,,Er35 Be35 are background; first question settled by an undated formalised proof
 154,,1998,Li98,Follows immediately from Li98
 157,,2023,Pi23,Pilatte Pi23 resolves; regex missed
 175,1996,1995,Ve95,Ve95 independently completed all n first
@@ -25,6 +27,7 @@ problem,rule_year,solution_year,reference,note
 189,1980,2023,Ko23,Ko23 disproof; Gr80 is triangle variant
 190,,2025,Hu25b,Hunter recurrence first gives resolution
 192,,1992,Ke92,Keranen d=4 construction completed it
+193,1979,2026,CaKa26,GeRa79 posed the conjecture; Cambie-Kalviainen CaKa26 gave the negative answer
 202,1968,,,AI (GPT-5.4 Pro) resolution; no wiki date
 204,,2025,Ad25,Adenwalla proved no such n
 205,1980,2026,ai-wiki 2026-01-10,AI-assisted disproof; Er80 was conjecture
@@ -41,6 +44,7 @@ problem,rule_year,solution_year,reference,note
 296,,2021,Bl21,Resolution follows from Bloom's theorem; undated observation
 299,,2021,Bl21,Follows from Bloom's solution of 298
 300,,2024,LiSa24,Liu-Sawhney determined asymptotic; completing resolution
+304,1950,,,Er50c is the original bound; resolving Bloom-van Doorn note is undated
 305,,1988,Yo88,Solved by Yokota; LiSa24 only improved bound
 310,,2024,LiSa24,LiSa24 observed Bloom implies positive solution
 316,,1997,Sa97,Sandor's counterexample disproved it
@@ -76,6 +80,8 @@ problem,rule_year,solution_year,reference,note
 505,1955,1993,KaKa93,Kahn-Kalai disproved Borsuk; Eg55 was n=3 case
 515,1977,1984,LRW84,Zh77 only finite-order case; general case LRW84
 525,1994,1987,Ka87,Kashin answered both questions; Ko94 only improved
+547,1979,,,GHK79 disproved Burr's stronger conjecture; follows from undated proof of [548]
+557,,2026,ReSt26,follows from Reed-Stein dense Erdos-Sos result; regex missed
 565,1975,2025,ACDFM25,1975 only existence; 2^O(n) bound is ACDFM25
 570,1993,2026,CFMPP26,Completed for odd k>=7 by CFMPP26
 582,1970,1988,Sp88,Spencer resolved Erdos's <10^10 challenge; Fo70 mere existence
@@ -92,6 +98,7 @@ problem,rule_year,solution_year,reference,note
 703,1981,1987,FrRo87,FrRo87 answered second question; tier1 picked implication aside
 717,1952,2013,FLS13,tier1 picked Dirac's partial 1952 result; FLS13 resolved it
 721,,2022,Gr22 Sc21,both challenges met: Sc21 upper; Gr22 lower; newest 2022
+730,1975,2026,2026-06-24,EGRS75 posed it; GPT Pro solution; wiki candidate date since confirmed by page status
 744,,1985,RoTu85,disproved by Rodl-Tuza; tier1 missed it
 746,,1977,Ko77,Korshunov proved sharp threshold; KoSz83 is stronger refinement
 747,,2023,Ka23,Kahn's precise asymptotic completed resolution

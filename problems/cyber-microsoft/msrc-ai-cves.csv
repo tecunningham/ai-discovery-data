@@ -32,6 +32,7 @@ CVE-2026-40398,2026-05-12,explicit_ai,Calif.io in collaboration with Claude and 
 CVE-2026-40403,2026-05-12,explicit_ai,Calif.io and Milad Nasr (Anthropic) with Claude with Calif.io and Anthropic
 CVE-2026-42915,2026-06-09,explicit_ai,Linzishan & Anemone & Zhiniang Peng (HUST) | Daniel Friedl | Anonymous | Calif.io and Milad Nasr (Anthropic) with Claude with Calif.io and Anthropic | Wongi Lee with Theori | Jungwoo Lee with KAIST SoftSec Lab
 CVE-2026-42984,2026-06-09,explicit_ai,"Jongseong Kim (nevul37), SEC-agent team | Hwiwon Lee (hwiwonl), SEC-agent team | Younggi Park (grill66), SEC-agent team"
+CVE-2026-49160,2026-06-09,explicit_ai,Quang Luong of Calif.io in collaboration with Codex with Calif.io
 CVE-2026-49183,2026-07-14,explicit_ai,"Jongseong Kim (nevul37), SEC-agent team | Hwiwon Lee (hwiwonl), SEC-agent team | Younggi Park (grill66), SEC-agent team | Pwnforr777 | Anonymous | k0shl"
 CVE-2026-49798,2026-07-14,explicit_ai,"Seung Chan Kim | renyimen with minsight-ai.com | Kentaro Kawane with GMO Cybersecurity by Ierae, Inc. | Anonymous | Jongseong Kim (nevul37), SEC-agent team | Hwiwon Lee (hwiwonl), SEC-agent team | Younggi Park (grill66), SEC-agent team | Minwoo Jeong (P1nkjelly) with KAIST Hacking Lab"
 CVE-2026-50384,2026-07-14,explicit_ai,"Jongseong Kim (nevul37), SEC-agent team | Hwiwon Lee (hwiwonl), SEC-agent team | Younggi Park (grill66), SEC-agent team | Pwnforr777 | Anonymous"
@@ -43,15 +44,14 @@ CVE-2026-61349,2026-08-11,explicit_ai,"Jongseong Kim (nevul37), SEC-agent team |
 CVE-2026-61366,2026-08-11,explicit_ai,"Anonymous | Jongseong Kim (nevul37), SEC-agent team | Hwiwon Lee (hwiwonl), SEC-agent team | Younggi Park (grill66), SEC-agent team | Dongjun Kim (nevul37), SEC-agent team"
 CVE-2026-65779,2026-08-11,explicit_ai,"Anonymous | Hwiwon Lee (hwiwonl), SEC-agent team develacker@gmail.com | Kentaro Kawane with GMO Cybersecurity by Ierae, Inc."
 CVE-2026-69320,2026-08-11,ai_affiliated,Thomas Neil James Shadwell (zemnmez) with OpenAI
-CVE-2026-69325,2026-09-08,ai_affiliated,Hung Nguyen (mov) of Calif.io in collaboration with OpenAI Codex Security
+CVE-2026-69325,2026-09-08,explicit_ai,Hung Nguyen (mov) of Calif.io in collaboration with OpenAI Codex Security
+CVE-2026-69465,2026-09-08,explicit_ai,DuongDPT with VCSLAB of Viettel Cyber Security and Codex | vudq16 with VCSLAB of Viettel Cyber Security and Codex | MEOW
 CVE-2026-70334,2026-09-08,ai_affiliated,Khai Tran with OpenAI | Rubin Ownz | Luat Nguyen with CyberJutsu Academy
 CVE-2026-81376,2026-09-08,ai_affiliated,陳宥升 (CheN..) | Jebeen Lee | Thomas Neil James Shadwell (zemnmez) with OpenAI | Oran with Palo Alto Networks | Tarek Nakkouch | ko41a
-CVE-2026-108466,2026-10-13,explicit_ai,Xavier Nogues Garcia | Nadav Claude Cohen with glow
 CVE-2026-96951,2026-10-13,explicit_ai,yhw | Benoit Sevens using Claude with Anthropic | Riku Bamba with Fujitsu Limited | Yuya Chudo with Fujitsu Limited
 CVE-2026-113864,2026-11-10,ai_affiliated,Dawnflare | Xinyang Ge with Anthropic
 CVE-2026-119385,2026-11-10,ai_affiliated,Xinyang Ge with Anthropic | Master Woogway
 CVE-2026-119959,2026-11-10,ai_affiliated,"Gwangun Jung (@pr0ln) of Theori, with Xint | Xinyang Ge with Anthropic | liguocong(limu) with Pony.ai and wujianwen | Ryan Vinton"
 CVE-2026-119960,2026-11-10,ai_affiliated,d18d4b1 | Xinyang Ge with Anthropic | Gregory Smiley with BeyondTrust
-CVE-2026-119976,2026-11-10,explicit_ai,Nadav Claude Cohen with Glow
 CVE-2026-124194,2026-11-10,explicit_ai,Benoit Sevens using Claude with Anthropic | nono
 CVE-2026-96153,2026-11-10,ai_affiliated,Brendan Dolan-Gavitt with XBOW

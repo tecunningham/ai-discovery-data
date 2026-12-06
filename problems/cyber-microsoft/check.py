@@ -78,17 +78,26 @@ def main() -> int:
     zemnmez = "Thomas Neil James Shadwell (zemnmez) with OpenAI"
     august = [row for row in remainder if row["date"] == "2026-08-11"]
     september = [row for row in remainder if row["date"] == "2026-09-08"]
-    if (len(august) != 2 or len(september) != 3
-            or len(remainder) != len(august) + len(september)
+    june = [row for row in remainder if row["date"] == "2026-06-09"]
+    codex = [row for row in remainder if "Codex" in row["credits"]]
+    if (len(august) != 2 or len(september) != 4 or len(june) != 1
+            or len(remainder) != 7
             or any(row["credits"] != zemnmez for row in august)
             or sum(zemnmez in row["credits"] for row in september) != 1
             or sum("Khai Tran with OpenAI" in row["credits"]
                    for row in september) != 1
             or sum("OpenAI Codex Security" in row["credits"]
-                   for row in september) != 1):
-        failures.append("the OpenAI remainder rows no longer match the "
-                        "bullet's two solo 2026-08-11 zemnmez rows and "
-                        "three 2026-09-08 rows; rewrite the OpenAI bullet")
+                   for row in september) != 1
+            or sum("Viettel Cyber Security and Codex" in row["credits"]
+                   for row in september) != 1
+            or "in collaboration with Codex" not in june[0]["credits"]
+            or len(codex) != 3
+            or any(row["band"] != "explicit_ai" for row in codex)
+            or any(row["band"] != "ai_affiliated" for row in remainder
+                   if row not in codex)):
+        failures.append("the OpenAI and Codex remainder rows no longer match "
+                        "the bullet's three Codex rows and four OpenAI "
+                        "affiliation rows; rewrite the bullet")
     warp = [row for row in ai_by_year["2026"] if "WARP" in row["credits"]]
     if len(warp) != 1 or warp[0]["cve"] != "CVE-2026-33096":
         failures.append("the WARP & MORSE co-credit no longer sits on "
@@ -154,11 +163,9 @@ def main() -> int:
         f"{claude_2026} of 2026's AI-marked CVEs credit Claude or Anthropic":
             "2026 Claude count",
         f'{xbow_2026} CVEs credit "XBOW"': "2026 XBOW count",
-        (f"The remaining {other_2026} CVEs each carry a credit naming "
-         "OpenAI"
-         if other_2026 == 5 else
-         "OPENAI REMAINDER IS NOT FIVE; REWRITE THE OPENAI BULLET"):
-            "2026 OpenAI remainder",
+        f"The remaining {other_2026} CVEs each carry a credit naming "
+        f"OpenAI or its Codex system: {len(codex)} name Codex":
+            "2026 OpenAI and Codex remainder",
     }
     return report(failures + missing(prose(HERE), claims))
 

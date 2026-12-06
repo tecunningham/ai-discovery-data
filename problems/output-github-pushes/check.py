@@ -63,39 +63,32 @@ def offline(rows: list[dict[str, str]], prose: str) -> list[str]:
                 )
 
     by_quarter = {row["quarter"]: row for row in rows}
-    claims = {
-        "135.4 million in 2022-Q4": ("2022-Q4", 135.4),
-        "177.7 million in 2025-Q1": ("2025-Q1", 177.7),
-        "407.6 million in 2026-Q2": ("2026-Q2", 407.6),
-        "246.8 million in 2025-Q4": ("2025-Q4", 246.8),
-    }
-    for phrase, (quarter, millions) in claims.items():
-        if phrase not in prose:
-            failures.append(f"README lacks the claim {phrase!r}")
-        elif round(int(by_quarter[quarter]["git_pushes"]) / 1e6, 1) != millions:
-            failures.append(
-                f"README says {phrase} but the CSV holds "
-                f"{int(by_quarter[quarter]['git_pushes']) / 1e6:.1f} million"
-            )
 
+    def millions(row: dict[str, str]) -> str:
+        return f"{int(row['git_pushes']) / 1e6:.1f} million"
+
+    def added(start: dict[str, str], end: dict[str, str]) -> int:
+        return round((int(end["git_pushes"]) / int(start["git_pushes"]) - 1)
+                     * 100)
+
+    # Every phrase is built from the rows, so a refetch that adds a quarter
+    # moves the window with it instead of needing new literals here. 2022-Q4
+    # is the one fixed anchor: the quarter ChatGPT was released.
     first, last = rows[0], rows[-1]
     middle = by_quarter["2022-Q4"]
-    growth = {
-        "adds 68%": (first, middle),
-        "adds 201%": (middle, last),
+    window_start = rows[-6]
+    stated = {
+        f"{millions(middle)} in 2022-Q4": "ChatGPT-quarter level",
+        f"from {millions(window_start)} in {window_start['quarter']} to "
+        f"{millions(last)} in {last['quarter']}": "recent-quarters levels",
+        f"{first['quarter']} to 2022-Q4 adds {added(first, middle)}%":
+            "growth before 2022-Q4",
+        f"2022-Q4 to {last['quarter']} adds {added(middle, last)}%":
+            "growth since 2022-Q4",
     }
-    for phrase, (start, end) in growth.items():
-        stated = int(re.search(r"(\d+)", phrase).group(1))
-        actual = round(
-            (int(end["git_pushes"]) / int(start["git_pushes"]) - 1) * 100
-        )
+    for phrase, label in stated.items():
         if phrase not in prose:
-            failures.append(f"README lacks the claim {phrase!r}")
-        elif actual != stated:
-            failures.append(
-                f"README says {phrase} from {start['quarter']} to {end['quarter']}, "
-                f"recomputed {actual}%"
-            )
+            failures.append(f"README lacks recomputed {label}: {phrase!r}")
 
     # The recent-quarters ratio and the verdict clause, recomputed from the
     # same rows the claims above check.

@@ -29,6 +29,7 @@ def main() -> int:
     pre_2021 = sum(1 for row in objectives if row["recorded_date"] < "2022")
     last_pre_2026 = max(row["recorded_date"] for row in objectives
                         if row["recorded_date"] < "2026")
+    recent_mean = sum(years[str(y)] for y in range(2021, 2026)) / 5
     proved = {row["instance"] for row in rows
               if row["event_type"] == "optimality_proof"}
     failures = []
@@ -49,10 +50,12 @@ def main() -> int:
         f"posted {last_pre_2026}": "last pre-2026 objective",
         f"the {counts['optimality_proof']} optimality-proof events cover "
         f"{len(proved)} distinct instances": "proved-instances fact",
-        f"declining — {years['2026']} events in 2026 against "
-        f"{years['2025']} in 2025; {pre_2021} of the "
+        f"accelerating — {years['2026']} events in 2026 against "
+        f"{years['2025']} in 2025 and a {recent_mean:.1f}/year mean over "
+        "2021–2025": "verdict clause",
+        f"**early concentration:** {pre_2021} of the "
         f"{counts['objective_improvement']} better-objective events were "
-        "posted 2015–2021": "verdict clause",
+        "posted 2015–2021": "early-concentration fact",
     }
     return report(failures + missing(prose(HERE), claims))
 

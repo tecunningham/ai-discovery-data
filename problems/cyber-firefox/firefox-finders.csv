@@ -990,7 +990,7 @@ year,finder,category,cves
 2025,alayersattackers,other,1
 2025,msd,other,1
 2026,Mozilla,other,1530
-2026,OpenAI Codex Security (kylebot),ai_affiliated,267
+2026,OpenAI Codex Security (kylebot),explicit_ai,267
 2026,Yaqoub Aldurayhim,other,138
 2026,Amy Burnett of OpenAI,ai_affiliated,130
 2026,"Evyatar Ben Asher, Keane Lucas, Nicholas Carlini, Newton Cheng, Daniel Freeman, Alex Gaynor, and Joel Weinberger using Claude from Anthropic",explicit_ai,121
@@ -1137,7 +1137,7 @@ year,finder,category,cves
 2026,Gee-netics,other,4
 2026,Haruka Yamazaki,other,4
 2026,HyeonSeung Kim,other,4
-2026,"Hyeonjun Ahn, OpenAI Codex Security (kylebot) and dodoh4t",ai_affiliated,4
+2026,"Hyeonjun Ahn, OpenAI Codex Security (kylebot) and dodoh4t",explicit_ai,4
 2026,Ibuki Sato,other,4
 2026,Ibuki Sato and Tomoya Nakanishi,other,4
 2026,Jakub Szymsza,other,4
@@ -1221,7 +1221,7 @@ year,finder,category,cves
 2026,He Huang,other,2
 2026,"Hiroyuki Ikezoe, Jon Coppeard, Maurice Dauer and the Mozilla Fuzzing Team",fuzz,2
 2026,Ibrahim Alghamdi,other,2
-2026,Jeffrey Crowell - OpenAI Codex Security,ai_affiliated,2
+2026,Jeffrey Crowell - OpenAI Codex Security,explicit_ai,2
 2026,Jody Ritonga,other,2
 2026,JunYoung Park,other,2
 2026,Kai Martin,other,2

@@ -4950,7 +4950,7 @@ year,finder,category,cves
 2026,Kyeongmin Kim with KAIST Hacking Lab,other,1
 2026,Arnab Sengupta,other,1
 2026,Maxmillian Toor with Microsoft,other,1
-2026,Quang Luong of Calif.io in collaboration with Codex with Calif.io,other,1
+2026,Quang Luong of Calif.io in collaboration with Codex with Calif.io,explicit_ai,1
 2026,Jonathan Lein of TrendAI Research with https://www.zerodayinitiative.com/,other,1
 2026,Tri Wanda Septian,other,1
 2026,Shira Hoffman with Microsoft,other,1
@@ -5122,7 +5122,7 @@ year,finder,category,cves
 2026,Abhishek Nandkumar Bhaskar (Abhi-Hackz),other,1
 2026,Juan Sukaton,other,1
 2026,Dinova,other,1
-2026,Nadav Claude Cohen with Glow,explicit_ai,1
+2026,Nadav Claude Cohen with Glow,other,1
 2026,林 義徳 (Hayashi Yoshinori),other,1
 2026,DongHyeon Hwang (kind_killerwhale),other,1
 2026,samthewhitehat,other,1
@@ -5225,7 +5225,7 @@ year,finder,category,cves
 2026,OSORI,other,1
 2026,7urb0,other,1
 2026,Xavier Nogues Garcia,other,1
-2026,Nadav Claude Cohen with glow,explicit_ai,1
+2026,Nadav Claude Cohen with glow,other,1
 2026,Praveen Sethuraman,other,1
 2026,"o ""maka with Tu Longfeng"".",other,1
 2026,nightmare,other,1
@@ -5426,7 +5426,7 @@ year,finder,category,cves
 2026,محمد السيد عثمان محمود القصاص,other,1
 2026,Steven Foerster,other,1
 2026,Prayas (Pro bear),other,1
-2026,Hung Nguyen (mov) of Calif.io in collaboration with OpenAI Codex Security,ai_affiliated,1
+2026,Hung Nguyen (mov) of Calif.io in collaboration with OpenAI Codex Security,explicit_ai,1
 2026,Ashish Kunwar,other,1
 2026,Muntadher hasan (Dark River),other,1
 2026,Matthew Eidelberg with Black Hills Information Security,other,1
@@ -5445,8 +5445,8 @@ year,finder,category,cves
 2026,Giuliano Sanfins (0x_alibabas),other,1
 2026,Bruno Milreu Filipe https://www.linkedin.com/in/bruno-milreu/,other,1
 2026,fj016 with SNS Security,other,1
-2026,DuongDPT with VCSLAB of Viettel Cyber Security and Codex,other,1
-2026,vudq16 with VCSLAB of Viettel Cyber Security and Codex,other,1
+2026,DuongDPT with VCSLAB of Viettel Cyber Security and Codex,explicit_ai,1
+2026,vudq16 with VCSLAB of Viettel Cyber Security and Codex,explicit_ai,1
 2026,Anthony Laou Hine Tsuei (@anarcheuz) with Asymmetric Research,other,1
 2026,Rajul Shakya,other,1
 2026,Anthony Laou Hine Tsuei @anarcheuz with Asymmetric Research,other,1

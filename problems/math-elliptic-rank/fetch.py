@@ -41,17 +41,27 @@ LEADERBOARD = "https://elliptic-rank.icarm.cloud/database.json"
 # published: every record before 2026 is a paper, a listserver post or a
 # personal communication recorded by Dujella, none of which names an AI.
 #
-# The 2026 row is credited ai on a self-report and is marked as such. The rank
-# bound does not depend on that credit — the leaderboard's 2-descent
+# The 2026 rank 30 row is credited ai on a self-report and is marked as such.
+# The rank bound does not depend on that credit — the leaderboard's 2-descent
 # certificate proves rank >= 30 from the 30 witness points whoever found them —
 # but the attribution rests on one editable commentary field written by a
 # pseudonymous account, so it is recorded as self-reported rather than
 # published.
+#
+# The 2026 rank 31 row follows the same rule: the credit is the submitting
+# account's own sentence in the same editable commentary field (curve #302),
+# repeated by one third-party preprint, while Dujella's table and subpage name
+# Alpoge - Howell only.
 CREDITS = {
     30: ("ai", "self-reported",
          "Credited to Claude with Levent Alpoge and Ava Howell in the "
          "leaderboard commentary, edited by the submitting account; no paper "
          "or named-author statement as of 2026-08-20"),
+    31: ("ai", "self-reported",
+         "Credited to Claude with Levent Alpoge and Ava Howell in the "
+         "leaderboard commentary on curve #302, written by the submitting "
+         "account Ava Howell on 2026-08-23, and in arXiv:2610.31925 section "
+         "2; Dujella's table names Alpoge - Howell only, as of 2026-12-05"),
 }
 
 # Dujella's table leaves the author column empty for the 2026 row; the record's

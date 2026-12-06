@@ -40,4 +40,4 @@ quarter,unique_cves,explicit_ai,ai_affiliated,fuzz,other,partial_quarter,data_th
 2026-Q1,126,28,0,6,92,no,
 2026-Q2,146,3,1,21,121,no,
 2026-Q3,320,1,12,17,290,no,
-2026-Q4,499,0,95,0,404,yes,2026-11-24
+2026-Q4,499,66,29,0,404,yes,2026-11-24

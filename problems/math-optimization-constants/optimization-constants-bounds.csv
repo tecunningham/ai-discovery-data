@@ -1,0 +1,789 @@
+constant,title,side,row,bound,value,ref,year,added_date,asterisk,is_record,relative_gain,ai_named,ai_terms,ai_credit
+10a,The real Grothendieck constant,upper,0,$\sinh(\pi/2) \approx 2.30130$,2.3013,G1953,1953,2026-01-23,no,initial,,no,,no
+10a,The real Grothendieck constant,upper,1,$2.261$,2.261,R1974,1974,2026-01-23,no,yes,0.0175118,no,,no
+10a,The real Grothendieck constant,upper,2,$\dfrac{\pi}{2\ln(1+\sqrt{2})} \approx 1.782214$,1.782214,K1979,1979,2026-01-23,no,yes,0.211759,no,,no
+10a,The real Grothendieck constant,upper,3,$< \dfrac{\pi}{2\ln(1+\sqrt{2})}$,,BMMN2011,2011,2026-01-23,no,assumed,,no,,no
+10a,The real Grothendieck constant,upper,4,$< \dfrac{\pi}{2\ln(1+\sqrt{2})} - 10^{-5}$,,Hei26b,2026,2026-06-13,no,assumed,,no,,no
+10a,The real Grothendieck constant,upper,5,$< \dfrac{\pi}{2\ln(1+\sqrt{2})} - 6.039\times 10^{-5}$,,LSXCKKM26,2026,2026-08-12,no,assumed,,no,,no
+10a,The real Grothendieck constant,upper,6,$< \dfrac{\pi}{2\ln(1+\sqrt{2})} - 10^{-4}$,,SLXCKKM26,2026,2026-08-12,no,assumed,,no,,no
+10a,The real Grothendieck constant,lower,0,$1$,1.0,Trivial,,2026-01-22,no,initial,,no,,no
+10a,The real Grothendieck constant,lower,1,$\dfrac{\pi}{2} \approx 1.57080$,1.5708,G1953,1953,2026-01-23,no,yes,0.5708,no,,no
+10a,The real Grothendieck constant,lower,2,$K_{DR} \approx 1.67696\ldots$,1.67696,Dav1984,1984,2026-04-05,no,yes,0.0675834,no,,no
+10a,The real Grothendieck constant,lower,3,$K_{DR} + 10^{-26}$,,Hei26,2026,2026-04-05,no,assumed,,no,,no
+10a,The real Grothendieck constant,lower,4,$K_{DR} + 10^{-12}$,,JM26,2026,2026-04-05,no,assumed,,no,,no
+10a,The real Grothendieck constant,lower,5,$\dfrac{6\pi}{11}\approx 1.71360$,1.7136,SLXCKKM26,2026,2026-08-12,no,yes,0.0218491,no,,no
+10b,The complex Grothendieck constant,upper,0,$1.607$,1.607,Kai1973,1973,2026-01-29,no,initial,,no,,no
+10b,The complex Grothendieck constant,upper,1,$e^{1-\gamma}\approx 1.52621$,1.52621,P1978,1978,2026-01-29,no,yes,0.0502738,no,,no
+10b,The complex Grothendieck constant,upper,2,$1.40491$,1.40491,H1987,1987,2026-01-29,no,yes,0.0794779,no,,no
+10b,The complex Grothendieck constant,lower,0,$1$,1.0,Trivial,,2026-01-22,no,initial,,no,,no
+10b,The complex Grothendieck constant,lower,1,$1.338$,1.338,D1984,1984,2026-01-29,no,yes,0.338,no,,no
+10c,Spencer discrepancy constant (“six standard deviations suffice”),upper,0,$5.32$,5.32,Spe1985,1985,2026-02-01,no,initial,,no,,no
+10c,Spencer discrepancy constant (“six standard deviations suffice”),upper,1,$5.199$,5.199,Bel2013,2013,2026-02-01,no,yes,0.0227444,no,,no
+10c,Spencer discrepancy constant (“six standard deviations suffice”),upper,2,$3.65$ (unpublished),3.65,Bel2013,2013,2026-02-01,no,yes,0.297942,no,,no
+10c,Spencer discrepancy constant (“six standard deviations suffice”),upper,3,$3\sqrt{3/2}\approx 3.674235$,3.674235,PV2022,2022,2026-02-01,no,no,,no,,no
+10c,Spencer discrepancy constant (“six standard deviations suffice”),upper,4,$4.1$,4.1,PV2022,2022,2026-09-26,no,no,,no,,no
+10c,Spencer discrepancy constant (“six standard deviations suffice”),lower,0,$1$,1.0,Trivial,,2026-01-22,no,initial,,no,,no
+10c,Spencer discrepancy constant (“six standard deviations suffice”),lower,1,$\sqrt{2}\approx 1.414214$,1.414214,Band2024,2024,2026-02-01,no,yes,0.414214,no,,no
+10c,Spencer discrepancy constant (“six standard deviations suffice”),lower,2,$4/\sqrt{6}\approx 1.632993$,1.632993,G2026,2026,2026-05-22,no,yes,0.1547,no,,no
+10c,Spencer discrepancy constant (“six standard deviations suffice”),lower,3,$5/3\approx 1.666667$,1.666667,X2026,2026,2026-06-11,no,yes,0.020621,no,,no
+10c,Spencer discrepancy constant (“six standard deviations suffice”),lower,4,$7/\sqrt{17}\approx 1.697749$,1.697749,L2026,2026,2026-08-02,no,yes,0.0186492,no,,no
+10c,Spencer discrepancy constant (“six standard deviations suffice”),lower,5,$5/\sqrt{8}=\tfrac{5\sqrt2}{4}\approx 1.767767$,1.767767,H2026,2026,2026-09-26,no,yes,0.0412417,no,,no
+11a,The $L^1$ Poincaré constant on the Hamming cube,upper,0,$\pi/2 \approx 1.57080$,1.5708,BELP2008,2008,2026-01-24,no,initial,,no,,no
+11a,The $L^1$ Poincaré constant on the Hamming cube,upper,1,$\pi/2-\delta$ for some $\delta>0$,,ILvHV2019,2019,2026-01-24,no,assumed,,no,,no
+11a,The $L^1$ Poincaré constant on the Hamming cube,upper,2,$\pi/2-\delta$ with $\delta\approx 0.00013$,0.00013,IS2024,2024,2026-01-24,no,yes,0.999917,no,,no
+11a,The $L^1$ Poincaré constant on the Hamming cube,lower,0,$1$,1.0,Trivial,,2026-01-22,no,initial,,no,,no
+11a,The $L^1$ Poincaré constant on the Hamming cube,lower,1,$\sqrt{\pi/2} \approx 1.25331$,1.25331,Pisier1986,1986,2026-01-24,no,yes,0.25331,no,,no
+11b,The critical exponent for isoperimetric inequality on the hamming cube,upper,0,$1$,1.0,Har1966,1966,2026-01-25,no,initial,,no,,no
+11b,The critical exponent for isoperimetric inequality on the hamming cube,upper,1,$\log_2(3/2)\approx 0.58496$,0.58496,KP2020,2020,2026-01-25,no,yes,0.41504,no,,no
+11b,The critical exponent for isoperimetric inequality on the hamming cube,upper,2,$0.53$,0.53,BIM2023,2023,2026-01-25,no,yes,0.0939551,no,,no
+11b,The critical exponent for isoperimetric inequality on the hamming cube,upper,3,$0.50057$,0.50057,DIR2024,2024,2026-01-25,no,yes,0.0555283,no,,no
+11b,The critical exponent for isoperimetric inequality on the hamming cube,upper,4,$0.5$,0.5,DIRX2026,2026,2026-02-08,no,yes,0.0011387,no,,no
+11b,The critical exponent for isoperimetric inequality on the hamming cube,lower,0,$0.5$,0.5,BIM2023,2023,2026-01-25,no,initial,,no,,no
+12a,,upper,0,$0.92117$,0.92117,BHH1959,1959,2026-01-24,no,initial,,no,,no
+12a,,upper,1,$0.92117 - \frac{9}{16} 10^{-6}$,,S2015,2015,2026-01-24,no,assumed,,no,,no
+12a,,upper,2,$<0.90304$,0.90304,YC2023,2023,2026-01-24,no,yes,0.0196815,no,,no
+12a,,lower,0,$0.625$,0.625,BHH1959,1959,2026-01-24,no,initial,,no,,no
+12a,,lower,1,$0.625 + \frac{19}{10368} \approx 0.6268$,0.6268,S2015,2015,2026-01-24,no,yes,0.00288,no,,no
+12a,,lower,2,$0.6277$,0.6277,GJ2020,2020,2026-01-24,no,yes,0.00143586,no,,no
+13a,Moser's convex worm cover constant,upper,0,$\frac{\pi}{4}=0.7853981633\dots$,0.7853981633,Trivial,,2026-01-25,no,initial,,no,,no
+13a,Moser's convex worm cover constant,upper,1,$\frac{\pi}{8}=0.3926990816\dots$,0.3926990816,Wet1973,1973,2026-01-25,no,yes,0.5,no,,no
+13a,Moser's convex worm cover constant,upper,2,$0.34501$,0.34501,Wet1973,1973,2026-01-25,no,yes,0.121439,no,,no
+13a,Moser's convex worm cover constant,upper,3,$0.3214$,0.3214,G1972,1972,2026-01-25,no,yes,0.0684328,no,,no
+13a,Moser's convex worm cover constant,upper,4,$0.28610$,0.2861,GP1974,1974,2026-01-25,no,yes,0.109832,no,,no
+13a,Moser's convex worm cover constant,upper,5,$0.27524$,0.27524,NPL1992,1992,2026-01-25,no,yes,0.0379588,no,,no
+13a,Moser's convex worm cover constant,upper,6,$0.270911861$,0.270911861,Wan2006,2006,2026-01-25,no,yes,0.015725,no,,no
+13a,Moser's convex worm cover constant,upper,7,$\frac{\pi}{12}=0.2617993878\dots$,0.2617993878,PW2021,2021,2026-01-25,no,yes,0.0336363,no,,no
+13a,Moser's convex worm cover constant,lower,0,$0.2194$,0.2194,Wet1973,1973,2026-01-25,no,initial,,no,,no
+13a,Moser's convex worm cover constant,lower,1,$0.227498$,0.227498,KS2009,2009,2026-01-25,no,yes,0.0369098,no,,no
+13a,Moser's convex worm cover constant,lower,2,$0.232239$,0.232239,KPS2013,2013,2026-01-25,no,yes,0.0208397,no,,no
+13b,Lebesgue universal covering constant,upper,0,$$\frac{\pi}{3}=1.0471975512\dots$$,1.0471975512,Trivial,,2026-01-28,no,initial,,no,,no
+13b,Lebesgue universal covering constant,upper,1,$$\frac{\sqrt3}{2}=0.8660254038\dots$$,0.8660254038,Pal1920,1920,2026-01-28,no,yes,0.173007,no,,no
+13b,Lebesgue universal covering constant,upper,2,$$2-\frac{2}{\sqrt3}=0.8452994616\dots$$,0.8452994616,Pal1920,1920,2026-01-28,no,yes,0.0239323,no,,no
+13b,Lebesgue universal covering constant,upper,3,$$\le 0.844137708436$$,0.844137708436,Spr1936,1936,2026-01-28,no,yes,0.00137437,no,,no
+13b,Lebesgue universal covering constant,upper,4,$$\le 0.844137708398$$,0.844137708398,Han1992,1992,2026-01-28,no,yes,4.50164e-11,no,,no
+13b,Lebesgue universal covering constant,upper,5,$$\le 0.844115297128419059\dots$$,0.844115297128419,BBG2015,2015,2026-01-28,no,yes,2.65493e-05,no,,no
+13b,Lebesgue universal covering constant,upper,6,$$\le 0.8440935944$$,0.8440935944,Gib2018,2018,2026-01-28,no,yes,2.57106e-05,no,,no
+13b,Lebesgue universal covering constant,lower,0,$\frac{\pi}{4}=0.7853981634\dots$,0.7853981634,Trivial,,2026-01-25,no,initial,,no,,no
+13b,Lebesgue universal covering constant,lower,1,$0.8257$,0.8257,Elek1994,1994,2026-01-25,no,yes,0.0513139,no,,no
+13b,Lebesgue universal covering constant,lower,2,$0.8271$,0.8271,Elek1994,1994,2026-01-25,no,yes,0.00169553,no,,no
+13b,Lebesgue universal covering constant,lower,3,$0.832$,0.832,BS2005,2005,2026-01-25,no,yes,0.00592431,no,,no
+14a,Smallest $n$ for which the value of $BB(n)$ is undecidable,upper,0,7910,7910.0,YS2016,2016,2026-03-27,no,initial,,no,,no
+14a,Smallest $n$ for which the value of $BB(n)$ is undecidable,upper,1,1919,1919.0,O2016,2016,2026-01-25,no,yes,0.757396,no,,no
+14a,Smallest $n$ for which the value of $BB(n)$ is undecidable,upper,2,748,748.0,O2016,2016,2026-01-25,no,yes,0.610214,no,,no
+14a,Smallest $n$ for which the value of $BB(n)$ is undecidable,upper,3,745,745.0,R2023,2023,2026-01-25,no,yes,0.0040107,no,,no
+14a,Smallest $n$ for which the value of $BB(n)$ is undecidable,upper,4,432,432.0,W2025,2025,2026-01-25,no,yes,0.420134,no,,no
+14a,Smallest $n$ for which the value of $BB(n)$ is undecidable,lower,0,4,4.0,LS1965,1965,2026-01-25,no,initial,,no,,no
+14a,Smallest $n$ for which the value of $BB(n)$ is undecidable,lower,1,5,5.0,B1983,1983,2026-01-25,no,yes,0.25,no,,no
+14a,Smallest $n$ for which the value of $BB(n)$ is undecidable,lower,2,6,6.0,BB2025,2025,2026-01-25,no,yes,0.2,no,,no
+15a,Matrix multiplication exponent,upper,0,3,3.0,Trivial,,2026-01-23,no,initial,,no,,no
+15a,Matrix multiplication exponent,upper,1,$\log_2 7 \approx 2.8074$,2.8074,S1969,1969,2026-01-26,no,yes,0.0642,no,,no
+15a,Matrix multiplication exponent,upper,2,$\log_{70} 143640 \approx 2.7952$,2.7952,P1978,1978,2026-01-26,no,yes,0.00434566,no,,no
+15a,Matrix multiplication exponent,upper,3,$3 \log_{12} 10 \approx 2.7799$,2.7799,"BCRL1979, B1980",1979,2026-01-26,no,yes,0.00547367,no,,no
+15a,Matrix multiplication exponent,upper,4,$3 \log_{436} 196 \approx 2.6054$,2.6054,P1979,1979,2026-01-26,no,yes,0.062772,no,,no
+15a,Matrix multiplication exponent,upper,5,$\log_{48} 47216 \approx 2.7802$,2.7802,P1980,1980,2026-01-26,no,no,,no,,no
+15a,Matrix multiplication exponent,upper,6,$\log_{110} 140600 \approx 2.5218006$,2.5218006,S1981,1981,2026-01-26,no,yes,0.032087,no,,no
+15a,Matrix multiplication exponent,upper,7,$2.5161$,2.5161,P1981,1981,2026-01-26,no,yes,0.00226053,no,,no
+15a,Matrix multiplication exponent,upper,8,$2.5166$,2.5166,R1982,1982,2026-01-26,no,no,,no,,no
+15a,Matrix multiplication exponent,upper,9,$2.495548$,2.495548,CW1982,1982,2026-01-26,no,yes,0.0081682,no,,no
+15a,Matrix multiplication exponent,upper,10,$2.4785$,2.4785,S1987,1987,2026-01-26,no,yes,0.00683137,no,,no
+15a,Matrix multiplication exponent,upper,11,$2.375477$,2.375477,CW1990,1990,2026-01-26,no,yes,0.0415667,no,,no
+15a,Matrix multiplication exponent,upper,12,$2.41$,2.41,CKSU2005,2005,2026-01-26,no,no,,no,,no
+15a,Matrix multiplication exponent,upper,13,$2.373689703$,2.373689703,"S2010, DS2013",2010,2026-01-26,no,yes,0.000752395,no,,no
+15a,Matrix multiplication exponent,upper,14,$2.372873$,2.372873,"V2012, V2014",2012,2026-01-26,no,yes,0.000344065,no,,no
+15a,Matrix multiplication exponent,upper,15,$2.373$,2.373,Z2012,2012,2026-01-26,no,no,,no,,no
+15a,Matrix multiplication exponent,upper,16,$2.3728639$,2.3728639,LG2014,2014,2026-08-11,no,yes,3.83501e-06,no,,no
+15a,Matrix multiplication exponent,upper,17,$2.3728596$,2.3728596,AV2020,2020,2026-01-26,no,yes,1.81216e-06,no,,no
+15a,Matrix multiplication exponent,upper,18,$2.371866$,2.371866,DWZ2022,2022,2026-08-11,no,yes,0.000418735,no,,no
+15a,Matrix multiplication exponent,upper,19,$2.371552$,2.371552,VXXZ2023,2023,2026-08-11,no,yes,0.000132385,no,,no
+15a,Matrix multiplication exponent,upper,20,$2.371339$,2.371339,ADVXXZ2024,2024,2026-08-11,no,yes,8.98146e-05,no,,no
+15a,Matrix multiplication exponent,upper,21,$2.371177$,2.371177,DEKMRSZAWB2026,2026,2026-08-23,no,yes,6.83158e-05,yes,AlphaEvolve,yes
+15a,Matrix multiplication exponent,lower,0,$2$,2.0,Trivial,,2026-01-22,no,initial,,no,,no
+15b,Dual matrix multiplication exponent,upper,0,$1$,1.0,CLLZ2025,2025,2026-03-02,no,initial,,no,,no
+15b,Dual matrix multiplication exponent,lower,0,$0$,0.0,,,2026-02-26,no,initial,,no,,no
+15b,Dual matrix multiplication exponent,lower,1,$0.172$,0.172,LGU2018,2018,2026-03-02,no,yes,,no,,no
+15b,Dual matrix multiplication exponent,lower,2,$0.29462$,0.29462,LG2012,2012,2026-03-02,no,yes,0.712907,no,,no
+15b,Dual matrix multiplication exponent,lower,3,$0.30298$,0.30298,LG2012,2012,2026-03-02,no,yes,0.0283755,no,,no
+15b,Dual matrix multiplication exponent,lower,4,$0.31389$,0.31389,LGU2018,2018,2026-03-02,no,yes,0.036009,no,,no
+15b,Dual matrix multiplication exponent,lower,5,$0.321334$,0.321334,WXXZ2024,2024,2026-03-02,no,yes,0.0237153,no,,no
+16a,Brezis–Gallouet–Wainger remainder constant on the 2D torus,upper,0,$\approx 2.15627$,2.15627,BDZ2013,2013,2026-01-25,no,initial,,no,,no
+16a,Brezis–Gallouet–Wainger remainder constant on the 2D torus,lower,0,$\frac{\beta + \pi}{\pi} \approx 1.82283$,1.82283,BDZ2013,2013,2026-01-25,no,initial,,no,,no
+17a,Exponential growth constant for diagonal Ramsey numbers,upper,0,$4$,4.0,ES1935,1935,2026-01-25,no,initial,,no,,no
+17a,Exponential growth constant for diagonal Ramsey numbers,upper,1,$4 - 2^{-7} = 4 - \frac{1}{128} = 3.9921875$,3.9921875,CGMS2023,2023,2026-01-25,no,yes,0.00195312,no,,no
+17a,Exponential growth constant for diagonal Ramsey numbers,upper,2,$4 e^{-0.14/e} = 3.7992027396\dots$,3.7992027396,GNNW2024,2024,2026-01-25,no,yes,0.0483406,no,,no
+17a,Exponential growth constant for diagonal Ramsey numbers,upper,3,$3.791993699438612 < 3.792$,3.791993699438612,Gri26,2026,2026-07-17,no,yes,0.00189751,no,,no
+17a,Exponential growth constant for diagonal Ramsey numbers,lower,0,$\sqrt{2} = 1.4142135623\dots$,1.4142135623,Erd1947,1947,2026-01-25,no,initial,,no,,no
+18a,Marton's conjecture (Polynomial Freiman-Ruzsa) constant,upper,0,$7+\sqrt{17} = 11.123\dots$,11.123,GGMT2025,2025,2026-01-25,no,initial,,no,,no
+18a,Marton's conjecture (Polynomial Freiman-Ruzsa) constant,upper,1,$9$,9.0,L2024,2024,2026-01-25,no,yes,0.190866,no,,no
+18a,Marton's conjecture (Polynomial Freiman-Ruzsa) constant,lower,0,$1$,1.0,Trivial,,2026-01-22,no,initial,,no,,no
+19a,The Berry–Esseen constant,upper,0,$0.82$,0.82,Z1967,1967,2026-01-25,no,initial,,no,,no
+19a,The Berry–Esseen constant,upper,1,$0.7975$,0.7975,vB1972,1972,2026-01-25,no,yes,0.027439,no,,no
+19a,The Berry–Esseen constant,upper,2,$0.7655$,0.7655,Shi1986,1986,2026-01-25,no,yes,0.0401254,no,,no
+19a,The Berry–Esseen constant,upper,3,$0.7056$,0.7056,She2006,2006,2026-01-25,no,yes,0.0782495,no,,no
+19a,The Berry–Esseen constant,upper,4,$0.5129$,0.5129,KS2009,2009,2026-01-25,no,yes,0.273101,no,,no
+19a,The Berry–Esseen constant,upper,5,$0.4785$,0.4785,Tyu2009,2009,2026-01-25,no,yes,0.0670696,no,,no
+19a,The Berry–Esseen constant,upper,6,$0.4748$,0.4748,She2011,2011,2026-01-25,no,yes,0.0077325,no,,no
+19a,The Berry–Esseen constant,upper,7,$0.4690$,0.469,She2013,2013,2026-01-25,no,yes,0.0122157,no,,no
+19a,The Berry–Esseen constant,upper,8,$0.4395^*$,0.4395,XL2026,2026,2026-09-26,yes,yes,0.0628998,no,,no
+19a,The Berry–Esseen constant,upper,9,$0.423^*$,0.423,Lin2026,2026,2026-09-26,yes,yes,0.0375427,no,,no
+19a,The Berry–Esseen constant,lower,0,$c_{E} := \dfrac{\sqrt{10}+3}{6\sqrt{2\pi}} \approx 0.4097321837$,0.4097321837,E1956,1956,2026-01-26,no,initial,,no,,no
+1a,An autocorrelation constant related to Sidon sets,upper,0,$\pi/2 = 1.5707963\dots$,1.5707963,SS2002,2002,2026-09-04,no,initial,,no,,no
+1a,An autocorrelation constant related to Sidon sets,upper,1,$1.50992$,1.50992,MV2009,2009,2026-01-22,no,yes,0.0387551,no,,no
+1a,An autocorrelation constant related to Sidon sets,upper,2,$1.5053$,1.5053,GGSWT2025,2025,2026-01-22,no,yes,0.00305976,yes,AlphaEvolve,yes
+1a,An autocorrelation constant related to Sidon sets,upper,3,$1.503164$,1.503164,GGSWT2025,2025,2026-01-23,no,yes,0.00141899,yes,AlphaEvolve,yes
+1a,An autocorrelation constant related to Sidon sets,upper,4,$1.503133$,1.503133,WSZXRYHHMPCHCWDS2025,2025,2026-01-23,no,yes,2.06232e-05,yes,ThetaEvolve,yes
+1a,An autocorrelation constant related to Sidon sets,upper,5,$1.503871$,1.503871,YLTLYSTYLLGDHZSWZSHMELCZX2026,2026,2026-04-29,no,no,,yes,SimpleTES,yes
+1a,An autocorrelation constant related to Sidon sets,upper,6,$1.502870$,1.50287,YKLBMWKCZGS2026,2026,2026-04-29,no,yes,0.000174968,yes,TTT-Discover,yes
+1a,An autocorrelation constant related to Sidon sets,upper,7,$1.502862$,1.502862,T2026,2026,2026-04-29,no,yes,5.32315e-06,yes,EinsteinArena; AI,yes
+1a,An autocorrelation constant related to Sidon sets,lower,0,$1$,1.0,Trivial,,2026-01-22,no,initial,,no,,no
+1a,An autocorrelation constant related to Sidon sets,lower,1,$1.182778$,1.182778,MO2004,2004,2026-01-22,no,yes,0.182778,no,,no
+1a,An autocorrelation constant related to Sidon sets,lower,2,$1.262$,1.262,MO2009,2009,2026-01-22,no,yes,0.0669796,no,,no
+1a,An autocorrelation constant related to Sidon sets,lower,3,$1.2748$,1.2748,MV2009,2009,2026-01-22,no,yes,0.0101426,no,,no
+1a,An autocorrelation constant related to Sidon sets,lower,4,$1.28$,1.28,CS2017,2017,2026-01-23,no,yes,0.00407907,no,,no
+1a,An autocorrelation constant related to Sidon sets,lower,5,$1.2802$,1.2802,IX2026,2026,2026-07-01,no,yes,0.00015625,no,,no
+1a,An autocorrelation constant related to Sidon sets,lower,6,$1.292*$,1.292,PBV2026,2026,2026-06-13,yes,yes,0.00921731,no,,no
+1b,Erdős minimum overlap constant,upper,0,$1/2=0.5$,0.5,E1955,1955,2026-01-24,no,initial,,no,,no
+1b,Erdős minimum overlap constant,upper,1,$4/9=0.4444\dots$,0.4444,Erdős (unpublished),,2026-01-22,no,yes,0.1112,no,,no
+1b,Erdős minimum overlap constant,upper,2,$5/12 = 0.41666\dots$,0.41666,MRS1956,1956,2026-01-24,no,yes,0.0624212,no,,no
+1b,Erdős minimum overlap constant,upper,3,$0.4$,0.4,MRS1956,1956,2026-01-22,no,yes,0.0399846,no,,no
+1b,Erdős minimum overlap constant,upper,4,$0.385694$,0.385694,"Haugland (unpublished, 1993)",1993,2026-01-24,no,yes,0.035765,no,,no
+1b,Erdős minimum overlap constant,upper,5,$0.382002$,0.382002,H1996,1996,2026-01-24,no,yes,0.00957236,no,,no
+1b,Erdős minimum overlap constant,upper,6,$0.380926$,0.380926,H2016,2016,2026-09-04,no,yes,0.00281674,no,,no
+1b,Erdős minimum overlap constant,upper,7,$0.380924$,0.380924,GGSWT2025,2025,2026-01-22,no,yes,5.25036e-06,yes,AlphaEvolve,yes
+1b,Erdős minimum overlap constant,upper,8,$0.380876$,0.380876,YKLBMWKCZGS2026,2026,2026-01-22,no,yes,0.000126009,yes,TTT-Discover,yes
+1b,Erdős minimum overlap constant,upper,9,$0.380871$,0.380871,T2026,2026,2026-04-29,no,yes,1.31276e-05,yes,EinsteinArena; AI,yes
+1b,Erdős minimum overlap constant,upper,10,$0.380868$,0.380868,YLTLYSTYLLGDHZSWZSHMELCZX2026,2026,2026-04-29,no,yes,7.87668e-06,yes,SimpleTES,yes
+1b,Erdős minimum overlap constant,lower,0,$1/4=0.25$,0.25,E1955,1955,2026-01-22,no,initial,,no,,no
+1b,Erdős minimum overlap constant,lower,1,$1-1/\sqrt{2} \approx 0.292893$,0.292893,"Scherk (unpublished, 1955)",1955,2026-01-24,no,yes,0.171572,no,,no
+1b,Erdős minimum overlap constant,lower,2,$(4-\sqrt{6})/5 \approx 0.310102$,0.310102,S1958,1958,2026-09-04,no,yes,0.0587552,no,,no
+1b,Erdős minimum overlap constant,lower,3,$\sqrt{4-\sqrt{15}} \approx 0.356393$,0.356393,M1959,1959,2026-01-22,no,yes,0.149277,no,,no
+1b,Erdős minimum overlap constant,lower,4,$0.379005$,0.379005,W2022,2022,2026-01-22,no,yes,0.0634468,no,,no
+20a,The thin shell conjecture (variance of $|X|^2$),upper,0,$\sigma_n \le O\left(\sqrt{\frac{n}{\log n}}\right)$,,K2007a,2007,2026-01-25,no,initial,,no,,no
+20a,The thin shell conjecture (variance of $|X|^2$),upper,1,$\sigma_n \le O\left(n^{2/5+o(1)}\right)$,,K2007b,2007,2026-01-25,no,assumed,,no,,no
+20a,The thin shell conjecture (variance of $|X|^2$),upper,2,$\sigma_n \le O(n^{3/8})$,,Fle2010,2010,2026-01-25,no,assumed,,no,,no
+20a,The thin shell conjecture (variance of $|X|^2$),upper,3,$\sigma_n \le O(n^{1/3})$,,GM2011,2011,2026-01-25,no,assumed,,no,,no
+20a,The thin shell conjecture (variance of $|X|^2$),upper,4,$\sigma_n \le O(n^{1/4})$,,LV2017,2017,2026-01-25,no,assumed,,no,,no
+20a,The thin shell conjecture (variance of $|X|^2$),upper,5,$\sigma_n \le \exp\bigl((\log n)^{1/2+o(1)}\bigr)=n^{o(1)}$,,Che2021,2021,2026-01-25,no,assumed,,no,,no
+20a,The thin shell conjecture (variance of $|X|^2$),upper,6,$\sigma_n \le O(\log^4 n)$,,KL2022,2022,2026-01-25,no,assumed,,no,,no
+20a,The thin shell conjecture (variance of $|X|^2$),upper,7,$\sigma_n \le O(\log^{2.23\ldots} n)$,,JLV2022,2022,2026-01-25,no,assumed,,no,,no
+20a,The thin shell conjecture (variance of $|X|^2$),upper,8,$\sigma_n \le O(\sqrt{\log n})$,,K2023,2023,2026-01-25,no,assumed,,no,,no
+20a,The thin shell conjecture (variance of $|X|^2$),upper,9,$\sigma_n \le O(\log\log n)$,,Gua2024,2024,2026-01-25,no,assumed,,no,,no
+20a,The thin shell conjecture (variance of $|X|^2$),upper,10,$\sigma_n \le O(1)$ (and in fact $\mathrm{Var}(\lvert X\rvert^2)\le C n$),,KL2025,2025,2026-01-25,no,assumed,,no,,no
+20a,The thin shell conjecture (variance of $|X|^2$),lower,0,$0$,0.0,Trivial,,2026-01-23,no,initial,,no,,no
+20a,The thin shell conjecture (variance of $|X|^2$),lower,1,$4/5 = 0.8$,0.8,KL2025,2025,2026-01-25,no,yes,,no,,no
+20a,The thin shell conjecture (variance of $|X|^2$),lower,2,$2$,2.0,KL2025,2025,2026-01-25,no,yes,1.5,no,,no
+20b,The isotropic constant of a log-concave probability measure,upper,0,"$L_{n}^{\mathrm{body}} \le C\,n^{1/4}\log n$",,Bou1991,1991,2026-01-26,no,initial,,no,,no
+20b,The isotropic constant of a log-concave probability measure,upper,1,"$L_{n}^{\mathrm{body}} \le C\,n^{1/4}$",,K2006,2006,2026-01-26,no,assumed,,no,,no
+20b,The isotropic constant of a log-concave probability measure,upper,2,"$L_{n}^{\mathrm{body}} \le \exp\big(C\sqrt{\log n}\,\log\log n\big)$",,Che2021,2021,2026-01-26,no,assumed,,no,,no
+20b,The isotropic constant of a log-concave probability measure,upper,3,"$L_{n}^{\mathrm{body}} \le C\,(\log n)^4$",,KL2022,2022,2026-01-26,no,assumed,,no,,no
+20b,The isotropic constant of a log-concave probability measure,upper,4,"$L_{n}^{\mathrm{body}} \le C\,(\log n)^{2.223\ldots}$",,JLV2022,2022,2026-01-26,no,assumed,,no,,no
+20b,The isotropic constant of a log-concave probability measure,upper,5,"$L_{n}^{\mathrm{body}} \le C\,(\log n)^{2.082\ldots}$",,K2023,2023,2026-01-26,no,assumed,,no,,no
+20b,The isotropic constant of a log-concave probability measure,upper,6,"$L_{n}^{\mathrm{body}} \le C\,\sqrt{\log n}$",,K2023,2023,2026-01-26,no,assumed,,no,,no
+20b,The isotropic constant of a log-concave probability measure,upper,7,"$L_{n}^{\mathrm{body}} \le C\,\log\log n$",,Gua2024,2024,2026-01-26,no,assumed,,no,,no
+20b,The isotropic constant of a log-concave probability measure,upper,8,$C_{20b}<\infty$ (dimension-free),,KL2024,2024,2026-01-27,no,assumed,,no,,no
+20b,The isotropic constant of a log-concave probability measure,lower,0,$C_{20b}\ge 1/e \approx 0.367879$,0.367879,Classical,,2026-01-27,no,initial,,no,,no
+20b,The isotropic constant of a log-concave probability measure,lower,1,$C_{20b}\ge 1/\sqrt{12}\approx 0.288675$,0.288675,Classical,,2026-01-27,no,no,,no,,no
+20c,The KLS (Kannan–Lovász–Simonovits) constant for log-concave measures,upper,0,$\psi_n \le C\sqrt{n}$,,KLS1995,1995,2026-01-27,no,initial,,no,,no
+20c,The KLS (Kannan–Lovász–Simonovits) constant for log-concave measures,upper,1,$\psi_n \le C n^{1/4}$,,LV2024,2024,2026-01-27,no,assumed,,no,,no
+20c,The KLS (Kannan–Lovász–Simonovits) constant for log-concave measures,upper,2,"$\psi_n \le \exp\big(C\sqrt{\log n}\,\log\log n\big)$",,Che2021,2021,2026-01-31,no,assumed,,no,,no
+20c,The KLS (Kannan–Lovász–Simonovits) constant for log-concave measures,upper,3,$\psi_n \le C(\log n)^5$,,KL2022,2022,2026-01-27,no,assumed,,no,,no
+20c,The KLS (Kannan–Lovász–Simonovits) constant for log-concave measures,upper,4,$\psi_n \le C(\log n)^{3.2226\ldots}$,,JLV2022,2022,2026-01-27,no,assumed,,no,,no
+20c,The KLS (Kannan–Lovász–Simonovits) constant for log-concave measures,upper,5,$\psi_n \le C(\log n)^{3.082\ldots}$,,K2023,2023,2026-01-27,no,assumed,,no,,no
+20c,The KLS (Kannan–Lovász–Simonovits) constant for log-concave measures,upper,6,$\psi_n \le C\sqrt{\log n}$,,K2023,2023,2026-01-27,no,assumed,,no,,no
+20c,The KLS (Kannan–Lovász–Simonovits) constant for log-concave measures,lower,0,$\sqrt{\pi/2} \approx 1.25331$,1.25331,Classical,,2026-01-27,no,initial,,no,,no
+21a,de Bruijn–Newman constant,upper,0,0.5,0.5,,,2026-01-25,no,initial,,no,,no
+21a,de Bruijn–Newman constant,upper,1,< 0.5,0.5,KKL2009,2009,2026-01-25,no,yes,0,no,,no
+21a,de Bruijn–Newman constant,upper,2,0.22,0.22,P2019,2019,2026-01-25,no,yes,0.56,no,,no
+21a,de Bruijn–Newman constant,upper,3,0.2,0.2,PT2021,2021,2026-01-25,no,yes,0.0909091,no,,no
+21a,de Bruijn–Newman constant,upper,4,0.1965,0.1965,MI2026,2026,2026-06-21,no,yes,0.0175,no,,no
+21a,de Bruijn–Newman constant,upper,5,0.1875,0.1875,MI2026b,2026,2026-07-17,no,yes,0.0458015,no,,no
+21a,de Bruijn–Newman constant,lower,0,$-50$,-50.0,CNV1987,1987,2026-01-25,no,initial,,no,,no
+21a,de Bruijn–Newman constant,lower,1,$-5$,-5.0,RH1990,1990,2026-01-25,no,yes,0.9,no,,no
+21a,de Bruijn–Newman constant,lower,2,$-0.0991$,-0.0991,CRV1991,1991,2026-01-25,no,yes,0.98018,no,,no
+21a,de Bruijn–Newman constant,lower,3,$-5.895 \cdot 10 ^ {-9}$,-5.895e-09,COSV1993,1993,2026-01-25,no,yes,1,no,,no
+21a,de Bruijn–Newman constant,lower,4,$-2.7 \cdot 10 ^ {-9}$,-2.7e-09,O2000,2000,2026-01-25,no,yes,0.541985,no,,no
+21a,de Bruijn–Newman constant,lower,5,$-1.1 \cdot 10 ^{-11}$,-1.1e-11,SGD2011,2011,2026-01-25,no,yes,0.995926,no,,no
+21a,de Bruijn–Newman constant,lower,6,0,0.0,RT2020,2020,2026-01-25,no,yes,1,no,,no
+22a,Tight knot constant,upper,0,12.81,12.81,SDKP1998,1998,2026-01-26,no,initial,,no,,no
+22a,Tight knot constant,upper,1,12.63,12.63,ACPR2011,2011,2026-01-26,no,yes,0.0140515,no,,no
+22a,Tight knot constant,upper,2,10.76,10.76,KM2021,2021,2026-01-26,no,yes,0.14806,no,,no
+22a,Tight knot constant,upper,3,10.02,10.02,Klotz2026,2026,2026-03-04,no,yes,0.0687732,no,,no
+22a,Tight knot constant,lower,0,0.418,0.418,DE1998,1998,2026-01-26,no,initial,,no,,no
+22a,Tight knot constant,lower,1,$\left(\frac{4\pi}{11}\right)^{3/4}\approx 1.105$,1.105,BS1999,1999,2026-01-26,no,yes,1.64354,no,,no
+22b,Tight alternating knot constant,upper,0,$2\pi+2\approx 8.28$,8.28,Trivial,,2026-03-04,no,initial,,no,,no
+22b,Tight alternating knot constant,upper,1,8.50,8.5,Olsen2013,2013,2026-09-04,no,no,,no,,no
+22b,Tight alternating knot constant,upper,2,7.63,7.63,Huh2018,2018,2026-01-26,no,yes,0.0785024,no,,no
+22b,Tight alternating knot constant,upper,3,$1+\pi\sqrt{4+\frac{1}{\pi^2}}\approx 7.36$,7.36,Klotz2021,2021,2026-01-26,no,yes,0.0353866,no,,no
+22b,Tight alternating knot constant,upper,4,7.31,7.31,Kim2024,2024,2026-01-26,no,yes,0.00679348,no,,no
+22b,Tight alternating knot constant,lower,0,$\frac{1}{59.5}\approx 0.017$,0.017,Diao2024,2024,2026-01-26,no,initial,,no,,no
+23a,Smallest unsolved instance of the Hadamard conjecture,upper,0,$\infty$,,Trivial,,2026-01-26,no,initial,,no,,no
+23a,Smallest unsolved instance of the Hadamard conjecture,lower,0,$4$,4.0,Trivial,,2026-01-26,no,initial,,no,,no
+23a,Smallest unsolved instance of the Hadamard conjecture,lower,1,$668$,668.0,CP2024,2024,2026-01-26,no,yes,166,no,,no
+23b,Rate at which $\kappa(n)$ approaches $1$,upper,0,$1$,1.0,AJM2025,2025,2026-02-03,no,initial,,no,,no
+23b,Rate at which $\kappa(n)$ approaches $1$,lower,0,$0$,0.0,Trivial,,2026-01-23,no,initial,,no,,no
+23b,Rate at which $\kappa(n)$ approaches $1$,lower,1,$17/92 \approx 0.18478$,0.18478,AJM2025,2025,2026-02-03,no,yes,,no,,no
+23c,Asymptotic counting exponent for partial Hadamard matrices,upper,0,$12$,12.0,DL2010,2010,2026-04-04,no,initial,,no,,no
+23c,Asymptotic counting exponent for partial Hadamard matrices,upper,1,$4$,4.0,Can2011,2011,2026-04-04,no,yes,0.666667,no,,no
+23c,Asymptotic counting exponent for partial Hadamard matrices,upper,2,$3$,3.0,Davis2026,2026,2026-04-04,no,yes,0.25,no,,no
+23c,Asymptotic counting exponent for partial Hadamard matrices,lower,0,$1$,1.0,DL2010,2010,2026-04-04,no,initial,,no,,no
+24a,Komlós discrepancy constant,upper,0,$n$,,Trivial,,2026-01-27,no,initial,,no,,no
+24a,Komlós discrepancy constant,upper,1,$O(\log n)$,,Bec1981,1981,2026-01-27,no,assumed,,no,,no
+24a,Komlós discrepancy constant,upper,2,$O(\sqrt{\log n})$,,Ban1998,1998,2026-01-27,no,assumed,,no,,no
+24a,Komlós discrepancy constant,upper,3,$O(\sqrt{\log n})$ (poly-time),,BDG2019,2019,2026-01-27,no,assumed,,no,,no
+24a,Komlós discrepancy constant,upper,4,$\widetilde{O}(\log^{1/4} n)$,,BJ2025,2025,2026-01-27,no,assumed,,no,,no
+24a,Komlós discrepancy constant,lower,0,$1$,1.0,Trivial,,2026-01-22,no,initial,,no,,no
+24a,Komlós discrepancy constant,lower,1,$1+\sqrt{2}$,,Kun2023,2023,2026-01-27,no,assumed,,no,,no
+25a,Mahler volume product constant,upper,0,$4$,4.0,Trivial,,2026-01-26,no,initial,,no,,no
+25a,Mahler volume product constant,lower,0,$c>0$ (non-explicit),,BM1987,1987,2026-01-27,no,initial,,no,,no
+25a,Mahler volume product constant,lower,1,$\pi^3/16 \approx 1.9379$,1.9379,N2012,2012,2026-01-27,no,assumed,,no,,no
+25a,Mahler volume product constant,lower,2,$\pi \approx 3.1416$,3.1416,K2008,2008,2026-01-27,no,yes,0.621136,no,,no
+26a,Bohnenblust--Hille constant on the Boolean cube,upper,0,$\infty$,,Trivial,,2026-01-26,no,initial,,no,,no
+26a,Bohnenblust--Hille constant on the Boolean cube,lower,0,$2$,2.0,ADGP2025,2025,2026-01-27,no,initial,,no,,no
+26b,Multilinear Bohnenblust--Hille constant (real),upper,0,$\infty$,,Trivial,,2026-01-26,no,initial,,no,,no
+26b,Multilinear Bohnenblust--Hille constant (real),lower,0,$2$,2.0,DMPSS2014,2014,2026-01-28,no,initial,,no,,no
+27a,Chromatic number of the plane,upper,0,$7$,7.0,Had1945,1945,2026-01-27,no,initial,,no,,no
+27a,Chromatic number of the plane,lower,0,$3$,3.0,Trivial,,2026-01-22,no,initial,,no,,no
+27a,Chromatic number of the plane,lower,1,$4$,4.0,MM1961,1961,2026-01-27,no,yes,0.333333,no,,no
+27a,Chromatic number of the plane,lower,2,$5$,5.0,deG2018,2018,2026-01-27,no,yes,0.25,no,,no
+27b,Maximum Chromatic Number of Biplanar Graphs,upper,0,12,12.0,R1959,1959,2026-01-31,no,initial,,no,,no
+27b,Maximum Chromatic Number of Biplanar Graphs,lower,0,8,8.0,R1959,1959,2026-01-31,no,initial,,no,,no
+27b,Maximum Chromatic Number of Biplanar Graphs,lower,1,9,9.0,G1980,1980,2026-01-31,no,yes,0.125,no,,no
+28a,Smallest dimension in which Borsuk’s conjecture fails,upper,0,$1325$,1325.0,KK1993,1993,2026-01-29,no,initial,,no,,no
+28a,Smallest dimension in which Borsuk’s conjecture fails,upper,1,$946$,946.0,N1994,1994,2026-01-29,no,yes,0.286038,no,,no
+28a,Smallest dimension in which Borsuk’s conjecture fails,upper,2,$561$,561.0,R1997,1997,2026-01-29,no,yes,0.406977,no,,no
+28a,Smallest dimension in which Borsuk’s conjecture fails,upper,3,$560$,560.0,Wei2000,2000,2026-01-29,no,yes,0.00178253,no,,no
+28a,Smallest dimension in which Borsuk’s conjecture fails,upper,4,$323$,323.0,Hin2002,2002,2026-01-29,no,yes,0.423214,no,,no
+28a,Smallest dimension in which Borsuk’s conjecture fails,upper,5,$321$,321.0,Pik2002,2002,2026-01-29,no,yes,0.00619195,no,,no
+28a,Smallest dimension in which Borsuk’s conjecture fails,upper,6,$298$,298.0,HR2003,2003,2026-01-29,no,yes,0.0716511,no,,no
+28a,Smallest dimension in which Borsuk’s conjecture fails,upper,7,$65$,65.0,Bon2014,2014,2026-01-29,no,yes,0.781879,no,,no
+28a,Smallest dimension in which Borsuk’s conjecture fails,upper,8,$64$,64.0,JB2014,2014,2026-01-29,no,yes,0.0153846,no,,no
+28a,Smallest dimension in which Borsuk’s conjecture fails,upper,9,$63$,63.0,Gri2026,2026,2026-05-29,no,yes,0.015625,no,,no
+28a,Smallest dimension in which Borsuk’s conjecture fails,lower,0,$4$,4.0,Per1947,1947,2026-01-29,no,initial,,no,,no
+29a,Kissing number in dimension 5,upper,0,$48$,48.0,Cox1963,1963,2026-01-29,no,initial,,no,,no
+29a,Kissing number in dimension 5,upper,1,$46.345$,46.345,OS1979,1979,2026-01-29,no,yes,0.0344792,no,,no
+29a,Kissing number in dimension 5,upper,2,$45$,45.0,BV2008,2008,2026-01-29,no,yes,0.0290215,no,,no
+29a,Kissing number in dimension 5,upper,3,$44$,44.0,MV2009,2009,2026-01-29,no,yes,0.0222222,no,,no
+29a,Kissing number in dimension 5,lower,0,$10$,10.0,,,2026-01-28,no,initial,,no,,no
+29a,Kissing number in dimension 5,lower,1,$40$,40.0,KZ1873,1873,2026-01-29,no,yes,3,no,,no
+2a,The Crouzeix constant,upper,0,$11.08$,11.08,C2007,2007,2026-01-25,no,initial,,no,,no
+2a,The Crouzeix constant,upper,1,$1+\sqrt{2} \approx 2.41421$,2.41421,CP2017,2017,2026-01-25,no,yes,0.782111,no,,no
+2a,The Crouzeix constant,upper,2,$2$,2.0,Jin2026,2026,2026-08-12,no,yes,0.171572,no,,no
+2a,The Crouzeix constant,upper,3,$2$,2.0,LS2026,2026,2026-08-12,no,no,,no,,no
+2a,The Crouzeix constant,lower,0,$1$,1.0,Trivial,,2026-01-22,no,initial,,no,,no
+2a,The Crouzeix constant,lower,1,$2$,2.0,C2007,2007,2026-01-25,no,yes,1,no,,no
+30a,Stanley–Wilf limit for the permutation pattern 1324,upper,0,$288$,288.0,B04,2004,2026-01-29,no,initial,,no,,no
+30a,Stanley–Wilf limit for the permutation pattern 1324,upper,1,$16$,16.0,CJS12,2012,2026-01-29,no,yes,0.944444,no,,no
+30a,Stanley–Wilf limit for the permutation pattern 1324,upper,2,$13.93$,13.93,B14a,2014,2026-01-29,no,yes,0.129375,no,,no
+30a,Stanley–Wilf limit for the permutation pattern 1324,upper,3,$13.74$,13.74,B14b,2014,2026-01-29,no,yes,0.0136396,no,,no
+30a,Stanley–Wilf limit for the permutation pattern 1324,upper,4,$13.5$,13.5,BBEPP2017,2017,2026-01-29,no,yes,0.0174672,no,,no
+30a,Stanley–Wilf limit for the permutation pattern 1324,lower,0,$9$,9.0,B05,2005,2026-01-29,no,initial,,no,,no
+30a,Stanley–Wilf limit for the permutation pattern 1324,lower,1,$9.47$,9.47,AERWZ,,2026-01-29,no,yes,0.0522222,no,,no
+30a,Stanley–Wilf limit for the permutation pattern 1324,lower,2,$9.81$,9.81,Bev,,2026-01-29,no,yes,0.0359029,no,,no
+30a,Stanley–Wilf limit for the permutation pattern 1324,lower,3,$10.27$,10.27,BBEPP2017,2017,2026-01-29,no,yes,0.0468909,no,,no
+31a,Chvátal–Sankoff constant for a binary alphabet,upper,0,$1$,1.0,Trivial,,2026-01-22,no,initial,,no,,no
+31a,Chvátal–Sankoff constant for a binary alphabet,upper,1,$0.837623$,0.837623,DP1995,1995,2026-01-28,no,yes,0.162377,no,,no
+31a,Chvátal–Sankoff constant for a binary alphabet,upper,2,$0.826280$,0.82628,L2009,2009,2026-01-28,no,yes,0.0135419,no,,no
+31a,Chvátal–Sankoff constant for a binary alphabet,lower,0,$0$,0.0,Trivial,,2026-01-23,no,initial,,no,,no
+31a,Chvátal–Sankoff constant for a binary alphabet,lower,1,$> 0$,0.0,CS1975,1975,2026-01-28,no,yes,,no,,no
+31a,Chvátal–Sankoff constant for a binary alphabet,lower,2,$0.773911$,0.773911,D1994,1994,2026-01-28,no,yes,,no,,no
+31a,Chvátal–Sankoff constant for a binary alphabet,lower,3,$0.788071$,0.788071,L2009,2009,2026-01-28,no,yes,0.0182967,no,,no
+31a,Chvátal–Sankoff constant for a binary alphabet,lower,4,$0.792665992$,0.792665992,H2024,2024,2026-01-28,no,yes,0.00583068,no,,no
+31a,Chvátal–Sankoff constant for a binary alphabet,lower,5,$0.79970$,0.7997,AA2026,2026,2026-03-04,no,yes,0.00887386,yes,AI; agent,yes
+32a,Constant term of one-shot channel simulation,upper,0,$<\infty$,,HJMR07,2007,2026-01-28,no,initial,,no,,no
+32a,Constant term of one-shot channel simulation,upper,1,$3.871$,3.871,LEG18,2018,2026-01-28,no,assumed,,no,,no
+32a,Constant term of one-shot channel simulation,upper,2,$3.732$,3.732,LA21,2021,2026-01-28,no,yes,0.035908,no,,no
+32a,Constant term of one-shot channel simulation,upper,3,$3.45$,3.45,FT23,2023,2026-01-28,no,yes,0.0755627,no,,no
+32a,Constant term of one-shot channel simulation,upper,4,$2$,2.0,Li24b,2024,2026-01-28,no,yes,0.42029,no,,no
+32a,Constant term of one-shot channel simulation,upper,5,$\sum_{k=1}^{\infty}2^{-k-1}k\log_{2}k-\log_{2}\log_{2}e \approx 0.76$,0.76,Li25,2025,2026-01-28,no,yes,0.62,no,,no
+32a,Constant term of one-shot channel simulation,lower,0,$>-\infty$,,BG14,2014,2026-01-28,no,initial,,no,,no
+32a,Constant term of one-shot channel simulation,lower,1,$-1$,-1.0,LEG18,2018,2026-01-28,no,assumed,,no,,no
+32a,Constant term of one-shot channel simulation,lower,2,$-\log_{2}\log_{2}e\approx-0.53$,-0.53,Li25,2025,2026-01-28,no,yes,0.47,no,,no
+33a,Ihara constant over $\mathbf{F}_2$,upper,0,$2\sqrt2 \approx 2.82843$,2.82843,Classical (Weil bound),,2026-01-28,no,initial,,no,,no
+33a,Ihara constant over $\mathbf{F}_2$,upper,1,$\sqrt2-1 \approx 0.41421$,0.41421,DV1983,1983,2026-01-28,no,yes,0.853555,no,,no
+33a,Ihara constant over $\mathbf{F}_2$,lower,0,$0$,0.0,Trivial,,2026-01-23,no,initial,,no,,no
+33a,Ihara constant over $\mathbf{F}_2$,lower,1,$2/9 \approx 0.22222$,0.22222,Ser1983,1983,2026-01-28,no,yes,,no,,no
+33a,Ihara constant over $\mathbf{F}_2$,lower,2,$81/317 \approx 0.25552$,0.25552,NX1998,1998,2026-01-28,no,yes,0.149851,no,,no
+33a,Ihara constant over $\mathbf{F}_2$,lower,3,$97/376 \approx 0.25798$,0.25798,XY2007,2007,2026-01-28,no,yes,0.00962743,no,,no
+33a,Ihara constant over $\mathbf{F}_2$,lower,4,$39/129 \approx 0.30233$,0.30233,DM2013,2013,2026-01-28,no,yes,0.171913,no,,no
+33a,Ihara constant over $\mathbf{F}_2$,lower,5,$0.316999\ldots$,0.316999,DM2013,2013,2026-01-28,no,yes,0.0485198,no,,no
+34a,Falconer distance problem in $\mathbf{R}^2$,upper,0,$3/2=1.5$,1.5,Fal1986,1986,2026-01-29,no,initial,,no,,no
+34a,Falconer distance problem in $\mathbf{R}^2$,upper,1,$4/3\approx 1.3333$,1.3333,Wol1999,1999,2026-01-29,no,yes,0.111133,no,,no
+34a,Falconer distance problem in $\mathbf{R}^2$,upper,2,$5/4=1.25$,1.25,GIOW2018,2018,2026-01-29,no,yes,0.0624766,no,,no
+34a,Falconer distance problem in $\mathbf{R}^2$,lower,0,$0$,0.0,Trivial,,2026-01-23,no,initial,,no,,no
+34a,Falconer distance problem in $\mathbf{R}^2$,lower,1,$1$,1.0,Fal1986,1986,2026-01-29,no,yes,,no,,no
+35a,Gradient Descent Exponent,upper,0,2,2.0,Folklore,,2026-01-29,no,initial,,no,,no
+35a,Gradient Descent Exponent,lower,0,1,1.0,Folklore,,2026-01-29,no,initial,,no,,no
+35a,Gradient Descent Exponent,lower,1,1.0564,1.0564,GSW23,2023,2026-01-29,no,yes,0.0564,no,,no
+35a,Gradient Descent Exponent,lower,2,$\log_2(1+\sqrt{2}) \approx 1.271$,1.271,AP24,2024,2026-06-09,no,yes,0.203143,no,,no
+36a,Sphere packing density in $\mathbf{R}^4$,upper,0,$1$,1.0,Trivial,,2026-01-22,no,initial,,no,,no
+36a,Sphere packing density in $\mathbf{R}^4$,upper,1,$0.647791\ldots$,0.647791,CE2003,2003,2026-01-31,no,yes,0.352209,no,,no
+36a,Sphere packing density in $\mathbf{R}^4$,upper,2,$0.647742\ldots$,0.647742,CE2003,2003,2026-01-31,no,yes,7.56417e-05,no,,no
+36a,Sphere packing density in $\mathbf{R}^4$,upper,3,$0.644421\ldots$,0.644421,dLOV2014,2014,2026-01-31,no,yes,0.00512704,no,,no
+36a,Sphere packing density in $\mathbf{R}^4$,lower,0,$0$,0.0,Trivial,,2026-01-23,no,initial,,no,,no
+36a,Sphere packing density in $\mathbf{R}^4$,lower,1,$\pi^2/16 \approx 0.616850$,0.61685,dLOV2014,2014,2026-01-31,no,yes,,no,,no
+37a,The degree--sensitivity exponent,upper,0,$2$,2.0,NS1994,1994,2026-01-31,no,initial,,no,,no
+37a,The degree--sensitivity exponent,upper,1,$2$,2.0,P2021,2021,2026-01-31,no,no,,no,,no
+37a,The degree--sensitivity exponent,lower,0,$1$,1.0,Trivial,,2026-01-22,no,initial,,no,,no
+37a,The degree--sensitivity exponent,lower,1,$\log_2 3 \approx 1.58496$,1.58496,BdW2002,2002,2026-01-31,no,yes,0.58496,no,,no
+37a,The degree--sensitivity exponent,lower,2,$\log_3 6 \approx 1.63093$,1.63093,HKP2011,2011,2026-01-31,no,yes,0.0290039,no,,no
+38a,Square-lattice self-avoiding walk connective constant $\mu_{\mathbb{Z}^2}$,upper,0,$3$,3.0,Trivial,,2026-01-22,no,initial,,no,,no
+38a,Square-lattice self-avoiding walk connective constant $\mu_{\mathbb{Z}^2}$,upper,1,$2.69576$,2.69576,SlaBounds,,2026-01-31,no,yes,0.101413,no,,no
+38a,Square-lattice self-avoiding walk connective constant $\mu_{\mathbb{Z}^2}$,upper,2,$2.679193$,2.679193,FV2017,2017,2026-01-31,no,yes,0.00614558,no,,no
+38a,Square-lattice self-avoiding walk connective constant $\mu_{\mathbb{Z}^2}$,lower,0,$2$,2.0,Trivial,,2026-01-22,no,initial,,no,,no
+38a,Square-lattice self-avoiding walk connective constant $\mu_{\mathbb{Z}^2}$,lower,1,$2.62002$,2.62002,SlaBounds,,2026-01-31,no,yes,0.31001,no,,no
+38a,Square-lattice self-avoiding walk connective constant $\mu_{\mathbb{Z}^2}$,lower,2,$2.625622$,2.625622,FV2017,2017,2026-01-31,no,yes,0.00213815,no,,no
+38a,Square-lattice self-avoiding walk connective constant $\mu_{\mathbb{Z}^2}$,lower,3,$2.6273856$,2.6273856,Num2026,2026,2026-08-02,no,yes,0.000671688,no,,no
+39a,Hadwiger covering / illumination number in $\mathbb{R}^3$,upper,0,$16$,16.0,Pap1999,1999,2026-01-31,no,initial,,no,,no
+39a,Hadwiger covering / illumination number in $\mathbb{R}^3$,upper,1,$14$,14.0,Pry2023,2023,2026-01-31,no,yes,0.125,no,,no
+39a,Hadwiger covering / illumination number in $\mathbb{R}^3$,lower,0,$8$,8.0,Classical (cube),,2026-01-31,no,initial,,no,,no
+3a,The Gyarmati-Hennecart-Ruzsa sum-difference constant,upper,0,$4/3 = 1.333\dots$,1.333,GHR2007,2007,2026-01-22,no,initial,,no,,no
+3a,The Gyarmati-Hennecart-Ruzsa sum-difference constant,lower,0,$1$,1.0,Trivial,,2026-01-22,no,initial,,no,,no
+3a,The Gyarmati-Hennecart-Ruzsa sum-difference constant,lower,1,$2 - \frac{\log 6}{\log 7} = 1.0792\dots$,1.0792,Ru96,1991,2026-07-31,no,yes,0.0792,no,,no
+3a,The Gyarmati-Hennecart-Ruzsa sum-difference constant,lower,2,$1.1078\dots$,1.1078,GHR2007,2007,2026-07-31,no,yes,0.0265011,no,,no
+3a,The Gyarmati-Hennecart-Ruzsa sum-difference constant,lower,3,$1.1165\dots$,1.1165,GHR2007,2007,2026-07-31,no,yes,0.0078534,no,,no
+3a,The Gyarmati-Hennecart-Ruzsa sum-difference constant,lower,4,$1.135596$,1.135596,GHR2007,2007,2026-07-31,no,yes,0.0171034,no,,no
+3a,The Gyarmati-Hennecart-Ruzsa sum-difference constant,lower,5,$1.14465$,1.14465,GHR2007,2007,2026-01-22,no,yes,0.00797291,no,,no
+3a,The Gyarmati-Hennecart-Ruzsa sum-difference constant,lower,6,$1.1479$,1.1479,GGSWT2025,2025,2026-01-22,no,yes,0.0028393,yes,AlphaEvolve,yes
+3a,The Gyarmati-Hennecart-Ruzsa sum-difference constant,lower,7,$1.1584$,1.1584,GGSWT2025,2025,2026-07-31,no,yes,0.00914714,yes,AlphaEvolve,yes
+3a,The Gyarmati-Hennecart-Ruzsa sum-difference constant,lower,8,$1.173050$,1.17305,G2025,2025,2026-01-22,no,yes,0.0126468,yes,AlphaEvolve,no
+3a,The Gyarmati-Hennecart-Ruzsa sum-difference constant,lower,9,$1.173077$*,1.173077,Z2025,2025,2026-01-22,yes,yes,2.30169e-05,yes,AlphaEvolve,no
+3a,The Gyarmati-Hennecart-Ruzsa sum-difference constant,lower,10,$1.1740744$,1.1740744,G2026,2026,2026-05-22,no,yes,0.000850243,no,,no
+3a,The Gyarmati-Hennecart-Ruzsa sum-difference constant,lower,11,$1.1835129324$,1.1835129324,MI2026,2026,2026-06-21,no,yes,0.00803913,no,,no
+3a,The Gyarmati-Hennecart-Ruzsa sum-difference constant,lower,12,$1.187326127925948$*,1.187326127925948,Num2026,2026,2026-07-31,yes,yes,0.00322193,no,,no
+3a,The Gyarmati-Hennecart-Ruzsa sum-difference constant,lower,13,$1.19102809$*,1.19102809,K2026,2026,2026-07-31,yes,yes,0.0031179,no,,no
+3a,The Gyarmati-Hennecart-Ruzsa sum-difference constant,lower,14,$1.19102809$ ($1.19519192$*),1.19102809,K2026b,2026,2026-08-23,yes,no,,no,,no
+3b,Kakeya-type sum-difference constant,upper,0,2,2.0,Trivial,,2026-01-24,no,initial,,no,,no
+3b,Kakeya-type sum-difference constant,upper,1,$2 - \frac{1}{14} = 1.92857\dots$,1.92857,Wolff (unpublished),,2026-01-24,no,yes,0.035715,no,,no
+3b,Kakeya-type sum-difference constant,upper,2,$2 - \frac{1}{13} = 1.92307\dots$,1.92307,B1999,1999,2026-01-24,no,yes,0.00285185,no,,no
+3b,Kakeya-type sum-difference constant,upper,3,$2 - \frac{1}{6} = 1.83333\dots$,1.83333,KT1999,1999,2026-01-24,no,yes,0.046665,no,,no
+3b,Kakeya-type sum-difference constant,lower,0,$\frac{\log 3}{\log 2} = 1.58496\dots$,1.58496,Trivial,,2026-01-24,no,initial,,no,,no
+3b,Kakeya-type sum-difference constant,lower,1,$\frac{\log 27}{\log (27/4)} = 1.72598\dots$,1.72598,Ruzsa (unpublished),,2026-01-24,no,yes,0.0889739,no,,no
+3b,Kakeya-type sum-difference constant,lower,2,$1.77898$,1.77898,L2015,2015,2026-01-24,no,yes,0.0307072,no,,no
+3b,Kakeya-type sum-difference constant,lower,3,$>1.77898$,1.77898,GGSWT2025,2025,2026-01-24,no,yes,0,yes,AlphaEvolve,yes
+3b,Kakeya-type sum-difference constant,lower,4,$1.77898884$*,1.77898884,MI2026,2026,2026-06-21,yes,yes,4.96914e-06,no,,no
+3c,4-slope Kakeya-type sum-difference constant,upper,0,2,2.0,Trivial,,2026-01-24,no,initial,,no,,no
+3c,4-slope Kakeya-type sum-difference constant,upper,1,$2 - \frac{1}{4} = 1.75$,1.75,KT1999,1999,2026-02-04,no,yes,0.125,no,,no
+3c,4-slope Kakeya-type sum-difference constant,lower,0,$1.61226$,1.61226,L2015,2015,2026-02-04,no,initial,,no,,no
+3c,4-slope Kakeya-type sum-difference constant,lower,1,$1.668$,1.668,GGSWT2025,2025,2026-02-04,no,yes,0.0345726,no,,no
+3c,4-slope Kakeya-type sum-difference constant,lower,2,$1.67471$,1.67471,A2026,2026,2026-02-04,no,yes,0.00402278,no,,no
+3c,4-slope Kakeya-type sum-difference constant,lower,3,$1.67473389$,1.67473389,G2026,2026,2026-05-19,no,yes,1.42652e-05,no,,no
+3c,4-slope Kakeya-type sum-difference constant,lower,4,$1.6747338950208249$,1.6747338950208248,MI2026,2026,2026-06-21,no,yes,2.99798e-09,no,,no
+3c,4-slope Kakeya-type sum-difference constant,lower,5,$1.6747338950414058$,1.674733895041406,L2026,2026,2026-09-26,no,yes,1.22892e-11,no,,no
+3d,Single-set sum-difference exponent,upper,0,$2$,2.0,Ru96,1996,2026-07-31,no,initial,,no,,no
+3d,Single-set sum-difference exponent,lower,0,$\frac{\log(59/17)}{\log(55/17)} = 1.059793\dots$,1.059793,FrPi73,1973,2026-07-31,no,initial,,no,,no
+3d,Single-set sum-difference exponent,lower,1,$\frac{\log(32/5)}{\log(26/5)} = 1.125944426\dots$,1.125944426,PeWe13,2013,2026-07-31,no,yes,0.0624192,no,,no
+3d,Single-set sum-difference exponent,lower,2,$\approx 1.1219$,1.1219,GGSWT2025,2025,2026-07-31,no,no,,yes,AlphaEvolve,yes
+3d,Single-set sum-difference exponent,lower,3,$2$,2.0,LiLi26,2026,2026-07-31,no,yes,0.776287,yes,AI; agent,yes
+3e,Unnormalized single-set sum-difference exponent,upper,0,$\frac{3}{2}$,1.5,Elementary,,2026-09-02,no,initial,,no,,no
+3e,Unnormalized single-set sum-difference exponent,upper,1,$\frac{4}{3} = 1.3333\dots$,1.3333,FrPi73,1973,2026-09-02,no,yes,0.111133,no,,no
+3e,Unnormalized single-set sum-difference exponent,lower,0,$1$,1.0,Trivial,,2026-01-22,no,initial,,no,,no
+3e,Unnormalized single-set sum-difference exponent,lower,1,$\frac{\log(1+\sqrt{2})}{\log 2} = 1.2715\dots$,1.2715,HRY1999,1999,2026-09-02,no,yes,0.2715,no,,no
+3e,Unnormalized single-set sum-difference exponent,lower,2,$\approx 1.21$,1.21,GGSWT2025,2025,2026-09-02,no,no,,yes,AlphaEvolve,yes
+40a,Lehmer’s Mahler measure constant,upper,0,$1.176280\ldots$,1.17628,BDM2007,2007,2026-01-31,no,initial,,no,,no
+40a,Lehmer’s Mahler measure constant,upper,1,$1.176280\ldots$,1.17628,BDM2007,2007,2026-01-31,no,no,,no,,no
+40a,Lehmer’s Mahler measure constant,lower,0,$1$,1.0,Trivial (Kronecker),,2026-01-31,no,initial,,no,,no
+40b,Asymptotic Dobrowolski constant for Lehmer’s problem,upper,0,$\infty$,,,,2026-02-01,no,initial,,no,,no
+40b,Asymptotic Dobrowolski constant for Lehmer’s problem,lower,0,$1$,1.0,Dob1979,1979,2026-02-01,no,initial,,no,,no
+40b,Asymptotic Dobrowolski constant for Lehmer’s problem,lower,1,$2$,2.0,CS1982,1982,2026-02-01,no,yes,1,no,,no
+40b,Asymptotic Dobrowolski constant for Lehmer’s problem,lower,2,$9/4$,2.25,Lou1983,1983,2026-02-01,no,yes,0.125,no,,no
+41a,Moving Sofa Constant,upper,0,$2 \sqrt{2}$,,Hammersley1968,1968,2026-02-01,no,initial,,no,,no
+41a,Moving Sofa Constant,upper,1,2.37,2.37,KR2018,2018,2026-02-01,no,assumed,,no,,no
+41a,Moving Sofa Constant,upper,2,2.2195*,2.2195,Baek2024,2024,2026-02-01,yes,yes,0.0635021,no,,no
+41a,Moving Sofa Constant,lower,0,$\pi/2 + 2/\pi$,,Hammersley1968,1968,2026-02-01,no,initial,,no,,no
+41a,Moving Sofa Constant,lower,1,2.2195,2.2195,Gerver1992,1992,2026-02-01,no,assumed,,no,,no
+41b,Ambidextrous Moving Sofa Constant,upper,0,$2 \sqrt{2}$,,Hammersley1968,1968,2026-02-01,no,initial,,no,,no
+41b,Ambidextrous Moving Sofa Constant,upper,1,2.2195,2.2195,Baek2024,2024,2026-02-01,no,assumed,,no,,no
+41b,Ambidextrous Moving Sofa Constant,lower,0,1.64495,1.64495,Gibbs2014,2014,2026-07-10,no,initial,,no,,no
+41b,Ambidextrous Moving Sofa Constant,lower,1,1.64495521,1.64495521,Romik2016,2016,2026-07-10,no,yes,3.16727e-06,no,,no
+42a,Turan's pure power sum constant,upper,0,1,1.0,Trivial,,2026-02-02,no,initial,,no,,no
+42a,Turan's pure power sum constant,upper,1,5/6,0.8333333333333334,Bir00,2000,2026-02-04,no,yes,0.166667,no,,no
+42a,Turan's pure power sum constant,upper,2,0.69368,0.69368,Bir00,2000,2026-02-02,no,yes,0.167584,no,,no
+42a,Turan's pure power sum constant,upper,3,0.6906538*,0.6906538,Gri26,2026,2026-06-09,yes,yes,0.00436253,no,,no
+42a,Turan's pure power sum constant,lower,0,1/6,0.16666666666666666,Atk61,1961,2026-02-02,no,initial,,no,,no
+42a,Turan's pure power sum constant,lower,1,$1/3$,0.3333333333333333,Atkinson,,2026-02-02,no,yes,1,no,,no
+42a,Turan's pure power sum constant,lower,2,$\pi/8$,,Atk69,1969,2026-02-02,no,assumed,,no,,no
+42a,Turan's pure power sum constant,lower,3,1/2,0.5,Bir94,2000,2026-02-04,no,yes,0.5,no,,no
+42a,Turan's pure power sum constant,lower,4,>1/2,0.5,Bir00b,2000,2026-02-04,no,yes,0,no,,no
+43a,Gilbert-Pollak conjecture (Steiner ratio),upper,0,$\sqrt{3}/2 \approx 0.866$,0.866,GP1968,1968,2026-02-01,no,initial,,no,,no
+43a,Gilbert-Pollak conjecture (Steiner ratio),lower,0,$0.5$,0.5,GP1968,1968,2026-02-01,no,initial,,no,,no
+43a,Gilbert-Pollak conjecture (Steiner ratio),lower,1,$0.577$,0.577,GH1976,1976,2026-02-01,no,yes,0.154,no,,no
+43a,Gilbert-Pollak conjecture (Steiner ratio),lower,2,$0.743$,0.743,CH1978,1978,2026-02-01,no,yes,0.287695,no,,no
+43a,Gilbert-Pollak conjecture (Steiner ratio),lower,3,$0.8$,0.8,DH1983,1983,2026-02-01,no,yes,0.076716,no,,no
+43a,Gilbert-Pollak conjecture (Steiner ratio),lower,4,$0.824$,0.824,CG1985,1985,2026-02-01,no,yes,0.03,no,,no
+43a,Gilbert-Pollak conjecture (Steiner ratio),lower,5,$0.8559$,0.8559,KHSHGW2026,2026,2026-02-01,no,yes,0.0387136,no,,no
+43a,Gilbert-Pollak conjecture (Steiner ratio),lower,6,$0.860$*,0.86,S2026,2026,2026-09-04,yes,yes,0.00479028,no,,no
+44a,Maximal number of relevant variables in degree-$d$ Boolean functions,upper,0,$26$,26.0,CHS2020,2020,2026-02-03,no,initial,,no,,no
+44a,Maximal number of relevant variables in degree-$d$ Boolean functions,upper,1,$6.614$,6.614,CHS2020,2020,2026-02-03,no,yes,0.745615,no,,no
+44a,Maximal number of relevant variables in degree-$d$ Boolean functions,upper,2,$4.416$,4.416,Wel2019,2019,2026-02-03,no,yes,0.332325,no,,no
+44a,Maximal number of relevant variables in degree-$d$ Boolean functions,upper,3,$4.394$,4.394,Wel2022,2022,2026-02-03,no,yes,0.00498188,no,,no
+44a,Maximal number of relevant variables in degree-$d$ Boolean functions,lower,0,$1$,1.0,CHS2020,2020,2026-02-03,no,initial,,no,,no
+44a,Maximal number of relevant variables in degree-$d$ Boolean functions,lower,1,$3/2$,1.5,CHS2020,2020,2026-02-03,no,yes,0.5,no,,no
+45a,Romanoff's constant,upper,0,$1/2=0.5$,0.5,Trivial,,2026-02-05,no,initial,,no,,no
+45a,Romanoff's constant,upper,1,$<0.5$,0.5,E1950,1950,2026-02-05,no,yes,0,no,,no
+45a,Romanoff's constant,upper,2,$0.490941$,0.490941,HR2006,2006,2026-02-05,no,yes,0.018118,no,,no
+45a,Romanoff's constant,upper,3,$0.490341088858244$,0.490341088858244,CDL2024,2024,2026-02-11,no,yes,0.00122196,no,,no
+45a,Romanoff's constant,upper,4,$0.490249407811155$,0.490249407811155,G2026,2026,2026-07-10,no,yes,0.000186974,no,,no
+45a,Romanoff's constant,upper,5,$0.490180063290061$,0.490180063290061,Y2026,2026,2026-07-10,no,yes,0.000141447,no,,no
+45a,Romanoff's constant,lower,0,$0$,0.0,Trivial,,2026-01-23,no,initial,,no,,no
+45a,Romanoff's constant,lower,1,$>0$,0.0,R1934,1934,2026-06-21,no,yes,,no,,no
+45a,Romanoff's constant,lower,2,$0.0868$,0.0868,CS2004,2004,2026-02-05,no,yes,,no,,no
+45a,Romanoff's constant,lower,3,$0.0936$,0.0936,P2006,2006,2026-02-05,no,yes,0.078341,no,,no
+45a,Romanoff's constant,lower,4,$0.093627$,0.093627,HS2010,2010,2026-02-05,no,yes,0.000288462,no,,no
+45a,Romanoff's constant,lower,5,$0.107648$,0.107648,CE2018,2018,2026-02-05,no,yes,0.149754,no,,no
+46a,Restriction exponent for the 2-sphere (Stein's $L^\infty$ extension problem),upper,0,$\infty$,,Trivial,,2026-01-26,no,initial,,no,,no
+46a,Restriction exponent for the 2-sphere (Stein's $L^\infty$ extension problem),upper,1,$6$,6.0,Stein (1967),1967,2026-02-05,no,assumed,,no,,no
+46a,Restriction exponent for the 2-sphere (Stein's $L^\infty$ extension problem),upper,2,$4$,4.0,Tom1975,1975,2026-02-05,no,yes,0.333333,no,,no
+46a,Restriction exponent for the 2-sphere (Stein's $L^\infty$ extension problem),upper,3,$4-\frac{2}{15} \approx 3.86667$,3.86667,Bo1991,1991,2026-02-05,no,yes,0.0333325,no,,no
+46a,Restriction exponent for the 2-sphere (Stein's $L^\infty$ extension problem),upper,4,$4-\frac{2}{11} \approx 3.81818$,3.81818,Wo1995,1995,2026-02-05,no,yes,0.0125405,no,,no
+46a,Restriction exponent for the 2-sphere (Stein's $L^\infty$ extension problem),upper,5,$4-\frac{2}{9} \approx 3.77778$,3.77778,TVV1998,1998,2026-02-05,no,yes,0.010581,no,,no
+46a,Restriction exponent for the 2-sphere (Stein's $L^\infty$ extension problem),upper,6,$4-\frac{2}{7} \approx 3.71429$,3.71429,TV2000,2000,2026-02-05,no,yes,0.0168062,no,,no
+46a,Restriction exponent for the 2-sphere (Stein's $L^\infty$ extension problem),upper,7,$\frac{10}{3}\approx 3.33333$,3.33333,Tao2003,2003,2026-02-05,no,yes,0.102566,no,,no
+46a,Restriction exponent for the 2-sphere (Stein's $L^\infty$ extension problem),upper,8,$\frac{13}{4}=3.25$,3.25,Gut2016,2016,2026-02-05,no,yes,0.024999,no,,no
+46a,Restriction exponent for the 2-sphere (Stein's $L^\infty$ extension problem),upper,9,$3+\frac{3}{13}\approx 3.23077$,3.23077,Wan2022,2022,2026-02-05,no,yes,0.00591692,no,,no
+46a,Restriction exponent for the 2-sphere (Stein's $L^\infty$ extension problem),upper,10,$3+\frac{3}{14}\approx 3.21429$,3.21429,WW2022,2022,2026-02-05,no,yes,0.00510095,no,,no
+46a,Restriction exponent for the 2-sphere (Stein's $L^\infty$ extension problem),upper,11,$\frac{22}{7}\approx 3.142857$,3.142857,WW2024,2024,2026-02-05,no,yes,0.0222236,no,,no
+46a,Restriction exponent for the 2-sphere (Stein's $L^\infty$ extension problem),lower,0,$3$,3.0,Stationary phase / explicit computation,,2026-02-05,no,initial,,no,,no
+47a,Centered Hardy–Littlewood maximal constant in dimension $2$,upper,0,$9$,9.0,Tao2006,2006,2026-04-29,no,initial,,no,,no
+47a,Centered Hardy–Littlewood maximal constant in dimension $2$,upper,1,$4$,4.0,Tao2010,2010,2026-04-29,no,yes,0.555556,no,,no
+47a,Centered Hardy–Littlewood maximal constant in dimension $2$,upper,2,$3.879$,3.879,Lin2026,2026,2026-09-26,no,yes,0.03025,no,,no
+47a,Centered Hardy–Littlewood maximal constant in dimension $2$,lower,0,$\dfrac{3}{4}-\dfrac{\sqrt{2}}{4}+\dfrac{\sqrt{6}}{2}\approx 1.6211915$,1.6211915,Ald2000,2000,2026-05-22,no,initial,,no,,no
+47a,Centered Hardy–Littlewood maximal constant in dimension $2$,lower,1,$\dfrac{11+\sqrt{61}}{12}\approx 1.5675208$,1.5675208,Mel2003,2003,2026-02-08,no,no,,no,,no
+47a,Centered Hardy–Littlewood maximal constant in dimension $2$,lower,2,$\Phi\approx 1.6855099933$,1.6855099933,Lin2026,2026,2026-09-26,no,yes,0.0396736,no,,no
+48a,One-dimensional convex sub-Gaussian comparison constant,upper,0,$<\infty$,,vH25,2025,2026-02-11,no,initial,,no,,no
+48a,One-dimensional convex sub-Gaussian comparison constant,upper,1,$c_0^2 \approx 5.33386$,5.33386,DP2026,2026,2026-04-05,no,assumed,,no,,no
+48a,One-dimensional convex sub-Gaussian comparison constant,lower,0,$1$,1.0,Elementary,,2026-02-11,no,initial,,no,,no
+48a,One-dimensional convex sub-Gaussian comparison constant,lower,1,$c_0^2 \approx 5.33386$,5.33386,DP2026,2026,2026-04-05,no,yes,4.33386,no,,no
+49a,Erdős–Szemerédi $3$-sunflower-free capacity,upper,0,$2$,2.0,Trivial,,2026-01-22,no,initial,,no,,no
+49a,Erdős–Szemerédi $3$-sunflower-free capacity,upper,1,$\frac{3}{2^{2/3}} \approx 1.8898815748$,1.8898815748,NS2017,2017,2026-02-11,no,yes,0.0550592,no,,no
+49a,Erdős–Szemerédi $3$-sunflower-free capacity,lower,0,$1$,1.0,Trivial,,2026-01-22,no,initial,,no,,no
+49a,Erdős–Szemerédi $3$-sunflower-free capacity,lower,1,$>1.551$,1.551,DEGKM1997,1997,2026-02-11,no,yes,0.551,no,,no
+49a,Erdős–Szemerédi $3$-sunflower-free capacity,lower,2,$\ge 1.554$ (unpublished),1.554,NS2017,2017,2026-02-11,no,yes,0.00193424,no,,no
+4a,The cap set constant,upper,0,$3$,3.0,Trivial,,2026-01-22,no,initial,,no,,no
+4a,The cap set constant,upper,1,$2.756$,2.756,EG2016,2016,2026-01-22,no,yes,0.0813333,no,,no
+4a,The cap set constant,lower,0,$2$,2.0,Trivial,,2026-01-22,no,initial,,no,,no
+4a,The cap set constant,lower,1,$2.1146$,2.1146,P1970,1970,2026-01-22,no,yes,0.0573,no,,no
+4a,The cap set constant,lower,2,$2.2101$,2.2101,CF1994,1994,2026-01-22,no,yes,0.0451622,no,,no
+4a,The cap set constant,lower,3,$2.2173$,2.2173,E2004,2004,2026-01-22,no,yes,0.00325777,no,,no
+4a,The cap set constant,lower,4,$2.2180$,2.218,T2023,2023,2026-06-09,no,yes,0.000315699,no,,no
+4a,The cap set constant,lower,5,$2.2202$,2.2202,RBNBKDREWFKF2023,2023,2026-01-22,no,yes,0.000991885,yes,language model,yes
+4a,The cap set constant,lower,6,$2.2203$,2.2203,ZWLPLZJZZZ2025,2025,2026-06-09,no,yes,4.5041e-05,yes,language model,yes
+4b,Furstenberg–Sárközy exponent for square-difference-free sets,upper,0,$1$,1.0,Trivial,,2026-01-22,no,initial,,no,,no
+4b,Furstenberg–Sárközy exponent for square-difference-free sets,lower,0,$\tfrac12$,,BG2008,2008,2026-01-27,no,initial,,no,,no
+4b,Furstenberg–Sárközy exponent for square-difference-free sets,lower,1,$\frac12\!\left(1+\frac{\log 7}{\log 65}\right)\approx 0.733077$,0.733077,Ruz1984,1984,2026-01-27,no,assumed,,no,,no
+4b,Furstenberg–Sárközy exponent for square-difference-free sets,lower,2,$\frac12\!\left(1+\frac{\log 12}{\log 205}\right)\approx 0.733412$,0.733412,BG2008,2008,2026-09-26,no,yes,0.000456978,no,,no
+4b,Furstenberg–Sárközy exponent for square-difference-free sets,lower,3,$\approx 0.752796$,0.752796,Kra2026,2026,2026-09-26,no,yes,0.0264299,no,,no
+4b,Furstenberg–Sárközy exponent for square-difference-free sets,lower,4,$\approx 0.753742$,0.753742,Jon2026a,2026,2026-09-26,no,yes,0.00125665,yes,AI,yes
+4b,Furstenberg–Sárközy exponent for square-difference-free sets,lower,5,$0.75806746$ (exact $37903373/50000000$),0.75806746,Nas2026,2026,2026-09-26,no,yes,0.00573865,yes,GPT; Codex; agent,yes
+4b,Furstenberg–Sárközy exponent for square-difference-free sets,lower,6,$0.75806770413$ (exact $75806770413/10^{11}$),0.75806770413,Jon2026b,2026,2026-09-26,no,yes,3.22043e-07,yes,OpenAI; Claude; Grok; Codex; AI; agent,yes
+50a,Approximation ratio for quantum Max Cut.,upper,0,$< 1$,1.0,P25,2025,2026-09-04,no,initial,,no,,no
+50a,Approximation ratio for quantum Max Cut.,lower,0,0.498,0.498,GP19,2019,2026-02-11,no,initial,,no,,no
+50a,Approximation ratio for quantum Max Cut.,lower,1,0.526,0.526,HTPG24,2024,2026-02-11,no,yes,0.0562249,no,,no
+50a,Approximation ratio for quantum Max Cut.,lower,2,0.531,0.531,AGM20,2020,2026-02-11,no,yes,0.0095057,no,,no
+50a,Approximation ratio for quantum Max Cut.,lower,3,0.533,0.533,PT21,2021,2026-02-11,no,yes,0.00376648,no,,no
+50a,Approximation ratio for quantum Max Cut.,lower,4,0.562,0.562,L22,2022,2026-02-11,no,yes,0.054409,no,,no
+50a,Approximation ratio for quantum Max Cut.,lower,5,0.595,0.595,LP24,2024,2026-02-11,no,yes,0.0587189,no,,no
+50a,Approximation ratio for quantum Max Cut.,lower,6,0.599,0.599,JKKSW24,2024,2026-05-22,no,yes,0.00672269,no,,no
+50a,Approximation ratio for quantum Max Cut.,lower,7,0.603,0.603,GSS25,2025,2026-02-11,no,yes,0.0066778,no,,no
+50a,Approximation ratio for quantum Max Cut.,lower,8,0.611,0.611,ALMPS25,2025,2026-02-11,no,yes,0.013267,no,,no
+50a,Approximation ratio for quantum Max Cut.,lower,9,0.614,0.614,BBKL26,2026,2026-05-22,no,yes,0.00490998,no,,no
+51a,Erdős maximum-term constant,upper,0,$1$,1.0,Trivial,,2026-01-22,no,initial,,no,,no
+51a,Erdős maximum-term constant,upper,1,$\frac{2}{\pi}\approx 0.6366197724$,0.6366197724,CH1964,1964,2026-02-12,no,yes,0.36338,no,,no
+51a,Erdős maximum-term constant,lower,0,$\frac12 = 0.5$,0.5,Er1961,1961,2026-02-12,no,initial,,no,,no
+51a,Erdős maximum-term constant,lower,1,$> \frac12$,,Kövári (unpublished),,2026-02-12,no,assumed,,no,,no
+51a,Erdős maximum-term constant,lower,2,$\frac{4}{7}\approx 0.5714285714$,0.5714285714,CH1964,1964,2026-02-12,no,yes,0.142857,no,,no
+51a,Erdős maximum-term constant,lower,3,$0.5850724$,0.5850724,HT2026,2026,2026-03-01,no,yes,0.0238767,no,,no
+51a,Erdős maximum-term constant,lower,4,$0.5850788$,0.5850788,S2026,2026,2026-03-01,no,yes,1.09388e-05,no,,no
+52a,The complexity threshold of random 3-SAT,upper,0,5.191,5.191,FP1983,1983,2026-02-15,no,initial,,no,,no
+52a,The complexity threshold of random 3-SAT,upper,1,5.081,5.081,MV1995,1995,2026-02-15,no,yes,0.0211905,no,,no
+52a,The complexity threshold of random 3-SAT,upper,2,4.758,4.758,KMPS1995,1995,2026-02-15,no,yes,0.0635702,no,,no
+52a,The complexity threshold of random 3-SAT,upper,3,4.643,4.643,DB1997,1997,2026-02-15,no,yes,0.0241698,no,,no
+52a,The complexity threshold of random 3-SAT,upper,4,4.602,4.602,KKKS1998,1998,2026-02-26,no,yes,0.0088305,no,,no
+52a,The complexity threshold of random 3-SAT,upper,5,4.506,4.506,DBM2000,2000,2026-02-15,no,yes,0.0208605,no,,no
+52a,The complexity threshold of random 3-SAT,upper,6,4.596,4.596,JSV2000,2000,2026-02-15,no,no,,no,,no
+52a,The complexity threshold of random 3-SAT,upper,7,4.571,4.571,KKSVZ2007,2007,2026-02-15,no,no,,no,,no
+52a,The complexity threshold of random 3-SAT,upper,8,4.453,4.453,MS2008,2008,2026-02-15,no,yes,0.0117621,no,,no
+52a,The complexity threshold of random 3-SAT,upper,9,4.490,4.49,DKMP2009,2009,2026-02-15,no,no,,no,,no
+52a,The complexity threshold of random 3-SAT,lower,0,2.9,2.9,CF1986,1986,2026-02-15,no,initial,,no,,no
+52a,The complexity threshold of random 3-SAT,lower,1,2/3,0.6666666666666666,CR1992,1992,2026-02-15,no,no,,no,,no
+52a,The complexity threshold of random 3-SAT,lower,2,1.63,1.63,BFU1993,1993,2026-02-15,no,no,,no,,no
+52a,The complexity threshold of random 3-SAT,lower,3,3.003,3.003,FS1996,1996,2026-02-15,no,yes,0.0355172,no,,no
+52a,The complexity threshold of random 3-SAT,lower,4,3.145,3.145,A2000,2000,2026-02-15,no,yes,0.047286,no,,no
+52a,The complexity threshold of random 3-SAT,lower,5,3.26,3.26,AC2000,2000,2026-09-04,no,yes,0.036566,no,,no
+52a,The complexity threshold of random 3-SAT,lower,6,3.42,3.42,KKL2002,2002,2026-02-15,no,yes,0.0490798,no,,no
+52a,The complexity threshold of random 3-SAT,lower,7,3.52,3.52,HS2003,2003,2026-02-15,no,yes,0.0292398,no,,no
+53a,Davenport constant for $C_n^3$,upper,0,$20369$,20369.0,Zak2019,2019,2026-02-17,no,initial,,no,,no
+53a,Davenport constant for $C_n^3$,upper,1,$4$,4.0,Grinsztajn2026,2026,2026-05-26,no,yes,0.999804,no,,no
+53a,Davenport constant for $C_n^3$,lower,0,$3$,3.0,GG2006,2006,2026-02-17,no,initial,,no,,no
+54a,Beurling–Ahlfors transform constant,upper,0,$4$,4.0,BW1995,1995,2026-02-17,no,initial,,no,,no
+54a,Beurling–Ahlfors transform constant,upper,1,$2$,2.0,NV2004,2004,2026-02-17,no,yes,0.5,no,,no
+54a,Beurling–Ahlfors transform constant,upper,2,$1.575$,1.575,BJ2008,2008,2026-02-17,no,yes,0.2125,no,,no
+54a,Beurling–Ahlfors transform constant,lower,0,$1$,1.0,Leh1965,1965,2026-02-17,no,initial,,no,,no
+55a,The coefficient of the acyclic chromatic index,upper,0,16,16.0,AMR1991,1991,2026-02-20,no,initial,,no,,no
+55a,The coefficient of the acyclic chromatic index,upper,1,9.62,9.62,NPS2012,2012,2026-02-20,no,yes,0.39875,no,,no
+55a,The coefficient of the acyclic chromatic index,upper,2,4,4.0,EP2013,2013,2026-02-20,no,yes,0.5842,no,,no
+55a,The coefficient of the acyclic chromatic index,upper,3,3.74,3.74,GKPT2017,2017,2026-02-20,no,yes,0.065,no,,no
+55a,The coefficient of the acyclic chromatic index,upper,4,4-,,GKZ2018,2018,2026-02-20,no,assumed,,no,,no
+55a,The coefficient of the acyclic chromatic index,upper,5,3.569,3.569,FLM2020,2020,2026-02-20,no,yes,0.0457219,no,,no
+55a,The coefficient of the acyclic chromatic index,upper,6,3.142,3.142,KLS2026,2026,2026-02-20,no,yes,0.119641,no,,no
+55a,The coefficient of the acyclic chromatic index,lower,0,1,1.0,Trivial,,2026-02-02,no,initial,,no,,no
+56a,$\mathrm{GL}_2$ Ramanujan conjecture exponent,upper,0,$\tfrac12$,,JS1981,1981,2026-02-20,no,initial,,no,,no
+56a,$\mathrm{GL}_2$ Ramanujan conjecture exponent,upper,1,$\tfrac12-\tfrac{1}{2^2+1}=\tfrac{3}{10}=0.3$,0.3,LRS1999,1999,2026-02-20,no,assumed,,no,,no
+56a,$\mathrm{GL}_2$ Ramanujan conjecture exponent,upper,2,$\tfrac19\approx 0.11111$,0.11111,KiSh2002,2002,2026-02-20,no,yes,0.629633,no,,no
+56a,$\mathrm{GL}_2$ Ramanujan conjecture exponent,upper,3,$\tfrac{7}{64}=0.109375$,0.109375,KS2003,2003,2026-02-20,no,yes,0.0156152,no,,no
+56a,$\mathrm{GL}_2$ Ramanujan conjecture exponent,lower,0,$0$,0.0,Trivial,,2026-01-23,no,initial,,no,,no
+57a,Bloch’s constant,upper,0,"$\dfrac{1}{\sqrt{1+\sqrt{3}}}\,\dfrac{\Gamma(1/3)\Gamma(11/12)}{\Gamma(1/4)}\approx 0.4719$",0.4719,AG1937,1937,2026-02-26,no,initial,,no,,no
+57a,Bloch’s constant,lower,0,$\dfrac{\sqrt{3}}{4}+2\times 10^{-4}$,,CG1996,1996,2026-02-26,no,initial,,no,,no
+57b,Landau's constant,upper,0,$\dfrac{\Gamma(1/3)\Gamma(5/6)}{\Gamma(1/6)}\approx 0.5433$,0.5433,Rad1943,1943,2026-02-26,no,initial,,no,,no
+57b,Landau's constant,lower,0,$\dfrac{1}{2}+10^{-335}$,,Yan1995,1995,2026-02-26,no,initial,,no,,no
+57c,Univalent Bloch constant,upper,0,$1$,1.0,Trivial,,2026-01-22,no,initial,,no,,no
+57c,Univalent Bloch constant,lower,0,$\dfrac{1}{2}+10^{-335}$,,Yan1995,1995,2026-02-26,no,initial,,no,,no
+57c,Univalent Bloch constant,lower,1,$0.5708858$,0.5708858,Skin2009,2009,2026-02-26,no,assumed,,no,,no
+58a,Zaremba’s conjecture constant,upper,0,$+\infty$,,,,2026-02-26,no,initial,,no,,no
+58a,Zaremba’s conjecture constant,lower,0,$5$,5.0,Kan2021,2021,2026-02-26,no,initial,,no,,no
+59a,Bohr radius for the bidisc,upper,0,$1/3$,0.3333333333333333,BK1997,1997,2026-02-26,no,initial,,no,,no
+59a,Bohr radius for the bidisc,upper,1,$0.3177$,0.3177,BPWW2026,2026,2026-02-26,no,yes,0.0469,no,,no
+59a,Bohr radius for the bidisc,upper,2,$0.3174541$,0.3174541,G2026,2026,2026-05-22,no,yes,0.000774001,no,,no
+59a,Bohr radius for the bidisc,upper,3,$0.302825279492$,0.302825279492,P2026,2026,2026-09-26,no,yes,0.0460817,no,,no
+59a,Bohr radius for the bidisc,lower,0,$1/(3\sqrt{2})$,,BK1997,1997,2026-02-26,no,initial,,no,,no
+59a,Bohr radius for the bidisc,lower,1,$0.3006$,0.3006,Kne2025,2025,2026-02-26,no,assumed,,no,,no
+5a,A Sidon set constant,upper,0,$1$,1.0,ET41,1941,2026-01-23,no,initial,,no,,no
+5a,A Sidon set constant,upper,1,$0.998$,0.998,BFR21,2021,2026-01-23,no,yes,0.002,no,,no
+5a,A Sidon set constant,upper,2,$0.99703$,0.99703,OBO22,2022,2026-01-24,no,yes,0.000971944,no,,no
+5a,A Sidon set constant,upper,3,$0.98183$,0.98183,CHO25,2025,2026-01-23,no,yes,0.0152453,no,,no
+5a,A Sidon set constant,upper,4,$0.97633$,0.97633,unpublished,2025,2026-01-23,no,yes,0.00560178,yes,AlphaEvolve,yes
+5a,A Sidon set constant,lower,0,$0$,0.0,Si38,1938,2026-01-23,no,initial,,no,,no
+5b,"Sidon set density inside (4,5) sets",upper,0,$1$,1.0,Trivial,,2026-01-22,no,initial,,no,,no
+5b,"Sidon set density inside (4,5) sets",upper,1,$\frac{3}{5} = 0.6$,0.6,GL95,1995,2026-02-26,no,yes,0.4,no,,no
+5b,"Sidon set density inside (4,5) sets",upper,2,$\frac{4}{7} \approx 0.5714$,0.5714,MT26,2026,2026-02-26,no,yes,0.0476667,no,,no
+5b,"Sidon set density inside (4,5) sets",lower,0,$\frac{1}{2}$,0.5,GL95,1995,2026-02-26,no,initial,,no,,no
+5b,"Sidon set density inside (4,5) sets",lower,1,$\frac{1}{2} + \frac{1}{141 \times 76} \approx 0.500093$,0.500093,GL95,1995,2026-02-26,no,yes,0.000186,no,,no
+5b,"Sidon set density inside (4,5) sets",lower,2,$\frac{9}{17} \approx 0.5294$,0.5294,MT26,2026,2026-02-26,no,yes,0.0586031,no,,no
+60a,Favard-length decay exponent,upper,0,$1$,1.0,BV2010,2010,2026-02-26,no,initial,,no,,no
+60a,Favard-length decay exponent,lower,0,$0$,0.0,,,2026-02-26,no,initial,,no,,no
+60a,Favard-length decay exponent,lower,1,$1/6$,0.16666666666666666,NPV2011,2011,2026-02-26,no,yes,,no,,no
+61a,Selberg congruence spectral-gap constant,upper,0,$1/4$,0.25,LRS1995,1995,2026-02-26,no,initial,,no,,no
+61a,Selberg congruence spectral-gap constant,upper,1,$7/64$,0.109375,KRS2003,2003,2026-02-26,no,yes,0.5625,no,,no
+61a,Selberg congruence spectral-gap constant,lower,0,$0$,0.0,,,2026-02-26,no,initial,,no,,no
+62a,Lindelof (pointwise growth) exponent for the Riemann zeta function,upper,0,$1/4$,0.25,Har2019,2019,2026-02-26,no,initial,,no,,no
+62a,Lindelof (pointwise growth) exponent for the Riemann zeta function,upper,1,$1/6$,0.16666666666666666,Har2019,2019,2026-02-26,no,yes,0.333333,no,,no
+62a,Lindelof (pointwise growth) exponent for the Riemann zeta function,upper,2,$13/84$,0.15476190476190477,Bou2017,2017,2026-02-26,no,yes,0.0714286,no,,no
+62a,Lindelof (pointwise growth) exponent for the Riemann zeta function,lower,0,$0$,0.0,,,2026-02-26,no,initial,,no,,no
+62b,Burgess-quality subconvexity exponent for Dirichlet $L$-functions,upper,0,$3/16$,0.1875,Bur1963,1963,2026-02-26,no,initial,,no,,no
+62b,Burgess-quality subconvexity exponent for Dirichlet $L$-functions,lower,0,$0$,0.0,,,2026-02-26,no,initial,,no,,no
+63a,Dirichlet divisor problem exponent,upper,0,$131/416$,0.31490384615384615,Hux2003,2003,2026-02-26,no,initial,,no,,no
+63a,Dirichlet divisor problem exponent,lower,0,$0$,0.0,,,2026-02-26,no,initial,,no,,no
+63a,Dirichlet divisor problem exponent,lower,1,$1/4$,0.25,Tsa2010,2010,2026-02-26,no,yes,,no,,no
+64a,Gauss circle problem exponent,upper,0,$1$,1.0,,,2026-02-26,no,initial,,no,,no
+64a,Gauss circle problem exponent,upper,1,$131/208$,0.6298076923076923,Hux2003,2003,2026-02-26,no,yes,0.370192,no,,no
+64a,Gauss circle problem exponent,lower,0,$0$,0.0,,,2026-02-26,no,initial,,no,,no
+65a,Linnik's constant,upper,0,$10000$,10000.0,Xyl2011,2011,2026-02-26,no,initial,,no,,no
+65a,Linnik's constant,upper,1,$5448$,5448.0,Xyl2011,2011,2026-02-26,no,yes,0.4552,no,,no
+65a,Linnik's constant,upper,2,$777$,777.0,Xyl2011,2011,2026-02-26,no,yes,0.857379,no,,no
+65a,Linnik's constant,upper,3,$630$,630.0,Xyl2011,2011,2026-02-26,no,yes,0.189189,no,,no
+65a,Linnik's constant,upper,4,$550$,550.0,Xyl2011,2011,2026-02-26,no,yes,0.126984,no,,no
+65a,Linnik's constant,upper,5,$350$,350.0,MMT2024,2024,2026-02-26,no,yes,0.363636,no,,no
+65a,Linnik's constant,upper,6,$168$,168.0,Xyl2011,2011,2026-02-26,no,yes,0.52,no,,no
+65a,Linnik's constant,upper,7,$80$,80.0,Xyl2011,2011,2026-02-26,no,yes,0.52381,no,,no
+65a,Linnik's constant,upper,8,$36$,36.0,Xyl2011,2011,2026-02-26,no,yes,0.55,no,,no
+65a,Linnik's constant,upper,9,$20$,20.0,Xyl2011,2011,2026-02-26,no,yes,0.444444,no,,no
+65a,Linnik's constant,upper,10,$17$,17.0,Xyl2011,2011,2026-02-26,no,yes,0.15,no,,no
+65a,Linnik's constant,upper,11,$16$,16.0,Xyl2011,2011,2026-02-26,no,yes,0.0588235,no,,no
+65a,Linnik's constant,upper,12,$13.5$,13.5,Xyl2011,2011,2026-02-26,no,yes,0.15625,no,,no
+65a,Linnik's constant,upper,13,$11.5$,11.5,Xyl2011,2011,2026-02-26,no,yes,0.148148,no,,no
+65a,Linnik's constant,upper,14,$8$,8.0,Xyl2011,2011,2026-02-26,no,yes,0.304348,no,,no
+65a,Linnik's constant,upper,15,$5.5$,5.5,Xyl2011,2011,2026-02-26,no,yes,0.3125,no,,no
+65a,Linnik's constant,upper,16,$5.18$,5.18,Xyl2011,2011,2026-02-26,no,yes,0.0581818,no,,no
+65a,Linnik's constant,upper,17,$5$,5.0,XylDiss2011,2011,2026-02-26,no,yes,0.034749,no,,no
+65a,Linnik's constant,lower,0,$1$,1.0,,,2026-02-26,no,initial,,no,,no
+66a,Elliott-Halberstam level-of-distribution exponent,upper,0,$1$,1.0,,,2026-02-26,no,initial,,no,,no
+66a,Elliott-Halberstam level-of-distribution exponent,lower,0,$1/2$,0.5,Ked2007,2007,2026-02-26,no,initial,,no,,no
+67a,Brennan's conjecture exponent,upper,0,$4$,4.0,HC2015,2015,2026-02-26,no,initial,,no,,no
+67a,Brennan's conjecture exponent,lower,0,$2$,2.0,,,2026-02-26,no,initial,,no,,no
+67a,Brennan's conjecture exponent,lower,1,$3.422$,3.422,HC2015,2015,2026-02-26,no,yes,0.711,no,,no
+68a,Korenblum's constant,upper,0,$1$,1.0,,,2026-02-26,no,initial,,no,,no
+68a,Korenblum's constant,upper,1,$0.6778994$,0.6778994,Wang2008,2008,2026-02-26,no,yes,0.322101,no,,no
+68a,Korenblum's constant,lower,0,$0$,0.0,,,2026-02-26,no,initial,,no,,no
+68a,Korenblum's constant,lower,1,$0.28185$,0.28185,Wang2011,2011,2026-02-26,no,yes,,no,,no
+68a,Korenblum's constant,lower,2,$0.3554$,0.3554,Wang2025,2025,2026-03-19,no,yes,0.260954,no,,no
+69a,Sendov radius constant,upper,0,$2$,2.0,,,2026-02-26,no,initial,,no,,no
+69a,Sendov radius constant,lower,0,$1$,1.0,Tao2022,2022,2026-02-26,no,initial,,no,,no
+6a,Union closed sets conjecture,upper,0,$1/2 = 0.5$,0.5,F1995,1995,2026-01-23,no,initial,,no,,no
+6a,Union closed sets conjecture,lower,0,$0$,0.0,Trivial,,2026-01-23,no,initial,,no,,no
+6a,Union closed sets conjecture,lower,1,$0.1$,0.1,G2022,2022,2026-01-23,no,yes,,no,,no
+6a,Union closed sets conjecture,lower,2,$(3-\sqrt{5})/2 = 0.381966\dots$,0.381966,AHS2022,2022,2026-01-23,no,yes,2.81966,no,,no
+6a,Union closed sets conjecture,lower,3,$>(3-\sqrt{5})/2$,,S2022,2022,2026-01-23,no,assumed,,no,,no
+6a,Union closed sets conjecture,lower,4,$0.38234$,0.38234,C2022,2022,2026-01-23,no,yes,0.000979145,no,,no
+6a,Union closed sets conjecture,lower,5,$0.38271$,0.38271,L2023,2023,2026-01-23,no,yes,0.000967725,no,,no
+70a,Reverse Brunn-Minkowski constant,upper,0,$<\infty$,,Mil1986,1986,2026-02-26,no,initial,,no,,no
+70a,Reverse Brunn-Minkowski constant,lower,0,$1$,1.0,,,2026-02-26,no,initial,,no,,no
+71a,Fourier Entropy-Influence constant,upper,0,$\infty$,,,,2026-02-01,no,initial,,no,,no
+71a,Fourier Entropy-Influence constant,lower,0,$0$,0.0,,,2026-02-26,no,initial,,no,,no
+71a,Fourier Entropy-Influence constant,lower,1,$6.278$,6.278,OT2013,2013,2026-02-26,no,yes,,no,,no
+71a,Fourier Entropy-Influence constant,lower,2,$>6.4547837$,6.4547837,Hod2017,2017,2026-05-22,no,yes,0.0281592,no,,no
+71a,Fourier Entropy-Influence constant,lower,3,$>6.4901128435233943$,6.490112843523394,MI2026,2026,2026-06-21,no,yes,0.00547333,no,,no
+71a,Fourier Entropy-Influence constant,lower,4,$>6.514326913930565372$,6.5143269139305655,MI2026b,2026,2026-07-17,no,yes,0.00373092,no,,no
+71a,Fourier Entropy-Influence constant,lower,5,$>6.521845710923046575$,6.5218457109230465,Num2026,2026,2026-08-02,no,yes,0.00115419,no,,no
+72a,Polya-Vinogradov best constant (squarefree asymptotic),upper,0,$\dfrac{2}{\pi^2}$,,Pom2011,2011,2026-02-26,no,initial,,no,,no
+72a,Polya-Vinogradov best constant (squarefree asymptotic),upper,1,$\dfrac{3}{8\pi}$,,B2022,2022,2026-02-26,no,assumed,,no,,no
+72a,Polya-Vinogradov best constant (squarefree asymptotic),upper,2,$\dfrac{1}{\pi^2}$,,Kerr2020,2020,2026-02-26,no,assumed,,no,,no
+72a,Polya-Vinogradov best constant (squarefree asymptotic),upper,3,$\dfrac{1}{4\pi}$,,BK2020,2020,2026-02-26,no,assumed,,no,,no
+72a,Polya-Vinogradov best constant (squarefree asymptotic),upper,4,$\dfrac{1}{2\pi^2}$,,BK2020,2020,2026-02-26,no,assumed,,no,,no
+72a,Polya-Vinogradov best constant (squarefree asymptotic),lower,0,$0$,0.0,,,2026-02-26,no,initial,,no,,no
+73a,Flatness constant in dimension 3,upper,0,$3.972$,3.972,ACMS2021,2021,2026-03-01,no,initial,,no,,no
+73a,Flatness constant in dimension 3,lower,0,$1$,1.0,,,2026-02-26,no,initial,,no,,no
+73a,Flatness constant in dimension 3,lower,1,$2+\sqrt{2}$,,CS2019,2019,2026-03-01,no,assumed,,no,,no
+74a,10-point multi-point Seshadri constant on $\mathbb{P}^2$,upper,0,$\frac{1}{\sqrt{10}}$,,Gal2025,2025,2026-03-02,no,initial,,no,,no
+74a,10-point multi-point Seshadri constant on $\mathbb{P}^2$,lower,0,$\frac{4}{13}$,0.3076923076923077,Eck2008,2008,2026-03-02,no,initial,,no,,no
+74a,10-point multi-point Seshadri constant on $\mathbb{P}^2$,lower,1,$\frac{177}{560}$,0.31607142857142856,HR2009,2009,2026-03-02,no,yes,0.0272321,no,,no
+74a,10-point multi-point Seshadri constant on $\mathbb{P}^2$,lower,2,$\frac{55}{174}$,0.3160919540229885,CM2011,2011,2026-09-26,no,yes,6.49393e-05,no,,no
+74a,10-point multi-point Seshadri constant on $\mathbb{P}^2$,lower,3,$\frac{117}{370}$,0.3162162162162162,Eck2011,2011,2026-03-02,no,yes,0.00039312,no,,no
+75a,Metric TSP subtour-LP integrality-gap constant,upper,0,$3/2$,1.5,KKO2022,2022,2026-03-03,no,initial,,no,,no
+75a,Metric TSP subtour-LP integrality-gap constant,upper,1,$3/2-\epsilon$ for some $\epsilon > 10^{-36}$,,KKO2022,2022,2026-03-03,no,assumed,,no,,no
+75a,Metric TSP subtour-LP integrality-gap constant,upper,2,$3/2 - 2.18 \cdot 10^{-34}$,,GKL2024,2024,2026-03-03,no,assumed,,no,,no
+75a,Metric TSP subtour-LP integrality-gap constant,lower,0,$1$,1.0,KKO2022,2022,2026-03-03,no,initial,,no,,no
+75a,Metric TSP subtour-LP integrality-gap constant,lower,1,$4/3$,1.3333333333333333,Hou2014,2014,2026-03-03,no,yes,0.333333,no,,no
+76a,Asymptotic line-count constant for smooth degree-$d$ surfaces in $\mathbb P^3$ in characteristic $0$,upper,0,$\ell_0(d) \le d(11d-24)$,,BR2023,2023,2026-03-04,no,initial,,no,,no
+76a,Asymptotic line-count constant for smooth degree-$d$ surfaces in $\mathbb P^3$ in characteristic $0$,upper,1,$\ell_0(d) \le (d-2)(11d-6)$,,BR2023,2023,2026-03-04,no,assumed,,no,,no
+76a,Asymptotic line-count constant for smooth degree-$d$ surfaces in $\mathbb P^3$ in characteristic $0$,upper,2,$\ell_0(d) \le 11d^2 - 30d + 18$,,BR2023,2023,2026-03-04,no,assumed,,no,,no
+76a,Asymptotic line-count constant for smooth degree-$d$ surfaces in $\mathbb P^3$ in characteristic $0$,lower,0,$\ell_0(d) \ge 3d^2$,,BS2007,2007,2026-03-04,no,initial,,no,,no
+77a,3D critical Bochner–Riesz exponent,upper,0,$5$,5.0,Tomas1975,1975,2026-03-04,no,initial,,no,,no
+77a,3D critical Bochner–Riesz exponent,upper,1,$\frac{10}{3}$,3.3333333333333335,Lee2004,2004,2026-03-04,no,yes,0.333333,no,,no
+77a,3D critical Bochner–Riesz exponent,upper,2,$\frac{13}{4}=3.25$,3.25,Wu2023,2023,2026-03-04,no,yes,0.025,no,,no
+77a,3D critical Bochner–Riesz exponent,lower,0,$3$,3.0,Wu2023,2023,2026-03-04,no,initial,,no,,no
+78a,Conway thrackle constant,upper,0,$2$,2.0,CN2000,2000,2026-03-04,no,initial,,no,,no
+78a,Conway thrackle constant,upper,1,$\frac{3}{2}$,1.5,CN2000,2000,2026-03-04,no,yes,0.25,no,,no
+78a,Conway thrackle constant,upper,2,$\frac{167}{117}$,1.4273504273504274,FP2011,2011,2026-03-04,no,yes,0.048433,no,,no
+78a,Conway thrackle constant,upper,3,$1.4$,1.4,FP2019,2019,2026-03-04,no,yes,0.0191617,no,,no
+78a,Conway thrackle constant,upper,4,$1.3984$,1.3984,FP2019,2019,2026-03-04,no,yes,0.00114286,no,,no
+78a,Conway thrackle constant,upper,5,$1.393$,1.393,KSTZ2025,2025,2026-03-04,no,yes,0.00386156,no,,no
+78a,Conway thrackle constant,lower,0,$1$,1.0,FP2011,2011,2026-03-04,no,initial,,no,,no
+79a,Asymptotic essential-dimension ratio of the symmetric groups,upper,0,$1$,1.0,BR1997,1997,2026-03-04,no,initial,,no,,no
+79a,Asymptotic essential-dimension ratio of the symmetric groups,lower,0,$1/2$,0.5,BR1997,1997,2026-03-04,no,initial,,no,,no
+7a,The irrationality measure of $\pi$,upper,0,$42$,42.0,M1953,1953,2026-01-23,no,initial,,no,,no
+7a,The irrationality measure of $\pi$,upper,1,$20.6$,20.6,Mi1974,1974,2026-01-23,no,yes,0.509524,no,,no
+7a,The irrationality measure of $\pi$,upper,2,$19.8899944$,19.8899944,C1982,1982,2026-01-23,no,yes,0.0344663,no,,no
+7a,The irrationality measure of $\pi$,upper,3,$14.797074$,14.797074,RV1993,1993,2026-01-23,no,yes,0.256054,no,,no
+7a,The irrationality measure of $\pi$,upper,4,$8.016045$,8.016045,H1993,1993,2026-01-23,no,yes,0.458268,no,,no
+7a,The irrationality measure of $\pi$,upper,5,$7.606308$,7.606308,S2008,2008,2026-01-23,no,yes,0.0511146,no,,no
+7a,The irrationality measure of $\pi$,upper,6,$7.103205334137$,7.103205334137,ZZ2020,2020,2026-01-23,no,yes,0.0661428,no,,no
+7a,The irrationality measure of $\pi$,lower,0,$2$,2.0,D1842,1842,2026-01-23,no,initial,,no,,no
+7b,The irrationality measure of $\Gamma(1/4)$,upper,0,$10^{143}$,1e+143,Bru2002,2002,2026-01-31,no,initial,,no,,no
+7b,The irrationality measure of $\Gamma(1/4)$,lower,0,$2$,2.0,Trivial (Dirichlet),,2026-01-31,no,initial,,no,,no
+80a,Ising perceptron capacity threshold,upper,0,$<1$,1.0,KR1998,1998,2026-03-11,no,initial,,no,,no
+80a,Ising perceptron capacity threshold,upper,1,$0.9963$,0.9963,KR1998,1998,2026-03-11,no,yes,0.0037,no,,no
+80a,Ising perceptron capacity threshold,upper,2,$<1$,1.0,T1999,1999,2026-03-11,no,no,,no,,no
+80a,Ising perceptron capacity threshold,upper,3,$0.847$,0.847,AT2024,2024,2026-03-11,no,yes,0.149854,no,,no
+80a,Ising perceptron capacity threshold,upper,4,$\alpha_{\star} \approx 0.833$,0.833,H2024,2024,2026-03-11,no,yes,0.0165289,no,,no
+80a,Ising perceptron capacity threshold,lower,0,$0$,0.0,Trivial,,2026-01-23,no,initial,,no,,no
+80a,Ising perceptron capacity threshold,lower,1,$>0$,0.0,KR1998,1998,2026-03-11,no,yes,,no,,no
+80a,Ising perceptron capacity threshold,lower,2,$\alpha_{\star} \approx 0.833$,0.833,DS2025,2025,2026-03-11,no,yes,,no,,no
+81a,Brun's Constant,upper,0,2.347,2.347,CP2005,2005,2026-08-23,no,initial,,no,,no
+81a,Brun's Constant,upper,1,2.175398,2.175398,K2007,2007,2026-03-11,no,yes,0.0731155,no,,no
+81a,Brun's Constant,upper,2,2.288513,2.288513,PT2018,2018,2026-03-11,no,no,,no,,no
+81a,Brun's Constant,upper,3,2.1594,2.1594,D2025,2025,2026-08-23,no,yes,0.00735406,no,,no
+81a,Brun's Constant,lower,0,1.8267324395006,1.8267324395006,N1995,1995,2026-03-11,no,initial,,no,,no
+81a,Brun's Constant,lower,1,1.83180806343237901198,1.831808063432379,N2010,2010,2026-03-11,no,yes,0.00277853,no,,no
+81a,Brun's Constant,lower,2,1.840503,1.840503,PT2018,2018,2026-03-11,no,yes,0.00474664,no,,no
+82a,Essential minimum of the Zhang-Zagier height,upper,0,0.39679,0.39679,D03,2003,2026-03-22,no,initial,,no,,no
+82a,Essential minimum of the Zhang-Zagier height,upper,1,0.25594,0.25594,Doc01a,2001,2026-03-22,no,yes,0.354974,no,,no
+82a,Essential minimum of the Zhang-Zagier height,upper,2,0.25444,0.25444,Doc01b,2001,2026-03-22,no,yes,0.00586075,no,,no
+82a,Essential minimum of the Zhang-Zagier height,upper,3,0.2536331090204145,0.2536331090204145,Gri26,2026,2026-06-11,no,yes,0.00317124,no,,no
+82a,Essential minimum of the Zhang-Zagier height,lower,0,0,0.0,trivial,,2026-03-22,no,initial,,no,,no
+82a,Essential minimum of the Zhang-Zagier height,lower,1,0,0.0,Zha95,1995,2026-03-22,no,no,,no,,no
+82a,Essential minimum of the Zhang-Zagier height,lower,2,$\frac{1}{2}\log \big(\frac{1+\sqrt{5}}{2}\big)=0.2406059...$,0.2406059,Zag93,1993,2026-03-22,no,yes,,no,,no
+82a,Essential minimum of the Zhang-Zagier height,lower,3,0.24824,0.24824,Doc01a,2001,2026-03-22,no,yes,0.0317286,no,,no
+82a,Essential minimum of the Zhang-Zagier height,lower,4,0.24874,0.24874,F18,2018,2026-03-22,no,yes,0.00201418,no,,no
+83a,The Wirsing Constant,upper,0,$2/(3+\sqrt{5}) \approx 0.38197$,0.38197,Schweiger1980,1980,2026-03-24,no,initial,,no,,no
+83a,The Wirsing Constant,upper,1,$0.30366327$,0.30366327,MR1987,1987,2026-03-24,no,yes,0.205008,no,,no
+83a,The Wirsing Constant,upper,2,$0.30366300289873265859\!\ldots\!6424297 + 10^{-175}$,,GKW2026,2026,2026-03-24,no,assumed,,no,,no
+83a,The Wirsing Constant,lower,0,$0.30366299$,0.30366299,MR1987,1987,2026-03-24,no,initial,,no,,no
+83a,The Wirsing Constant,lower,1,$0.30366300289873265859\!\ldots\!6424297 - 10^{-175}$,,GKW2026,2026,2026-03-24,no,assumed,,no,,no
+84a,Erdős unit distance exponent,upper,0,$3/2$,1.5,E1946,1946,2026-05-21,no,initial,,no,,no
+84a,Erdős unit distance exponent,upper,1,$4/3 = 1.333\dots$,1.333,SST1984,1984,2026-05-21,no,yes,0.111333,no,,no
+84a,Erdős unit distance exponent,lower,0,$1$,1.0,E1946,1946,2026-05-21,no,initial,,no,,no
+84a,Erdős unit distance exponent,lower,1,$> 1$ (inexplicit),1.0,O2026,2026,2026-05-21,no,yes,0,yes,OpenAI,yes
+84a,Erdős unit distance exponent,lower,2,$1.014$,1.014,S2026,2026,2026-05-21,no,yes,0.014,no,,no
+84a,Erdős unit distance exponent,lower,3,$1.03184\dots$,1.03184,EPF90,2026,2026-05-22,no,yes,0.0175937,yes,ChatGPT,yes
+84a,Erdős unit distance exponent,lower,4,$1.03188\dots$,1.03188,MO511514,2026,2026-05-22,no,yes,3.87657e-05,no,,no
+84a,Erdős unit distance exponent,lower,5,$1.03190\dots$,1.0319,MO511514,2026,2026-05-22,no,yes,1.93821e-05,no,,no
+84a,Erdős unit distance exponent,lower,6,$1.0333487\dots$,1.0333487,MO511514,2026,2026-05-28,no,yes,0.00140392,no,,no
+84a,Erdős unit distance exponent,lower,7,$1.03447\dots$,1.03447,MO511514,2026,2026-05-22,no,yes,0.00108511,yes,ChatGPT,yes
+84a,Erdős unit distance exponent,lower,8,$1.0346749\dots$,1.0346749,MO511514,2026,2026-05-28,no,yes,0.000198072,no,,no
+84a,Erdős unit distance exponent,lower,9,$1.03158935$,1.03158935,MO511514,2026,2026-05-28,no,no,,yes,AI,yes
+84a,Erdős unit distance exponent,lower,10,$1.0346609571815997\dots$,1.0346609571815997,MO511514,2026,2026-05-28,no,no,,no,,no
+84a,Erdős unit distance exponent,lower,11,$1.03583\dots$,1.03583,MO511514,2026,2026-05-28,no,yes,0.00111639,yes,ChatGPT,yes
+84b,Sum-product exponent for the reals,upper,0,$2$,2.0,ErSz83,1983,2026-05-28,no,initial,,no,,no
+84b,Sum-product exponent for the reals,upper,1,$2 - c$ for an absolute $c>0$,,BSSZ2026,2026,2026-05-28,no,assumed,,no,,no
+84b,Sum-product exponent for the reals,upper,2,$1.999281$,1.999281,Al26,2026,2026-05-29,no,yes,0.0003595,yes,ChatGPT,yes
+84b,Sum-product exponent for the reals,lower,0,$1$,1.0,Trivial,,2026-01-22,no,initial,,no,,no
+84b,Sum-product exponent for the reals,lower,1,$5/4 = 1.25$,1.25,El97,1997,2026-05-28,no,yes,0.25,no,,no
+84b,Sum-product exponent for the reals,lower,2,$14/11 \approx 1.2727$,1.2727,So05,2005,2026-05-28,no,yes,0.01816,no,,no
+84b,Sum-product exponent for the reals,lower,3,$4/3 \approx 1.33333$,1.33333,So09,2009,2026-05-28,no,yes,0.0476389,no,,no
+84b,Sum-product exponent for the reals,lower,4,$\approx 1.33338$,1.33338,KoSh16,2016,2026-05-28,no,yes,3.75001e-05,no,,no
+84b,Sum-product exponent for the reals,lower,5,$\approx 1.33428$,1.33428,Sh19,2019,2026-05-28,no,yes,0.000674976,no,,no
+84b,Sum-product exponent for the reals,lower,6,$\tfrac{1558}{1167} \approx 1.33504$,1.33504,RuSt22,2022,2026-05-28,no,yes,0.000569596,no,,no
+84b,Sum-product exponent for the reals,lower,7,$\tfrac{1270}{951} \approx 1.33543$,1.33543,Bl25,2025,2026-05-28,no,yes,0.000292126,no,,no
+84b,Sum-product exponent for the reals,lower,8,$\tfrac{4}{3} + \tfrac{10}{4407} \approx 1.335602$,1.335602,Cu25,2025,2026-05-28,no,yes,0.000128797,no,,no
+85a,Exponent for commutators close to the identity,upper,0,$5$,5.0,Tao19,2019,2026-07-17,no,initial,,no,,no
+85a,Exponent for commutators close to the identity,upper,1,$5$,5.0,KJ22,2022,2026-07-17,no,no,,no,,no
+85a,Exponent for commutators close to the identity,upper,2,$4$,4.0,Bil26,2026,2026-07-17,no,yes,0.2,yes,GPT,yes
+85a,Exponent for commutators close to the identity,lower,0,$0$,0.0,Trivial,,2026-01-23,no,initial,,no,,no
+85a,Exponent for commutators close to the identity,lower,1,$1$,1.0,Pop82,1981,2026-07-17,no,yes,,no,,no
+86a,Schur–Siegel–Smyth trace constant,upper,0,$2$,2.0,Classical,,2026-07-28,no,initial,,no,,no
+86a,Schur–Siegel–Smyth trace constant,upper,1,$1.89831$,1.89831,Smi24,2024,2026-07-28,no,yes,0.050845,no,,no
+86a,Schur–Siegel–Smyth trace constant,upper,2,$1.8216$,1.8216,SO24,2023,2026-07-28,no,yes,0.0404096,no,,no
+86a,Schur–Siegel–Smyth trace constant,lower,0,$1$,1.0,Trivial,,2026-01-22,no,initial,,no,,no
+86a,Schur–Siegel–Smyth trace constant,lower,1,$\sqrt{e} \approx 1.6487$,1.6487,Sch18,1918,2026-07-28,no,yes,0.6487,no,,no
+86a,Schur–Siegel–Smyth trace constant,lower,2,$\approx 1.73361$,1.73361,Sie45,1945,2026-07-28,no,yes,0.0515012,no,,no
+86a,Schur–Siegel–Smyth trace constant,lower,3,$1.7719$,1.7719,Smy84,1984,2026-07-28,no,yes,0.0220869,no,,no
+86a,Schur–Siegel–Smyth trace constant,lower,4,$1.7735$,1.7735,FGR99,1997,2026-07-28,no,yes,0.000902985,no,,no
+86a,Schur–Siegel–Smyth trace constant,lower,5,$1.7783786$,1.7783786,MS04,2004,2026-07-28,no,yes,0.00275083,no,,no
+86a,Schur–Siegel–Smyth trace constant,lower,6,$1.78002$,1.78002,ABP06,2006,2026-07-28,no,yes,0.000922976,no,,no
+86a,Schur–Siegel–Smyth trace constant,lower,7,$1.7836$,1.7836,AP07,2007,2026-07-28,no,yes,0.00201121,no,,no
+86a,Schur–Siegel–Smyth trace constant,lower,8,$1.784109$,1.784109,AP08,2008,2026-07-28,no,yes,0.000285378,no,,no
+86a,Schur–Siegel–Smyth trace constant,lower,9,$1.78702$,1.78702,Fla09,2009,2026-07-28,no,yes,0.00163163,no,,no
+86a,Schur–Siegel–Smyth trace constant,lower,10,$1.78839$,1.78839,McK11,2011,2026-07-28,no,yes,0.000766639,no,,no
+86a,Schur–Siegel–Smyth trace constant,lower,11,$1.79193$,1.79193,LW11,2011,2026-07-28,no,yes,0.00197943,no,,no
+86a,Schur–Siegel–Smyth trace constant,lower,12,$1.792812$,1.792812,Fla16,2016,2026-07-28,no,yes,0.000492207,no,,no
+86a,Schur–Siegel–Smyth trace constant,lower,13,$1.793145$,1.793145,WWW21,2021,2026-07-28,no,yes,0.000185742,no,,no
+86a,Schur–Siegel–Smyth trace constant,lower,14,$1.80203$,1.80203,OSS25,2025,2026-07-28,no,yes,0.00495498,no,,no
+87a,Martinet's constant for totally real number fields,upper,0,$1058.565$,1058.565,Mar1978,1978,2026-08-14,no,initial,,no,,no
+87a,Martinet's constant for totally real number fields,upper,1,$954.293$,954.293,HM2002,2002,2026-08-14,no,yes,0.0985032,no,,no
+87a,Martinet's constant for totally real number fields,upper,2,$913.493$,913.493,Mar2006,2006,2026-08-14,no,yes,0.0427542,no,,no
+87a,Martinet's constant for totally real number fields,upper,3,$857.567$,857.567,HMR2019,2019,2026-08-14,no,yes,0.0612221,no,,no
+87a,Martinet's constant for totally real number fields,lower,0,$1$,1.0,Trivial,,2026-01-22,no,initial,,no,,no
+87a,Martinet's constant for totally real number fields,lower,1,$60.8395\dots$,60.8395,Odl1990,1990,2026-08-14,no,yes,59.8395,no,,no
+87a,Martinet's constant for totally real number fields,lower,2,$215.333\dots$,215.333,Odl1990,1990,2026-08-14,no,yes,2.53936,no,,no
+88a,Bounded prime gap constant,upper,0,"$70\,000\,000$",70000000.0,Zha14,2014,2026-09-02,no,initial,,no,,no
+88a,Bounded prime gap constant,upper,1,$4680$,4680.0,Pol14a,2014,2026-09-02,no,yes,0.999933,no,,no
+88a,Bounded prime gap constant,upper,2,$600$,600.0,May15,2015,2026-09-02,no,yes,0.871795,no,,no
+88a,Bounded prime gap constant,upper,3,$246$,246.0,Pol14b,2014,2026-09-02,no,yes,0.59,no,,no
+88a,Bounded prime gap constant,upper,4,$240$,240.0,Zha26,2026,2026-09-26,no,yes,0.0243902,yes,GPT,yes
+88a,Bounded prime gap constant,upper,5,$186$,186.0,OAI26,2026,2026-09-04,no,yes,0.225,yes,OpenAI,yes
+88a,Bounded prime gap constant,upper,6,$240$,240.0,Sta26,2026,2026-09-02,no,no,,no,,no
+88a,Bounded prime gap constant,lower,0,$2$,2.0,Trivial,,2026-01-22,no,initial,,no,,no
+88b,Exponent for bounded gaps between many primes,upper,0,$4$,4.0,May15,2015,2026-09-02,no,initial,,no,,no
+88b,Exponent for bounded gaps between many primes,upper,1,$4 - \frac{28}{157} = 3.821656\dots$,3.821656,Pol14b,2014,2026-09-02,no,yes,0.044586,no,,no
+88b,Exponent for bounded gaps between many primes,upper,2,$3.815$,3.815,BI17,2017,2026-09-02,no,yes,0.00174165,no,,no
+88b,Exponent for bounded gaps between many primes,upper,3,$3.8075$,3.8075,Sta25,2025,2026-09-02,no,yes,0.00196592,no,,no
+88b,Exponent for bounded gaps between many primes,lower,0,$0$,0.0,Trivial,,2026-01-23,no,initial,,no,,no
+8a,Classical zero-free region constant,upper,0,$34.82$,34.82,dlVP1899,1899,2026-01-23,no,initial,,no,,no
+8a,Classical zero-free region constant,upper,1,$19$,19.0,RS1962,1962,2026-01-23,no,yes,0.454337,no,,no
+8a,Classical zero-free region constant,upper,2,$9.64591$,9.64591,S1970,1970,2026-01-23,no,yes,0.492321,no,,no
+8a,Classical zero-free region constant,upper,3,$8.463$,8.463,F2002,2002,2026-01-23,no,yes,0.122633,no,,no
+8a,Classical zero-free region constant,upper,4,$5.69693$,5.69693,K2005,2005,2026-01-23,no,yes,0.326843,no,,no
+8a,Classical zero-free region constant,upper,5,$5.68371$,5.68371,JK2014,2014,2026-01-23,no,yes,0.00232055,no,,no
+8a,Classical zero-free region constant,upper,6,$5.5666305$,5.5666305,MT2014,2014,2026-01-23,no,yes,0.0205991,no,,no
+8a,Classical zero-free region constant,upper,7,$5.558691$,5.558691,MTY2022,2022,2026-01-23,no,yes,0.00142627,no,,no
+8a,Classical zero-free region constant,upper,8,$4.896$,4.896,BTY2026,2026,2026-07-17,no,yes,0.119217,no,,no
+8a,Classical zero-free region constant,lower,0,$2/\log \gamma\_{1} \approx 0.755106$,0.755106,-,,2026-01-25,no,initial,,no,,no
+9a,Shannon capacity of the 7-cycle,upper,0,$7/2 = 3.5$,3.5,S1956,1956,2026-02-01,no,initial,,no,,no
+9a,Shannon capacity of the 7-cycle,upper,1,$\vartheta({\mathcal C}\_{7}) \approx 3.3177$,3.3177,L1979,1979,2026-01-25,no,yes,0.0520857,no,,no
+9a,Shannon capacity of the 7-cycle,lower,0,3,3.0,Trivial,,2026-01-23,no,initial,,no,,no
+9a,Shannon capacity of the 7-cycle,lower,1,$343^{1/5} \approx 3.2141$,3.2141,BMRRST1971,1971,2026-01-23,no,yes,0.0713667,no,,no
+9a,Shannon capacity of the 7-cycle,lower,2,$108^{1/4} \approx 3.2237$,3.2237,VZ2002,2002,2026-01-23,no,yes,0.00298684,no,,no
+9a,Shannon capacity of the 7-cycle,lower,3,$350^{1/5} \approx 3.2271$,3.2271,MO2017,2017,2026-01-23,no,yes,0.00105469,no,,no
+9a,Shannon capacity of the 7-cycle,lower,4,$367^{1/5} \approx 3.2578$,3.2578,PS2018,2018,2026-01-23,no,yes,0.00951319,no,,no
+9a,Shannon capacity of the 7-cycle,lower,5,$134753^{1/10} \approx 3.258020$,3.25802,IRCR2026,2026,2026-09-26,no,yes,6.75302e-05,no,,no
+9a,Shannon capacity of the 7-cycle,lower,6,$3.258789153908\ldots$,3.258789153908,Gao2026,2026,2026-09-26,no,yes,0.00023608,no,,no
+9a,Shannon capacity of the 7-cycle,lower,7,$3.258805369885\ldots$,3.258805369885,BPZ2026,2026,2026-09-26,no,yes,4.97607e-06,no,,no
+9a,Shannon capacity of the 7-cycle,lower,8,$3.25883262\ldots$,3.25883262,Tan2026,2026,2026-09-26,no,yes,8.362e-06,no,,no

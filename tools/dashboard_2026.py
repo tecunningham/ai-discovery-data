@@ -10,7 +10,7 @@ about what happened inside the year.
 
 from __future__ import annotations
 
-from dashboard_question import kicker, opening
+from dashboard_question import kicker, opening, prediction
 
 BODY = r"""
 __KICKER__
@@ -20,12 +20,15 @@ latest period each source has published, and set against the same periods of
 the years before.</p>
 <p class="toc"><a href="#question">Question</a> · <a href="#measured">How it
 is measured</a> · <a href="#findings">Main findings</a> ·
+<a href="#prediction">The prediction</a> ·
 <a href="#detail">Findings by domain</a> · <a href="#charts">Charts</a> ·
 <a href="#numbers">Numbers</a> · <a href="#method">Method</a> ·
 <a href="#limits">Limits</a> · <a href="#sources">Sources</a></p>
 
 __OPENING__
 <div id="by-domain"></div>
+
+__PREDICTION__
 
 <h2 id="detail">Findings by domain</h2>
 <p>What the charts below and the sources behind them add up to, domain by
@@ -223,7 +226,8 @@ represents forecasting in general.</li>
 """
 
 BODY = (BODY.replace("__KICKER__", kicker("2026"))
-            .replace("__OPENING__", opening("2026")))
+            .replace("__OPENING__", opening("2026"))
+            .replace("__PREDICTION__", prediction()))
 
 SCRIPT = r"""
 const S = DATA.series;

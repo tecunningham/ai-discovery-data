@@ -20,6 +20,11 @@ figures there are a dated reading of what the pages compute; each page prints
 a by-domain table beneath them that is recomputed from the data, so after a
 data change compare the two and restate the text if they have parted.
 
+The same file states the prediction the pages test — a decade's progress in
+forecast error in the twelve months from December 2026, in six named domains
+— and prints, on both pages, what that commits to in each domain and where
+each stood going in. Those figures are dated readings too.
+
 **Discovery records** — *is a record off its own pre-trend, and what was
 extrapolating that trend worth?*
 

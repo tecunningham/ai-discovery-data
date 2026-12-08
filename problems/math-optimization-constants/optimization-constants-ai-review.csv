@@ -1,0 +1,36 @@
+constant,side,ref,bound,ai_credit,basis
+15a,upper,DEKMRSZAWB2026,$2.371177$,yes,Improving the matrix multiplication exponent with modern optimization and AlphaEvolve
+1a,upper,GGSWT2025,$1.5053$,yes,AlphaEvolve
+1a,upper,GGSWT2025,$1.503164$,yes,AlphaEvolve
+1a,upper,WSZXRYHHMPCHCWDS2025,$1.503133$,yes,ThetaEvolve: Test-time Learning on Open Problems
+1a,upper,YLTLYSTYLLGDHZSWZSHMELCZX2026,$1.503871$,yes,SimpleTES
+1a,upper,YKLBMWKCZGS2026,$1.502870$,yes,TTT-Discover
+1a,upper,T2026,$1.502862$,yes,TogetherAI
+1b,upper,GGSWT2025,$0.380924$,yes,AlphaEvolve
+1b,upper,YKLBMWKCZGS2026,$0.380876$,yes,TTT-Discover
+1b,upper,T2026,$0.380871$,yes,TogetherAI
+1b,upper,YLTLYSTYLLGDHZSWZSHMELCZX2026,$0.380868$,yes,SimpleTES
+31a,lower,AA2026,$0.79970$,yes,AI and computer assisted (unverified)
+3a,lower,GGSWT2025,$1.1479$,yes,AlphaEvolve (Problem 6.44 of [GGSWT2025])
+3a,lower,GGSWT2025,$1.1584$,yes,"AlphaEvolve, from a related set"
+3a,lower,G2025,$1.173050$,no,Sums and differences of sets (improvement over AlphaEvolve)
+3a,lower,Z2025,$1.173077$*,no,Sums and differences of sets: a further improvement over AlphaEvolve
+3b,lower,GGSWT2025,$>1.77898$,yes,Improved [L2015] in the eighth decimal place (AlphaEvolve)
+3d,lower,GGSWT2025,$\approx 1.1219$,yes,AlphaEvolve found
+3d,lower,LiLi26,$2$,yes,"developed with the assistance of Hyra, an AI research agent"
+3e,lower,GGSWT2025,$\approx 1.21$,yes,"AlphaEvolve, given no human hints"
+4a,lower,RBNBKDREWFKF2023,$2.2202$,yes,Funsearch
+4a,lower,ZWLPLZJZZZ2025,$2.2203$,yes,X-evolve
+4b,lower,Jon2026a,$\approx 0.753742$,yes,AI-generated with a human managing the workflow
+4b,lower,Nas2026,$0.75806746$ (exact $37903373/50000000$),yes,written by GPT-6-Astra under the author's supervision
+4b,lower,Jon2026b,$0.75806770413$ (exact $75806770413/10^{11}$),yes,The repository discloses substantial AI assistance
+5a,upper,unpublished,$0.97633$,yes,AlphaEvolve
+84a,lower,O2026,$> 1$ (inexplicit),yes,An OpenAI internal reasoning model produced a (one-shot) construction
+84a,lower,EPF90,$1.03184\dots$,yes,produced by ChatGPT 5.5 Pro
+84a,lower,MO511514,$1.03447\dots$,yes,Hybrid ChatGPT 5.5 Pro / human work
+84a,lower,MO511514,$1.03158935$,yes,AI-assisted.
+84a,lower,MO511514,$1.03583\dots$,yes,Hybrid ChatGPT 5.5 Pro / human work
+84b,upper,Al26,$1.999281$,yes,a ChatGPT 5.5 long-thinking optimization
+85a,upper,Bil26,$4$,yes,produced autonomously by GPT-5.6 Sol High
+88a,upper,Zha26,$240$,yes,proof discovered with GPT-5.6 Sol
+88a,upper,OAI26,$186$,yes,OpenAI. *Improved short gaps between primes.*

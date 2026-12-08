@@ -6,7 +6,7 @@
 - **Coverage:** 1873–2026, annual by citation year, monthly within 2026 by upstream merge date; upstream read at its last commit on or before 2026-12-07
 - **Data:** [`optimization-constants-bounds.csv`](optimization-constants-bounds.csv) (every listed bound), [`optimization-constants-by-year.csv`](optimization-constants-by-year.csv) (annual rollup), [`optimization-constants-ai-review.csv`](optimization-constants-ai-review.csv) (hand review of rows that name an AI system)
 - **Upstream:** <https://github.com/teorth/optimizationproblems> (rendered pages at <https://teorth.github.io/optimizationproblems/>)
-- **Verdict:** accelerating — 456 record steps cited 2026 through 2026-12-07 against 38 in 2025 and a 13.4/year mean over 2000–2024
+- **Verdict:** accelerating — 452 record steps cited 2026 through 2026-12-07 against 38 in 2025 and a 13.4/year mean over 2000–2024
 
 ![Record steps per citation year across the optimization-constants repository, AI-credited steps in red.](discovery-math-optimization-constants.png)
 
@@ -44,17 +44,24 @@ names an AI system or AI assistance and whose hand review in
 
 ## Facts
 
-- **rows:** 1319 listed bounds on 135 constant pages: 270 initial, 811 numerically checked record steps, 171 record steps taken on table order, 67 listed bounds that do not improve on the one above
-- **steps:** 982 record steps, 970 with a citation year, the earliest cited 1873
-- **recent years:** 2020: 13 · 2021: 13 · 2022: 26 · 2023: 24 · 2024: 41 · 2025: 38 · 2026: 456 (to 2026-12-07)
+- **rows:** 1319 listed bounds on 135 constant pages: 270 initial, 850 numerically checked record steps, 128 record steps taken on table order, 71 listed bounds that do not improve on the one above
+- **steps:** 978 record steps, 966 with a citation year, the earliest cited 1873
+- **recent years:** 2020: 13 · 2021: 13 · 2022: 26 · 2023: 24 · 2024: 41 · 2025: 38 · 2026: 452 (to 2026-12-07)
 - **constants moved:** 2024: 30 · 2025: 25 · 2026: 108
-- **2026 by merge month:** Jan: 1 · Feb: 6 · Mar: 4 · Apr: 8 · May: 17 · Jun: 10 · Jul: 11 · Aug: 8 · Sep: 16 · Oct: 67 · Nov: 200 · Dec: 108
-- **ai-credited:** 117 record steps: 1 in 2023, 10 in 2025, 105 in 2026, 1 without a citation year
-- **step size:** median relative improvement 0.041 over 2000–2024 (272 steps), 0.00825 in 2025 (32), 0.00198 in 2026 (356); below $10^{-4}$: 5%, 16%, 29%
+- **2026 by merge month:** Jan: 1 · Feb: 6 · Mar: 4 · Apr: 8 · May: 17 · Jun: 10 · Jul: 11 · Aug: 8 · Sep: 16 · Oct: 67 · Nov: 200 · Dec: 104
+- **ai-credited:** 116 record steps: 1 in 2023, 10 in 2025, 104 in 2026, 1 without a citation year
+- **step size:** median relative improvement 0.041 over 2000–2024 (272 steps), 0.00825 in 2025 (32), 0.00149 in 2026 (395); below $10^{-4}$: 5%, 16%, 32%
 - **seeding:** 105 of 135 pages first appeared in January or February 2026
-- **unverified:** 271 of the 456 record steps cited 2026 carry the upstream asterisk
+- **unverified:** 267 of the 452 record steps cited 2026 carry the upstream asterisk
 
 ![Relative improvement of each numerically checked record step, by citation year, on a log scale.](gains-math-optimization-constants.png)
+
+Each constant's own record, for the 30 with the most record steps: the
+best upper and lower bound known by each date, with the gap between them
+shaded. Some held one bound for decades before moving in 2026 (1a, 1d, 3a,
+22b); others moved steadily for decades (15a, 19a, 46a).
+
+![The best known upper and lower bound over time, gap shaded, for the 30 constants with the most record steps, one panel per constant, with 2026 widened to a quarter of each panel.](timelines-math-optimization-constants.png)
 
 The collection-wide [cumulative index](../../CUMULATIVE.md) redraws this
 series as cumulative record steps to date:
@@ -103,8 +110,13 @@ The third is the running total of dated record steps.
   autocorrelation constant 1a can move the eleventh decimal; the step-size
   fact and the second figure report this, the count does not weight it.
 - **citation year is not discovery year.** It is the year in the key or
-  reference, which can be a preprint, a publication or a forum post.
-- **table order is trusted for symbolic rows.** The 171 `assumed` steps rest
+  reference, which can be a preprint, a publication or a forum post. A
+  survey cited for a run of older bounds dates them all to the survey: most
+  of Linnik's constant 65a is cited to a 2011 survey, listed around a 2024
+  bound, so citation order and table order disagree there. The timelines
+  figure draws the best bound known by each date, so a listed bound that is
+  weaker than one already dated earlier does not appear as a step.
+- **table order is trusted for symbolic rows.** The 128 `assumed` steps rest
   on the upstream listing bounds in order of improvement.
 - **AI credit is what the upstream text states.** A row whose comment and
   reference entry do not name AI is counted as human or uncredited even if
@@ -116,8 +128,8 @@ The third is the running total of dated record steps.
 
 ## AI attribution
 
-117 record steps are AI-credited in the review file as of the 2026-12-07
-read, on 51 constant pages. The review credits a step when its row or reference
+116 record steps are AI-credited in the review file as of the 2026-12-07
+read, on 50 constant pages. The review credits a step when its row or reference
 states that an AI system produced or helped produce the bound: authorship
 lines such as "with Claude" or "with AI assistance", "found by AI agents",
 OpenAI Math Release preprints, AlphaEvolve and its successors. The phrase each
@@ -141,7 +153,6 @@ improvement on an AlphaEvolve bound. Per constant:
 - **4c:** 1 AI-credited record step, 2026 — Behrend constant for three-term progression-free sets
 - **5a:** 1 AI-credited record step, 2025 — A Sidon set constant
 - **5b:** 1 AI-credited record step, 2026 — Sidon set density inside (4,5) sets
-- **6a:** 1 AI-credited record step, 2026 — Union closed sets conjecture
 - **7a:** 1 AI-credited record step, 2026 — The irrationality measure of $\pi$
 - **15a:** 3 AI-credited record steps, 2026 — Matrix multiplication exponent
 - **15b:** 1 AI-credited record step, 2026 — Dual matrix multiplication exponent

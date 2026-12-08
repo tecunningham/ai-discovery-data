@@ -153,7 +153,7 @@ def number(text: str) -> float | None:
     text = re.split(r"\\approx|≈|=", text)[-1]
     text = re.sub(r"\\dots|\\ldots|\\cdots|\.\.\.|…", "", text)
     text = re.sub(r"\([a-z ]+\)\s*$", "", text)  # "(unpublished)", "(poly-time)"
-    text = text.replace("$", "").replace("^*", "").replace("*", "")
+    text = text.replace("$", "").replace("\\*", "").replace("^*", "").replace("*", "")
     text = re.sub(r"\s*\^\s*", "^", text)
     text = re.sub(r"\\(?:mathbf|textbf)\{([^}]*)\}", r"\1", text)
     text = text.replace("\\le", "").replace("\\ge", "")

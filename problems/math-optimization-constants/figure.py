@@ -50,11 +50,12 @@ def steps() -> list[dict[str, str]]:
 def annual() -> None:
     years = [row for row in read_csv(HERE / "optimization-constants-by-year.csv")
              if int(row["year"]) >= FROM_YEAR]
+    pages = len({row["constant"] for row in read_csv(HERE / "optimization-constants-bounds.csv")})
     periodic_stacked(
         HERE / "discovery-math-optimization-constants.png",
         title="Optimization constants: record steps per year",
         subtitle="Improvements to a listed upper or lower bound, by the year in "
-                 "the row's citation; 115 constant pages",
+                 f"the row's citation; {pages} constant pages",
         ylabel="Record steps",
         periods=[row["year"] for row in years],
         stacks=[

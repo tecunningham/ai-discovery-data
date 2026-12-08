@@ -73,7 +73,8 @@ def claims_and_failures() -> tuple[dict[str, str], list[str]]:
     base = range(2000, 2025)
     mean = sum(per_year[year] for year in base) / len(base)
     ai_steps = [row for row in steps if row["ai_credit"] == "yes"]
-    ai_years = Counter(int(row["year"]) for row in ai_steps)
+    ai_years = Counter(int(row["year"]) for row in ai_steps if row["year"])
+    ai_undated = sum(not row["year"] for row in ai_steps)
     months = Counter(int(row["added_date"][5:7]) for row in this_year)
     constants_moved = {year: len({r["constant"] for r in dated if int(r["year"]) == year})
                        for year in (now - 2, now - 1, now)}
@@ -108,7 +109,8 @@ def claims_and_failures() -> tuple[dict[str, str], list[str]]:
         + " · ".join(f"{MONTHS[m - 1]}: {months[m]}"
                      for m in range(1, AS_OF_DATE.month + 1)): "merge-month fact",
         f"**ai-credited:** {len(ai_steps)} record steps: "
-        + ", ".join(f"{ai_years[y]} in {y}" for y in sorted(ai_years)):
+        + ", ".join(f"{ai_years[y]} in {y}" for y in sorted(ai_years))
+        + (f", {ai_undated} without a citation year" if ai_undated else ""):
             "ai-credited fact",
         f"**step size:** median relative improvement {g_base} over 2000–2024 "
         f"({n_base} steps), {g_prev} in {now - 1} ({n_prev}), {g_now} in {now} "
@@ -125,7 +127,7 @@ def claims_and_failures() -> tuple[dict[str, str], list[str]]:
         f"{len(pages)} constant pages": "metric page count",
     }
     for constant, local in sorted(per_constant.items()):
-        local_years = sorted({row["year"] for row in local})
+        local_years = sorted({row["year"] for row in local if row["year"]})
         claims[f"**{constant}:** {len(local)} AI-credited record "
                f"step{'s' if len(local) > 1 else ''}, "
                f"{'–'.join(dict.fromkeys([local_years[0], local_years[-1]]))}"] = (

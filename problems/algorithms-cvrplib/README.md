@@ -4,11 +4,11 @@
 - **Role:** discovery series
 - **Metric:** better best-known objectives and later optimality proofs recorded
 for a fixed cohort of 100 CVRP X instances, one event per posting
-- **Coverage:** 2015–2026, 311 event rows posted through 2026-11-26
+- **Coverage:** 2015–2026, 312 event rows posted through 2026-12-06
 - **Data:** [`cvrplib-x-frontier.csv`](cvrplib-x-frontier.csv), one
 instance–posting-date–objective–event tuple per row
 - **Upstream:** <https://galgos.inf.puc-rio.br/cvrplib/index.php/en/updates/>
-- **Verdict:** accelerating — 25 events in 2026 against 3 in 2025 and a 2.6/year mean over 2021–2025
+- **Verdict:** accelerating — 26 events in 2026 against 3 in 2025 and a 2.6/year mean over 2021–2025
 
 ![Annual better objectives and optimality proofs in the fixed CVRPLIB X cohort.](discovery-algorithms-cvrplib.png)
 
@@ -28,16 +28,16 @@ date; receipt, paper and posting dates are not mixed.
 
 ## Facts
 
-- **events:** 311 event rows: 289 better-objective events and 22 optimality-proof events over 2015–2026
-- **objectives by-year:** 2015: 56 · 2016: 65 · 2017: 6 · 2018: 13 · 2019: 5 · 2020: 117 · 2021: 2 · 2026: 25
+- **events:** 312 event rows: 290 better-objective events and 22 optimality-proof events over 2015–2026
+- **objectives by-year:** 2015: 56 · 2016: 65 · 2017: 6 · 2018: 13 · 2019: 5 · 2020: 117 · 2021: 2 · 2026: 26
 - **proofs by-year:** 2015: 2 · 2016: 4 · 2019: 5 · 2021: 2 · 2022: 1 ·
   2023: 5 · 2025: 3
-- **early concentration:** 264 of the 289 better-objective events were posted 2015–2021
+- **early concentration:** 264 of the 290 better-objective events were posted 2015–2021
 - **2024:** 2024 has no event for an X instance
 - **last pre-2026 objective:** the last X-objective change before 2026 was
   posted 2021-06-30
-- **2026 posting:** the 25 objective rows of 2026 fall on 12 posting dates
-  from 2026-07-04 to 2026-11-26 and cover 12 distinct instances; the first,
+- **2026 posting:** the 26 objective rows of 2026 fall on 13 posting dates
+  from 2026-07-04 to 2026-12-06 and cover 12 distinct instances; the first,
   2026-07-04, carries three: one for X-n979-k58 and two successive values
   for X-n1001-k43
 - **proofs:** the 22 optimality-proof events cover 22 distinct instances
@@ -81,12 +81,13 @@ objective changes without treating them as the same event type.
 ## AI attribution
 
 No AI system or language model is identified in the update text for this
-fixed cohort in the entries vendored through 2026-11-26. The 2026 entries for
-X instances are attributed to named optimization researchers and teams. Two
+fixed cohort in the entries vendored through 2026-12-06. The 2026 entries for
+X instances are attributed to named optimization researchers and teams. Three
 2026 postings that fall outside the cohort do name AI: a 2026-09-11 XL entry
 credited to the "Famou Agent Team, Baidu AI Cloud", and a 2026-11-16 entry
 for Brussels, Flanders and XL instances that used "AI-assisted local
-re-optimization"; neither touches an X instance. This is an authorship statement
+re-optimization", and a 2026-12-06 VRPTW entry for XTW-n280 from an
+"AI-assisted hybrid genetic search"; none touches an X instance. This is an authorship statement
 about the ledger's text, not a claim that no AI component was used anywhere
 inside a solver.
 

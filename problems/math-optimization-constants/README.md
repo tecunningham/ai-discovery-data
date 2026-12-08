@@ -2,11 +2,11 @@
 
 - **Domain:** mathematics
 - **Role:** discovery series
-- **Metric:** record steps per year: listed upper or lower bounds that improve on the bound above them, across 115 constant pages, dated by the year in each row's citation and split by AI credit
-- **Coverage:** 1873–2026, annual by citation year, monthly within 2026 by upstream merge date; upstream read at its last commit on or before 2026-09-28
+- **Metric:** record steps per year: listed upper or lower bounds that improve on the bound above them, across 135 constant pages, dated by the year in each row's citation and split by AI credit
+- **Coverage:** 1873–2026, annual by citation year, monthly within 2026 by upstream merge date; upstream read at its last commit on or before 2026-12-07
 - **Data:** [`optimization-constants-bounds.csv`](optimization-constants-bounds.csv) (every listed bound), [`optimization-constants-by-year.csv`](optimization-constants-by-year.csv) (annual rollup), [`optimization-constants-ai-review.csv`](optimization-constants-ai-review.csv) (hand review of rows that name an AI system)
 - **Upstream:** <https://github.com/teorth/optimizationproblems> (rendered pages at <https://teorth.github.io/optimizationproblems/>)
-- **Verdict:** accelerating — 88 record steps cited 2026 through 2026-09-28 against 33 in 2025 and a 11.4/year mean over 2000–2024
+- **Verdict:** accelerating — 456 record steps cited 2026 through 2026-12-07 against 38 in 2025 and a 13.4/year mean over 2000–2024
 
 ![Record steps per citation year across the optimization-constants repository, AI-credited steps in red.](discovery-math-optimization-constants.png)
 
@@ -44,23 +44,15 @@ names an AI system or AI assistance and whose hand review in
 
 ## Facts
 
-- **rows:** 788 listed bounds on 115 constant pages: 230 initial, 465
-  numerically checked record steps, 65 record steps taken on table order, 28
-  listed bounds that do not improve on the one above
-- **steps:** 530 record steps, 521 with a citation year, the earliest cited
-  1873
-- **recent years:** 2020: 12 · 2021: 11 · 2022: 21 · 2023: 21 · 2024: 28 ·
-  2025: 33 · 2026: 88 (to 2026-09-28)
-- **constants moved:** 2024: 24 · 2025: 21 · 2026: 40
-- **2026 by merge month:** Jan: 1 · Feb: 7 · Mar: 6 · Apr: 9 · May: 18 ·
-  Jun: 10 · Jul: 11 · Aug: 8 · Sep: 18
-- **ai-credited:** 29 record steps: 1 in 2023, 9 in 2025, 19 in 2026
-- **step size:** median relative improvement 0.0388 over 2000–2024 (233
-  steps), 0.0056 in 2025 (27), 0.00436 in 2026 (79); below $10^{-4}$: 5%,
-  19%, 20%
-- **seeding:** 103 of 115 pages first appeared in January or February 2026
-- **unverified:** 8 of the 88 record steps cited 2026 carry the upstream
-  asterisk
+- **rows:** 1319 listed bounds on 135 constant pages: 270 initial, 811 numerically checked record steps, 171 record steps taken on table order, 67 listed bounds that do not improve on the one above
+- **steps:** 982 record steps, 970 with a citation year, the earliest cited 1873
+- **recent years:** 2020: 13 · 2021: 13 · 2022: 26 · 2023: 24 · 2024: 41 · 2025: 38 · 2026: 456 (to 2026-12-07)
+- **constants moved:** 2024: 30 · 2025: 25 · 2026: 108
+- **2026 by merge month:** Jan: 1 · Feb: 6 · Mar: 4 · Apr: 8 · May: 17 · Jun: 10 · Jul: 11 · Aug: 8 · Sep: 16 · Oct: 67 · Nov: 200 · Dec: 108
+- **ai-credited:** 117 record steps: 1 in 2023, 10 in 2025, 105 in 2026, 1 without a citation year
+- **step size:** median relative improvement 0.041 over 2000–2024 (272 steps), 0.00825 in 2025 (32), 0.00198 in 2026 (356); below $10^{-4}$: 5%, 16%, 29%
+- **seeding:** 105 of 135 pages first appeared in January or February 2026
+- **unverified:** 271 of the 456 record steps cited 2026 carry the upstream asterisk
 
 ![Relative improvement of each numerically checked record step, by citation year, on a log scale.](gains-math-optimization-constants.png)
 
@@ -104,7 +96,7 @@ The third is the running total of dated record steps.
   through pull requests, so a 2026 bound can be listed without a journal
   paper; earlier bounds entered only if someone transcribed them from the
   literature in 2026.
-- **the frame is not fixed.** Pages are added over time (115 at this read);
+- **the frame is not fixed.** Pages are added over time (135 with bounds at this read);
   each new page brings its own history, and the constants chosen are those
   with an active literature at the time of the choice.
 - **steps differ in size by orders of magnitude.** A step on the
@@ -112,56 +104,81 @@ The third is the running total of dated record steps.
   fact and the second figure report this, the count does not weight it.
 - **citation year is not discovery year.** It is the year in the key or
   reference, which can be a preprint, a publication or a forum post.
-- **table order is trusted for symbolic rows.** The 65 `assumed` steps rest
+- **table order is trusted for symbolic rows.** The 171 `assumed` steps rest
   on the upstream listing bounds in order of improvement.
 - **AI credit is what the upstream text states.** A row whose comment and
   reference entry do not name AI is counted as human or uncredited even if
   AI was used; `AI_TERMS` is a fixed list.
 - **the upstream asterisk is not applied.** Rows marked as minimally
-  verified are counted; the unverified fact gives their number for 2026.
-- **9 record steps have no citation year** and appear in no annual count.
+  verified are counted; the unverified fact gives their number for 2026,
+  most of them self-archived certificates awaiting an independent replay.
+- **12 record steps have no citation year** and appear in no annual count.
 
 ## AI attribution
 
-29 record steps are AI-credited in the review file as of the 2026-09-28
-read. Per constant, with the review's basis phrase from the upstream row or
-reference:
+117 record steps are AI-credited in the review file as of the 2026-12-07
+read, on 51 constant pages. The review credits a step when its row or reference
+states that an AI system produced or helped produce the bound: authorship
+lines such as "with Claude" or "with AI assistance", "found by AI agents",
+OpenAI Math Release preprints, AlphaEvolve and its successors. The phrase each
+credit rests on is the `basis` column of
+[`optimization-constants-ai-review.csv`](optimization-constants-ai-review.csv).
+18 rows that name AI are reviewed as not credited: AI appears there
+only as a referee or replayer, as a repository name (the AlphaEvolve problem
+repository, `open-math-agents`), as the formalizer alone, or in a human
+improvement on an AlphaEvolve bound. Per constant:
 
-- **15a:** 1 AI-credited record step, 2026 — matrix multiplication
-  exponent; "Improving the matrix multiplication exponent with modern
-  optimization and AlphaEvolve"
-- **1a:** 5 AI-credited record steps, 2025–2026 — Sidon autocorrelation
-  constant; AlphaEvolve, ThetaEvolve, TTT-Discover, TogetherAI
-- **1b:** 4 AI-credited record steps, 2025–2026 — Erdős minimum overlap
-  constant; AlphaEvolve, TTT-Discover, TogetherAI, SimpleTES
-- **31a:** 1 AI-credited record step, 2026 — Chvátal–Sankoff constant; "AI
-  and computer assisted (unverified)"
-- **3a:** 2 AI-credited record steps, 2025 — Gyarmati–Hennecart–Ruzsa
-  sum-difference constant; AlphaEvolve
-- **3b:** 1 AI-credited record step, 2025 — Kakeya-type sum-difference
-  constant; "Improved [L2015] in the eighth decimal place (AlphaEvolve)"
-- **3d:** 1 AI-credited record step, 2026 — single-set sum-difference
-  exponent; "developed with the assistance of Hyra, an AI research agent"
-- **4a:** 2 AI-credited record steps, 2023–2025 — cap set constant;
-  FunSearch and X-evolve
-- **4b:** 3 AI-credited record steps, 2026 — Furstenberg–Sárközy exponent;
-  "AI-generated with a human managing the workflow", "written by
-  GPT-6-Astra under the author's supervision", "The repository discloses
-  substantial AI assistance"
-- **5a:** 1 AI-credited record step, 2025 — Sidon set constant; AlphaEvolve
-- **84a:** 4 AI-credited record steps, 2026 — Erdős unit distance exponent;
-  an OpenAI model's construction, then three refinements using ChatGPT 5.5
-  Pro
-- **84b:** 1 AI-credited record step, 2026 — sum-product exponent for the
-  reals; "a ChatGPT 5.5 long-thinking optimization"
-- **85a:** 1 AI-credited record step, 2026 — commutators close to the
-  identity; "produced autonomously by GPT-5.6 Sol High"
-- **88a:** 2 AI-credited record steps, 2026 — bounded prime gaps; "proof
-  discovered with GPT-5.6 Sol" and an OpenAI preprint
-
-Two rows that name AlphaEvolve are reviewed as not AI-credited: the 3a
-lower bounds of Gerbicz and of Zheng, whose reference titles describe
-human improvements on the AlphaEvolve bound.
+- **1a:** 10 AI-credited record steps, 2025–2026 — An autocorrelation constant related to Sidon sets
+- **1b:** 8 AI-credited record steps, 2025–2026 — Erdős minimum overlap constant
+- **1c:** 3 AI-credited record steps, 2026 — Barnard–Steinerberger autocorrelation constant
+- **1d:** 10 AI-credited record steps, 2026 — The signed third autocorrelation constant
+- **3a:** 3 AI-credited record steps, 2025–2026 — The Gyarmati-Hennecart-Ruzsa sum-difference constant
+- **3b:** 2 AI-credited record steps, 2025–2026 — Kakeya-type sum-difference constant
+- **3d:** 1 AI-credited record step, 2026 — Single-set sum-difference exponent
+- **3e:** 1 AI-credited record step, 2026 — Unnormalized single-set sum-difference exponent
+- **4a:** 4 AI-credited record steps, 2023–2026 — The cap set constant
+- **4b:** 6 AI-credited record steps, 2026 — Furstenberg–Sárközy exponent for square-difference-free sets
+- **4c:** 1 AI-credited record step, 2026 — Behrend constant for three-term progression-free sets
+- **5a:** 1 AI-credited record step, 2025 — A Sidon set constant
+- **5b:** 1 AI-credited record step, 2026 — Sidon set density inside (4,5) sets
+- **6a:** 1 AI-credited record step, 2026 — Union closed sets conjecture
+- **7a:** 1 AI-credited record step, 2026 — The irrationality measure of $\pi$
+- **15a:** 3 AI-credited record steps, 2026 — Matrix multiplication exponent
+- **15b:** 1 AI-credited record step, 2026 — Dual matrix multiplication exponent
+- **16a:** 1 AI-credited record step, 2026 — Brezis–Gallouet–Wainger remainder constant on the 2D torus
+- **21a:** 1 AI-credited record step, 2026 — de Bruijn–Newman constant
+- **22a:** 1 AI-credited record step, 2026 — Tight knot constant
+- **22b:** 4 AI-credited record steps, 2026 — Tight alternating knot constant
+- **25a:** 1 AI-credited record step, 2026 — Mahler volume product constant
+- **27a:** 1 AI-credited record step, 2026 — Chromatic number of the plane
+- **30a:** 1 AI-credited record step, 2026 — Stanley–Wilf limit for the permutation pattern 1324
+- **31a:** 1 AI-credited record step, 2026 — Chvátal–Sankoff constant for a binary alphabet
+- **34a:** 1 AI-credited record step, 2026 — Falconer distance problem in $\mathbf{R}^2$
+- **42a:** 2 AI-credited record steps, 2026 — Turan's pure power sum constant
+- **44a:** 2 AI-credited record steps, 2026 — Maximal number of relevant variables in degree-$d$ Boolean functions
+- **47a:** 2 AI-credited record steps, 2026 — Centered Hardy–Littlewood maximal constant in dimension $2$
+- **49a:** 9 AI-credited record steps, 2026 — Erdős–Szemerédi $3$-sunflower-free capacity
+- **54a:** 1 AI-credited record step, 2026 — Beurling–Ahlfors transform constant
+- **55a:** 1 AI-credited record step, 2026 — The coefficient of the acyclic chromatic index
+- **57c:** 1 AI-credited record step, 2026 — Univalent Bloch constant
+- **67a:** 1 AI-credited record step, 2026 — Brennan's conjecture exponent
+- **68a:** 1 AI-credited record step, 2026 — Korenblum's constant
+- **70a:** 1 AI-credited record step, 2026 — Reverse Brunn-Minkowski constant
+- **74a:** 1 AI-credited record step, 2026 — 10-point multi-point Seshadri constant on $\mathbb{P}^2$
+- **75a:** 1 AI-credited record step, 2026 — Metric TSP subtour-LP integrality-gap constant
+- **82a:** 1 AI-credited record step, 2026 — Essential minimum of the Zhang-Zagier height
+- **84a:** 5 AI-credited record steps, 2026 — Erdős unit distance exponent
+- **84b:** 1 AI-credited record step, 2026 — Sum-product exponent for the reals
+- **85a:** 1 AI-credited record step, 2026 — Exponent for commutators close to the identity
+- **86a:** 1 AI-credited record step, 2026 — Schur–Siegel–Smyth trace constant
+- **88a:** 2 AI-credited record steps, 2026 — Bounded prime gap constant
+- **89a:** 3 AI-credited record steps, 2026 — Ramsey multiplicity constant of $K\_4$
+- **89b:** 3 AI-credited record steps, 2026 — Ramsey multiplicity constant of $K\_5$
+- **89c:** 1 AI-credited record step, 2026 — Ramsey multiplicity constant of $K\_6$
+- **91a:** 1 AI-credited record step, 2026 — Average edit distance between two random binary strings
+- **95a:** 1 AI-credited record step, 2025 — Schrijver–Seymour–Winkler ring loading constant
+- **97a:** 4 AI-credited record steps, 2026 — Reciprocal Fourier extremal constant at $A=4$
+- **98a:** 1 AI-credited record step, 2026 — Asymptotic lower density in the no-three-in-line problem
 
 > "An OpenAI internal reasoning model produced a (one-shot) construction
 > giving $u(n) \gg n^{1+\varepsilon}$ for some $\varepsilon > 0$ and

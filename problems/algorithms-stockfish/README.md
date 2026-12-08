@@ -4,10 +4,10 @@
 - **Role:** discovery series
 - **Metric:** Elo relative to Stockfish 15, from 20,000 games per build on one
 fixed machine and time control
-- **Coverage:** 2008-09-01 to 2026-11-30, 2,814 tested development builds
+- **Coverage:** 2008-09-01 to 2026-12-06, 2,823 tested development builds
 - **Data:** [`stockfish-ncm-elo.csv`](stockfish-ncm-elo.csv)
 - **Upstream:** <https://nextchessmove.com/dev-builds>
-- **Verdict:** no acceleration — 28 Elo through 2026-11-30 (annualizing to about 30 Elo/year) against 32 Elo in 2025 and a 54 Elo/year mean over 2008–2026
+- **Verdict:** no acceleration — 29 Elo through 2026-12-06 (annualizing to about 31 Elo/year) against 32 Elo in 2025 and a 54 Elo/year mean over 2008–2026
 
 ![Stockfish development-build Elo against Stockfish 15 from 2013 to 2026, with releases marked and the first two LLM-credited changes to play open.](discovery-algorithms-stockfish.png)
 
@@ -28,12 +28,12 @@ Elo per year rather than records per year. Each build is dated by its test.
 
 ## Facts
 
-- **span:** the earliest tested build measures −834.11 ± 18.77 against Stockfish 15 on 2008-09-01, and the newest build measures +151.41 ± 1.9 on 2026-11-30 — about 986 Elo of pure software progress, averaging 54 Elo a year
-- **builds:** 2,814 tested development builds
-- **final-day spread:** 4 builds share that final date and span 150.2 to 154.03, about four Elo of same-day measurement noise
+- **span:** the earliest tested build measures −834.11 ± 18.77 against Stockfish 15 on 2008-09-01, and the newest build measures +152.6 ± 1.84 on 2026-12-06 — about 987 Elo of pure software progress, averaging 54 Elo a year
+- **builds:** 2,823 tested development builds
+- **final-day spread:** 5 builds share that final date and span 150.37 to 152.6, about two Elo of same-day measurement noise
 - **nnue-era gains:** year-end to year-end, calendar 2020 gained about 117
   Elo and 2021 about 117, around the NNUE merge of 2020-08-06
-- **recent gains:** the same year-end convention gives 49 in 2022, 41 in 2023, 25 in 2024, 32 in 2025, and 28 through 2026-11-30, which annualizes to about 30
+- **recent gains:** the same year-end convention gives 49 in 2022, 41 in 2023, 25 in 2024, 32 in 2025, and 29 through 2026-12-06, which annualizes to about 31
 - **nnue patch (project figures):** Stockfish's regression tables put the
   NNUE patch at roughly 58 Elo — master against Stockfish 11 measured
   +25.49 six days before the merge and +83.42 just after — and the
@@ -70,13 +70,15 @@ vendored date as well as add new ones; the 2026-10-05 refetch added 17
 builds from 2013 and 2018–2020 and replaced two re-measured ones, and the
 2026-12-05 refetch added 42 builds from 2008 to 2013 that predate
 Stockfish 3, 111 builds after 2026-09-22 and three from 2018, dropped one
-from 2021, and tagged the 2013-11-29 build as Stockfish DD. Since November
+from 2021, and tagged the 2013-11-29 build as Stockfish DD; the
+2026-12-07 refetch added four more 2011 builds, re-measured one from
+January 2012 and added five from 2026-12-06. Since November
 2026 the page carries its data array HTML-escaped inside an attribute, so
 the fetcher unescapes the page before parsing it.
 [`check.py`](check.py) recomputes the fact lines above from the CSV.
 
 The CSV keeps upstream's test order, and the headline figures use the last
-row as the newest build. 4 builds share the final date; taking the day's
+row as the newest build. 5 builds share the final date; taking the day's
 maximum instead of the last test would report whichever run drew the easiest
 games and move the span figure by a couple of Elo. Every calendar-year gain
 above uses one convention: the last tested build of the year against the
@@ -84,7 +86,7 @@ last tested build of the year before.
 
 [`figure.py`](figure.py) reads `stockfish-ncm-elo.csv` and draws
 `elo_vs_sf15` against the year fraction of `date` as one thin line through
-all 2,814 builds. Rows with a non-empty `release` column are additionally
+all 2,823 builds. Rows with a non-empty `release` column are additionally
 drawn as points, so the tagged releases are visible against the development
 noise. The x axis starts at 2013, at Stockfish 3, so the 42 builds tested
 before it, Stockfish 1 and 2 among them, are in the CSV but outside the
@@ -105,7 +107,7 @@ in every figure here.
   what the patch did; the patches' own effects are in their commit messages
   and fishtest results.
 - **a fixed opponent gets less informative as the gap grows.** Stockfish 15
-  is now about 151 Elo weaker than master, and Elo measured against a much
+  is now about 153 Elo weaker than master, and Elo measured against a much
   weaker opponent compresses.
 - **the confidence intervals are in the data and not in the picture.** They
   run near ±19 Elo at the start of the series and near ±2 at the end.

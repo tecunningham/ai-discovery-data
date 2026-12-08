@@ -1,9 +1,11 @@
 problem,status,solution_year,basis,reference,reference_kind
+1,disproved,,none,,
 2,disproved,2015,solving_citation,Ho15,published
 4,proved,2016,solving_citation,Ma16 FGKT16,published
 6,proved,2015,solving_citation,BFT15 Ma15,published
 8,disproved,2015,review,Ho15,published
 13,proved,2023,solving_citation,Be23,preprint
+14,solved,,none,,
 16,disproved,2023,solving_citation,Ch23,preprint
 21,proved,1994,solving_citation,Ka94,published
 22,proved,2015,solving_citation,FLZ15,published
@@ -36,8 +38,10 @@ problem,status,solution_year,basis,reference,reference_kind
 71,proved,1977,solving_citation,Bo77,published
 72,proved,2005,solving_citation,Ve05,published
 73,proved,1999,solving_citation,Re99,published
+74,disproved,,none,,
 76,proved,2020,solving_citation,GrLe20,preprint
 79,proved,2024,review,Wi24,preprint
+81,proved,,none,,
 83,proved,1997,solving_citation,AhKh97,published
 88,proved,2022,solving_citation,KSSS22,preprint
 90,disproved,2026,ai_wiki,2026-05-20,ai_wiki
@@ -45,7 +49,11 @@ problem,status,solution_year,basis,reference,reference_kind
 93,proved,1963,solving_citation,Al63,published
 94,proved,1995,review,LeTh95,published
 95,proved,2015,review,GuKa15,published
+96,disproved,,none,,
+97,disproved,,none,,
 105,disproved,,none,,
+106,disproved,,none,,
+108,disproved,,none,,
 109,proved,2019,solving_citation,MRR19,published
 110,disproved,2020,review,La20,published
 113,disproved,2023,solving_citation,Ja23b,published
@@ -56,14 +64,18 @@ problem,status,solution_year,basis,reference,reference_kind
 121,disproved,2024,solving_citation,Ta24,preprint
 123,proved,,none,,
 125,disproved,2026,review,2026-03-30,ai_wiki
+126,proved,,none,,
 127,proved,1996,solving_citation,Al96,published
+131,disproved,2024,solving_citation,PhZa24,preprint
 133,disproved,,none,,
 134,proved,,none,,
 135,disproved,2024,solving_citation,Ta24c,preprint
 136,solved,2022,review,BCDP22,preprint
 139,proved,1975,solving_citation,Sz75,published
 140,proved,2023,solving_citation,KeMe23,preprint
+143,solved,,none,,
 144,proved,1984,solving_citation,MaTe84,published
+146,disproved,,none,,
 147,disproved,2023,solving_citation,Ja23,published
 150,proved,2008,solving_citation,FKTV08,published
 152,proved,2026,ai_wiki,2026-04-03,ai_wiki
@@ -76,14 +88,18 @@ problem,status,solution_year,basis,reference,reference_kind
 175,proved,1995,review,Ve95,published
 178,proved,1981,solving_citation,Be81,published
 179,proved,2020,solving_citation,FoPo20,preprint
+180,disproved,,none,,
 182,proved,2023,solving_citation,JaSu23,published
+183,solved,,none,,
 185,proved,1991,solving_citation,FuKa91,published
 186,solved,2024,review,PhZa24,preprint
 189,disproved,2023,review,Ko23,preprint
 190,solved,2025,review,Hu25b,published
 191,proved,2003,solving_citation,Ro03,published
 192,solved,1992,review,Ke92,published
+193,disproved,2026,review,CaKa26,preprint
 194,disproved,2011,solving_citation,ABJ11,published
+196,disproved,,none,,
 198,disproved,1975,solving_citation,Ba75 Ba75,published
 199,disproved,1975,solving_citation,Ba75,published
 202,solved,,none,,
@@ -136,6 +152,7 @@ problem,status,solution_year,basis,reference,reference_kind
 286,proved,2001,solving_citation,Cr01,published
 290,proved,2024,solving_citation,vD24,preprint
 292,proved,2000,solving_citation,Ma00,published
+293,solved,,none,,
 294,proved,2024,solving_citation,LiSa24,preprint
 296,proved,2021,review,Bl21,preprint
 297,solved,2024,solving_citation,St24 LiSa24 CFHMPSV24,preprint
@@ -143,6 +160,7 @@ problem,status,solution_year,basis,reference,reference_kind
 299,disproved,2021,review,Bl21,preprint
 300,solved,2024,review,LiSa24,preprint
 303,proved,1991,solving_citation,BrRo91,published
+304,proved,,none,,
 305,proved,1988,review,Yo88,published
 308,proved,1999,solving_citation,Cr99,published
 309,disproved,,none,,
@@ -161,6 +179,7 @@ problem,status,solution_year,basis,reference,reference_kind
 339,proved,2003,solving_citation,HHP03,published
 343,proved,2006,review,SzVu06,published
 344,proved,2006,solving_citation,SzVu06,published
+346,solved,2026,ai_wiki,2026-06-21,ai_wiki
 347,proved,2025,ai_wiki,2025-10-25,ai_wiki
 350,proved,1974,review,BeEr74,published
 351,proved,,none,,
@@ -192,6 +211,7 @@ problem,status,solution_year,basis,reference,reference_kind
 407,proved,1988,solving_citation,EGST88,published
 418,proved,1995,review,BrSc95,published
 419,solved,1996,solving_citation,EGIP96,published
+421,solved,,none,,
 426,disproved,2024,solving_citation,BrCh24,preprint
 427,proved,2000,review,Sh00,published
 429,disproved,2024,solving_citation,We24,published
@@ -220,6 +240,7 @@ problem,status,solution_year,basis,reference,reference_kind
 471,proved,,none,,
 473,proved,,none,,
 476,proved,1994,solving_citation,dSHa94,published
+477,solved,,none,,
 480,proved,1984,solving_citation,ChGr84,published
 481,proved,1982,review,Kl82,published
 482,solved,2006,review,St06,published
@@ -257,12 +278,17 @@ problem,status,solution_year,basis,reference,reference_kind
 542,solved,1959,solving_citation,ScSz59,published
 543,disproved,2026,ai_wiki,2026-01-21,ai_wiki
 546,proved,2011,solving_citation,Su11,published
+547,proved,,none,,
+548,proved,,none,,
 549,disproved,2016,solving_citation,NSZ16,preprint
 553,proved,2005,solving_citation,AlRo05,published
+557,proved,2026,review,ReSt26,preprint
 559,disproved,2000,solving_citation,RoSz00,published
 565,proved,2025,review,ACDFM25,preprint
 570,proved,2026,review,CFMPP26,preprint
+571,proved,,none,,
 574,disproved,1994,solving_citation,LUW94b,published
+575,disproved,,none,,
 577,proved,2010,solving_citation,Wa10,published
 578,proved,2000,solving_citation,Ri00,published
 581,solved,1996,solving_citation,Al96,published
@@ -285,6 +311,7 @@ problem,status,solution_year,basis,reference,reference_kind
 619,solved,2026,ai_wiki,2026-06-09,ai_wiki
 621,proved,2016,solving_citation,NoSu16,preprint
 622,proved,2025,solving_citation,DKM25,preprint
+625,solved,,none,,
 630,proved,1992,solving_citation,AlTa92,published
 631,proved,1994,solving_citation,Th94,published
 632,disproved,2019,solving_citation,DHS19,published
@@ -328,6 +355,7 @@ problem,status,solution_year,basis,reference,reference_kind
 722,proved,2014,solving_citation,Ke14,preprint
 728,proved,2026,ai_wiki,2026-01-06,ai_wiki
 729,proved,2026,ai_wiki,2026-01-10,ai_wiki
+730,solved,2026,review,2026-06-24,ai_wiki
 732,proved,,none,,
 733,proved,1983,solving_citation,SzTr83,published
 735,solved,2008,solving_citation,ABKPR08,published
@@ -393,6 +421,7 @@ problem,status,solution_year,basis,reference,reference_kind
 846,disproved,2026,solving_citation,PSV26,preprint
 847,disproved,2024,review,RRS24,published
 851,proved,2026,ai_wiki,2026-02-05,ai_wiki
+857,proved,,none,,
 858,solved,2026,ai_wiki,2026-04-15,ai_wiki
 861,solved,2015,review,SaTh15 KLRS15,published
 862,solved,2015,solving_citation,SaTh15,published
@@ -463,6 +492,7 @@ problem,status,solution_year,basis,reference,reference_kind
 999,proved,2020,solving_citation,KoMa20,published
 1000,proved,,none,,
 1001,solved,1966,review,KeSo66,published
+1005,solved,2026,solving_citation,Ci26,preprint
 1006,disproved,1978,solving_citation,NeRo78b,published
 1007,solved,2013,solving_citation,Ho13,published
 1008,proved,2014,solving_citation,CFS14b,preprint
@@ -555,3 +585,4 @@ problem,status,solution_year,basis,reference,reference_kind
 1215,disproved,1953,review,Ma53,published
 1216,disproved,1970,review,RePa70,published
 1217,proved,2026,ai_wiki,2026-04-16,ai_wiki
+1219,proved,1975,solving_citation,Sh75,published

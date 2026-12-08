@@ -31,8 +31,8 @@ finder's own account. A caller that wants to make a causal claim has to add
 finding-level provenance from another source — see
 ``problems/cyber-openssl/`` for the shape that takes.
 
-The bare name "Claude" is ambiguous before the model era, so that one marker is
-accepted only from 2024 onward. Callers pass the disclosure year to enforce that
+The bare names "Claude" and "Codex" are ambiguous before the model era, so
+those two markers are accepted only from 2024 onward. Callers pass the disclosure year to enforce that
 guard even though no currently vendored pre-2024 credit is affected.
 
 Several markers are ordinary words — "agent", "Gemini", "GPT" — so a refetch can
@@ -67,6 +67,17 @@ EXPLICIT_AI_METHOD = re.compile(
     re.I,
 )
 CLAUDE = re.compile(r"\bclaude\b", re.I)
+# OpenAI's Codex, including its vulnerability scanner Codex Security (research
+# preview from March 2026). "OpenAI Codex Security (kylebot)" therefore names
+# a system as well as an employer, the way "Big Sleep" does. Guarded by year
+# like "Claude", since a codex is also an ordinary word.
+CODEX = re.compile(r"\bcodex\b", re.I)
+# Credits in which "Claude" is part of a person's name rather than the model.
+# Listed one by one, after reading the credit, instead of guessed by a
+# pattern: a rule loose enough to catch a middle name would also drop "Luna
+# with Claude Opus". The first entry is an MSRC finder credited "... with
+# Glow" on CVE-2026-108466 and CVE-2026-119976.
+CLAUDE_AS_NAME = re.compile(r"\bnadav claude cohen\b", re.I)
 
 FUZZ = re.compile(r"fuzz", re.I)
 
@@ -113,7 +124,9 @@ def names_ai_method(finder: str, year: int | None = None) -> bool:
     finder = finder or ""
     return bool(
         EXPLICIT_AI_METHOD.search(finder)
-        or (CLAUDE.search(finder) and (year is None or year >= 2024))
+        or ((CLAUDE.search(CLAUDE_AS_NAME.sub("", finder))
+             or CODEX.search(finder))
+            and (year is None or year >= 2024))
     )
 
 

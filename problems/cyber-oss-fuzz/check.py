@@ -19,6 +19,7 @@ def main() -> int:
     current = next(row for row in annual if row["partial_year"] == "yes")
     pace = annualized(counts[current["year"]], current["data_through"])
     total = sum(counts.values())
+    mean = sum(counts[str(y)] for y in range(2021, 2026)) / 5
     quarterly = read_csv(HERE / "ossfuzz-by-quarter.csv")
     published = sum(int(row["discoveries"]) for row in quarterly
                     if row["quarter"].startswith(current["year"]))
@@ -35,8 +36,9 @@ def main() -> int:
         f"**clock gap:** quarters by published date sum to {published} "
         f"records in {current['year']} against {counts[current['year']]} "
         "by record id": "clock-gap fact",
-        f"{counts['2020']:,} records in 2020 to {counts['2025']} in 2025; "
-        f"2026 annualizes to roughly {round(pace)}": "verdict clause",
+        f"inconclusive — 2026 annualizes to roughly {round(pace)} records "
+        f"against {counts['2025']} in 2025 and a {mean:.0f}/year mean over "
+        "2021–2025": "verdict clause",
         f"Coverage:** 2020–2026, partial through {current['data_through']}":
             "coverage field",
     }

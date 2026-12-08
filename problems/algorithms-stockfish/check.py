@@ -29,13 +29,19 @@ def main() -> int:
         last_of_year[row["date"][:4]] = float(row["elo_vs_sf15"])
     gain = {year: last_of_year[year] - last_of_year[str(int(year) - 1)]
             for year in ("2020", "2021", "2022", "2023", "2024", "2025", "2026")}
+    # Name and range follow the first row rather than being pinned: upstream
+    # back-fills older builds, and a refetch moved the start from Stockfish 3
+    # (2013-04-30) to an untagged 2008 build.
+    opening = (f"Stockfish {first['release']}" if first["release"]
+               else "the earliest tested build")
+    start = first["elo_vs_sf15"].replace("-", "−")
     claims = {
-        f"**span:** Stockfish 3 measures {first['elo_vs_sf15']} ± "
+        f"**span:** {opening} measures {start} ± "
         f"{first['elo_err']} against Stockfish 15 on {first['date']}, and "
         f"the newest build measures +{last['elo_vs_sf15']} ± "
         f"{last['elo_err']} on {last['date']} — about {round(span)} Elo of "
         f"pure software progress, averaging {round(span / years)} Elo a "
-        "year".replace("-537.61", "−537.61"): "span fact",
+        "year": "span fact",
         f"**builds:** {len(rows):,} tested development builds": "builds fact",
         f"**final-day spread:** {len(same_day)} builds share that final date "
         f"and span {min(same_day)} to {max(same_day)}": "final-day fact",
@@ -52,7 +58,8 @@ def main() -> int:
         f"{last['date']} (annualizing to about "
         f"{round(annualized(gain['2026'], last['date']))} Elo/year) against "
         f"{round(gain['2025'])} Elo in 2025 and a {round(span / years)} "
-        "Elo/year mean over 2013–2026": "verdict clause",
+        f"Elo/year mean over {first['date'][:4]}–{last['date'][:4]}":
+            "verdict clause",
         f"Coverage:** {first['date']} to {last['date']}, {len(rows):,} "
         "tested development builds": "coverage field",
     }

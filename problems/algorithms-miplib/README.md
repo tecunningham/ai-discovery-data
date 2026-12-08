@@ -4,14 +4,14 @@
 - **Role:** discovery series
 - **Metric:** better feasible incumbents, first feasible solutions and
 optimality updates announced in MIPLIB 2017 solufile releases
-- **Coverage:** 2019-08-26 through 2026-09-24, 29 releases with explicit
+- **Coverage:** 2019-08-26 through 2026-12-06, 30 releases with explicit
 solution counts
 - **Data:** [`miplib-solution-releases.csv`](miplib-solution-releases.csv), one
 public solufile release per row
 - **Upstream:** <https://miplib.zib.de/news.html> and
 <https://miplib.zib.de/download.html>
-- **Verdict:** no acceleration — 91 announced updates across 2 releases in
-2026 through 2026-09-24 against 13 in 2025 and a 90.1/year mean over
+- **Verdict:** no acceleration — 192 announced updates across 3 releases in
+2026 through 2026-12-06 against 13 in 2025 and a 90.1/year mean over
 2019–2025
 
 ![Annual MIPLIB incumbent, first-feasible and optimality updates.](discovery-algorithms-miplib.png)
@@ -33,14 +33,14 @@ number of changed lines in a downloaded solution file.
 
 ## Facts
 
-- **releases:** 29 releases with explicit solution counts, 2019-08-26
-  through 2026-09-24
-- **totals:** 650 better incumbents, 44 optimality updates and 28 first
+- **releases:** 30 releases with explicit solution counts, 2019-08-26
+  through 2026-12-06
+- **totals:** 751 better incumbents, 44 optimality updates and 28 first
   feasible solutions
 - **by-year (all update kinds):** 2019: 146 · 2020: 227 · 2021: 11 ·
-  2022: 49 · 2023: 40 · 2024: 145 · 2025: 13 · 2026: 91
+  2022: 49 · 2023: 40 · 2024: 145 · 2025: 13 · 2026: 192
 - **2024:** 137 better incumbents across 7 releases
-- **2026:** 2 releases, solufiles 36 and 37, through 2026-09-24 report 91
+- **2026:** 3 releases, solufiles 36 and 37 and 38, through 2026-12-06 report 192
   better incumbents
 
 The collection-wide [cumulative index](../../CUMULATIVE.md) redraws this
@@ -82,7 +82,10 @@ above from the CSV.
   what; its changelog shows one of the two, neos-5045105-creuse, had been
   open, which the rules above would count as a first feasible solution. The
   CSV keeps the announcement's own count, as for solufile 36's status
-  changes, so that release carries none.
+  changes, so that release carries none. Solufile 38's announcement reports
+  "7 instances updated to easy" without an origin and "2 instances updated
+  from open to hard, with 1 infeasible and 1 unbounded"; neither of the two
+  yields a finite feasible incumbent, so that release also carries none.
 - **category overlap.** A newly optimal solution can overlap conceptually
   with an improved incumbent; the CSV makes categories disjoint to avoid
   double-counting.
@@ -90,7 +93,7 @@ above from the CSV.
 ## AI attribution
 
 No AI system or language model is credited in the release-log entries
-transcribed here, through the 2026-09-24 release. Submitters and solver
+transcribed here, through the 2026-12-06 release. Submitters and solver
 provenance are not recorded consistently enough in these aggregate
 announcements to infer whether an AI tool contributed, so the absence of an
 AI label is not evidence of absence.

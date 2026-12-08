@@ -80,6 +80,12 @@ def main() -> None:
                 arrowprops={"arrowstyle": "-", "color": AI, "linewidth": 0.8})
     right = 2027
     ax.set_xlim(2013, right)
+    # Upstream also tests 2008–2012 builds, down to about −835 Elo; the frame
+    # starts at Stockfish 3's year, so fit the y axis to the builds inside it
+    # rather than leave the off-frame tail as empty space.
+    in_frame = [y for x, y in zip(xs, ys) if x >= 2013]
+    span = max(in_frame) - min(in_frame)
+    ax.set_ylim(min(in_frame) - 0.05 * span, max(in_frame) + 0.08 * span)
     shade_era(ax, right)
     style(ax, "Elo relative to Stockfish 15")
     ax.legend(handles=common_legend(pending=True), frameon=False, fontsize=8)

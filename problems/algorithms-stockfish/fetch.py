@@ -24,6 +24,7 @@ NEEDS_PERSON rather than writing a truncated series.
 
 from __future__ import annotations
 
+import html
 import json
 import re
 import sys
@@ -59,7 +60,10 @@ def parse(text: str) -> list[dict[str, str]]:
 
 def main() -> int:
     vendored = read_csv(CSV)
-    rows = parse(fetch(URL, refresh=True).decode("utf-8", errors="replace"))
+    # The build list is JSON embedded in the page; since November 2026 it sits
+    # in an HTML attribute with its quotes escaped, so unescape before parsing.
+    page = fetch(URL, refresh=True).decode("utf-8", errors="replace")
+    rows = parse(html.unescape(page))
     if len(rows) < 0.9 * len(vendored):
         print(f"⚠️  {CSV.name}: parsed {len(rows)} builds from the dev-builds "
               f"page against {len(vendored)} vendored — the page format may "

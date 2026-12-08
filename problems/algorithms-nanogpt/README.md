@@ -5,8 +5,8 @@
 - **Metric:** minutes of training to a fixed target validation loss, per
 accepted record
 - **Coverage:** 2024-05-28 to 2026-08-30, all 92 records listed in the
-repository README, read 2026-10-05; open pull requests claiming a faster time
-as of 2026-09-28
+repository README, read 2026-12-05; open pull requests claiming a faster time
+as of 2026-12-05
 - **Data:** [`nanogpt-records.csv`](nanogpt-records.csv)
 - **Upstream:** <https://github.com/KellerJordan/modded-nanogpt> (record table
 in the README at
@@ -58,11 +58,10 @@ machine.
   embedding table and full-stack FP8
 - **deep human steps (README figures):** the Muon optimizer at about 21% and
   U-Net skip connections at about 8%
-- **pending:** 1 open pull request claiming a time below the standing record
-  with the evidence the rules ask for: #367 at 0.359 minutes, opened
-  2026-09-17 — a claim, not a record, until the maintainer accepts it into
-  the table
-- **unvetted claims:** none
+- **pending:** 1 open pull request claiming a time below the standing record with the evidence the rules ask for: #367 at 0.112 minutes, opened 2026-09-17
+  — a claim, not a record, until the maintainer accepts it into the table
+- **unvetted claims:** 8 more open pull requests claiming a lower time without it: #380 at 0.161 minutes, opened 2026-10-03, #391 at 0.581 minutes, opened 2026-10-18, #393 at 0.521 minutes, opened 2026-10-23, #397 at 0.511 minutes, opened 2026-10-31, #404 at 0.504 minutes, opened 2026-11-19, #407 at 0.498 minutes, opened 2026-11-22, #414 at 0.498 minutes, opened 2026-11-29, #416 at 0.491 minutes, opened 2026-12-03
+  — the rules each one fails are in its CSV `note`
 
 The collection-wide [cumulative index](../../CUMULATIVE.md) redraws this
 series as the standing record's value over time:

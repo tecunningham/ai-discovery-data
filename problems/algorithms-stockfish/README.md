@@ -4,12 +4,10 @@
 - **Role:** discovery series
 - **Metric:** Elo relative to Stockfish 15, from 20,000 games per build on one
 fixed machine and time control
-- **Coverage:** 2013-04-30 to 2026-09-22, 2,659 tested development builds
+- **Coverage:** 2008-09-01 to 2026-12-06, 2,823 tested development builds
 - **Data:** [`stockfish-ncm-elo.csv`](stockfish-ncm-elo.csv)
 - **Upstream:** <https://nextchessmove.com/dev-builds>
-- **Verdict:** no acceleration — 15 Elo through 2026-09-22 (annualizing to
-about 21 Elo/year) against 32 Elo in 2025 and a 51 Elo/year mean over
-2013–2026
+- **Verdict:** no acceleration — 29 Elo through 2026-12-06 (annualizing to about 31 Elo/year) against 32 Elo in 2025 and a 54 Elo/year mean over 2008–2026
 
 ![Stockfish development-build Elo against Stockfish 15 from 2013 to 2026, with releases marked and the first two LLM-credited changes to play open.](discovery-algorithms-stockfish.png)
 
@@ -30,17 +28,12 @@ Elo per year rather than records per year. Each build is dated by its test.
 
 ## Facts
 
-- **span:** Stockfish 3 measures −537.61 ± 7.82 against Stockfish 15 on
-  2013-04-30, and the newest build measures +139.16 ± 1.95 on 2026-09-22 —
-  about 677 Elo of pure software progress, averaging 51 Elo a year
-- **builds:** 2,659 tested development builds
-- **final-day spread:** 8 builds share that final date and span 139.16 to
-  143.57, about four Elo of same-day measurement noise
+- **span:** the earliest tested build measures −834.11 ± 18.77 against Stockfish 15 on 2008-09-01, and the newest build measures +152.6 ± 1.84 on 2026-12-06 — about 987 Elo of pure software progress, averaging 54 Elo a year
+- **builds:** 2,823 tested development builds
+- **final-day spread:** 5 builds share that final date and span 150.37 to 152.6, about two Elo of same-day measurement noise
 - **nnue-era gains:** year-end to year-end, calendar 2020 gained about 117
   Elo and 2021 about 117, around the NNUE merge of 2020-08-06
-- **recent gains:** the same year-end convention gives 49 in 2022, 41 in
-  2023, 25 in 2024, 32 in 2025, and 15 through 2026-09-22, which annualizes
-  to about 21
+- **recent gains:** the same year-end convention gives 49 in 2022, 41 in 2023, 25 in 2024, 32 in 2025, and 29 through 2026-12-06, which annualizes to about 31
 - **nnue patch (project figures):** Stockfish's regression tables put the
   NNUE patch at roughly 58 Elo — master against Stockfish 11 measured
   +25.49 six days before the merge and +83.42 just after — and the
@@ -56,9 +49,9 @@ Elo per year rather than records per year. Each build is dated by its test.
   an Elo-gaining idea is 218c74ec, merged 2026-08-01 — a search heuristic
   GPT 5.6 found in another engine's repository, passed at both time
   controls
-- **llm-credited commits:** 7 master commits in 2026 through 2026-09-28
+- **llm-credited commits:** 13 master commits in 2026 through 2026-12-05
   credit a language model or AI tool; 2 change play (db98633b for speed,
-  218c74ec for Elo) and 5 are marked "No functional change"
+  218c74ec for Elo) and 11 are marked "No functional change"
 
 The collection-wide [cumulative index](../../CUMULATIVE.md) redraws this
 series as the measured strength of every tested build:
@@ -74,11 +67,18 @@ against Stockfish 15 with its error. Upstream repeats some recent entries
 verbatim, so a commit already seen is skipped, and it back-fills and
 re-measures older builds, so a refetch can revise rows before the last
 vendored date as well as add new ones; the 2026-10-05 refetch added 17
-builds from 2013 and 2018–2020 and replaced two re-measured ones.
+builds from 2013 and 2018–2020 and replaced two re-measured ones, and the
+2026-12-05 refetch added 42 builds from 2008 to 2013 that predate
+Stockfish 3, 111 builds after 2026-09-22 and three from 2018, dropped one
+from 2021, and tagged the 2013-11-29 build as Stockfish DD; the
+2026-12-07 refetch added four more 2011 builds, re-measured one from
+January 2012 and added five from 2026-12-06. Since November
+2026 the page carries its data array HTML-escaped inside an attribute, so
+the fetcher unescapes the page before parsing it.
 [`check.py`](check.py) recomputes the fact lines above from the CSV.
 
 The CSV keeps upstream's test order, and the headline figures use the last
-row as the newest build. 8 builds share the final date; taking the day's
+row as the newest build. 5 builds share the final date; taking the day's
 maximum instead of the last test would report whichever run drew the easiest
 games and move the span figure by a couple of Elo. Every calendar-year gain
 above uses one convention: the last tested build of the year against the
@@ -86,9 +86,11 @@ last tested build of the year before.
 
 [`figure.py`](figure.py) reads `stockfish-ncm-elo.csv` and draws
 `elo_vs_sf15` against the year fraction of `date` as one thin line through
-all 2,659 builds. Rows with a non-empty `release` column are additionally
-drawn as points, so the twenty-one tagged releases from Stockfish 3 to
-Stockfish 19 are visible against the development noise. The two
+all 2,823 builds. Rows with a non-empty `release` column are additionally
+drawn as points, so the tagged releases are visible against the development
+noise. The x axis starts at 2013, at Stockfish 3, so the 42 builds tested
+before it, Stockfish 1 and 2 among them, are in the CSV but outside the
+frame; the twenty-two releases from Stockfish 3 to Stockfish 19 are drawn. The two
 LLM-credited changes to play are drawn as open red markers at the year
 fraction of each commit's date (2026-07-26 and 2026-08-01) and at the last
 build measured that day, and share one label, "first LLM-credited changes to
@@ -105,10 +107,10 @@ in every figure here.
   what the patch did; the patches' own effects are in their commit messages
   and fishtest results.
 - **a fixed opponent gets less informative as the gap grows.** Stockfish 15
-  is now about 139 Elo weaker than master, and Elo measured against a much
+  is now about 153 Elo weaker than master, and Elo measured against a much
   weaker opponent compresses.
 - **the confidence intervals are in the data and not in the picture.** They
-  run near ±8 Elo at the start of the series and near ±2 at the end.
+  run near ±19 Elo at the start of the series and near ±2 at the end.
 - **the per-year rates depend on where the year is cut.** They are
   arithmetic over an irregularly sampled series, and drawing the year
   boundary at a different build moves single-year figures by several Elo.
@@ -145,13 +147,16 @@ short and long time-control tests:
 
 The idea is a port of another engine's heuristic, so the model's
 contribution was finding it, and the commit co-credits that engine's
-author. A search of the repository's commit messages through 2026-09-28
-found five more commits crediting a model or AI tool, each marked "No
+author. A search of the repository's commit messages through 2026-12-05
+found eleven more commits crediting a model or AI tool, each marked "No
 functional change": 8cbca11a of 2026-05-29, the earliest, a macOS build
-change carrying `Co-authored-by: Copilot Autofix powered by AI`; 439733ea (a Windows build fix "Claude fixed"), 01d71fc9
-(`Co-authored-by: Claude Sonnet 5`), 8f6a95de ("Expected assembly changes
-verified by Claude") and 248a8b86 ("AI assistance was used for the patch and
-validation tooling"). The vendored data carries no build-level attribution,
+change carrying `Co-authored-by: Copilot Autofix powered by AI`; 057e9bf4
+(an MSVC debug fix that "Fable fixed"), 439733ea (a Windows build fix
+"Claude fixed"), 01d71fc9 (`Co-authored-by: Claude Sonnet 5`), 8f6a95de
+("Expected assembly changes verified by Claude"), 248a8b86 ("AI assistance
+was used for the patch and validation tooling"), 6a9ec5c3 ("Written by
+Claude"), 90fbc48c, 7316ef4e and dbe600b7 (each prepared with OpenAI Codex)
+and 8f523c51 ("Found with the help of Claude Code"). The vendored data carries no build-level attribution,
 so no Elo in the series is AI-attributed in the CSV itself.
 
 ## Sources

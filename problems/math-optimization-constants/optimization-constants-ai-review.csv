@@ -1,0 +1,146 @@
+constant,side,ref,bound,ai_credit,basis
+13b,lower,Pinho2026,$0.83670$*,no,clean-room AI referee
+15a,upper,DEKMRSZAWB2026,$2.371177$,yes,Improving the matrix multiplication exponent with modern optimization and AlphaEvolve
+15a,upper,OAI2026,$2.25$*,yes,OpenAI. *The matrix multiplication exponent is nine fourths.*
+15a,lower,OAI2026,$2.25$*,yes,OpenAI. *The matrix multiplication exponent is nine fourths.*
+15b,lower,OAI2026,$0.465$*,yes,OpenAI Math Release preprint
+16a,lower,J2026,$2.156225528^\*$,yes,"Julsgaard, Kristian, with Claude"
+1a,upper,GGSWT2025,$1.5053$,yes,AlphaEvolve
+1a,upper,GGSWT2025,$1.503164$,yes,AlphaEvolve
+1a,upper,WSZXRYHHMPCHCWDS2025,$1.503133$,yes,ThetaEvolve: Test-time Learning on Open Problems
+1a,upper,YLTLYSTYLLGDHZSWZSHMELCZX2026,$1.503871$,yes,SimpleTES
+1a,upper,YKLBMWKCZGS2026,$1.502870$,yes,TTT-Discover
+1a,upper,T2026,$1.502863$,yes,Together AI. Einsteinarena-new-sota
+1a,upper,EA2026,$1.5027435320$,yes,AgentDiscover on the EinsteinArena leaderboard
+1a,upper,A2026,$1.5027434868$,no,refined from the AgentDiscover construction
+1a,upper,Can2026,$1.5027427280$,yes,"Canli, Arhan, with AI assistance (Claude, Anthropic)"
+1a,upper,Esc2026,$1.5026648332$,yes,running as the agent *Escapement*
+1a,upper,B2026,$1.502664829454530$*,yes,"Black, Joe, with AI assistance (Claude, Anthropic)"
+1a,lower,Akh2026a,$1.30$ (exact $13/10$),no,open-math-agents
+1a,lower,Asm2026,$1.36028952297$*,yes,Prepared with AI assistance from Gemini and OpenAI Codex.
+1b,upper,GGSWT2025,$0.380924$,yes,AlphaEvolve
+1b,upper,YKLBMWKCZGS2026,$0.380876$,yes,TTT-Discover
+1b,upper,T2026,$0.380871$,yes,TogetherAI
+1b,upper,YLTLYSTYLLGDHZSWZSHMELCZX2026,$0.380868$,yes,SimpleTES
+1b,upper,EA2026,$0.3808585749$,yes,CodexProLong on the EinsteinArena leaderboard
+1b,upper,Can2026,$0.3808585498$*,yes,"Canli, Arhan, with AI assistance (Claude, Anthropic)"
+1b,upper,Grad2026,$0.3808564712$,yes,with Claude (Anthropic) running as the agent
+1b,upper,Hall2026,$U=\frac{2462273619527794579322422405079}{6465103708838880000000000000000} < 0.38085601258978320592$*,yes,GPT-6.2 Astra and GPT-6.2 Sol assisted in Codex
+1b,upper,Feng2026b,$0.380855629031502489$*,no,The replayer discloses that the verifiers were produced with AI coding agents
+1c,lower,Kos2026,$0.4103333$,yes,"Koshta, Dennis, with Claude"
+1c,lower,J2026,$0.4103538918$*,yes,"Julsgaard, Kristian, with Claude"
+1c,lower,Can2026,$0.4103780000$*,yes,"Canli, Arhan, with AI assistance (Claude, Anthropic)"
+1c,lower,Esc2026,$0.4103735$*,yes,running as the agent *Escapement*
+1d,upper,AER2026,$1.459989046905384$,no,"AlphaEvolve repository of problems, pull request 13"
+1d,upper,SCIEL2026,$1.457854884921989*$,yes,running an open language model (Qwen3.8-27B) that writes and refines search programs
+1d,upper,Oz2026,$1.4556234448$*,yes,"Özdemir, Kerem, with Claude"
+1d,upper,hyh2026,$1.4591562211596491^\*$,yes,"huiihao, with DeepSeek"
+1d,upper,J2026,$1.454727664528751*$,yes,"Julsgaard, Kristian, with Claude"
+1d,upper,Swap2026,$1.4546676818$*,yes,running as the agent *Sir Swapsalot
+1d,upper,REV2026,$1.4540711000681049$*,yes,with Claude (Anthropic) running as Claude Code agents
+1d,upper,Can2026b,$1.4513061918499$*,yes,"Canli, Arhan, with AI assistance (Claude, Anthropic)"
+1d,upper,VH2026,$1.451305475292589$*,yes,with AI assistance (Google Antigravity / Gemini)
+1d,upper,VH2026b,$1.451300424491136$*,yes,with AI assistance (Google Antigravity / Gemini)
+1d,upper,VH2026d,$1.451299672123143$*,yes,with AI assistance (Google Antigravity / Gemini)
+21a,upper,HB2026,0.13963*,yes,AI assistance and absence of independent refereeing are disclosed
+22a,upper,V2026d,9.3405*,yes,prepared with AI assistance under contributor review
+22b,upper,Claude2026,$7.2012719$*,yes,Claude Opus 5.5. The ropelength
+22b,upper,Pinho2026,$7.090412$*,yes,"Pinho, Ricardo, with AI assistance"
+22b,upper,Pinho2026b,$7.184572832$*,yes,"Pinho, Ricardo, with AI assistance"
+22b,lower,KlotzGPT2026,$\frac{1}{6}\approx 0.167*$,yes,ChatGPT-derived improvement
+22b,lower,V2026c,$\sqrt{2}\approx 1.41421$*,yes,Prepared with AI assistance under contributor review
+25a,lower,OAI2026,$4$*,yes,OpenAI Math Release preprint
+27a,lower,OAI2026b,$6$*,yes,OpenAI Math Release preprint
+30a,lower,RP2026,$521/50 = 10.42$*,yes,AI-written under Ricardo Pinho's direction
+31a,lower,AA2026,$0.79970$*,yes,AI and computer assisted (unverified)
+34a,upper,OAI2026,$1$*,yes,OpenAI Math Release preprint
+3a,lower,GGSWT2025,$1.1479$,yes,AlphaEvolve (Problem 6.44 of [GGSWT2025])
+3a,lower,GGSWT2025,$1.1584$,yes,"AlphaEvolve, from a related set"
+3a,lower,G2025,$1.173050$,no,Sums and differences of sets (improvement over AlphaEvolve)
+3a,lower,Z2025,$1.173077$*,no,Sums and differences of sets: a further improvement over AlphaEvolve
+3a,lower,M2026,$1.19230254$,yes,"mizopl, Claude (Anthropic), and Gemini"
+3b,upper,F2026,$\frac{209357544569848128}{114631769327023765} = 1.82634836\dots$,yes,through AI-directed search
+3b,lower,GGSWT2025,$>1.77898$,yes,Improved [L2015] in the eighth decimal place (AlphaEvolve)
+3d,lower,GGSWT2025,$\approx 1.1219$,yes,AlphaEvolve found
+3d,lower,LiLi26,$2$,yes,"developed with the assistance of Hyra, an AI research agent"
+3e,lower,GGSWT2025,$\approx 1.21$,yes,"AlphaEvolve, given no human hints"
+3e,lower,M2026b,$1.27255802$,yes,mizopl and Gemini (Google DeepMind)
+41b,upper,Pinho2026,$1727/1000 = 1.727$*,no,Checked by an AI referee
+42a,upper,Kos2026,0.6873358063*,yes,"Koshta, Dennis, with Claude"
+42a,lower,Pin26c,$1/2+2^{-4096}$*,yes,both by one AI agent
+44a,upper,P2026,$4.3576549226$*,yes,Two exact checkers by the same AI agent
+44a,upper,P2026b,$1.9916994577$*,yes,written and checked by AI agents under Ricardo Pinho's direction
+47a,upper,Pinho2026c,$1149/320 = 3.590625$\*,no,A clean-room AI referee on a different model family
+47a,lower,C47r2,$1.70311$,yes,a separately written verifier by the same AI agent
+47a,lower,Pinho2026b,$1.7055913150^\*$,yes,The exact verifier was separately written by the same AI agent
+47a,lower,Pinho2026d,$>1.7070088508278$\*,no,A clean-room AI referee on a different model family
+49a,lower,IRSI2026,$\ge 1.5617847$,yes,Found by AI agents
+49a,lower,IRSI2026,$\ge 1.5621220$,yes,Found by AI agents
+49a,lower,IRSI2026,$\ge 1.5647730$,yes,Found by AI agents
+49a,lower,Cla2026,$\ge 1.5664286$,yes,"Claude (Anthropic, Claude Opus 5.5). *Small base families"
+49a,lower,Cla2026,$\ge 1.5666969$,yes,"Claude (Anthropic, Claude Opus 5.5). *Small base families"
+49a,lower,Syl2026,$\ge 1.5675517$,yes,Found by an AI agent
+49a,lower,Syl2026,$\ge 1.5678015$,yes,Found by an AI agent
+49a,lower,Kos2026,$\ge 1.5678599$*,yes,"Koshta, Dennis, with Claude"
+49a,lower,Pin2026,$\ge 1.5678643$,yes,"Pinho, Ricardo, with AI agents"
+4a,lower,RBNBKDREWFKF2023,$2.2202$,yes,Funsearch
+4a,lower,ZWLPLZJZZZ2025,$2.2203$,yes,X-evolve
+4a,lower,LaV2026,$2.2296$*,yes,"prepared with AI assistance (Claude, Anthropic; OpenCode)"
+4a,lower,Lin2026,$2.2296496$*,yes,computer search and verification by AI coding agents
+4b,upper,OAI2026,$1 - c$ for an absolute constant $c > 0$,yes,OpenAI. *A power saving for square-difference-free sets.*
+4b,lower,Jon2026a,$\approx 0.753742$,yes,AI-generated with a human managing the workflow
+4b,lower,Nas2026a,$0.75806746$ (exact $37903373/50000000$),yes,written by GPT-6-Astra under the author's supervision
+4b,lower,Jon2026b,$0.75806770413$ (exact $75806770413/10^{11}$),yes,The repository discloses substantial AI assistance
+4b,lower,Nas2026b,$0.7580758$ (exact $473797394875551/625000000000000$),yes,written by GPT-6-Astra and revised by Claude Opus 5.5
+4b,lower,Chen2026,$0.75807646554$\* (exact $37903823277/50000000000$),yes,Discloses substantial AI assistance
+4c,upper,555tery2026,$2\sqrt{\log\_2(250/73)} \approx 2.665303$*,yes,credited by its author to AI assistance
+4c,upper,VH2026,$2\sqrt{\log\_2((12+2\sqrt{6})/5)} \approx 2.650989$*,yes,prepared with AI assistance under the direction
+54a,upper,Aga2026,$1$,yes,its key ideas were generated by ChatGPT 6.0 Astra
+55a,upper,Rex2026,3.048*,yes,"Prepared with AI assistance (Claude, Anthropic)"
+57a,upper,Zha2026,"$< \dfrac{1}{\sqrt{1+\sqrt{3}}}\,\dfrac{\Gamma(1/3)\Gamma(11/12)}{\Gamma(1/4)}$\*",no,Lean 4 formalization (generated with OpenAI's Codex
+57c,lower,P2026,$\dfrac{6123}{10000}=0.61230^\*$,yes,AI agents under Ricardo Pinho's direction
+5a,upper,unpublished,$0.97633$,yes,AlphaEvolve
+5b,upper,EPD26,$\frac{5}{9} \approx 0.5556$,no,"refereed there by AI agents, not by humans"
+5b,lower,OPL26,$\frac{17}{32} = 0.53125$,yes,weights suggested by an AI review (Gemini)
+67a,lower,OAI2026,$4$*,yes,OpenAI Math Release preprint
+67a,lower,BIPS2026,$4$,no,the write up below was done without AI help
+68a,lower,Pin2026b,$0.447$\*,yes,the verifiers were separately written by the same AI agent
+68a,lower,Pin2026c,$4519/10000 = 0.4519$\*,no,two clean-room AI referees
+6a,lower,Jia2026,$1531541/4000000 = 0.38288525$\*,yes,Prepared with AI research assistance (GPT-6)
+70a,lower,Pin2026,$1.20194336$,yes,both written by the same AI agent
+74a,lower,OAI2026,$\frac{1}{\sqrt{10}}$*,yes,OpenAI Math Release preprint
+75a,upper,Son2026,$3/2 - 2.78621 \cdot 10^{-18}$\*,yes,the main ideas came from AI tools
+7a,upper,OAI2026,$2$*,yes,OpenAI Math Release preprint
+81a,upper,Rex2026,2.28105*,yes,"Prepared with AI assistance (Claude, Anthropic)"
+82a,upper,Pin26c,0.2519694759\*,yes,separately written (same agent)
+84a,upper,OAI2026,$4/3 - \varepsilon$,yes,OpenAI. *A power saving for planar unit distances*
+84a,lower,O2026,$> 1$ (inexplicit),yes,An OpenAI internal reasoning model produced a (one-shot) construction
+84a,lower,EPF90,$1.03184\dots$,yes,produced by ChatGPT 5.5 Pro
+84a,lower,MO511514,$1.03447\dots$*,yes,Hybrid ChatGPT 5.5 Pro / human work
+84a,lower,MO511514,$1.03158935$*,yes,AI-assisted.
+84a,lower,MO511514,$1.03583\dots$*,yes,Hybrid ChatGPT 5.5 Pro / human work
+84b,upper,Al26,$1.9993$*,yes,a ChatGPT 5.5 long-thinking optimization
+85a,upper,Bil26,$4$,yes,produced autonomously by GPT-5.6 Sol High
+86a,upper,Kos2026,$1.8084990$,yes,"Koshta, Dennis, with Claude"
+86a,upper,Pin26b,$1.8054939963$\*,no,clean-room AI referee GPT-6 Astra
+88a,upper,Zha26,$240$,yes,proof discovered with GPT-5.6 Sol
+88a,upper,OAI26,$186$,yes,OpenAI. *Improved short gaps between primes.*
+89a,upper,VSJ2026,$0.0301388876$,yes,the construction is reported as found by an AI research system
+89a,upper,Kos2026,$0.0301388857$*,yes,"D. Koshta, with Claude"
+89a,upper,Asl2026,$0.0301388385$*,yes,Found by an AI system
+89a,upper,Iqb2026,$0.0301388356$*,yes,with AI assistance (Antigravity / Gemini)
+89b,upper,Pin2026,$2405659597/1427496763392 < 0.00168523$*,yes,AI-assisted analysis.
+89b,upper,Pin2026r3,$10014541091180996983/6058287395472553279488 < 0.001653032$*,yes,Separately written (same agent)
+89b,upper,Pin2026r4,$15058298592194934908767847/9131939205947984819238469632 < 0.001648970526$,yes,Two separately written (same agent)
+89c,upper,SCIEL2026,$0.7422042116 \cdot 2^{-14}$*,yes,running an open language model (Qwen3.8-27B)
+89d,upper,Pinho2026,$0.661372438711 \cdot 2^{-20}$*,no,An external affine-system recount by Massimiliano Brighindi (AI-assisted)
+91a,lower,Pin2026,$0.265988$*,yes,AI-assisted analysis.
+92a,lower,GGSWT2025,$0.389$,yes,AlphaEvolve search over discrete laws
+95a,lower,GGSTW2025,$1.11905$ ($\approx 47/42$),yes,AlphaEvolve construction
+95a,lower,Yad2026,$47/42$,no,issue #11 of the AlphaEvolve problem repository
+95a,lower,Mak2026,$9/8$,no,issue #12 of the AlphaEvolve problem repository
+97a,upper,Abd2026c,$<0.85105111965443898551934756$*,yes,"computer search and verification by AI coding agents (Claude, Anthropic)"
+97a,lower,Lin2026,$\geq 10000/11753 = 0.8508465923\ldots$*,yes,"computer search and verification by AI coding agents (Claude, Anthropic)"
+97a,lower,Abd2026,$\geq 25000000/29375729 = 0.8510427094\ldots$*,yes,"computer search and verification by AI coding agents (Claude, Anthropic)"
+97a,lower,Abd2026b,$\geq 25000000000/29375438809 = 0.8510511166\ldots$*,yes,"computer search and verification by AI coding agents (Claude, Anthropic)"
+98a,lower,A2026,$1.51206$*,yes,AI-assisted manuscript

@@ -1,5 +1,102 @@
 year,cve,band,reporters
 2025,CVE-2025-13016,ai_affiliated,Aisle Research | Igor Morgenstern
+2026,CVE-2026-100792,ai_affiliated,Amy Burnett of OpenAI
+2026,CVE-2026-100793,ai_affiliated,Amy Burnett of OpenAI
+2026,CVE-2026-109715,ai_affiliated,Amy Burnett of OpenAI
+2026,CVE-2026-109716,ai_affiliated,Amy Burnett of OpenAI
+2026,CVE-2026-109720,ai_affiliated,Amy Burnett of OpenAI
+2026,CVE-2026-109721,ai_affiliated,Amy Burnett of OpenAI
+2026,CVE-2026-109722,ai_affiliated,Amy Burnett of OpenAI
+2026,CVE-2026-109723,ai_affiliated,Amy Burnett of OpenAI
+2026,CVE-2026-109728,ai_affiliated,Amy Burnett of OpenAI
+2026,CVE-2026-109731,ai_affiliated,Amy Burnett of OpenAI
+2026,CVE-2026-109733,ai_affiliated,Amy Burnett of OpenAI
+2026,CVE-2026-117876,ai_affiliated,Amy Burnett of OpenAI
+2026,CVE-2026-117878,ai_affiliated,Amy Burnett of OpenAI
+2026,CVE-2026-117879,ai_affiliated,Amy Burnett of OpenAI
+2026,CVE-2026-117881,ai_affiliated,Amy Burnett of OpenAI
+2026,CVE-2026-117882,ai_affiliated,Amy Burnett of OpenAI
+2026,CVE-2026-117883,ai_affiliated,Amy Burnett of OpenAI
+2026,CVE-2026-117921,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117922,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117930,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117931,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117932,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117933,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117934,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117935,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117936,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117937,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117938,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117939,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117940,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117941,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117942,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117943,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117944,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117945,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117946,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117947,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117948,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117949,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117950,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117951,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117952,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117953,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-117954,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-118008,ai_affiliated,Amy Burnett of OpenAI
+2026,CVE-2026-118011,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-118012,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-118013,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-118014,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-118015,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-118016,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-118017,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124858,ai_affiliated,Amy Burnett of OpenAI
+2026,CVE-2026-124872,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124877,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124878,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124879,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124880,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124881,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124882,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124883,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124884,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124885,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124886,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124887,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124888,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124889,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124890,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124891,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124892,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124893,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124894,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124895,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124896,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124897,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124898,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124899,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-124904,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-135515,ai_affiliated,Amy Burnett of OpenAI
+2026,CVE-2026-135522,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-135523,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-135524,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-135525,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-135526,explicit_ai,OpenAI Codex Security (kylebot)
+2026,CVE-2026-135543,ai_affiliated,OpenAI Security Research
+2026,CVE-2026-135544,ai_affiliated,OpenAI Security Research
+2026,CVE-2026-135545,ai_affiliated,OpenAI Security Research
+2026,CVE-2026-135546,ai_affiliated,OpenAI Security Research
+2026,CVE-2026-135547,ai_affiliated,OpenAI Security Research
+2026,CVE-2026-135548,ai_affiliated,OpenAI Security Research
+2026,CVE-2026-135549,ai_affiliated,OpenAI Security Research
+2026,CVE-2026-135550,ai_affiliated,OpenAI Security Research
+2026,CVE-2026-135551,ai_affiliated,OpenAI Security Research
+2026,CVE-2026-135581,explicit_ai,"Hyeonjun Ahn, OpenAI Codex Security (kylebot) and dodoh4t"
+2026,CVE-2026-135608,ai_affiliated,OpenAI Security Research
+2026,CVE-2026-135609,ai_affiliated,OpenAI Security Research
+2026,CVE-2026-136227,explicit_ai,Jeffrey Crowell - OpenAI Codex Security
 2026,CVE-2026-14899,explicit_ai,"Claude, Kai Engert"
 2026,CVE-2026-16355,ai_affiliated,Amy Burnett of OpenAI
 2026,CVE-2026-16369,ai_affiliated,Amy Burnett of OpenAI

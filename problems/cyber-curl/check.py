@@ -12,6 +12,13 @@ sys.path.insert(0, str(HERE.parents[1]))
 from lib.prose import annualized, missing, prose, report  # noqa: E402
 from lib.table import read_csv  # noqa: E402
 
+# The finder table counts credits, not disclosures: a disclosure carrying two
+# AI-marked FINDER credits appears in both bands. Upstream vuln.json (read
+# 2026-12-05) credits "Luna with Claude" and "Anthropic" as separate finders on
+# both CURL-CVE-2026-107928 and CURL-CVE-2026-92392, so 2026's credit rows
+# exceed its AI-marked disclosures by exactly this many.
+CO_CREDITED_AI = {"2026": 2}
+
 
 def main() -> int:
     annual = read_csv(HERE / "curl-by-year.csv")
@@ -38,6 +45,10 @@ def main() -> int:
     affiliated_2026 = band("2026", "ai_affiliated")
     aisle = sum(int(row["cves"]) for row in finders
                 if row["year"] == "2026" and "Aisle Research" in row["finder"])
+    ai_severe = int(current["ai_sev_high"]) + int(current["ai_sev_critical"])
+    ai_severe_text = ("none High or Critical" if not ai_severe else
+                      f"{current['ai_sev_high']} High and "
+                      f"{current['ai_sev_critical']} Critical")
     ai_low_share = round(
         100 * int(current["ai_sev_low"]) / int(current["ai_attributed"]))
     other_low_share = round(
@@ -58,7 +69,8 @@ def main() -> int:
                                     "other_attributed")
 
     failures: list[str] = []
-    if explicit_2026 + affiliated_2026 != int(current["ai_attributed"]):
+    if (explicit_2026 + affiliated_2026 - CO_CREDITED_AI.get("2026", 0)
+            != int(current["ai_attributed"])):
         failures.append("the finder table's 2026 AI bands do not sum to the "
                         "annual ai_attributed column")
     big_sleep_years = {row["year"] for row in finders
@@ -94,7 +106,7 @@ def main() -> int:
         f"{quarters['2026-Q2']}": "quarters fact",
         f"**ai-band severity (2026):** {current['ai_sev_low']} of "
         f"{current['ai_attributed']} AI-marked disclosures rated Low "
-        f"({ai_low_share}%), none High or Critical; "
+        f"({ai_low_share}%), {ai_severe_text}; "
         f"{current['other_sev_low']} of {current['other_attributed']} other "
         f"disclosures rated Low ({other_low_share}%)": "AI severity fact",
         f"**severity drift:** 2010–2022 disclosures were {early_low}% Low "
@@ -107,9 +119,6 @@ def main() -> int:
         "Stanislav Fort of Aisle Research appears in both curl and OpenSSL":
             "cross-project finder",
     }
-    if int(current["ai_sev_high"]) or int(current["ai_sev_critical"]):
-        failures.append("2026 AI-marked disclosures include High or Critical "
-                        "ratings; the severity fact line says none")
     return report(failures + missing(prose(HERE), claims))
 
 

@@ -3135,10 +3135,10 @@ year,finder,category,cves
 2024,Gus Catalano with Microsoft,other,1
 2024,"Lewis Lee, Chunyang Han, and Zhiniang Peng",other,1
 2024,Jonah Hook,other,1
-2024,YanZiShuang@BigCJTeam of cyberkl,other,1
-2024,Jakub Štrom,other,1
 2024,Vladimir Abramzon with Microsoft,other,1
 2024,Eli Arbel with Microsoft,other,1
+2024,YanZiShuang@BigCJTeam of cyberkl,other,1
+2024,Jakub Štrom,other,1
 2024,Renwa,other,1
 2024,Gwangun Jung( @pr0ln ) and Junoh Lee( @bbbig12 ) at Theori( @theori_io ) working with Trend Micro Zero Day Initiative,other,1
 2024,Alex Birnberg with SSD Secure Disclosure for TyphoonPWN24,other,1
@@ -3349,11 +3349,11 @@ year,finder,category,cves
 2025,haowei yan(jingdong dawnslab),other,4
 2025,Microsoft Threat Intelligence Center (MSTIC) & Microsoft Security Response Center (MSRC),other,4
 2025,"Li Shuang, willJ and Guang Gong with Vulnerability Research Institute",other,4
+2025,goodbyeselene,other,4
+2025,Unpatched.ai,other,4
 2025,Maxim Suhanov with CICADA8,other,4
 2025,Adel and Benjamin Rodes,other,4
-2025,goodbyeselene,other,4
 2025,Arnold Osipov with Morphisec,other,4
-2025,Unpatched.ai,other,4
 2025,Netanel Ben Simon with Microsoft Offensive Research & Security Engineering (MORSE),other,4
 2025,Alon Leviev with Microsoft Offensive Research & Security Engineering (MORSE),other,4
 2025,Lewis Lee,other,4
@@ -3383,8 +3383,8 @@ year,finder,category,cves
 2025,Brad Schlintz (nmdhkr),other,3
 2025,f4,other,3
 2025,VictorV(Tang tianwen) with Kunlun Lab,other,3
-2025,Michael Gorelik with Morphisec,other,3
 2025,Quan Jin with DBAPPSecurity WeBin Lab,other,3
+2025,Michael Gorelik with Morphisec,other,3
 2025,Fraunhofer FKIE CA&D,other,3
 2025,wh1tc with Kunlun Lab & Zhiniang Peng with HUST,other,3
 2025,Mehdi Elyassa with Synacktiv,other,3
@@ -3394,8 +3394,8 @@ year,finder,category,cves
 2025,ChengBin Wang with ZheJiang Guoli Security Technology,other,3
 2025,Erik Donker with Microsoft,other,3
 2025,Nacl,other,3
-2025,Nathan Shomber of Microsoft,other,3
 2025,"Lewis Lee , Chunyang Han and Zhiniang Peng with HUST",other,3
+2025,Nathan Shomber of Microsoft,other,3
 2025,"Jongseong Kim (nevul37) and Dongjun Kim (smlijun) with Ajou University, and working at ENKI WhiteHat",other,2
 2025,"Zhiniang Peng with HUST, devoke with HUST, wh1tc with Kunlun Lab",other,2
 2025,f4(@dnpushme),other,2
@@ -3426,10 +3426,10 @@ year,finder,category,cves
 2025,Milan Justel with Microsoft,other,2
 2025,Devin Jensen with Microsoft,other,2
 2025,Benjamin Rodes from Microsoft,other,2
-2025,Jongseong Kim (nevul37) with Ajou University & ENKI WhiteHat,other,2
-2025,"Jmini, Rotiple, D4m0n with Trend Micro Zero Day Initiative",other,2
 2025,Zammis Clark,other,2
 2025,ʌ!ↄ⊥ojv with Kunlun Lab,other,2
+2025,Jongseong Kim (nevul37) with Ajou University & ENKI WhiteHat,other,2
+2025,"Jmini, Rotiple, D4m0n with Trend Micro Zero Day Initiative",other,2
 2025,Adel from MSRC V&M,other,2
 2025,Shubh Sidhu,other,2
 2025,Donghyeon Oh,other,2
@@ -3455,15 +3455,15 @@ year,finder,category,cves
 2025,wh1tc with Kunlun Lab,other,2
 2025,devoke with HUST,other,2
 2025,Microsoft,other,2
-2025,YingQi Shi (@Mas0n) with DBAPPSecurity WeBin Lab,other,2
 2025,"Jongseong Kim (nevul37), SEC-agent team",explicit_ai,2
 2025,James Forshaw with Google Project Zero,other,2
 2025,Nakkouch Tarek,other,2
+2025,YingQi Shi (@Mas0n) with DBAPPSecurity WeBin Lab,other,2
 2025,Sharan Patil with WithSecure Consulting,other,2
 2025,TyphoonPWN Windows PE Winner with SSD Secure Disclosure,other,2
-2025,MEOW,other,2
 2025,Maxime Villard,other,2
 2025,Sharan Patil with REVERSEC,other,2
+2025,MEOW,other,2
 2025,bountyplz,other,2
 2025,Kunlun Lab with https://www.cyberkl.com/,other,1
 2025,@TrueUnitySect,other,1
@@ -3593,17 +3593,30 @@ year,finder,category,cves
 2025,findbug,other,1
 2025,nicolas joly,other,1
 2025,Raj Kumar with Microsoft,other,1
+2025,Noah Gilson with Microsoft,other,1
+2025,Daniel Plaisted with Microsoft,other,1
+2025,asnine,other,1
+2025,Adrien Scholler with Holiseum,other,1
+2025,CSIRT MON,other,1
+2025,Eduardo Berlanga (seqode),other,1
+2025,Bastian Kanbach with SSE - Secure Systems Engineering GmbH,other,1
 2025,Asna Farooqui,other,1
+2025,Sazzad Mahmud Tomal,other,1
 2025,George Hughey,other,1
 2025,RanchoIce,other,1
+2025,SkorikARI,other,1
 2025,Mozilla,other,1
 2025,Sebastian Sadeq Birke with ReTest Security ApS,other,1
 2025,André Schoorl and Bruno Pereira Vidal,other,1
 2025,Bruno Pereira Vidal,other,1
+2025,Kyle Westhaus with Microsoft Offensive Research & Security Engineering (MORSE),other,1
+2025,Dylan Bickerstaff with below average,other,1
+2025,Internal with Microsoft,other,1
 2025,Haifei Li with Check Point Research,other,1
 2025,Eric Lawrence with Microsoft,other,1
-2025,Noah Gilson with Microsoft,other,1
-2025,Daniel Plaisted with Microsoft,other,1
+2025,Simon Zuckerbraun of Trend Micro Zero Day Initiative,other,1
+2025,Li Shuang and willJ with vulnerability research institute,other,1
+2025,Australian Signals Directorate,other,1
 2025,Jmini,other,1
 2025,SeungYun LEE with bObffice (BOB13th),other,1
 2025,JunHyuk Im with bObffice (BOB13th),other,1
@@ -3615,24 +3628,11 @@ year,finder,category,cves
 2025,Junhyuk IM with bObffice(BOB 13th),other,1
 2025,JongGeon KIM with bObffice(BOB 13th),other,1
 2025,Kiyeon Jeong with bObffice(BOB 13th),other,1
-2025,Kian Gorgichuk,other,1
-2025,SkorikARI,other,1
-2025,Bastian Kanbach with SSE - Secure Systems Engineering GmbH,other,1
-2025,M1n9K1n9 with APT250,other,1
-2025,Adrien Scholler with Holiseum,other,1
-2025,CSIRT MON,other,1
-2025,Eduardo Berlanga (seqode),other,1
-2025,Kyle Westhaus with Microsoft Offensive Research & Security Engineering (MORSE),other,1
-2025,Simon Zuckerbraun of Trend Micro Zero Day Initiative,other,1
-2025,Li Shuang and willJ with vulnerability research institute,other,1
-2025,Australian Signals Directorate,other,1
+2025,"Alex Ionescu, working for Winsider Seminars & Solutions, Inc.",other,1
 2025,"Mukyoung Kwak, Seongheun Hong, Jaeseok Bae, Inkyu Yang, Jiwon Jang, Seoyun Cho with Best of the Best 13th Team MSRC Gasan",other,1
 2025,Tzah Pahima,other,1
-2025,Internal with Microsoft,other,1
-2025,Dylan Bickerstaff with below average,other,1
-2025,asnine,other,1
-2025,Sazzad Mahmud Tomal,other,1
-2025,"Alex Ionescu, working for Winsider Seminars & Solutions, Inc.",other,1
+2025,M1n9K1n9 with APT250,other,1
+2025,Kian Gorgichuk,other,1
 2025,"Windows Kernel, Virtualization & Security Team",other,1
 2025,Gus Catalano with Microsoft,other,1
 2025,Marin Duroyon,other,1
@@ -3741,362 +3741,542 @@ year,finder,category,cves
 2025,Shay Shavit,other,1
 2025,Cameron Vincent with Microsoft,other,1
 2025,Rich Mirch with Stratascale Cyber Research Unit,other,1
+2025,Brandon Kraycirik,other,1
+2025,cjm00n & Zhiniang Peng with HUST,other,1
+2025,IuHrm & cjm00n & Zhiniang Peng with HUST,other,1
 2025,TwinkleStar03 with DEVCORE Internship Program,other,1
 2025,Jongseong Kim (nevul37) with ENKI WhiteHat,other,1
 2025,Dongjun Kim (smlijun) with ENKI WhiteHat,other,1
 2025,Valter Wik with Cparta Cyber Defense AB,other,1
 2025,Valter Mann with Cparta Cyber Defense AB,other,1
 2025,Anonymous with Trend Zero Day Initiative,other,1
-2025,@dnpushme & Zhiniang Peng with HUST & @sat0rn3,other,1
-2025,Vo Van Thong with VNGGames,other,1
-2025,Vaisha Bernard with Eye Security,other,1
-2025,cjm00n & Zhiniang Peng with HUST,other,1
-2025,IuHrm & cjm00n & Zhiniang Peng with HUST,other,1
-2025,Sriharsha Pallekonda with Microsoft,other,1
-2025,Harsh Vardhan with Microsoft,other,1
+2025,@2st___ of Diffract Thanatos Tian of Diffract R4nger with Kunlun Lab Zhiniang Peng with HUST,other,1
+2025,Joel Land of CISA Vulnerability Response and Coordination,other,1
 2025,Rocco Calvi (@TecR0c) with TecSecurity,other,1
 2025,Sruthy TV,other,1
 2025,Manish Kumawat,other,1
+2025,Vo Van Thong with VNGGames,other,1
+2025,@dnpushme & Zhiniang Peng with HUST & @sat0rn3,other,1
 2025,41ae55e9310ff27fa6f26af4727e5590,other,1
+2025,Sriharsha Pallekonda with Microsoft,other,1
+2025,Harsh Vardhan with Microsoft,other,1
 2025,Philip Tsukerman with Cyberark,other,1
 2025,Name: Lam Jun Rong Company name: NUS Greyhats URL: https://jro.sg,other,1
+2025,serverinspector,other,1
+2025,Vaisha Bernard with Eye Security,other,1
 2025,Tarek Nakkouch,other,1
 2025,AmeenBasha M K,other,1
-2025,serverinspector,other,1
-2025,Brandon Kraycirik,other,1
-2025,@2st___ of Diffract Thanatos Tian of Diffract R4nger with Kunlun Lab Zhiniang Peng with HUST,other,1
-2025,Joel Land of CISA Vulnerability Response and Coordination,other,1
-2025,"Bryan Gonzalez, Ocelot Team @ Metabase Q",other,1
-2025,Sid,other,1
 2025,Fabian Mosch with r-tec IT Security GmbH Jordan Jay,other,1
 2025,MSTIC,other,1
+2025,Casper,other,1
+2025,tsuki,other,1
+2025,"Bryan Gonzalez, Ocelot Team @ Metabase Q",other,1
+2025,vipinkumar,other,1
+2025,Parag Mali with Microsoft,other,1
+2025,Sid,other,1
+2025,Arnaud PASCAL with VAADATA,other,1
+2025,Thomas DELFINO with VAADATA,other,1
 2025,Netanel Ben Simon with Microsoft (STORM),other,1
 2025,Toaster,other,1
 2025,"Lewis Lee , Chunyang Han , and Zhiniang Peng with HUST",other,1
-2025,Samuel Pope with MSRC,other,1
-2025,"Lewis Lee , Ver and Zhiniang Peng of HUST",other,1
-2025,Ron Benyizhak with Safebreach,other,1
-2025,Justin Hendricks,other,1
-2025,Nikita Markevich,other,1
-2025,Dominic Littlewood,other,1
-2025,Len Sadowski and Oguz Bektas working with Trend Zero Day initiative,other,1
-2025,Jonathan Leitschuh with Socket,other,1
-2025,Ludwig,other,1
-2025,Andrew Haigh with Aptean,other,1
-2025,PeterAS17 with https://www.peteras17.me/,other,1
-2025,Anthony Juanelli,other,1
-2025,h4urek,other,1
-2025,Casper,other,1
-2025,tsuki,other,1
-2025,vipinkumar,other,1
-2025,Parag Mali with Microsoft,other,1
 2025,Denis Faiustov with GMO Cybersecurity by Ierae,other,1
 2025,Ruslan Sayfiev with GMO Cybersecurity by Ierae,other,1
 2025,Denis Faiustov and Ruslan Sayfiev with GMO Cybersecurity by Ierae,other,1
 2025,RuiLun Zou with Codesafe Team of Legendsec at Qi'anxin Group,other,1
 2025,Microsoft Offensive Research & Security Engineering (MORSE),other,1
 2025,Mitch Lindgren with Microsoft,other,1
+2025,Samuel Pope with MSRC,other,1
 2025,Philemon Orphee Favrod,other,1
 2025,01dGu0@whitecap100,other,1
 2025,Novy@whitecap100,other,1
 2025,Zhiniang Peng of HUST,other,1
+2025,"Lewis Lee , Ver and Zhiniang Peng of HUST",other,1
 2025,Muhammad Faathin Abdurrahman,other,1
+2025,Ron Benyizhak with Safebreach,other,1
 2025,wenqunwang with China Telecom Research Institute,other,1
 2025,Hemant Kumar,other,1
 2025,Aimad Eddine Houas (Steven),other,1
 2025,"bartlomiejadamski , Holl0w",other,1
+2025,Vladimir Abramzon,other,1
 2025,mose nilsson,other,1
 2025,moushi,other,1
-2025,Remco van der Meer with Warpnet,other,1
-2025,Markus Wulftange with CODE WHITE GmbH,other,1
-2025,f7d8c52bec79e42795cf15888b85cbad,other,1
-2025,G1ND1L4,other,1
-2025,Gil Regev,other,1
-2025,Vladimir Abramzon,other,1
 2025,Dylan Ryan-Zilavy,other,1
+2025,Justin Hendricks,other,1
+2025,Nikita Markevich,other,1
+2025,Remco van der Meer with Warpnet,other,1
 2025,Chantal Olieman with Microsoft,other,1
 2025,Gary Wang with Microsoft,other,1
 2025,Jordan Rodak with Microsoft,other,1
-2025,Arnaud PASCAL with VAADATA,other,1
-2025,Thomas DELFINO with VAADATA,other,1
 2025,Bob Bracke with The Collective Consulting,other,1
+2025,Dominic Littlewood,other,1
+2025,Len Sadowski and Oguz Bektas working with Trend Zero Day initiative,other,1
+2025,Markus Wulftange with CODE WHITE GmbH,other,1
+2025,f7d8c52bec79e42795cf15888b85cbad,other,1
+2025,Jonathan Leitschuh with Socket,other,1
+2025,Ludwig,other,1
+2025,Andrew Haigh with Aptean,other,1
+2025,PeterAS17 with https://www.peteras17.me/,other,1
+2025,Anthony Juanelli,other,1
+2025,h4urek,other,1
+2025,G1ND1L4,other,1
+2025,Gil Regev,other,1
 2025,"Garrett Foster with SpecterOps, Inc.",other,1
 2025,Eduardo Braun Prado working with Trend Zero Day Initiative,other,1
-2025,QWangWang,other,1
-2025,haowei yan with jingdong dawnslab,other,1
-2025,HAO LI with Venustech,other,1
-2025,Bryan De Houwer with Crimson7,other,1
-2025,Dennis Carlson with Abacus Group LLC,other,1
-2025,Bighound,other,1
 2025,Barath Stalin,other,1
+2025,QWangWang,other,1
+2025,Mingi Jung with WebSec,other,1
 2025,Zhiniang Peng,other,1
 2025,Rutuja Shirali with Microsoft,other,1
 2025,Yesayi Hovnanyan with Microsoft,other,1
 2025,Matthew Cox with Microsoft,other,1
 2025,Tamas Jos (@skelsec),other,1
+2025,haowei yan with jingdong dawnslab,other,1
 2025,Eric Lawrence with Microsoft Defender for Endpoint,other,1
 2025,her0m4nt,other,1
+2025,HAO LI with Venustech,other,1
 2025,wh1tc with Kunlun lab & devoke & Zhiniang Peng with HUST,other,1
-2025,Ben Lichtman,other,1
-2025,Martin Rakhmanov and Albin Vattakattu,other,1
-2025,Mingi Jung with WebSec,other,1
-2025,cixtor.com with Big Tech,other,1
 2025,Ziv Somech with Microsoft,other,1
 2025,Shimi Gersner with Microsoft,other,1
 2025,Shahar Zelig with Microsoft,other,1
-2025,Aonan Guan,other,1
-2025,Lei Wang,other,1
+2025,Ben Lichtman,other,1
+2025,Bryan De Houwer with Crimson7,other,1
+2025,Martin Rakhmanov and Albin Vattakattu,other,1
+2025,Dennis Carlson with Abacus Group LLC,other,1
+2025,cixtor.com with Big Tech,other,1
+2025,Bighound,other,1
 2025,Ruben Gutierrez with Sky,other,1
 2025,Talon Uptain,other,1
-2026,Anonymous,other,484
-2026,0ccbbf129444eb66344ccafb92b00df4,other,185
-2026,yhw & txz,other,165
-2026,AIフィジカルインターフェイス二号機,other,70
-2026,Seung Chan Kim,other,68
+2025,Aonan Guan,other,1
+2025,Lei Wang,other,1
+2026,Anonymous,other,929
+2026,0ccbbf129444eb66344ccafb92b00df4,other,338
+2026,yhw & txz,other,209
+2026,yhw,other,189
+2026,Pwnforr777,other,140
+2026,AIフィジカルインターフェイス二号機,other,137
+2026,Seung Chan Kim,other,115
+2026,Jmini,other,107
+2026,pwn2addr,other,105
+2026,"Kentaro Kawane with GMO Cybersecurity by Ierae, Inc.",other,100
+2026,Jeongmin Choi,other,85
+2026,41ae55e9310ff27fa6f26af4727e5590,other,84
+2026,Minjea Park,other,84
+2026,haowei yan & xiaozun tang,other,84
+2026,Byzero with Kunlun Lab & Zhiniang Peng with HUST,other,81
+2026,h4urek with secsys lab,other,78
+2026,Aobo Wang,other,74
+2026,Haein Lee with KAIST Hacking Lab,other,73
+2026,haowei yan,other,71
+2026,k0shl,other,65
 2026,Kugelblitz with Microsoft,other,63
-2026,Pwnforr777,other,62
 2026,Microsoft,other,61
-2026,k0shl,other,60
-2026,41ae55e9310ff27fa6f26af4727e5590,other,51
-2026,pwn2addr,other,46
-2026,Jmini,other,43
-2026,R4nger with Kunlun Lab & Zhiniang Peng with HUST,other,40
-2026,Jeongmin Choi,other,38
-2026,Thanatos Tian (HKPolyU) & wgg & @2st__ with Diffract & Zhiniang Peng with HUST,other,38
-2026,Haein Lee with KAIST Hacking Lab,other,37
-2026,Minjea Park,other,32
-2026,Thanatos Tian (HKPolyU) & wgg & @2st__ with Diffract,other,31
+2026,Killer Queen,other,59
+2026,Jongseong Kim (nevul37) with UIUC,other,59
+2026,Hwiwon Lee (hwiwonl) with UIUC,other,58
+2026,GraVity0,other,55
+2026,DongJun Kim (smlijun) with UIUC,other,54
+2026,R4nger with Kunlun Lab & Zhiniang Peng with HUST,other,53
+2026,Dongjun Lee (m0nd2y) with KAIST Hacking Lab,other,53
+2026,YuilMuil(Yoon Jung Hyun),other,50
+2026,Thanatos Tian (HKPolyU) & wgg & @2st__ with Diffract & Zhiniang Peng with HUST,other,50
+2026,Microsoft Red Team,other,48
+2026,Thanatos Tian (HKPolyU) & wgg with https://diffract-ai.com/,other,47
+2026,boolgombear,other,47
+2026,P1hcn,other,43
+2026,Jonghoi Kim,other,43
+2026,namnp with Viettel Cyber Security,other,43
+2026,Thanatos Tian (HKPolyU) & wgg with Diffract,other,42
+2026,"byzero, mj with Kunlun Lab & Zhiniang Peng with HUST",other,42
+2026,sweetchip,other,39
+2026,goodbyeselene,other,38
+2026,Thanatos Tian (HKPolyU) & npc0vo with https://diffract-ai.com/,other,36
+2026,"Linzishan, Anemone and Zhiniang Peng with HUST",other,36
+2026,6ucy,other,35
+2026,Thanatos Tian (HKPolyU) & wgg & @2st__ with Diffract,other,35
+2026,Rajesh Kumar,other,35
+2026,Ky0toFu,other,34
+2026,"R4nger, mj with Kunlun Lab & Zhiniang Peng with HUST",other,34
+2026,jmini,other,33
+2026,hazard,other,31
+2026,Linzishan,other,31
 2026,Kyeongmin Kim (@hareh4ru) with KAIST Hacking Lab,other,30
+2026,SeaDragnoL with Qrious Secure,other,30
+2026,Zhang WangJunJie with Hillstone Networks,other,30
 2026,Angelboy (@scwuaptx) with DEVCORE,other,29
-2026,haowei yan & xiaozun tang,other,29
-2026,P1hcn,other,27
-2026,hazard,other,26
-2026,Minwoo Jeong (P1nkjelly) with KAIST Hacking Lab,other,26
-2026,"Kentaro Kawane with GMO Cybersecurity by Ierae, Inc.",other,26
-2026,Jonghoi Kim,other,25
-2026,h4urek with secsys lab,other,24
+2026,vietnq,other,29
+2026,Minwoo Jeong (P1nkjelly) with KAIST Hacking Lab,other,27
+2026,Dawnflare,other,27
+2026,Souhail Hammou,other,26
+2026,OOOooooooOOO,other,26
+2026,TunSk & Zhiniang Peng,other,26
+2026,Varun Goel,other,25
+2026,sangnt (@gnas0x0018) with Viettel Cyber Security,other,25
+2026,Howard McGreehan with MSRC V&M,other,24
+2026,Divya Sundar with Microsoft- MSRC V&M,other,24
+2026,"Jongseong Kim (nevul37), UIUC",other,24
 2026,Donghyeon Oh with Patchpoint,other,23
-2026,Howard McGreehan with MSRC V&M,other,22
-2026,Souhail Hammou,other,19
-2026,"Linzishan, Anemone and Zhiniang Peng with HUST",other,18
+2026,"Dongjun Kim (smlijun), UIUC",other,23
+2026,HeeChan Kim with TeamH4C,other,23
+2026,Azure Yang with Kunlun Lab,other,23
+2026,"Hwiwon Lee (hwiwonl), UIUC",other,22
+2026,David Zhu with Microsoft,other,21
+2026,Dan Reynolds with MSRC Vulnerabilities & Mitigations,other,21
+2026,grass341 with Viettel Cyber Security,other,20
+2026,Daejin Lee,other,20
+2026,Microsoft Offensive Research & Security Engineering,other,20
+2026,Owen McCullough with MSRC V&M,other,18
+2026,Anemone,other,18
 2026,Linzishan & Anemone & Zhiniang Peng (HUST),other,17
-2026,sangnt (@gnas0x0018) with Viettel Cyber Security,other,17
-2026,Microsoft Red Team,other,17
-2026,David Zhu with Microsoft,other,16
-2026,Aobo Wang,other,16
-2026,Ky0toFu,other,16
-2026,Brandon Fisher,other,15
-2026,Dongjun Lee (m0nd2y) with KAIST Hacking Lab,other,15
-2026,Hwiwon Lee (hwiwonl) with UIUC,other,15
+2026,Zhiniang Peng with HUST,other,17
+2026,Thanatos Tian (HKPolyU) & wgg & 2st with https://diffract-ai.com/,other,17
+2026,"Jianliang Zhao & Zhiniang Peng with HUST, R4nger & mj with Kunlun Lab",other,17
+2026,Henrique Pereira with Microsoft,other,16
+2026,Sharath Unni,other,16
+2026,Brandon Fisher,other,16
+2026,Jay Ladhad,other,16
+2026,kayiz with Lien Phat Technology Corporation,other,16
+2026,Andrew Ruddick with Microsoft Red Team,other,15
+2026,Nan Wang(@eternalsakura13) and Ziling Chen,other,15
+2026,Yuki Chen using GLM from z.ai,other,15
 2026,"Jongseong Kim (nevul37), SEC-agent team",explicit_ai,14
-2026,Varun Goel,other,14
-2026,Henrique Pereira with Microsoft,other,14
-2026,grass341 with Viettel Cyber Security,other,14
-2026,Thanatos Tian (HKPolyU) & wgg with Diffract,other,14
-2026,Dan Reynolds with MSRC Vulnerabilities & Mitigations,other,14
+2026,BochengXiang(@Crispr) with FDU,other,14
+2026,Yun Cong,other,14
+2026,k0shl using GLM from z.ai (https://z.ai),other,14
+2026,0AF3B0CB6FEFDED70267D4510DF654D8,other,14
+2026,Le Nguyen Khang (hacnho) with VCCorp,other,14
+2026,fce141fd6b42fcec05c1285b15d8f999,other,14
+2026,bccc95a61a3cc79d7b2c4423c808f744,other,14
+2026,Matthew Franklin,other,14
 2026,f7d8c52bec79e42795cf15888b85cbad,other,13
 2026,ChenJian with Sea Security Orca Team,other,13
 2026,z1r0,other,13
-2026,Jongseong Kim (nevul37) with UIUC,other,13
-2026,Microsoft Offensive Research & Security Engineering,other,13
-2026,Matthew Franklin,other,13
+2026,grass with Viettel Cyber Security,other,13
+2026,Artur Stetsko,other,13
+2026,"insu (@hpy_insu) of Theori, with Xint",other,13
+2026,Alon Leviev with Microsoft (STORM),other,12
 2026,"Hwiwon Lee (hwiwonl), SEC-agent team",explicit_ai,12
-2026,Sharath Unni,other,12
-2026,namnp with Viettel Cyber Security,other,12
-2026,DongJun Kim (smlijun) with UIUC,other,12
-2026,Alon Leviev with Microsoft (STORM),other,11
-2026,haowei yan,other,11
-2026,goodbyeselene,other,11
+2026,Grant Hume,other,12
+2026,Francisco José Carot Ripollés (RipFran) with KPMG Spain,other,12
+2026,Zeze with TXOne,other,12
+2026,Kevin Gosse,other,12
+2026,71C4,other,12
+2026,fanxiaocao and pjf,other,12
+2026,Dr.-Ing Ashar Javed,other,12
+2026,tiebuchen,other,11
+2026,nono,other,11
 2026,Fabiano Amorim with Pythian,other,11
+2026,Weeraphat Srisutham,other,11
+2026,Asaf Cohen with XBREACH.AI,other,11
+2026,3072,other,11
+2026,Nguyen Van Minh Duc with Saigon Newport Corporation,other,11
 2026,cyanbamboo and b2ahex,other,10
 2026,f4 & Zhiniang Peng with HUST,other,10
-2026,YuilMuil(Yoon Jung Hyun),other,10
-2026,Azure Yang with Kunlun Lab,other,10
 2026,WARP and ACS teams at Microsoft,other,10
-2026,Yun Cong,other,10
+2026,pwnky,other,10
+2026,Jeongmin Choi with S2W,other,10
+2026,Byunghyun Kang with KAIST,other,10
+2026,ʌ!ɔ⊥ojv,other,10
+2026,Stanley Tobias,other,10
+2026,thegoldmandm,other,10
+2026,Ezrak1e,other,10
 2026,Hay Mizrachi with Microsoft,other,9
 2026,Haifei Li with EXPMON,other,9
-2026,tiebuchen,other,9
-2026,yhw,other,9
 2026,"Younggi Park (grill66), SEC-agent team",explicit_ai,9
-2026,Byzero with Kunlun Lab & Zhiniang Peng with HUST,other,9
-2026,Jeongmin Choi with S2W,other,9
-2026,Grant Hume,other,8
-2026,Owen McCullough with MSRC V&M,other,8
-2026,Rajesh Kumar,other,8
-2026,Ofek Levin with Enclave,other,8
+2026,Rutuja Shirali with Microsoft,other,9
+2026,Marcos Oviedo with Deep Extract Harness,other,9
+2026,Ofek Levin with Enclave,other,9
+2026,l8BL with ENKI WhiteHat,other,9
+2026,Coşkun Bağrıaçık,other,9
+2026,Supawee Foitong,other,9
+2026,Piotr Bazydło (@chudypb),other,9
+2026,vmpr0be,other,9
+2026,Thanatos Tian (HKPolyU) & wgg,other,9
+2026,Muhammad Abdul Rehman,other,9
+2026,Adam Kistler,other,9
+2026,Landon Peng (lunbun) with Lunbun LLC,other,9
+2026,Sechack,other,9
+2026,Leandro Batista,other,9
+2026,fanxiaocao,other,9
+2026,Myungyong Lee,other,9
+2026,wisi,other,8
+2026,wxz,other,8
+2026,Thunder_J,other,8
+2026,Lian Owen,other,8
+2026,Michal Kamensky with Microsoft,other,8
+2026,Kn1ght,other,8
+2026,anonymous,other,8
 2026,Ofek Levin Enclave with Enclave,other,8
-2026,SeaDragnoL with Qrious Secure,other,8
+2026,Tarek Nakkouch,other,8
 2026,Thanatos Tian & wgg & @2st__ with Diffract,other,8
 2026,Haein Lee,other,8
+2026,Lewis Lee,other,8
+2026,Jianyang Song,other,8
+2026,Kevin Schmidt,other,8
+2026,"Jianliang Zhao & Zhiniang Peng with HUST, r4nger with kunlun lab",other,8
+2026,mad31k,other,8
+2026,Omar Khaleel,other,8
+2026,Donghyeon Oh with KloyLab,other,8
+2026,Linzishan & Anemone & Zhiniang Peng,other,8
+2026,"JaGoTu with DCIT, a.s.",other,7
 2026,Joe Desimone with Elastic Security,other,7
+2026,Sriharsha Pallekonda with Microsoft,other,7
 2026,Erik Egsgard with Field Effect,other,7
+2026,Marcin Wiazowski working with TrendAI Zero Day Initiative,other,7
+2026,Mohit_Negi with Bugcrowd,other,7
 2026,hamayanhamayan,other,7
-2026,"Jongseong Kim (nevul37), UIUC",other,7
+2026,waid,other,7
 2026,Thanatos Tian (HKPolyU) & npc0vo & @2st__ with Diffract,other,7
-2026,sweetchip,other,7
-2026,pwnky,other,7
-2026,Michal Kamensky with Microsoft,other,7
-2026,Kn1ght,other,7
+2026,Minjea Park and Jmini,other,7
+2026,Yongha Lee,other,7
 2026,Orange Tsai (@orange_8361) with DEVCORE,other,7
-2026,Piotr Bazydło (@chudypb),other,7
+2026,Mateusz Gierblinski with Curios,other,7
+2026,Microsoft Red Team (MRT) with Microsoft,other,7
+2026,Gabriela Kote with Microsoft,other,7
+2026,"Zhang WangJunJie@Hillstone, He YiSheng",other,7
+2026,Sergey immortalp0ny Tarasov with Positive Technologies,other,7
 2026,Sridhar Periyasamy,other,7
-2026,Lewis Lee,other,7
-2026,Killer Queen,other,7
-2026,Andrew Ruddick with Microsoft Red Team,other,6
+2026,Kangjun Heo with Chungnam National University,other,7
+2026,Do Young Park(adawn),other,7
+2026,Abu Zar,other,7
+2026,Attila.Cs(zerodaybugs.com) with https://zerodaybugs.com/,other,7
+2026,Jean-Jamil Khalife with HDWSec,other,7
+2026,Yuki Chen using GLM from z.ai (https://z.ai),other,7
+2026,Thanatos Tian (HKPolyU) & npc0vo,other,7
+2026,Satyanarayana Oruganti with Microsoft,other,7
+2026,minhthutb111,other,7
+2026,Filip Dragović,other,6
 2026,Anonymous working with TrendAI Zero Day Initiative,other,6
-2026,Sriharsha Pallekonda with Microsoft,other,6
-2026,Marcin Wiazowski working with TrendAI Zero Day Initiative,other,6
-2026,Mohit_Negi with Bugcrowd,other,6
-2026,Dongjun Lee with KAIST Hacking Lab,other,6
+2026,Vamsi Nukavarapu with Microsoft,other,6
+2026,Lucas Futures,other,6
+2026,NavSec,other,6
+2026,Charlie Vogt,other,6
 2026,Chen Le Qi (@cplearns2h4ck) with STAR Labs SG Pte. Ltd.,other,6
 2026,Daniel R,other,6
+2026,LC with VGCO - Future Labs,other,6
+2026,Alex Plaskett with NCC Group,other,6
+2026,LC with VGCO Future Labs,other,6
 2026,Owen McCullough with Microsoft,other,6
-2026,Linzishan,other,6
-2026,Marcos Oviedo with Deep Extract Harness,other,6
-2026,Kevin Gosse,other,6
-2026,grass with Viettel Cyber Security,other,6
+2026,Quac Tran,other,6
+2026,wtm with Offensi,other,6
+2026,s3zer0,other,6
 2026,Shane Groff with Microsoft,other,6
-2026,Tarek Nakkouch,other,6
-2026,vmpr0be,other,6
-2026,"Zhang WangJunJie@Hillstone, He YiSheng",other,6
-2026,Sergey immortalp0ny Tarasov with Positive Technologies,other,6
+2026,Rayhan Destian,other,6
+2026,MARIOS GYFTOS,other,6
+2026,Harkenzo,other,6
+2026,Vamshi Krishna Bolly,other,6
+2026,Yuval Weber with Microsoft,other,6
 2026,DongJun Kim with Enki WhiteHat,other,6
+2026,Younggi Park (grill66) with UIUC,other,6
+2026,Dohyeok Kim,other,6
+2026,Alen Cheung,other,6
+2026,mj with Kunlun Lab & Zhiniang Peng with HUST,other,6
+2026,r3con,other,6
+2026,Raffaello Tamagnini,other,6
+2026,alittleston3,other,6
+2026,Chanhee Park (@ch4rli3kop) with Korea University,other,6
+2026,Jebeen Lee,other,6
+2026,Jayesh Dubey,other,6
 2026,Manish Kumar,other,6
 2026,Ludvig Pedersen,other,5
+2026,ChengBin Wang with ZheJiang Guoli Security Technology,other,5
 2026,Ben Zamir with Cymulate,other,5
 2026,Haakon Gulbrandsrud with Binary Security,other,5
+2026,PuH4ck3rX,other,5
 2026,陳宥升 (CheN..),other,5
-2026,Divya Sundar with Microsoft- MSRC V&M,other,5
-2026,"Dongjun Kim (smlijun), UIUC",other,5
-2026,wisi,other,5
-2026,Alex Plaskett with NCC Group,other,5
-2026,Minjea Park and Jmini,other,5
-2026,Lian Owen,other,5
-2026,wtm with Offensi,other,5
-2026,71C4,other,5
-2026,TrendAI Zero Day Initiative,other,5
+2026,XBREACH TEAM with XBreach.ai,other,5
+2026,Dongjun Lee with KAIST Hacking Lab,other,5
+2026,Karol Nieckarz with independent security research,other,5
+2026,RanchoIce,other,5
+2026,Thanatos Tian (HKPolyU) & wgg & npc0vo with https://diffract-ai.com/,other,5
+2026,kai63001,other,5
+2026,ECooper with Aretiq.AI,other,5
+2026,MEOW,other,5
+2026,"Genwei Jiang with Google Cloud, FLARE OTF",other,5
+2026,John Nzyuko,other,5
 2026,Asaf Cohen with XBreach.ai,other,5
-2026,MARIOS GYFTOS,other,5
-2026,Microsoft Red Team (MRT) with Microsoft,other,5
-2026,Zhiniang Peng with HUST,other,5
-2026,Yuval Weber with Microsoft,other,5
-2026,Anemone,other,5
-2026,Younggi Park (grill66) with UIUC,other,5
-2026,Jianyang Song,other,5
+2026,James Forshaw with Google Project Zero,other,5
+2026,shoodagiri with GMO Cybersecurity by Ierae Inc,other,5
+2026,Bui Xuan Quang (buxu) with Ncsgroup.vn,other,5
+2026,William Conlon with Microsoft,other,5
+2026,Sanil Singh Tomar with Microsoft,other,5
+2026,Owais Lone,other,5
+2026,MORSE with Microsoft,other,5
+2026,Q4n with Kunlun Lab and Zhiniang Peng with HUST,other,5
 2026,Yanir Tsarimi,other,5
-2026,ʌ!ɔ⊥ojv,other,5
-2026,Ezrak1e,other,5
+2026,step_jo,other,5
+2026,4hnov,other,5
+2026,hw4yeon,other,5
+2026,developer-commit,other,5
+2026,chipdb,other,5
+2026,Seungyun Lee with S2W,other,5
+2026,f048696d1a5a2dd1a43998984f9e8907,other,5
+2026,novice-22,other,5
+2026,Alejandro Pacheco,other,5
+2026,bbznop,other,5
+2026,Bill Hsu,other,5
+2026,"Linzishan, Anemone and Zhiniang Peng",other,5
+2026,sabersauce,other,5
+2026,"Takuto Tanda with GMO Cybersecurity by Ierae, Inc.",other,5
 2026,Pranjal Varshney,other,5
-2026,Thanatos Tian (HKPolyU) & npc0vo with https://diffract-ai.com/,other,5
-2026,HeeChan Kim with TeamH4C,other,5
-2026,ChengBin Wang with ZheJiang Guoli Security Technology,other,4
-2026,"JaGoTu with DCIT, a.s.",other,4
-2026,Filip Dragović,other,4
+2026,Killer Queen & Zhiniang Peng,other,5
+2026,xina1i@psbc,other,4
 2026,Nacl,other,4
 2026,0rb1t with None,other,4
 2026,Ilan Kalendarov with Cymulate,other,4
 2026,wh1tc@Kunlun lab& devoke & Zhiniang Peng with HUST,other,4
-2026,Vamsi Nukavarapu with Microsoft,other,4
+2026,MasterOogway,other,4
 2026,Evan Grant,other,4
+2026,Ghirmay Desta,other,4
 2026,Spandan Pokhrel,other,4
-2026,Charlie Vogt,other,4
-2026,"Hwiwon Lee (hwiwonl), UIUC",other,4
-2026,Daejin Lee,other,4
-2026,wxz,other,4
-2026,Rutuja Shirali with Microsoft,other,4
-2026,kai63001,other,4
+2026,Arjun Vasudeva with MSRC V&M - Exploit Research Team,other,4
 2026,Miha Zupan with Microsoft,other,4
-2026,vietnq,other,4
-2026,John Nzyuko,other,4
+2026,Thanatos Tian (HKPolyU) & npc0vo with Diffract,other,4
 2026,Varsha Chahal with Microsoft,other,4
-2026,James Forshaw with Google Project Zero,other,4
-2026,Nan Wang(@eternalsakura13) and Ziling Chen,other,4
+2026,TrendAI Zero Day Initiative,other,4
+2026,DongJun Kim with UIUC,other,4
 2026,"Zhang WangJunJie, He YiSheng with Hillstone Networks Security Research Institute",other,4
 2026,Google Threat Intelligence Group,other,4
 2026,"Microsoft Threat Intelligence Center (MSTIC), Microsoft Security Response Center (MSRC), and Office Product Group Security Team",other,4
+2026,Taewoo (Tae_ω02),other,4
+2026,dungnm with Viettel Cyber Security,other,4
+2026,Lê Trần Hải Tùng with Viettel Cyber Security,other,4
 2026,Estevam Arantes with Microsoft,other,4
-2026,Artur Stetsko,other,4
 2026,LC with VGCO - Vietnam Germany Connection,other,4
+2026,zickzick2,other,4
 2026,SnowRockLab,other,4
-2026,Gabriela Kote with Microsoft,other,4
-2026,Vamshi Krishna Bolly,other,4
-2026,Sanil Singh Tomar with Microsoft,other,4
-2026,MORSE with Microsoft,other,4
 2026,sho odagiri with GMO Cybersecurity by Ierae inc,other,4
 2026,Oleksandr Mirosh,other,4
+2026,Johann Rehberger with https://embracethered.com/,other,4
 2026,wenqunwang with China Telecom Research Institute,other,4
 2026,Windows Attack Research & Protection (WARP) with Microsoft,other,4
-2026,boolgombear,other,4
+2026,byzero with Kunlun Lab & Zhiniang Peng,other,4
+2026,j_any0,other,4
+2026,ZeroBig2738,other,4
+2026,Jérôme Dallaire,other,4
+2026,YeonBa,other,4
+2026,Xinyang Ge with Anthropic,ai_affiliated,4
+2026,Fabiano Amorim with PowerTuning,other,4
+2026,Team Menace,other,4
+2026,TunSk & Zhiniang Peng with HUST,other,4
+2026,WorkspaceAnalysis2,other,4
+2026,Vaisha Bernard with Eye Security,other,4
+2026,Steven F with SpecterOps,other,4
+2026,vulda1 with Viettel Cyber Security,other,4
+2026,Sangjun Park with ENKI Whitehat,other,4
+2026,moltenbit with https://moltenbit.net,other,4
+2026,Ron (XBREACH.AI) with XBREACH.AI,other,4
+2026,Hcamael and 章鱼哥@aipy,other,4
+2026,Xiaobye(@xiaobye_tw) of DEVCORE Research Team,other,4
+2026,Himanshu Anand,other,4
+2026,[fanxiaocao](https://x.com/TinySecEx) and [pjf](https://weibo.com/jfpan),other,4
+2026,Edge Security with Microsoft,other,4
 2026,zoemurmure with Qingteng,other,4
-2026,Thanatos Tian (HKPolyU) & npc0vo,other,4
-2026,Satyanarayana Oruganti with Microsoft,other,4
 2026,Felix B.,other,3
 2026,Amir Gombo with Microsoft,other,3
 2026,Yonatan Migdal with Microsoft,other,3
+2026,George Hughey with MSRC Vulnerabilities & Mitigations,other,3
 2026,Yun Cong with Microsoft,other,3
+2026,Nick Wojciechowski,other,3
 2026,Qanux with None,other,3
 2026,Elad Beber with Cymulate,other,3
-2026,MasterOogway,other,3
+2026,Brad Schlintz (nmdhkr),other,3
 2026,WARP & MORSE teams at Microsoft,other,3
 2026,Nafiez with NLab Security,other,3
 2026,Jody Ritonga with test,other,3
 2026,Aniq Fakhrul,other,3
 2026,Peng Zhou (zpbrent),other,3
-2026,Lucas Futures,other,3
+2026,HASAN FLAYYIH ABDULLAH,other,3
+2026,Tahira Muhammad with Student @ College of Southern Nevada,other,3
 2026,Thomas Neil James Shadwell (zemnmez) with OpenAI,ai_affiliated,3
 2026,Nick Agathos with Commonwealth Bank of Australia,other,3
+2026,Sam,other,3
 2026,PuH4ck3rX with W&M,other,3
-2026,waid,other,3
 2026,Michael Monwuba with Microsoft,other,3
 2026,Microsoft Internal with Microsoft,other,3
-2026,Arjun Vasudeva with MSRC V&M - Exploit Research Team,other,3
+2026,maka with Tu Longfeng,other,3
+2026,Microsoft Red Team with Microsoft,other,3
 2026,renyimen with minsight-ai.com,other,3
-2026,RanchoIce,other,3
-2026,Thunder_J,other,3
-2026,BochengXiang(@Crispr) with FDU,other,3
-2026,Zeze with TXOne,other,3
+2026,Pravin Choudhary,other,3
+2026,kang,other,3
+2026,"JeongOh Kyea with Theori, with Xint",other,3
+2026,Thanatos Tian (HKPolyU) with https://diffract-ai.com/,other,3
+2026,Ivan Vagunin,other,3
 2026,Rafael Resende,other,3
-2026,Yongha Lee,other,3
+2026,Max Toor with Microsoft,other,3
 2026,Navapon Premkasem,other,3
 2026,khoadha,other,3
-2026,Rayhan Destian,other,3
-2026,anonymous,other,3
+2026,Renzhi Li,other,3
 2026,Zoltan Harmath with Microsoft,other,3
 2026,Gal Azaria with Microsoft,other,3
-2026,DongJun Kim with UIUC,other,3
+2026,Lucas Gayk with Microsoft,other,3
 2026,XBREACH.AI TEAM with https://xbreach.ai/,other,3
-2026,Yuval Avrahami,other,3
 2026,Matthew Cox with Microsoft,other,3
+2026,Yuval Avrahami,other,3
 2026,Andrea Pierini with Semperis,other,3
 2026,haowei yan(jingdong dawnslab),other,3
-2026,dungnm with Viettel Cyber Security,other,3
-2026,Byunghyun Kang with KAIST,other,3
+2026,Pham Quang Minh,other,3
 2026,Levi Broderick,other,3
+2026,Sneha Ravichandran with Microsoft,other,3
+2026,Tay Kiat Loong,other,3
 2026,Minjea Park with Stealien,other,3
 2026,Yehuda Smirnov with Microsoft,other,3
 2026,Naor Evgi with White-Hat LTD,other,3
 2026,CrowdStrike Advanced Research Team with CrowdStrike,other,3
+2026,Nathaniel Oh (@calysteon),other,3
 2026,0nid with ENKI WhiteHat,other,3
 2026,Anonymous with SSD Secure Disclosure,other,3
+2026,r0keb with Calif,other,3
 2026,Mateusz Garncarek with Digital-Missiles,other,3
+2026,esakis,other,3
+2026,Trend Zero Day Initiative,other,3
+2026,Arjun Vasudeva with MSRC Exploit Research Team,other,3
+2026,Dhiraj Mishra,other,3
 2026,kunlun Lab & GLM,other,3
+2026,CrowdStrike with CrowdStrike,other,3
 2026,Batuhan Er with HawkTrace,other,3
-2026,Thanatos Tian (HKPolyU) & wgg & npc0vo with https://diffract-ai.com/,other,3
-2026,Kangjun Heo with Chungnam National University,other,3
+2026,vurmusum,other,3
+2026,gengstah,other,3
 2026,Butterfly,other,3
 2026,TALHA GÜNAY,other,3
 2026,Adi Ivascu,other,3
 2026,Xin Liu with N05ec@LZU-DSLab,other,3
-2026,Johann Rehberger with https://embracethered.com/,other,3
+2026,Garrett Foster with SpecterOps,other,3
+2026,Guillaume André with Synacktiv,other,3
+2026,Ben Lichtman with Microsoft,other,3
 2026,Calif.io in collaboration with Claude and Anthropic Research,explicit_ai,3
 2026,Rajesh Chada with Microsoft,other,3
 2026,Orange Tsai (@orange_8361) of DEVCORE Research Team (@d3vc0r3) working with TrendAI Zero Day Initiative,other,3
-2026,Nguyen Van Minh Duc with Saigon Newport Corporation,other,3
-2026,Q4n with Kunlun Lab,other,3
-2026,chipdb,other,3
-2026,"insu (@hpy_insu) of Theori, with Xint",other,3
-2026,bccc95a61a3cc79d7b2c4423c808f744,other,3
+2026,Cassio Lima with SEK,other,3
+2026,Edmilson Júnior (sierghart),other,3
+2026,Tamim Abu Aiash,other,3
+2026,71C4 with ARPSEC,other,3
+2026,C0rk1,other,3
+2026,Nguyen Tai Phuc An of SACOMBANK,other,3
+2026,JiHeun Kim (@l8BL) with ENKI WhiteHat,other,3
+2026,Krishna Badiger,other,3
+2026,polidinh,other,3
+2026,Arjun Vasudeva with MSRC V&M,other,3
+2026,HAO LI with Venustech,other,3
+2026,3wyeye5,other,3
+2026,Unbbal,other,3
+2026,Mingjia Liu with DBAPPSecurity WeBin Lab,other,3
+2026,le0s1mba,other,3
+2026,Gyumin Baek with KAIST Hacking Lab,other,3
+2026,Le Tran Hai Tung with Viettel Cyber Security,other,3
+2026,Junhyuk Im with S2W,other,3
+2026,hoon with 78researchlab,other,3
+2026,Lucia Adams with MSRC V&M,other,3
+2026,Liang Zhu,other,3
+2026,Adrian Denkiewicz with Doyensec,other,3
+2026,jhanks,other,3
+2026,k0shl using GLM from z.ai,other,3
+2026,Vincent55 Yang,other,3
+2026,uhg,other,3
+2026,Mert Kuvvet,other,3
+2026,odgrso with GMO CyberSecurity by Ierae,other,3
+2026,Cory Rondorf,other,3
+2026,Thanatos Tian (HKPolyU) & npc0vo & 2st with https://diffract-ai.com/,other,3
+2026,Brian Ombongi,other,3
 2026,Yejun Won,other,3
 2026,Taylor O'Dell with Microsoft,other,3
 2026,Công Thành Nguyễn,other,3
@@ -4105,23 +4285,18 @@ year,finder,category,cves
 2026,Hart Wilson with Microsoft,other,2
 2026,"Faiustov Denis with GMO Cybersecurity by Ierae, Inc.",other,2
 2026,"Masahiro Kawada with GMO Cybersecurity by Ierae, Inc.",other,2
-2026,George Hughey with MSRC Vulnerabilities & Mitigations,other,2
 2026,Shai Laron with Semperis,other,2
-2026,xina1i@psbc,other,2
-2026,Nick Wojciechowski,other,2
 2026,Yanir Tsarimi with Enclave,other,2
 2026,Zeeshan Shaikh (@bugzzzhunter) working with TrendAI Zero Day Initiative,other,2
 2026,Quan Jin with DBAPPSecurity WeBin Lab,other,2
 2026,vcsjones with GitHub,other,2
-2026,Brad Schlintz (nmdhkr),other,2
-2026,Ghirmay Desta,other,2
+2026,dd484a5a34dd0f6d5330345ffe642dfc,other,2
 2026,WARP & MORSE team at Microsoft,other,2
 2026,Shay Shavit with Microsoft,other,2
-2026,HASAN FLAYYIH ABDULLAH,other,2
-2026,Sam,other,2
 2026,"Malcolm Stagg with SODIUM-24, LLC",other,2
-2026,PuH4ck3rX,other,2
+2026,Vadim Drobinin (@valzevul) with Drobinin Limited,other,2
 2026,Damian Regulski,other,2
+2026,Amar Khatri,other,2
 2026,Gal Weizman (weizmangal@gmail.com / https://x.com/weizmangal),other,2
 2026,Mathias Vorreiter Pedersen with Microsoft,other,2
 2026,Thanatos Tian (HKPolyU) & PB18 & @2st__ with Diffract,other,2
@@ -4129,21 +4304,15 @@ year,finder,category,cves
 2026,"Dongjun Kim (smlijun), SEC-agent team",explicit_ai,2
 2026,Milan Justel with Microsoft,other,2
 2026,Raymond Reskusich with Microsoft,other,2
-2026,LC with VGCO - Future Labs,other,2
+2026,Amir Ahmadi (@KingAmir),other,2
 2026,"Younggi Park (grill66), UIUC",other,2
-2026,maka with Tu Longfeng,other,2
-2026,Microsoft Red Team with Microsoft,other,2
 2026,Prayas(Pro bear),other,2
-2026,Pravin Choudhary,other,2
 2026,sweetchip and Daejin Lee,other,2
-2026,kang,other,2
-2026,Quac Tran,other,2
+2026,Hwiwon Lee hwiwonl with UIUC,other,2
+2026,Kieran Bloomfield with Microsoft Red Team,other,2
 2026,Jattawatt Buranasant,other,2
 2026,Yannic Röcken with Indeno GmbH,other,2
-2026,ECooper with Aretiq.AI,other,2
-2026,Max Toor with Microsoft,other,2
 2026,Noa Royzman with Microsoft,other,2
-2026,MEOW,other,2
 2026,Stephen Fewer with Rapid7,other,2
 2026,Songsit Srisura,other,2
 2026,odgrso,other,2
@@ -4151,53 +4320,51 @@ year,finder,category,cves
 2026,Harry Fokas with Microsoft,other,2
 2026,Michael Van Leeuwen with Microsoft,other,2
 2026,Sriram Sridhar,other,2
-2026,Jay Ladhad,other,2
+2026,Kentaro Kawane of GMO Cybersecurity by Ierae working with Trend Zero Day Initiative,other,2
 2026,hoangha with VCSLab of Viettel Cyber Security,other,2
 2026,Philip Tsukerman with Palo Alto Networks,other,2
 2026,Daniel Wade with nadsec,other,2
 2026,David Carliez with DC CyberSecurity,other,2
-2026,"Genwei Jiang with Google Cloud, FLARE OTF",other,2
-2026,Lucas Gayk with Microsoft,other,2
-2026,Robert Fitzpatrick with Microsoft,other,2
-2026,Bui Xuan Quang (buxu) with Ncsgroup.vn,other,2
 2026,Daniel Weglowski,other,2
 2026,Anindya Roy,other,2
+2026,Moath Aloufi,other,2
+2026,Ayato Shitomi,other,2
 2026,MinhNV5 with MBBank,other,2
 2026,YMsora,other,2
-2026,Quan Jin with DBAPPSecurity,other,2
-2026,Parul Garg with Microsoft,other,2
-2026,Vladislav Berghici of TrendAI Research,other,2
-2026,Muhammad Fadilullah Dzaki,other,2
-2026,Nikhil Sahoo with Microsoft,other,2
-2026,Alexander Tan,other,2
 2026,QYmag1c,other,2
 2026,lubinradar,other,2
+2026,Quan Jin with DBAPPSecurity,other,2
+2026,Alexander Tan,other,2
+2026,Vladislav Berghici of TrendAI Research,other,2
+2026,Muhammad Fadilullah Dzaki,other,2
+2026,Parul Garg with Microsoft,other,2
+2026,Nikhil Sahoo with Microsoft,other,2
 2026,B1aN,other,2
 2026,Kai Lu with Palo Alto Networks,other,2
 2026,Sergey Tarasov with Positive Technologies,other,2
 2026,Vimal Sindh,other,2
+2026,Wenhan Zhou,other,2
 2026,Povcfe,other,2
+2026,Kirill Mitrofanov,other,2
+2026,n0irx,other,2
 2026,Vaibhavi Kalgutkar with Microsoft,other,2
 2026,Christian Siegert - chrisbsd,other,2
 2026,TwinkleStar03 with DEVCORE Internship Program,other,2
 2026,Barath Stalin K,other,2
 2026,Alfaz Hossain with POTDF,other,2
+2026,DongJun Kim (UIUC) with UIUC,other,2
 2026,Dewang Ahluwalia,other,2
 2026,021w with Vulnerability Research Institute,other,2
 2026,mad31k working with TrendAI Zero Day Initiative,other,2
+2026,Nils Holten,other,2
 2026,Jeongmin Choi(https://x.com/lmksecurity),other,2
 2026,Leshi Yang,other,2
 2026,Soon Oh with Microsoft,other,2
-2026,zickzick2,other,2
-2026,Nathaniel Oh (@calysteon),other,2
 2026,"Jongseong Kim (nevul37), UIUC , Dongjun Kim (smlijun), UIUC and Hwiwon Lee (hwiwonl), UIUC",other,2
 2026,Noam Pomerantz with Cyberwallglobal,other,2
 2026,Andrea Bocchetti,other,2
-2026,r0keb with Calif,other,2
 2026,Vishal Chauhan,other,2
-2026,Thanatos Tian (HKPolyU) & wgg & npc0vo with Diffract,other,2
-2026,Karol Nieckarz with independent security research,other,2
-2026,Thanatos Tian (HKPolyU) & wgg,other,2
+2026,Thanatos Tian,other,2
 2026,.bat,other,2
 2026,@2st___ of Diffract,other,2
 2026,Daniel Friedl,other,2
@@ -4207,45 +4374,141 @@ year,finder,category,cves
 2026,Eugene Lim,other,2
 2026,5n1p3r0010,other,2
 2026,Hamza Nauman with Microsoft,other,2
-2026,Dhiraj Mishra,other,2
 2026,Arpit Gupta,other,2
-2026,Q4n with Kunlun Lab and Zhiniang Peng with HUST,other,2
 2026,Mihalis Haatainen with Bountyy Oy,other,2
 2026,grass,other,2
 2026,Rubin Ownz,other,2
 2026,Azza Tegar Naufal Ataullah,other,2
 2026,Marcin 'Icewall' Noga with Cisco Talos,other,2
+2026,Aman Gupta,other,2
 2026,WARP team at Microsoft,other,2
 2026,Calif.io and Milad Nasr (Anthropic) with Claude with Calif.io and Anthropic,explicit_ai,2
 2026,Diffract,other,2
 2026,SeaDragnoL,other,2
+2026,Vincent Yin with Microsoft,other,2
+2026,Jonathan Guerin with Microsoft,other,2
+2026,Ali Shihab with Al-Esraa University,other,2
+2026,phrolo7a,other,2
+2026,Artemy Tsetsersky with Angara Security,other,2
 2026,Adam Baldwin with https://evilpacket.net/,other,2
-2026,Guillaume André with Synacktiv,other,2
+2026,nicolas joly,other,2
 2026,wisiyeon with JUSTWIN,other,2
 2026,Gábor Selján,other,2
 2026,Microsoft Office Security Team,other,2
 2026,XBOW with XBOW,ai_affiliated,2
-2026,Ben Lichtman with Microsoft,other,2
 2026,Thomas Knudson,other,2
-2026,Jean-Jamil Khalife with HDWSec,other,2
-2026,Zhang WangJunJie with Hillstone Networks,other,2
+2026,Sebbbing,other,2
+2026,MapleAutumn,other,2
+2026,김도균,other,2
+2026,Junji Wu,other,2
+2026,Rutuja Shirali,other,2
+2026,mj with Kunlun Lab & Zhiniang Peng,other,2
+2026,Florinel Olteanu,other,2
+2026,Chanhee Park(@ch4rli3kop) with Korea University,other,2
+2026,bbb4f,other,2
+2026,"Andrew Federico with Azurite Solutions, LLC",other,2
+2026,Matan Sandori,other,2
+2026,Sho Odagiri with GMO Cybersecurity by Ierae Inc,other,2
+2026,legon0120,other,2
+2026,Rolf Zengaffinen,other,2
+2026,Matteo Panzeri,other,2
+2026,Mohammad Seet,other,2
+2026,Leonardo Souza with Delfia,other,2
+2026,Din Asotić,other,2
+2026,Derek Haber with Armadin,other,2
+2026,Cassio Lima,other,2
+2026,M.D.Q,other,2
+2026,Joshua Huang,other,2
+2026,Udin Chan,other,2
+2026,"Kazuma Matsumoto with GMO Cybersecurity by Ierae, Inc.",other,2
+2026,uky,other,2
+2026,Hyuna Lee (@PaduckLee),other,2
+2026,Jacob Keith with Keith Systems,other,2
+2026,hsuan0223x,other,2
+2026,Lucas Gabriel,other,2
+2026,Antonio Alonso-Stepanov,other,2
+2026,"Idan Masas with Masas Technologies, LLC",other,2
+2026,shoodagiri,other,2
+2026,Thanatos Tian (HKPolyU) & npcvo with https://diffract-ai.com/,other,2
+2026,l4n,other,2
+2026,WinD39 - Huynh Dinh Vu,other,2
+2026,Rocco Calvi (@TecR0c) and Edward Morris (edwardgmorris.com) with TecSecurity,other,2
+2026,Faav,other,2
+2026,Markus Magnuson,other,2
+2026,Benjamin Schäublin,other,2
+2026,lokerxx,other,2
+2026,Master Woogway,other,2
+2026,Jiri with Cantina,other,2
+2026,8damon with Ryftenius,other,2
+2026,tinysec,other,2
+2026,John McIntosh (clearbluejar) with CLEARSECLABS,other,2
+2026,d18d4b1,other,2
+2026,dogyun,other,2
+2026,shwoo03,other,2
+2026,patchgrove,other,2
+2026,Jiyong Yang (@Sy2n0),other,2
+2026,Dohyeok Kim (@dohki),other,2
+2026,dldil,other,2
+2026,Mohit_Negi with RootxLabs,other,2
+2026,Talfao with CODESPECT,other,2
+2026,Max van Amersfort,other,2
+2026,Kirtikumar Anandrao Ramchandani,other,2
+2026,Benoit Sevens using Claude with Anthropic,explicit_ai,2
+2026,Hyuna Lee,other,2
+2026,bo13oy,other,2
+2026,R4nger with Kunlun Lab & Zhiniang Peng,other,2
+2026,Thanatos Tian (HKPolyU) & np0vo with https://diffract-ai.com/,other,2
+2026,z1100100,other,2
+2026,niulai,other,2
+2026,Romain Deperne,other,2
+2026,n0x,other,2
+2026,Vu Van Tien (@n0_Be3r),other,2
+2026,renyimen with https://www.minsight-ai.com/,other,2
+2026,Wenguang Jiao,other,2
+2026,0xbbb,other,2
+2026,Rafael Scheel with Oneconsult AG,other,2
+2026,Mj with Kunlun Lab & Zhiniang Peng with HUST,other,2
+2026,Ilyass El Hadi with Armadin,other,2
+2026,zsh,other,2
+2026,Piotr Pietruszewski,other,2
+2026,Luat Nguyen with CyberJutsu Academy,other,2
+2026,Oran with Palo Alto Networks,other,2
+2026,passion!,other,2
+2026,13ye01h4,other,2
+2026,ELDEN,other,2
+2026,Nguyen Hoang Quoc An with Lien Phat Technology Corporation,other,2
+2026,Rolf Zengafinnen,other,2
+2026,GR3Y,other,2
+2026,Naveen Singh,other,2
+2026,James Zhong,other,2
+2026,pjf,other,2
+2026,Ethan Walker,other,2
+2026,Volexity with https://www.volexity.com/,other,2
+2026,Vantage Sec,other,2
+2026,Kirill Shamko with Positive Technologies,other,2
+2026,Nik Tsytsarkin,other,2
+2026,H2O with VGCO - Vietnam Germany Connection,other,2
+2026,David Carliez with DC Cybersecurity,other,2
+2026,"SecBuddyF, Tencent KeenLab (CodeBuddy Security)",other,2
+2026,jsane,other,2
+2026,John McIntosh (clearbluejar) with CLEARSECLABS LLC,other,2
+2026,Firas Fatnassi 🇹🇳,other,2
+2026,lianowen,other,2
+2026,Dongju Kim (molgryn),other,2
+2026,Hyeongjun Choi,other,2
+2026,Ali Az,other,2
+2026,daeseong,other,2
+2026,Andy Davis with NCC Group,other,2
+2026,Michael Gorelik,other,2
+2026,Shmuel Uzan,other,2
 2026,hir0ot with SHFSEC,other,2
 2026,XBREACH TEAM with XBREACH.AI,other,2
-2026,Asaf Cohen with XBREACH.AI,other,2
-2026,odgrso with GMO CyberSecurity by Ierae,other,2
-2026,3072,other,2
-2026,"Jianliang Zhao & Zhiniang Peng with HUST, r4nger with kunlun lab",other,2
 2026,xiaozun tang and yhw,other,2
 2026,Dongjun Kim (smlijun) with UIUC,other,2
+2026,YJK(@YJK0805) with ZUSO ART,other,2
 2026,Alex Carr,other,2
-2026,mad31k,other,2
-2026,Thanatos Tian (HKPolyU) & npc0vo & 2st with https://diffract-ai.com/,other,2
-2026,sabersauce,other,2
 2026,heesouk park with Microsoft,other,2
-2026,Thanatos Tian (HKPolyU) & wgg with https://diffract-ai.com/,other,2
 2026,Dimitris Chatzis,other,2
-2026,Jebeen Lee,other,2
-2026,Brian Ombongi,other,2
 2026,Maxim Suhanov with CICADA8,other,1
 2026,Jose Rodrigo Sanchez Vicarte with Microsoft,other,1
 2026,"Sam Collins, University of Birmingham in collaboration with Prof Tom Chothia and Dr Marius Muench",other,1
@@ -4310,16 +4573,12 @@ year,finder,category,cves
 2026,Tzah Pahima,other,1
 2026,"Rijul JenJen (PortZero Gmbh) with Port Zero GmbH ( Berlin ,Germany )",other,1
 2026,blinke182,other,1
-2026,Tahira Muhammad with Student @ College of Southern Nevada,other,1
 2026,Abhishek Mundhra with PwC,other,1
 2026,Kagan Capar (kagancapar) working with TrendAI Zero Day Initiative,other,1
 2026,"Dongjun Lee (m0nd2y), with with KAIST Hacking Lab",other,1
 2026,Anand (anandsreekumar.com),other,1
-2026,NavSec,other,1
 2026,Joseph Semaan,other,1
 2026,Michael Curtis,other,1
-2026,Vadim Drobinin (@valzevul) with Drobinin Limited,other,1
-2026,Amar Khatri,other,1
 2026,murloc,other,1
 2026,Theodor N. Engøy,other,1
 2026,Yogi Atram,other,1
@@ -4331,56 +4590,56 @@ year,finder,category,cves
 2026,Trung Nguyen with CyStack,other,1
 2026,RedRays Security Team with RedRays,other,1
 2026,AI's physical interface 001,other,1
+2026,Leo Kao with Codebat Technologies Inc.,other,1
+2026,Do Hai Dang with Viettel Cyber Security,other,1
 2026,"Thanatos Tian with Diffract, __2st with Diffract and wxz",other,1
 2026,Thanatos Tian (HKPolyU) & PB18 & wgg & @2st__ with Diffract,other,1
 2026,"Dongjun Kim (nevul37), SEC-agent team",explicit_ai,1
 2026,h4urek and BochengXiang with secsys lab,other,1
+2026,Almir Krasniqi,other,1
 2026,Nguyen Duc Loi (@whoisthatguy) with VCSLab,other,1
 2026,h4urek and Bocheng Xiang with secsys lab,other,1
 2026,seung chan kim,other,1
 2026,QWangWang,other,1
 2026,Siyeon Wi working with TrendAI Zero Day Initiative,other,1
-2026,"JeongOh Kyea with Theori, with Xint",other,1
-2026,wxz and Thanatos Tian (HKPolyU) with Diffract,other,1
-2026,Thanatos Tian (HKPolyU) with https://diffract-ai.com/,other,1
 2026,Thanatos Tian (HKPolyU) with Diffract & PB18,other,1
 2026,Yeonba,other,1
 2026,Bakabaka_9 Github,other,1
+2026,Feng Xue and XGPT of ThreatBook with ThreatBook,other,1
+2026,Craig Tuohey with Microsoft,other,1
 2026,Dragana Damjanovic with Microsoft,other,1
 2026,Philemon Favrod with Microsoft,other,1
-2026,Ivan Vagunin,other,1
-2026,Kieran Bloomfield with Microsoft Red Team,other,1
-2026,nono,other,1
 2026,Soroush Dalili,other,1
 2026,zpbrent,other,1
+2026,Ngoc Hieu from Vinfast,other,1
 2026,Nikolai Skliarenko of TrendAI Research,other,1
 2026,Ivan Demchuk,other,1
 2026,Orange Tsai (@orange_8361) of DEVCORE Research Team working with TrendAI Zero Day Initiative,other,1
-2026,Van1sher,other,1
+2026,1a5e1a108c0c83f9af1249ae700d6694,other,1
+2026,Chrysostomos Manousis with Mind The Hack,other,1
+2026,CN with no,other,1
 2026,Vaibhavi Kalgutkar,other,1
 2026,[SeaDragnoL](https://x.com/seadragnol) with [Qrious Secure](https://x.com/qriousec) and [grass](https://x.com/gr4ss341) from [Viettel Cyber Security](https://x.com/vcslab).,other,1
-2026,Hwiwon Lee hwiwonl with UIUC,other,1
 2026,Jongseong Kim nevul37 with UIUC,other,1
-2026,Thanatos Tian (HKPolyU) & npc0vo with Diffract,other,1
 2026,"DongJun Kim (smlijun) with UIUC , Hwiwon Lee (hwiwonl) with UIUC , Jongseong Kim (nevul37) with UIUC",other,1
 2026,Ben Faull with Microsoft,other,1
 2026,Hidetake Jo with Microsoft,other,1
 2026,Q5Ca with VCSLAB of Viettel Cyber Security,other,1
-2026,Renzhi Li,other,1
 2026,splitline with DEVCORE,other,1
 2026,tuo4n8 with Verichains Cyber Force,other,1
 2026,Shira Hoffman,other,1
 2026,Theodor N. Engoey,other,1
+2026,vnth4nhnt with CyStack,other,1
 2026,Ofek Levin Enclave with Enclave AI,other,1
 2026,"Angelboy (@scwuaptx) from DEVCORE Research Team and TwinkleStar03 (@_twinklestar03), working with DEVCORE Internship Program, working with TrendAI Zero Day Initiative",other,1
 2026,"Hwiwon Lee (hwiwonl), SEC-agent team develacker@gmail.com",explicit_ai,1
 2026,Thanatos Tian (HKPolyU) & npc0vo & Paul wxz with Diffract,other,1
 2026,Hodaya Sheer with Microsoft,other,1
-2026,shoodagiri with GMO Cybersecurity by Ierae Inc,other,1
 2026,Daniele Linguaglossa,other,1
 2026,Will Dormann with Vul Labs,other,1
 2026,Kim Dvash,other,1
 2026,kaijieguigui working with TrendAI Zero Day Initiative,other,1
+2026,Ivan Chernov aka Riddle,other,1
 2026,Thomas Klemenc,other,1
 2026,sorte,other,1
 2026,odgrso with GMO Cybersecurity by Ierae Inc,other,1
@@ -4389,46 +4648,21 @@ year,finder,category,cves
 2026,Moshe Marelus with Checkpoint,other,1
 2026,Bilal Teke,other,1
 2026,XBREACH TEAM with https://xbreach.ai/,other,1
-2026,Mateusz Gierblinski with Curios,other,1
+2026,Maliq Barnard with FarpSec,other,1
+2026,Robert Fitzaptrick with Microsoft,other,1
 2026,Keanu Nys with Spotit,other,1
-2026,William Conlon with Microsoft,other,1
 2026,Hasan Flayyih Abdullah,other,1
 2026,0hmz,other,1
 2026,xboy,other,1
-2026,Moath Aloufi,other,1
-2026,Ayato Shitomi,other,1
-2026,Coşkun Bağrıaçık,other,1
+2026,NavSec with NavSec,other,1
+2026,Manan Patel,other,1
 2026,陳宥升 (CheN..) https://github.com/samer666569,other,1
 2026,Thimphaching Phengphavanh,other,1
 2026,0x00,other,1
-2026,Supawee Foitong,other,1
 2026,Nguyen Thanh Dat with Viettel Cyber Security,other,1
-2026,Microsoft Threat Intelligence Center (MSTIC) & Microsoft Security Response Center (MSRC),other,1
-2026,John Woodman,other,1
-2026,ErPaciocco,other,1
-2026,Marcin Wiazowski with TrendAI Zero Day Initiative,other,1
-2026,JUSTWIN Team,other,1
-2026,Microsoft Offensive Research and Security Engineering with Microsoft,other,1
-2026,"Advanced Research Team, CrowdStrike with CrowdStrike",other,1
-2026,xyzhellsing,other,1
 2026,Manojkumar Jaganathan with Hacker Bro Technologies,other,1
 2026,Jaganathan Ananthakrishnan with HackerBro Technologies,other,1
-2026,Stefan Wey with UMB,other,1
-2026,Tomer Nahum with Semperis,other,1
-2026,0patch vulnerability research team with 0patch by ACROS Security,other,1
-2026,7resp4ss and Guang Gong with 360 VRI,other,1
-2026,Office Product Group Security Team,other,1
-2026,0scar Zanotti Camp0,other,1
-2026,Nakkouch Tarek,other,1
-2026,Sai Ganesh Ramachandran with Microsoft,other,1
-2026,Jonathan Lein of TrendAI Research,other,1
-2026,Pedro Miguel Justo Teixeira,other,1
-2026,MORSE (Microsoft Offensive Research and Security Engineering),other,1
-2026,dreamy,other,1
-2026,"Amol Dosanjh, Dre Cura (@dre_cura), and Nicholas Zubrisky (@NZubrisky) of TrendAI Research of Trend with https://www.zerodayinitiative.com/",other,1
-2026,Hüseyin TINTAŞ with Kredi Kayıt Bürosu,other,1
-2026,Suryakant Dhakane,other,1
-2026,Oleh Konko with 1seal,other,1
+2026,xyzhellsing,other,1
 2026,chen,other,1
 2026,Kara Zaffarano,other,1
 2026,Diyar Saadi,other,1
@@ -4442,9 +4676,32 @@ year,finder,category,cves
 2026,Kitae Nahm with Microsoft,other,1
 2026,xina1i of Anity Lab,other,1
 2026,Jack Misiura with The Missing Link,other,1
+2026,dreamy,other,1
+2026,Marcin Wiazowski with TrendAI Zero Day Initiative,other,1
+2026,JUSTWIN Team,other,1
+2026,MORSE (Microsoft Offensive Research and Security Engineering),other,1
+2026,Pedro Miguel Justo Teixeira,other,1
+2026,Jonathan Lein of Trend Research,other,1
+2026,Michael Bommarito,other,1
+2026,Sai Ganesh Ramachandran with Microsoft,other,1
+2026,Nakkouch Tarek,other,1
+2026,ErPaciocco,other,1
+2026,0scar Zanotti Camp0,other,1
+2026,Office Product Group Security Team,other,1
+2026,7resp4ss and Guang Gong with 360 VRI,other,1
+2026,John Woodman,other,1
+2026,"Amol Dosanjh, Dre Cura (@dre_cura), and Nicholas Zubrisky (@NZubrisky) of TrendAI Research of Trend with https://www.zerodayinitiative.com/",other,1
+2026,Hüseyin TINTAŞ with Kredi Kayıt Bürosu,other,1
+2026,Suryakant Dhakane,other,1
+2026,Microsoft Threat Intelligence Center (MSTIC) & Microsoft Security Response Center (MSRC),other,1
+2026,Oleh Konko with 1seal,other,1
+2026,0patch vulnerability research team with 0patch by ACROS Security,other,1
+2026,Tomer Nahum with Semperis,other,1
+2026,"Advanced Research Team, CrowdStrike with CrowdStrike",other,1
+2026,Stefan Wey with UMB,other,1
+2026,Microsoft Offensive Research and Security Engineering with Microsoft,other,1
 2026,Microsoft Offensive Research and Security Engineering (MORSE) with Microsoft,other,1
 2026,Microsoft Threat Intelligence Center and Microsoft Security Response Center,other,1
-2026,Taewoo (Tae_ω02),other,1
 2026,Daniil Romanovych,other,1
 2026,Active Directory team with Microsoft,other,1
 2026,Ruslan Sayfiev with GMO Cybersecurity by Ierae,other,1
@@ -4453,7 +4710,6 @@ year,finder,category,cves
 2026,Communications Security Establishment,other,1
 2026,Allan Hedegaard with GPV Group A/S,other,1
 2026,Andrey Markovytch,other,1
-2026,Lê Trần Hải Tùng with Viettel Cyber Security,other,1
 2026,Windows Authentication Platform team,other,1
 2026,Ezrakie,other,1
 2026,Ruben Enkaoua,other,1
@@ -4488,9 +4744,10 @@ year,finder,category,cves
 2026,Michael Grafnetter with SpecterOps,other,1
 2026,Quan Le from Unit 515 - OPSWAT,other,1
 2026,Saif Shaker,other,1
-2026,Wenhan Zhou,other,1
-2026,Harkenzo,other,1
+2026,wangzhenghe with Qihoo 360 Technology Co. Ltd.,other,1
 2026,Jishnu Sudhakaran,other,1
+2026,Al najafi,other,1
+2026,Uio w1th0ut,other,1
 2026,Dan Reimer with Microsoft,other,1
 2026,Hyeon Park (`@_p0her_`) of Korea University,other,1
 2026,Arush Agarampur (Microsoft),other,1
@@ -4503,16 +4760,12 @@ year,finder,category,cves
 2026,mick3y with Team SaturnX,other,1
 2026,Omri Baso with XM Cyber,other,1
 2026,Levi Broderick with Microsoft,other,1
-2026,Pham Quang Minh,other,1
-2026,DongJun Kim (UIUC) with UIUC,other,1
 2026,Arun T,other,1
 2026,JC with Splinters.io,other,1
 2026,Linzishan & Anemone& Zhiniang Peng (HUST),other,1
-2026,Sneha Ravichandran with Microsoft,other,1
 2026,Chen Le Qi (@cplearns2h4ck) with STAR Labs SG Pte. Ltd. & Nguyn ng Nguyn (@MochiNishimiya) with STAR Labs SG Pte. Ltd.,other,1
 2026,KPC of Cisco Talos with Cisco Talos,other,1
 2026,uhg and Tay Kiat Loong,other,1
-2026,Tay Kiat Loong,other,1
 2026,Siva Jyoshna Poreddy,other,1
 2026,Jay Ladhad with Microsoft,other,1
 2026,Thanatos Tian (HKPolyu) & wgg & @2st__ with Diffract,other,1
@@ -4520,17 +4773,15 @@ year,finder,category,cves
 2026,Hank Chen with InnoEdge Labs,other,1
 2026,Noam Pomerantz with CyberWallGlobal LTD,other,1
 2026,nerty with Theori,other,1
+2026,Thanatos Tian (HKPolyU) & PB18,other,1
 2026,Jmini with Stealien,other,1
 2026,Divya,other,1
-2026,Nils Holten,other,1
 2026,Jianliang Zhao & Zhiniang Peng with HUST,other,1
 2026,Aman,other,1
 2026,Kamil Leoniak at Delphos Labs Delphos Labs,other,1
 2026,Nicholas Vadasz,other,1
 2026,deepsec with DARKNAVY,other,1
 2026,kaymin0128,other,1
-2026,OOOooooooOOO,other,1
-2026,GraVity0,other,1
 2026,Hae Seong Cho (yurok),other,1
 2026,Tomer Peled with Akamai,other,1
 2026,Lukas Johannes Moeller,other,1
@@ -4540,18 +4791,18 @@ year,finder,category,cves
 2026,Ali Toni with Al-Esraa University,other,1
 2026,Lydéric LEFEBVRE with Blackfield Security,other,1
 2026,Noam Pomerantz,other,1
+2026,"Daiki Sato with GMO Cybersecurity by Ierae, Inc.",other,1
 2026,Donghyeon Oh with Patchpoint and Jonghoi Kim,other,1
 2026,Thanatos Tian & wxz & @2st__ with Diffract,other,1
 2026,Xuanzhe Yu,other,1
 2026,syxlox with Siemens Energy,other,1
 2026,Nguyễn Văn Thiện,other,1
+2026,Thanatos Tian (HKPolyU) & wgg & npc0vo with Diffract,other,1
 2026,Axel Mierczuk with Trail of Bits,other,1
 2026,Maciej Domanski with Trail of Bits,other,1
-2026,esakis,other,1
 2026,YingQi Shi with DBAPPSecurity WeBin Lab,other,1
 2026,Thanatos Tian & Feng Dong (HUST) & 2st with Diffract,other,1
 2026,Matthew Cox with Microsof (internal),other,1
-2026,Arjun Vasudeva with MSRC Exploit Research Team,other,1
 2026,Jiayi Sun,other,1
 2026,Chen Le Qi(@cplearns2h4ck) with STAR Labs SG Pte. Ltd.,other,1
 2026,Thanatos Tian (HKPolyU) with Diffract & Feng Dong with HUST.,other,1
@@ -4560,8 +4811,10 @@ year,finder,category,cves
 2026,Jun Young Lee with Microsoft,other,1
 2026,Hugo VINCENT with Synacktiv,other,1
 2026,Thanatos Tian of Diffract,other,1
+2026,nonetype with 78ResearchLab,other,1
 2026,AI's physical interface 03,other,1
 2026,Rotce,other,1
+2026,Microsoft Internal,other,1
 2026,byzero with Kunlun Lab & Zhiniang Peng (HUST),other,1
 2026,Lewis Lee & Anemone & Zhiniang Peng (HUST),other,1
 2026,KPC with Cisco Talos,other,1
@@ -4582,11 +4835,9 @@ year,finder,category,cves
 2026,Rick de Jager,other,1
 2026,Thanatos Tian & npc0vo & PB wxz with Diffract,other,1
 2026,Richard Chen of TrendAI Research,other,1
-2026,dd484a5a34dd0f6d5330345ffe642dfc,other,1
 2026,Prashant Kumar with Microsoft,other,1
 2026,Deepak Bhardwaj with Microsoft,other,1
 2026,Aniq Fakhrul Muhammad Ali,other,1
-2026,Owais Lone,other,1
 2026,Nicola Stauffer working with TrendAI Zero Day Initiative,other,1
 2026,Marin Duroyon,other,1
 2026,Thanatos Tian & PB18 & @2st__ with Diffract,other,1
@@ -4605,23 +4856,19 @@ year,finder,category,cves
 2026,Jayson Frost with Mandiant Incident Response,other,1
 2026,Aaron Esau https://x.com/arinerron,other,1
 2026,vipin kumar,other,1
-2026,CrowdStrike with CrowdStrike,other,1
 2026,Giacomo Sankovic,other,1
 2026,John McIntosh with CLEARSECLABS LLC,other,1
 2026,Soon with Microsoft,other,1
 2026,wxz & Thanatos Tian with Diffract,other,1
 2026,Ken Pyle with Independent Academic & Responsible Cybersecurity Research,other,1
 2026,Ammar Askar,other,1
-2026,vurmusum,other,1
 2026,Riddhimaan Singh,other,1
 2026,Ravi Kumar,other,1
 2026,Sam Obeng,other,1
 2026,aprilpet,other,1
 2026,deepsleep,other,1
 2026,Nguyễn Đăng Nguyễn (@MochiNishimiya) with STAR Labs SG Pte. Ltd.,other,1
-2026,Aman Gupta,other,1
 2026,Anil Lulla with Microsoft,other,1
-2026,gengstah,other,1
 2026,Dung Do of Calif.io,other,1
 2026,Stas Lyakhov with Eclypsium,other,1
 2026,Brahim Chebli with Deloitte France’s Offensive Security Center,other,1
@@ -4656,26 +4903,24 @@ year,finder,category,cves
 2026,"Thanatos Tian (PolyU) with Diffract, @2st___ of Diffract and Zhiniang Peng with HUST",other,1
 2026,Thanatos Tian (HKPolyU) with Diffract & @2st__ with Diffract,other,1
 2026,Malvarez with TeamA,other,1
+2026,Thanatos Tian (HKPolyU) & 2st with Diffract,other,1
 2026,Arjun with MSRC Vulnerabilities & Mitigations; Varun Goel,other,1
 2026,yhw and txz,other,1
 2026,Puneeth,other,1
 2026,rustemsignore,other,1
 2026,Thanatos Tian (HKPolyU); npc0vo with Diffract & Feng Dong (HUST),other,1
+2026,mihael baazov,other,1
 2026,IceSword Lab and Vulnerability Research Institute,other,1
 2026,tibeuchen,other,1
 2026,"Jonghoi Kim, Donghyun Oh with kloy",other,1
 2026,Ron Ben Yizhak with SafeBreach,other,1
 2026,FluddSec with RunicLabs,other,1
-2026,Vincent Yin with Microsoft,other,1
-2026,Jonathan Guerin with Microsoft,other,1
 2026,Ariel Terry,other,1
 2026,chupaohong,other,1
 2026,Ashmit Sharma,other,1
-2026,phrolo7a,other,1
 2026,Holly Wright with Microsoft,other,1
 2026,Yizhou Feng with Microsoft,other,1
 2026,Guillermo Diaz with Microsoft,other,1
-2026,Artemy Tsetsersky with Angara Security,other,1
 2026,Guy Hayou with SecCreative,other,1
 2026,Alon Leviev with Microsoft Offensive Research & Security Engineering (MORSE),other,1
 2026,K0shl,other,1
@@ -4705,13 +4950,11 @@ year,finder,category,cves
 2026,Kyeongmin Kim with KAIST Hacking Lab,other,1
 2026,Arnab Sengupta,other,1
 2026,Maxmillian Toor with Microsoft,other,1
-2026,nicolas joly,other,1
-2026,Quang Luong of Calif.io in collaboration with Codex with Calif.io,other,1
+2026,Quang Luong of Calif.io in collaboration with Codex with Calif.io,explicit_ai,1
 2026,Jonathan Lein of TrendAI Research with https://www.zerodayinitiative.com/,other,1
 2026,Tri Wanda Septian,other,1
 2026,Shira Hoffman with Microsoft,other,1
 2026,Puf,other,1
-2026,Garrett Foster with SpecterOps,other,1
 2026,Erland Sommarskog with Erland Sommarskog SQL-Konsult AB,other,1
 2026,XBOW,ai_affiliated,1
 2026,Shrinivasan Sekar,other,1
@@ -4729,7 +4972,6 @@ year,finder,category,cves
 2026,Bartłomiej Dach,other,1
 2026,Igor Kovalchuk,other,1
 2026,Andi Ahmeti with Permiso Security,other,1
-2026,Trend Zero Day Initiative,other,1
 2026,Sagi Tzadik with Wiz,other,1
 2026,Erik Donker with Microsoft,other,1
 2026,0xSombra,other,1
@@ -4758,12 +5000,14 @@ year,finder,category,cves
 2026,Eli Arshin with Microsoft,other,1
 2026,Puneeth Kumar Katikela,other,1
 2026,Ashutosh with skyhighsecurity,other,1
+2026,Zhenhua Yang,other,1
 2026,Nhien Pham (@nhienit) with Galaxy One,other,1
 2026,N4ichimi,other,1
 2026,Damir Moldovanov,other,1
 2026,ACD421 with Hollow Point Labs,other,1
 2026,Sibusiso with Ironsky,other,1
 2026,Yoshizawa,other,1
+2026,Robert Fitzpatrick with Microsoft,other,1
 2026,Adithya Kotian,other,1
 2026,Tiago Henriques with Coalition inc,other,1
 2026,Aastik Gakhar,other,1
@@ -4772,26 +5016,400 @@ year,finder,category,cves
 2026,Cristhian Parrot with Kroll,other,1
 2026,nxhoang99 and hoangha with VCSLab of Viettel Cyber Security,other,1
 2026,xzyhellsing (Saidina Hikam),other,1
-2026,Muhammad Abdul Rehman,other,1
+2026,"""austin mannchen""",other,1
+2026,"Jiyong Yang (@Sy2n0), https://github.com/sy2n0",other,1
+2026,Alejandro Pacheco (@alepacheco),other,1
+2026,Vishal Sharma,other,1
+2026,Jorian Woltjer with Aikido Security,other,1
+2026,H2O with VGCO Future Labs,other,1
+2026,c0rk1,other,1
+2026,Meir Hamou,other,1
+2026,kyumin lee https://karajan.me/,other,1
+2026,6f1845070c44e479b823fd95fde221cc,other,1
+2026,Myeonghun Pak and Seongmin Kim,other,1
+2026,Yesayi Hivnanyan with Microsoft,other,1
+2026,Thinnawarth Mathuros (benzdeus),other,1
+2026,Diyan Apostolov,other,1
+2026,Eliran Partush with Silverfort,other,1
+2026,Thomas Knudson with Microsoft,other,1
+2026,DEVENDRA KUMAR SINHA,other,1
+2026,Rinku Das with Cyberwarefare,other,1
+2026,Stavya with EHAX,other,1
+2026,Jules LOUAPRE,other,1
+2026,Suliman Tadros,other,1
+2026,Şahin Torlakcık,other,1
+2026,Yash Raj,other,1
+2026,Rajdip Dey Sarkar,other,1
+2026,Samet AKILLI,other,1
+2026,Jose Manuel Agrelo with Microsoft,other,1
+2026,William Bastos - chor4o,other,1
+2026,Quac Tran and Hung Nguyen,other,1
+2026,MXYWZH,other,1
+2026,ba7d9c97e90f2160fc8b5d1fd7a9b5be150db7854f6bb59aeeb571293e99fea9,other,1
+2026,liyushun with https://chendian.com,other,1
+2026,kbjun,other,1
+2026,James Burton,other,1
+2026,945ee40367cfc6d91c663f20f23287ffbb99d224b0896078498033eaf6be8e07,other,1
+2026,Thomas van Turnhout with DataTalk BV,other,1
+2026,rmvhr,other,1
+2026,serize,other,1
+2026,Kyungmin Inn,other,1
+2026,Joshua Inscoe with Microsoft,other,1
+2026,"Joshua Inscoe, Chris Fernald, Yinghan Yang and Kun Qin with Microsoft",other,1
+2026,Kun Qin with Microsoft,other,1
+2026,Yinghan Yang with Microsoft,other,1
+2026,Chris Fernald with Microsoft,other,1
+2026,Marcio Mendes,other,1
+2026,Tristan Madani with Talence Security,other,1
+2026,Nguyễn Hồng Quang with Viettel Cyber Security namnp with Viettel Cyber Security,other,1
+2026,"Gwangun Jung at Theori, with Xint",other,1
+2026,atdog with TRAPA Security,other,1
+2026,Nguyễn Hồng Quang with Viettel Cyber Security,other,1
+2026,Vu Van Tien ( @n0_Be3r ),other,1
+2026,Attila Csatadi of ZeroDayBugs.com,other,1
+2026,Yudai Shibata,other,1
+2026,Edmilson Júnior (sierghart) with SEK,other,1
+2026,Grace Chapel,other,1
+2026,Mika Vehns with MIVE GmbH,other,1
+2026,Pocas (Jeongwon Jo),other,1
+2026,Mariusz Maik,other,1
+2026,Nguyen Tai Phuc An with Saigon Treasure Commercial Joint Stock Bank (SACOMBANK),other,1
+2026,Eduard Arbona with ArrankaGo LLC,other,1
+2026,Leela Aravind Karlapudi,other,1
+2026,pwn40,other,1
+2026,Independent Security Researcher,other,1
+2026,n0paew,other,1
+2026,Lucky Angelo G. Legaspino,other,1
+2026,reinusKR with Enki Whitehat,other,1
+2026,LoiNguyen (VinSOC),other,1
+2026,Chris Anastasio,other,1
+2026,Crypto Board,other,1
+2026,Benjamin Rodes,other,1
+2026,Le Nguyen Khang with VCCorp,other,1
+2026,Swapnil Boralkar,other,1
+2026,Ying Liu (SQL),other,1
+2026,Krishna Badiger with Trellix Database Security,other,1
+2026,Q4n with Kunlun Lab & Zhiniang Peng with HUST,other,1
+2026,Arjun Vasudeva with Microsoft,other,1
+2026,Vincent55 Yang with DEVCORE Internship Program,other,1
+2026,XlabAI,other,1
+2026,Gregory Smiley with Beyond Trust,other,1
+2026,BlockBattle Research (Aleksandar Jovanovic),other,1
+2026,Alon L with Botanica Software Labs,other,1
+2026,Traian Tatic with web-construct.ro,other,1
+2026,Subodh Kumar with https://www.linkedin.com/in/s-kustm/,other,1
+2026,Muhammad Waseem with Institute for Art & Culture (IAC),other,1
+2026,KaztoRay,other,1
+2026,NavSec4,other,1
+2026,namnp with Viettel Cyber Security Nguyễn Hồng Quang of Viettel Cyber Security,other,1
+2026,havu,other,1
+2026,Nicola Stauffer,other,1
+2026,Kyeongmin Kim (@hareh4ru) of KAIST Hacking Lab working with TrendAI Zero Day Initiative,other,1
+2026,Thunder_J and bee13oy,other,1
+2026,Ryan Yager,other,1
+2026,efrik,other,1
+2026,C2E with Microsoft,other,1
+2026,Tuan Do with National Australia Bank,other,1
+2026,"Gwangun Jung (@pr0ln) of Theori, with Xint",other,1
+2026,liguocong(limu) with Pony.ai and wujianwen,other,1
+2026,Ryan Vinton,other,1
+2026,Gregory Smiley with BeyondTrust,other,1
+2026,Jarrod Petz,other,1
+2026,guptaama,other,1
+2026,"energytag6 with NH Investment & Securities Co., Ltd.",other,1
+2026,anvt,other,1
+2026,Nsec,other,1
+2026,Abhishek Nandkumar Bhaskar (Abhi-Hackz),other,1
+2026,Juan Sukaton,other,1
+2026,Dinova,other,1
+2026,Nadav Claude Cohen with Glow,other,1
+2026,林 義徳 (Hayashi Yoshinori),other,1
+2026,DongHyeon Hwang (kind_killerwhale),other,1
+2026,samthewhitehat,other,1
+2026,Mimoune (Chappax) with Krativus Inc,other,1
+2026,bilguun bicktivism,other,1
+2026,hyeon,other,1
+2026,Brahim Chebli with https://brvhim.com/,other,1
+2026,wudr,other,1
+2026,Tong Yi Xin,other,1
+2026,x4sh3s with https://brvhim.com/,other,1
+2026,Hoang Tien Minh,other,1
+2026,Starkwolfsec,other,1
+2026,Althaf Shajahan,other,1
+2026,Brady,other,1
+2026,Maksim Hayder with Iron Digital Labs LLC,other,1
+2026,Madhuresh Kumar with Information Security Researcher,other,1
+2026,Jitendra Prajapati / Infinityscroll with Infinityscroll,other,1
+2026,Matteo Alessio Belcore,other,1
+2026,Adel Bouachraoui (BaguettePwn),other,1
+2026,Pranav Rajendran,other,1
+2026,younsoung.k,other,1
+2026,mirr2.jo,other,1
+2026,lizparadox_ with ENKI Whitehat,other,1
+2026,Alex Williams from Pellera Technologies working with TrendAI Zero Day Initiative,other,1
+2026,bbb53,other,1
+2026,RootZero,other,1
+2026,Alexander Hagenah (@xaitax) with https://primepage.de/,other,1
+2026,VATTACK with CYNERV,other,1
+2026,"SecBuddyF with hy4, Tencent KeenLab",other,1
+2026,Pulkit Mathur with Microsoft,other,1
+2026,Chanhyeok Jung,other,1
+2026,Daniel Knight with Vulnetic,other,1
+2026,Offensive Security Team - FPT Smart Cloud,other,1
+2026,Ziga Sumenjak of 0patch with ACROS Security,other,1
+2026,"hongzh0 with Beijing Networkbench Co., Ltd.",other,1
+2026,Joe Ponce-Galindo with Microsoft,other,1
+2026,DQP with Viettel Cyber Security,other,1
+2026,Nguyen Van Hiep with Vred MBBank,other,1
+2026,Davi Matsuyama with Davi Company,other,1
+2026,Hariharan S,other,1
+2026,luff_y84,other,1
+2026,林 義徳 / Hayashi Yoshinori (@8ayac),other,1
+2026,Navya Sree Arugonda with Microsoft,other,1
+2026,David Machaj with Microsoft,other,1
+2026,Philemon Orphee Favrod with Microsoft,other,1
+2026,Ray Reskusich with Microsoft,other,1
+2026,Daniel Zoch with Microsoft,other,1
+2026,Tomer Yahalom with Vero Security,other,1
+2026,Bryan with google,other,1
+2026,Yuki using GLM from z.ai,other,1
+2026,Muhammad Shahzeb Akhtar,other,1
+2026,Irwin with Microsoft,other,1
+2026,Eine Tasse Kaffee,other,1
+2026,KingOfTheNOPs with SpecterOps,other,1
+2026,kyumin lee,other,1
+2026,WonJoon Hwang (@joon1337),other,1
+2026,"Sreenath Raghunath, Roads & Transport Authority - Dubai, UAE",other,1
+2026,Junwoo Seong with OSVSLab,other,1
+2026,Amos (LFlare),other,1
+2026,Lily Barkley with Microsoft,other,1
+2026,Bui Dinh Bao (a.k.a 0xd0ff9) with Zalo Group (VNG Security Team),other,1
+2026,Tahir with Tinglan AI Lab,other,1
+2026,q1ugu with Tinglan AI Lab,other,1
+2026,habosol,other,1
+2026,Kağan Çapar with TurkNet,other,1
+2026,dmy2000,other,1
+2026,Sorrachat,other,1
+2026,Edson de Azevedo Martins,other,1
+2026,Yuri Borges,other,1
+2026,Brendan Dolan-Gavitt with XBOW,ai_affiliated,1
+2026,Anand Singh with Microsoft,other,1
+2026,bbb0x,other,1
+2026,Agustin Toribio Moreno with Microsoft,other,1
+2026,Victor Zurck with Zurck Security,other,1
+2026,gr4ss341 with Viettel Cyber Security,other,1
+2026,"Hazy, z0v3r1n and kuvee",other,1
+2026,kuvee,other,1
+2026,Hazy,other,1
+2026,z0verin,other,1
+2026,Sam Steele with SG1 Consulting,other,1
+2026,Ho Xuan Ninh of Qrious Secure,other,1
+2026,Manuel Feifel (p0w1_) with InfoGuard Labs,other,1
+2026,R4mbb,other,1
+2026,MSRC VRR,other,1
+2026,mochizou (@MochiNishimiya) with STAR Labs SG Pte. Ltd.,other,1
+2026,Marcel Karlsson (whoismarcel),other,1
+2026,Chappax with Krativus Inc,other,1
+2026,Luecine,other,1
+2026,Matteo Alessio Belcore (killermab3500),other,1
+2026,Longwei Wang with Lucas Futures,other,1
+2026,Shibi Kishore N,other,1
+2026,Samuel with Independent,other,1
+2026,yellowday60,other,1
+2026,hsw109 with Viettel Networks,other,1
+2026,Nolan Hayes,other,1
+2026,Ilyass El Hadi with Armadin https://armadin.com/,other,1
+2026,Syed Zainudeen,other,1
+2026,Ryan Ries with Microsoft,other,1
+2026,Brian Perlman with Microsoft,other,1
+2026,OSORI,other,1
+2026,7urb0,other,1
+2026,Xavier Nogues Garcia,other,1
+2026,Nadav Claude Cohen with glow,other,1
+2026,Praveen Sethuraman,other,1
+2026,"o ""maka with Tu Longfeng"".",other,1
+2026,nightmare,other,1
+2026,caveeroo with Tarlogic,other,1
+2026,"Brent Woodard with Crusader Security, LLC",other,1
+2026,secsson,other,1
+2026,payable,other,1
+2026,Mohammad S. Badr,other,1
+2026,Gabriela Kote,other,1
+2026,Hiln,other,1
+2026,hirokuni hattori,other,1
+2026,Netanel Ben Simon with Microsoft (STORM),other,1
+2026,cyanbamboo,other,1
+2026,Popax21,other,1
+2026,Johan Wahyudi,other,1
+2026,Owen McCullough with MSRC V&M Products,other,1
+2026,"SecBuddyF with hy4 preview, Tencent KeenLab",other,1
+2026,BUG-Fly,other,1
+2026,"XlabAI Team of Tencent Xuanwu Lab, Atuin Automated Vulnerability Discovery Engine",other,1
+2026,Siliang Qin,other,1
+2026,Guannan Wang,other,1
+2026,Zhanpeng Liu,other,1
+2026,Jiashuo Liang,other,1
+2026,Guancheng Li,other,1
+2026,Haowei Yan,other,1
+2026,Noah Gilson with Microsoft,other,1
+2026,Juthawong Naisanguansee,other,1
+2026,Memoriaru,other,1
+2026,Juan Pablo Lopez Yacubian,other,1
+2026,Alex Hannah,other,1
+2026,m0ssser,other,1
+2026,SOMESH SONUNE,other,1
+2026,Matheus Siqueira,other,1
+2026,nhandang@microsoft.com,other,1
+2026,MasterWoogway,other,1
+2026,zoverin,other,1
+2026,dread (d7ead),other,1
+2026,lobeliaerinus_columbine(DYZ) with https://x.com/myric0ides,other,1
+2026,hazy,other,1
+2026,Do Young Park (adawn),other,1
+2026,Mo Sakr,other,1
+2026,Travis Green with Corelight,other,1
+2026,Anonymous at Microsoft,other,1
+2026,Soon Oh with microsoft,other,1
+2026,Aaron Esau,other,1
+2026,Bruno Milreu Filipe,other,1
+2026,xNavSec,other,1
+2026,NavSec5 with NavSec,other,1
+2026,Elemperor,other,1
+2026,Shrey Dedhia with Microsoft,other,1
+2026,Aayush Atharva,other,1
+2026,86,other,1
+2026,Nathan Williams,other,1
+2026,Kaya Emre Arikan,other,1
+2026,Vincent55,other,1
+2026,Rayhan Destian with Kaizen Network,other,1
+2026,li yushun with https://chendian.com,other,1
+2026,duypnh,other,1
+2026,Rishabh Agrawal,other,1
+2026,Raj Patel with SpecterOps,other,1
+2026,C. England with Microsoft,other,1
+2026,WonJoon Hwang,other,1
+2026,serverinspector,other,1
+2026,DongHyeon Hwang,other,1
+2026,footballwon,other,1
+2026,Nagendra Tiwari,other,1
+2026,Kai Huang with Armadin,other,1
+2026,bee13oy with JD,other,1
+2026,David Morrison with University of Edinburgh,other,1
+2026,Jeff Smith with Independent Researcher,other,1
+2026,K. Sorrachat with Secure-D,other,1
+2026,Meta Red Team X,other,1
+2026,Nik Tsytsarkin with Meta Red Team X,other,1
+2026,Anthony Laou Hine Tsuei with Asymmetric Research,other,1
+2026,hieunt589 with Viettel Cyber Security,other,1
+2026,ACS MDASH with Microsoft,other,1
+2026,Kim Donggeon,other,1
+2026,Eren Can Özmen (@DIZM4N4),other,1
+2026,Alfirevic Andrej,other,1
+2026,Tahir with Tinglan@Farsight,other,1
+2026,q1ugu with Tinglan@Farsight,other,1
+2026,yuband,other,1
+2026,Sameed Ali,other,1
+2026,aby860 and VXXDXX4XLL,other,1
+2026,Muhammad Egi Perdianza,other,1
+2026,Casandra with NUM,other,1
+2026,aby860,other,1
+2026,Eric Zhang with General Analysis,other,1
+2026,mohammadmobinjavan(Xaloglu),other,1
+2026,Antti Levomäki with Forcepoint,other,1
+2026,Christian Jalio with Forcepoint,other,1
+2026,Praveen Choudhary,other,1
+2026,z0v3r1n,other,1
+2026,owl4444,other,1
+2026,Cory Rondorf with Parsons Corporation,other,1
+2026,Ángel PS (drtz),other,1
+2026,Paul Biernat with Microsoft MORSE,other,1
+2026,k3won,other,1
+2026,sux_auto,other,1
+2026,Mallory Mousson,other,1
+2026,Vinay Karnam,other,1
+2026,Artha Suratinoyo,other,1
+2026,Byzero & Zhiniang Peng,other,1
+2026,reinusKR,other,1
+2026,Shibi Kishore,other,1
+2026,George Chapman (GDC),other,1
+2026,OSORI with HSPACE,other,1
+2026,Thunder_J and bee13oy with JD,other,1
+2026,JUNFENG YANG (@bluerust),other,1
+2026,Weifeng Yuan with Huazhong University of Science and Technology,other,1
+2026,Minwoo Jeong (@p1nkjelly) with KAIST Hacking Lab,other,1
+2026,ZeroBig27380,other,1
+2026,HE WEI（ギカク）,other,1
+2026,[h4urek](https://x.com/h4urek) and [Bocheng Xiang](https://x.com/crispr_x) with secsys lab https://secsys.fudan.edu.cn/,other,1
+2026,Will Burns with Stellar Technologies Security Research,other,1
+2026,"Wayne Johnson with Stellar Technologies, LLC",other,1
+2026,Matt Hetelson,other,1
+2026,Alexander Hagenah (@xaitax),other,1
+2026,molgryn (Dongju Kim),other,1
+2026,Shiva with Microsoft,other,1
+2026,Kai Song,other,1
+2026,João de Melo Fantini,other,1
+2026,Matteo Mercaldi with CarrotStudio,other,1
+2026,Dongjun Lee (m0nd2y) with KAIST Hacking Lab LinkedIn: https://www.linkedin.com/in/dongjun-lee-a1505b1b1/,other,1
+2026,Lubin with LECLANCHE WEB,other,1
+2026,**Kerim Lihić:** https://www.linkedin.com/in/kerim-lihi%C4%87-863606350/ **Andi Tafilaj:** https://www.linkedin.com/in/anditafilaj **Aemeath (Salvatore):** https://github.com/tickcount,other,1
+2026,Mehdi Elyassa with Synacktiv,other,1
+2026,Yuki Chen using GLM from z.ai https://z.ai/,other,1
+2026,Nguyen Tai Phuc An (Krypt0nS3C),other,1
+2026,Aidan Crinion,other,1
+2026,Nikhil Sherlekar,other,1
+2026,leegn4a,other,1
+2026,Bùi Xuân Quang with NCS Group,other,1
+2026,Vũ Mạnh Chiến with NCS Group,other,1
+2026,Yuval Fradkin,other,1
+2026,doolyx1,other,1
+2026,RON (XBREACH.AI) with XBREACH.AI,other,1
+2026,Yakup Sait Bıyık,other,1
+2026,Kookhwan Lee,other,1
+2026,Manuel Feifel (p0w1_) with InfoGuard AG,other,1
+2026,iElysia,other,1
+2026,minhducnguyen03022002@gmail.com with Saigon Newport Corporation,other,1
+2026,Nguyễn Văn Minh Đức with Saigon Newport Corporation,other,1
+2026,Mustafa Gozhamam,other,1
+2026,piropatriot,other,1
+2026,TienPA with Mekong Secutech,other,1
+2026,hwiseong,other,1
+2026,Salaheddine KALADA,other,1
+2026,Anouar Bencheqroun,other,1
+2026,BOundBReaker,other,1
+2026,Anonymous with Microsoft,other,1
+2026,Soufiane El hachmi,other,1
+2026,Jan Mitchell from Microsoft,other,1
+2026,Tay Kiat Loong and uhg,other,1
+2026,"Tamim Abu Aiash (Spartacus, tmemabo1@gmail.com) https://www.linkedin.com/in/tamim-abu-aiash-81332b254/ https://x.com/SpartacusSec",other,1
+2026,Thanatos Tian (HKPolyU) & mpc0vo with https://diffract-ai.com/,other,1
+2026,Riku Bamba with Fujitsu Limited,other,1
+2026,Yuya Chudo with Fujitsu Limited,other,1
+2026,"Tamim Abu Aiash (Spartacus, tmemabo1@gmail.com)",other,1
+2026,zyx87,other,1
+2026,Phong Hai,other,1
+2026,DongJun Kim (smliljun) with UIUC,other,1
+2026,namnp with Viettel Cyber Security and vietnq,other,1
+2026,b5b7f9fc53ad629cf59ac8d09f1da10c,other,1
+2026,Jonathan Bar Or with CrowdStrike,other,1
+2026,Nick Vidovic (Magga),other,1
+2026,ThanatosTian & npc0vo & wgg & 2st with Diffract,other,1
+2026,LoiNguyen with VinSOC,other,1
+2026,Sam Pope with MSRC Vulnerabilities & Mitigations,other,1
+2026,Wa1nut4,other,1
 2026,"Kim Dowon, Kang Minju, Kim Donggeon, Park Seungyeon with Best of the Best 14th",other,1
-2026,Nguyen Hoang Quoc An with Lien Phat Technology Corporation,other,1
+2026,Sachin K,other,1
+2026,Thanatos Tian & wgg,other,1
 2026,Álvaro Muñoz,other,1
-2026,Weeraphat Srisutham,other,1
+2026,BoGeun Jang,other,1
 2026,Petr Pavlat,other,1
-2026,Peter Eberhardy,other,1
-2026,Matthew Yu,other,1
-2026,Ethan Walker,other,1
 2026,Adrian-Daniel Bacanu with Razdon,other,1
-2026,Firas Fatnassi 🇹🇳,other,1
 2026,Nitish Kumar,other,1
+2026,Dylan Iffrig-Bourfa,other,1
 2026,Manish kumar,other,1
 2026,Ola Hallengren with Saxo Bank,other,1
 2026,Nick Wagner with AWS,other,1
-2026,Krishna Badiger,other,1
 2026,Johann Rehberger with https://embracethred.com/,other,1
 2026,Asaf Cohen with XBREACH,other,1
-2026,mj with Kunlun Lab & Zhiniang Peng with HUST,other,1
-2026,Thanatos Tian (HKPolyU) & wgg & 2st with https://diffract-ai.com/,other,1
 2026,Thanatos Tian (HKPolyU) with Diffract & Haoyi Liu,other,1
 2026,Doug Lorenzen with AHEAD,other,1
 2026,Stefan Nicula and Hristu Gelegram,other,1
@@ -4800,20 +5418,18 @@ year,finder,category,cves
 2026,transhoha,other,1
 2026,Danh Nguyen from OPSWAT Unit 515,other,1
 2026,Koen van Eijk and Thomas van Turnhout with Datatalk,other,1
-2026,Romain Deperne,other,1
+2026,mj & Zhiniang Peng,other,1
+2026,Marcos Oviedo with DeepExtract Harness,other,1
 2026,renyidudumen,other,1
 2026,Dhiyanesh Selvaraj with CVS Health,other,1
-2026,hoon with 78researchlab,other,1
-2026,Mert Kuvvet,other,1
 2026,dongblanco,other,1
-2026,LC with VGCO Future Labs,other,1
 2026,محمد السيد عثمان محمود القصاص,other,1
 2026,Steven Foerster,other,1
 2026,Prayas (Pro bear),other,1
-2026,6ucy,other,1
-2026,Hung Nguyen (mov) of Calif.io in collaboration with OpenAI Codex Security,ai_affiliated,1
+2026,Hung Nguyen (mov) of Calif.io in collaboration with OpenAI Codex Security,explicit_ai,1
 2026,Ashish Kunwar,other,1
 2026,Muntadher hasan (Dark River),other,1
+2026,Matthew Eidelberg with Black Hills Information Security,other,1
 2026,Bhaswanth Chigurupati,other,1
 2026,Leo Kao,other,1
 2026,VictorV of Kunlun Lab,other,1
@@ -4821,62 +5437,49 @@ year,finder,category,cves
 2026,renyidudumen with minsight-ai.com,other,1
 2026,maka,other,1
 2026,odgrso with GMO CyberSecurity by Ierae Inc,other,1
+2026,Shmuel Uzan with Morphisec,other,1
 2026,ECoooper with Aretiq.AI,other,1
 2026,TheFlash2k with AirOverflow,other,1
 2026,Kamil Sawicki,other,1
-2026,jmini,other,1
-2026,Chanhee Park(@ch4rli3kop) with Korea University,other,1
 2026,Mahmoud Gamal with Abu Dhabi GovDigital DGE,other,1
-2026,Le Tran Hai Tung with Viettel Cyber Security,other,1
-2026,Andy Davis with NCC Group,other,1
 2026,Giuliano Sanfins (0x_alibabas),other,1
 2026,Bruno Milreu Filipe https://www.linkedin.com/in/bruno-milreu/,other,1
 2026,fj016 with SNS Security,other,1
-2026,DuongDPT with VCSLAB of Viettel Cyber Security and Codex,other,1
-2026,vudq16 with VCSLAB of Viettel Cyber Security and Codex,other,1
-2026,YJK(@YJK0805) with ZUSO ART,other,1
+2026,DuongDPT with VCSLAB of Viettel Cyber Security and Codex,explicit_ai,1
+2026,vudq16 with VCSLAB of Viettel Cyber Security and Codex,explicit_ai,1
 2026,Anthony Laou Hine Tsuei (@anarcheuz) with Asymmetric Research,other,1
-2026,3wyeye5,other,1
-2026,Jayesh Dubey,other,1
 2026,Rajul Shakya,other,1
 2026,Anthony Laou Hine Tsuei @anarcheuz with Asymmetric Research,other,1
+2026,Vahid Beiranvand with Microsoft,other,1
 2026,Myeonghun Pak,other,1
-2026,fanxiaocao and pjf,other,1
 2026,kanren3,other,1
 2026,Neil Kettle (mu-b) with watchtowr,other,1
 2026,r0ser1,other,1
 2026,Cristian Chavez,other,1
-2026,Donghyeon Oh with KloyLab,other,1
 2026,Yogesh Mandge,other,1
 2026,POLIDINH,other,1
 2026,Genghis Karimov with Microsoft Corporation,other,1
-2026,fce141fd6b42fcec05c1285b15d8f999,other,1
 2026,[h4urek](https://x.com/h4urek) and [BochengXiang](https://x.com/crispr_x) with [secsys lab](https://security.fudan.edu.cn/),other,1
 2026,yeonba,other,1
-2026,Mingjia Liu with DBAPPSecurity WeBin Lab,other,1
-2026,"Takuto Tanda with GMO Cybersecurity by Ierae, Inc.",other,1
+2026,April Ivy,other,1
+2026,Chase Bevan-Thomas,other,1
 2026,Thanatos Tian (HKPolyU) with Diffract and HYL,other,1
 2026,meow18838,other,1
 2026,anzuukino with Verichains,other,1
+2026,Sébastien Charbonnier with Adapticks,other,1
 2026,Edan Zwick with Microsoft,other,1
 2026,Amir Kutcher with Microsoft,other,1
 2026,Tal Tzhori with Microsoft,other,1
-2026,Stanley Tobias,other,1
-2026,WorkspaceAnalysis2,other,1
-2026,Joshua Huang,other,1
+2026,JeongOh Kyea with THEORI,other,1
 2026,Dongjun Lee (m0nd2y) with KAIST Hacking Lab | LinkedIn: https://www.linkedin.com/in/dongjun-lee-a1505b1b1/,other,1
 2026,TI and SecBuddyN of Tencent KeenLab,other,1
 2026,Khai Tran with OpenAI,ai_affiliated,1
-2026,Luat Nguyen with CyberJutsu Academy,other,1
-2026,Thanatos Tian,other,1
 2026,rajaram shetty,other,1
+2026,DongSoo Kim,other,1
 2026,Thanatos Tian (HKPolyU) & wgg & 2st__ with Diffract & Zhiniang Peng with HUST,other,1
 2026,bee13oy with JD.com,other,1
-2026,minhthutb111,other,1
-2026,Rolf Zengaffinen,other,1
-2026,Kevin Schmidt,other,1
-2026,Leandro Batista,other,1
-2026,"Kazuma Matsumoto with GMO Cybersecurity by Ierae, Inc.",other,1
+2026,"Linzishan, Anemone & Zhiniang Peng",other,1
+2026,Vignesh P,other,1
 2026,Ben Lichtman,other,1
 2026,Taylor Leong,other,1
 2026,namnp with Viettel Cyber Security &,other,1
@@ -4884,14 +5487,12 @@ year,finder,category,cves
 2026,Alaa Kachouh,other,1
 2026,Ali Jammal,other,1
 2026,Daniel Heinsen (hotnops) with SpecterOps,other,1
-2026,XBREACH TEAM with XBreach.ai,other,1
-2026,passion!,other,1
-2026,Vitaly Simonovich with Cato Networks,other,1
-2026,Udin Chan,other,1
-2026,Hyeongjun Choi,other,1
-2026,Oran with Palo Alto Networks,other,1
+2026,Reakee of nsfocus security team,other,1
+2026,莫文大魔王,other,1
+2026,Anemone & Linzishan & Zhiniang Peng,other,1
+2026,Vitaly Simonovich with Cato AI Labs,other,1
+2026,Katika Mohaseen with TCS,other,1
 2026,ko41a,other,1
-2026,Jiyong Yang (@Sy2n0),other,1
 2026,Gustavo Uhlein,other,1
 2026,Sebastien Morin with smsecurity,other,1
 2026,Marcel L. Karlsson (whoismarcel),other,1
@@ -4899,15 +5500,14 @@ year,finder,category,cves
 2026,Dong Shuaike,other,1
 2026,Romain DEPERNE,other,1
 2026,Microsoft Threat Intelligence Centre (MSTIC),other,1
-2026,Adrian Denkiewicz with Doyensec,other,1
 2026,Leksa667 with NETARI,other,1
-2026,shoodagiri,other,1
+2026,Do Hai Dang,other,1
 2026,Vimal SIndh,other,1
 2026,Soufiane EL Habti Of poneglyph,other,1
 2026,Uriel Yochpaz with Upwind Security,other,1
 2026,"Mark Kelly , David Galazin and Jeremy Hedges with Proofpoint Inc.",other,1
-2026,Volexity with https://www.volexity.com/,other,1
 2026,Alex,other,1
 2026,JJ Jiang with Microsoft,other,1
 2026,Rémy Marot,other,1
-2026,Team Menace,other,1
+2026,Ori Agmon with Microsoft,other,1
+2026,Raluca Popescu,other,1

@@ -3,10 +3,10 @@
 - **Domain:** mathematics
 - **Role:** discovery series
 - **Metric:** problems catalogued, statuses marked solved, and statements formalized in Lean, at monthly site snapshots; plus an imputed solution year per solved problem
-- **Coverage:** fourteen monthly snapshots, 2025-08-31 to 2026-09-28; imputed solution years 1940–2026
+- **Coverage:** seventeen monthly snapshots, 2025-08-31 to 2026-12-05; imputed solution years 1940–2026
 - **Data:** [`erdos-database-history.csv`](erdos-database-history.csv), [`erdos-solution-years.csv`](erdos-solution-years.csv), [`erdos-solution-year-overrides.csv`](erdos-solution-year-overrides.csv)
 - **Upstream:** <https://www.erdosproblems.com/>, with the snapshot statistics and Lean counts from <https://github.com/teorth/erdosproblems> and the AI-resolution count from <https://github.com/teorth/erdosproblems/wiki/AI-contributions-to-Erd%C5%91s-problems>
-- **Verdict:** inconclusive — 55 imputed resolutions in 2026 through 2026-09-28, against 33 in 2025 and a 5.9/year mean over 2000–2023
+- **Verdict:** inconclusive — 60 imputed resolutions in 2026 through 2026-12-05, against 33 in 2025 and a 5.9/year mean over 2000–2023
 
 ![Monthly Erdős catalogue snapshots: problems catalogued, statuses marked solved, and statements formalized in Lean.](discovery-math-erdos.png)
 
@@ -35,7 +35,7 @@ problem's page usually states what resolved it — "Solved by Maynard [Ma16]"
 — and the page's bibliography dates that reference; the imputed year is the
 publication year of the resolving reference, or, where the page cites no
 dateable resolution, the date in the AI wiki's primary-contribution tables.
-That turns the 556-row stock of solved problems into a per-year series
+That turns the 587-row stock of solved problems into a per-year series
 running back to 1940. Every date in it is the publication year of the
 resolving work, not the day the mathematics happened, and the rules and
 review ledger behind it are stated under Method.
@@ -45,14 +45,14 @@ review ledger behind it are stated under Method.
 Snapshot series, from
 [`erdos-database-history.csv`](erdos-database-history.csv):
 
-- **snapshots:** fourteen, monthly, 2025-08-31 to 2026-09-28
+- **snapshots:** seventeen, monthly, 2025-08-31 to 2026-12-05
 - **catalogue:** 992 problems at the first snapshot to 1,221 at the last; the count is unchanged from the 2026-09-28 snapshot on
-- **solved statuses:** 355 to 579
-- **lean-formalized:** 148 to 786; 786 against 579 solved statuses at the last snapshot
-- **fixed cohort:** solved statuses 525 on 30 April to 564 on 31 August, thirty-nine rows in 123 days
+- **solved statuses:** 355 to 591
+- **lean-formalized:** 148 to 1028; 1028 against 591 solved statuses at the last snapshot
+- **fixed cohort:** solved statuses 579 on 28 September to 591 on 5 December, twelve rows in 68 days
 - **cohort growth:** the catalogue grew by 229 rows inside the snapshot window
-- **ai-standalone stock:** about 13 full AI-standalone resolutions in the wiki at its 2026-06-30 freeze, against 579 solved statuses
-- **three counts:** 556 solved rows in the solution-years read, 579 in the 2026-09-28 statistics snapshot, 565 on the site's headline of 8 August
+- **ai-standalone stock:** about 13 full AI-standalone resolutions in the wiki at its 2026-06-30 freeze, against 591 solved statuses
+- **three counts:** 587 solved rows in the solution-years read, 591 in the 2026-12-05 statistics snapshot, 565 on the site's headline of 8 August
 
 The project publishes its own running chart of the same statistics history
 this folder's fetcher reads. Unlike the PNG above, the image below is
@@ -66,16 +66,16 @@ Imputed series, from
 
 ![Imputed solution years for the solved problems in the Erdős catalogue.](erdos-solution-years.png)
 
-- **imputed rows:** of the 556 solved problems, 502 carry an imputed year and 54 state no dateable resolution
+- **imputed rows:** of the 587 solved problems, 509 carry an imputed year and 78 state no dateable resolution
 - **imputed span:** 1940 to 2026
 - **imputed mean:** 5.9 dated resolutions per year over 2000–2023
-- **imputed recent:** 34 in 2024, 33 in 2025, and 55 in 2026 through 2026-09-28
-- **2024 anatomy:** the 34 rows of 2024 trace to 31 distinct works, with 25 dated by arXiv preprints and 9 by published papers
+- **imputed recent:** 35 in 2024, 33 in 2025, and 60 in 2026 through 2026-12-05
+- **2024 anatomy:** the 35 rows of 2024 trace to 31 distinct works, with 26 dated by arXiv preprints and 9 by published papers
 - **2025 anatomy:** 30 of the 33 rows are preprint-dated and 1 published
-- **2026 anatomy:** 45 of the 55 rows are dated only by the AI wiki, against 10 preprints
-- **2026 placement:** 41 of the 55 sat at numbers 1–992, catalogued by the 2025-08-31 snapshot
-- **kind totals:** 98 of the 502 dated rows rest on arXiv preprints and 47 on wiki entries
-- **basis against kind:** 40 problems rest on the wiki alone, 47 are wiki-dated
+- **2026 anatomy:** 47 of the 60 rows are dated only by the AI wiki, against 13 preprints
+- **2026 placement:** 45 of the 60 sat at numbers 1–992, catalogued by the 2025-08-31 snapshot
+- **kind totals:** 102 of the 509 dated rows rest on arXiv preprints and 49 on wiki entries
+- **basis against kind:** 41 problems rest on the wiki alone, 49 are wiki-dated
 
 ![Dated Erdős-problem solutions by reference kind and by position in the catalogue.](erdos-surge-anatomy.png)
 
@@ -83,7 +83,7 @@ Pre-2024 dated solutions sit at every problem number: problems entered the
 catalogue with their resolutions already attached, so old solution years
 record literature archaeology rather than events observed by the site. For
 2024–2025 the first snapshot is too late to order cataloguing against
-solution. For 2026, 41 of the 55 dated rows sat at numbers the 2025-08-31
+solution. For 2026, 45 of the 60 dated rows sat at numbers the 2025-08-31
 snapshot had already catalogued.
 
 The collection-wide [cumulative index](../../CUMULATIVE.md) redraws the
@@ -99,11 +99,9 @@ GitHub statistics history, which is what [`fetch.py`](fetch.py) rebuilds the
 whole file from: one row per calendar month, the last snapshot in that
 month. The `catalogue_count_unchanged` column flags snapshots where the
 catalogue count holds steady from the previous one; the catalogue count
-moved again at this month's snapshot (to 1,221), so the flagged run resets
-to that single snapshot, 2026-09-28, and the fixed-cohort comparison below
-has no elapsed window yet — once the count holds flat across snapshots
-again, a rise in solved statuses over that run cannot be caused by adding an
-already-solved problem. An earlier version of this series set its last point by hand from
+has stood at 1,221 from the 2026-09-28 snapshot through 2026-12-05, and the
+fixed-cohort fact measures the rise in solved statuses across that run,
+which cannot be caused by adding an already-solved problem. An earlier version of this series set its last point by hand from
 the live website's solved-status headline; the two sources disagree — on 8
 August the headline read 565 where the statistics history recorded 559 — and
 a hand-set endpoint the folder's own fetcher overwrites cannot be rebuilt,
@@ -114,11 +112,11 @@ The imputed years come from [`fetch_solutions.py`](fetch_solutions.py),
 which is run by hand rather than by `make fetch` because it downloads the
 LaTeX source of every solved problem's page — about 560 throttled requests.
 It enumerates the problems whose `problems.yaml` status read proved,
-disproved or solved on the day it ran (556 rows, against 579 in the same
+disproved or solved on the day it last ran, 2026-12-05 (587 rows, against 591 in the same
 week's statistics snapshot), and imputes each a year by three rules, in
 order. First, review overrides:
 [`erdos-solution-year-overrides.csv`](erdos-solution-year-overrides.csv)
-carries 175 hand-checkable rows, each with its reference and reason, for
+carries 182 hand-checkable rows, each with its reference and reason, for
 pages where the mechanical rule misfires. Second, the solving citation: the
 page's discussion usually attributes the resolution in a sentence like
 "Solved by Maynard [Ma16]", and the imputed year is the publication year of
@@ -129,11 +127,13 @@ primary-contribution tables. Where a citation and a wiki date both exist the
 earlier wins.
 
 The overrides file is the review record. The sentence rule and the wiki
-overlay together dated 418 of the 556 pages, and every one of the 556 was
-then re-read against that output — a model-assisted review of each page's
-discussion text, spot-checked by hand — which supplied a year for 94 pages
-the rule had missed, corrected 71, and withdrew 10, leaving 54 problems with
-no dateable resolution stated anywhere on their page. Rerunning the fetcher
+overlay together dated 428 of the 587 pages, and every page was then re-read
+against that output — the 556 solved at the first read, in August 2026, in a
+model-assisted review of each page's discussion text, spot-checked by hand,
+and the 31 that the 2026-12-05 read added one by one — which
+supplied a year for 95 pages the rule had missed, corrected 73, and withdrew
+14, leaving 78 problems with no dateable resolution stated anywhere on their
+page. The 556 earlier rows came back from the December read unchanged. Rerunning the fetcher
 reapplies the overrides, so the review survives a refetch until the
 underlying page text changes.
 
@@ -144,7 +144,7 @@ a dashed grey line, `total_solved` in blue with markers, and
 in every figure here. The AI-standalone stock is drawn as a boxed callout
 rather than a fourth line: it comes from a different source, frozen on a
 different date, under its own definition of standalone contribution, and at
-about 13 against stocks of 579 and 1,221 it would not resolve on the linear
+about 13 against stocks of 591 and 1,221 it would not resolve on the linear
 axis. The second chart bars the `solution_year` column of
 `erdos-solution-years.csv` by year, blue where the year comes from a
 reference on the problem's page and red where the only dated resolution is
@@ -155,7 +155,7 @@ bibliography, `preprint` when every dating reference is arXiv-only,
 against its problem number, with the catalogue's size at the first snapshot
 marked. The two splits are not the same rule: the second chart keys on
 `basis`, what dated the problem after review, while the third keys on
-`reference_kind`, what kind of reference did the dating; 7 problems whose
+`reference_kind`, what kind of reference did the dating; 8 problems whose
 dates rest on the wiki but were confirmed in review are blue in the second
 chart and red in the third. The cumulative view is the shared
 open-problems-remaining shape.
@@ -168,9 +168,14 @@ open-problems-remaining shape.
 - **an imputed year is the publication year of the resolving reference,**
   not the date of the mathematics, and the assignment of "the resolving
   reference" is an editorial reading of each page's discussion — reviewed,
-  but not ground truth. 54 solved problems resisted any dating at all.
-- **recent rows are mostly unrefereed, and they cluster.** 98 of the 502
-  dated rows rest on arXiv preprints and 47 on wiki entries; the surge years
+  but not ground truth. 78 solved problems resisted any dating at all.
+- **the undated rows are not spread evenly over time.** Of the 31 solved
+  problems the 2026-12-05 read added, 24 carry no imputed year, most of
+  them because the page credits an AI system or a formalised proof without
+  a dated reference and the wiki that would have dated it froze on
+  2026-06-30. Those resolutions are recent, so the 2026 bar undercounts.
+- **recent rows are mostly unrefereed, and they cluster.** 102 of the 509
+  dated rows rest on arXiv preprints and 49 on wiki entries; the surge years
   are almost entirely these two kinds. One paper can resolve several
   problems, so the recent bars count catalogue rows cleared rather than
   independent works, and the underlying preprints and wiki claims have not
@@ -183,7 +188,7 @@ open-problems-remaining shape.
 - **the snapshot window is about a year.** No snapshots exist before
   2025-08-31.
 - **the two stocks are not an AI-versus-human flow.** The roughly 13
-  AI-standalone resolutions and the 579 solved statuses are counted on
+  AI-standalone resolutions and the 591 solved statuses are counted on
   different dates under different definitions, so subtracting one from the
   other does not estimate human output.
 - **the cohort grew by 229 rows inside the window,** and problems can enter
@@ -244,7 +249,10 @@ Dated single events:
   [@openai2026astra]. The claims post-date the wiki freeze and were awaiting
   peer review as of 2026-08-14; the catalogue's pages for problems 146, 180
   and 183 all still read open with no mention of the claims, read
-  2026-08-14, and none of the three appears in the wiki's tables.
+  2026-08-14, and none of the three appears in the wiki's tables. Read
+  again on 2026-12-05, the three pages are marked disproved, disproved and
+  solved, each crediting "an internal model at OpenAI" with no dated
+  reference, so all three sit among the undated rows of the imputed series.
 
 On scale, Tao's statement in the 2026-03-20 interview:
 

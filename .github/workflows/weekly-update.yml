@@ -35,12 +35,8 @@ name: Weekly digest
 # workflow no longer commits, so a repository left untouched for two months
 # stops getting the digest; re-enable it from the Actions tab.
 
+# Automatic weekly runs disabled; manual dispatch retained.
 on:
-  schedule:
-    # Monday 06:00 UTC. GitHub starts scheduled runs late under load (the
-    # 2026-10-05 run started at 14:01), which no longer matters: nothing
-    # downstream waits on it.
-    - cron: "0 6 * * 1"
   workflow_dispatch:
 
 permissions:

@@ -1,5 +1,7 @@
 # ai-discovery-data
 
+> **Update (December 2026):** The main dashboard and ongoing development have moved to [Panelbeater](https://tecunningham.github.io/panelbeater/) ([source repository](https://github.com/tecunningham/panelbeater)). This repository is retained as a historical reference and is no longer updated on a weekly schedule.
+
 The goal is to track rates of discovery over time across many domains and see
 whether there has been a recent acceleration; the collection supports [LLMs'
 Contribution to Discovery](https://tecunningham.github.io/posts/2026-08-08-llm-contribution-to-discoveries.html).
